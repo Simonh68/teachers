@@ -874,7 +874,7 @@ def build():
                 prev = s['chapter']
             notes.append('\n' + s['title'] + '\n' + plain(s['body']))
         s['number'] = index
-    (ROOT/'slides.html').write_text('\n\n'.join(rows)+'\n', encoding='utf-8')
+    (ROOT/'slides.html').write_text('<meta name="robots" content="noindex,nofollow,noarchive">\n\n'+'\n\n'.join(rows)+'\n', encoding='utf-8')
     (ROOT/'study-notes.txt').write_text('\n'.join(notes)+'\n', encoding='utf-8')
     (ROOT/'course.json').write_text(json.dumps({'questionnaire':'34271','assessmentShare':70,'clusterQuestion':False,'created':'2026-11-29','scopeStatus':'BROAD_CORE_LATEST_2027_FOCUS_UNVERIFIED','slides':SLIDES},ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
     from collections import Counter
