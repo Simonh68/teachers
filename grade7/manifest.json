@@ -3,6 +3,13 @@
   "grade": 7,
   "materials": [
     {
+      "id": "grade7-my-school-day-translation",
+      "title": "My School Day · משפטים ותרגום עם הקראה",
+      "url": "grade7/my-school-day-translation/",
+      "unit": "כיתה ז׳ · שיעור 60 דקות · 88 שקפים",
+      "description": "32 משימות בשני כיווני התרגום, רמות משולבות ורמזים. הקראה אנגלית מוקלטת לאחר 4 שניות, במהירות 0.7, ומעבר בחץ למטה."
+    },
+    {
       "id": "grade7-tom-can",
       "title": "Tom and His Friends · Read Along",
       "url": "grade7/tom-and-his-friends/",

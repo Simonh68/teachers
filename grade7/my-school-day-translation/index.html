@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10364b">
+  <meta name="description" content="היום שלי באנגלית: 88 שקפים לכיתה ז׳, תרגום מדורג בשני הכיוונים והקראה מוקלטת באנגלית לאחר ארבע שניות, במהירות 0.7.">
+  <title>היום שלי באנגלית · כיתה ז׳</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="class-link" href="../" aria-label="חזרה לחומרי הלימוד של כיתה ז׳">חומרי כיתה ז׳</a>
+      <span class="lesson-name">היום שלי באנגלית</span>
+      <button class="quiet-button" id="menu-open" type="button" aria-haspopup="dialog">תפריט</button>
+    </header>
+
+    <main id="lesson" tabindex="-1" aria-label="מצגת היום שלי באנגלית" aria-busy="true">
+      <div class="section-line">
+        <span id="section-label">טוענים את השיעור</span>
+        <span class="section-time" id="section-time"></span>
+      </div>
+
+      <article class="slide-card" id="slide-card">
+        <div class="slide-heading">
+          <div class="badges"><span class="level-badge" id="level" hidden></span><span class="stage-badge" id="stage-label"></span></div>
+          <h1 id="instruction">רגע, מתחילים…</h1>
+          <span class="task-count" id="task-count"></span>
+        </div>
+
+        <section id="task-panel" class="task-panel" hidden>
+          <div class="source-slot"><p id="source-text" class="sentence"></p></div>
+          <div class="reveal-slot" id="reveal-slot">
+            <div id="think-panel" class="think-panel"><span class="think-mark" aria-hidden="true">✎</span><p id="think-text">נסו בעצמכם לפני החשיפה.</p></div>
+            <div id="hint-panel" class="hint-panel" hidden><span class="small-label">רמז</span><div class="hint-line"><p id="hint-en" lang="en" dir="ltr"></p><span id="hint-separator" aria-hidden="true">=</span><p id="hint-he" lang="he" dir="rtl"></p></div></div>
+            <div id="answer-panel" class="answer-panel" hidden><span class="small-label">תרגום</span><p id="answer-text" class="sentence answer"></p></div>
+          </div>
+        </section>
+
+        <section id="intro-panel" class="intro-panel" hidden>
+          <div id="intro-rows" class="intro-rows"></div>
+          <p id="intro-note" class="intro-note"></p>
+          <p id="intro-instruction" class="intro-instruction"></p>
+        </section>
+
+        <section id="vocab-panel" class="vocab-panel" hidden><div id="vocab-rows" class="vocab-rows"></div><p id="vocab-instruction" class="panel-instruction"></p></section>
+
+        <section id="closing-panel" class="closing-panel" hidden>
+          <p id="closing-instruction"></p><ul id="checklist"></ul><p id="closing-note" class="closing-note"></p>
+        </section>
+        <p id="load-error" class="load-error" role="alert" hidden>לא הצלחנו לטעון את השיעור. נסו לרענן את העמוד.</p>
+      </article>
+
+      <div class="audio-line" aria-live="polite" aria-atomic="true">
+        <button class="audio-icon" id="audio-icon" data-audio-action="toggle" type="button" aria-label="השתקת ההקראה" aria-pressed="false">◉</button>
+        <span id="audio-status" data-phase="idle">לחצו על חץ למטה כדי להתחיל עם הקראה.</span>
+        <span class="audio-settings">השהיה 4 שניות · מהירות <bdi>0.7</bdi></span>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div class="progress" id="progress" role="progressbar" aria-label="התקדמות בשיעור" aria-valuemin="1" aria-valuemax="88" aria-valuenow="1"><span id="progress-fill"></span></div>
+      <div class="footer-content">
+        <div class="position"><span class="small-label">שקף</span><strong id="counter" dir="ltr">1 / 88</strong></div>
+        <span class="keyboard-help" id="keyboard-help"><kbd>↓</kbd> מתחילים וממשיכים באותו מקש</span>
+        <nav class="navigation" aria-label="ניווט במצגת">
+          <button id="prev" class="previous" type="button" disabled>הקודם</button>
+          <button id="next" class="next" type="button" disabled><span id="next-label">תחילת השיעור</span><span class="key-pill" aria-hidden="true">↓</span></button>
+        </nav>
+      </div>
+    </footer>
+  </div>
+
+  <dialog id="menu" aria-labelledby="menu-title">
+    <div class="menu-heading"><h2 id="menu-title">השיעור שלך</h2><button id="menu-close" class="quiet-button" aria-label="סגירת התפריט" type="button">סגירה</button></div>
+    <p class="menu-description">88 שקפים · 32 משפטים · שעה אחת</p>
+    <div class="menu-actions">
+      <button id="repeat-audio" type="button">הקראה שוב</button>
+      <button id="play" data-audio-action="toggle" type="button" aria-pressed="false">השתקת ההקראה</button>
+      <button id="fullscreen" type="button">מסך מלא</button>
+      <button id="copy-link" type="button">העתקת קישור</button>
+      <button id="restart" type="button">חזרה להתחלה</button>
+      <button id="phone-remote" type="button">שלט טלפון עם קוד QR</button>
+    </div>
+    <h3>מעבר לחלק בשיעור</h3><div id="section-picker" class="section-picker"></div>
+    <div class="menu-links"><a href="../">חומרי כיתה ז׳</a><a href="../../#grade7">תפריט הכיתות</a></div>
+    <p class="menu-footnote">כל התרגומים הם דוגמאות. גם ניסוח טבעי אחר ששומר על המשמעות יכול להתאים.</p>
+  </dialog>
+  <div id="toast" class="toast" role="status" hidden></div>
+  <audio id="narration" preload="auto" data-playback-rate="0.7" hidden></audio>
+  <script src="app.js" defer></script>
+</body>
+</html>

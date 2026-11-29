@@ -1,0 +1,1855 @@
+{
+  "voice": "en-US-BrianNeural",
+  "synthesisRate": "+0%",
+  "playbackRate": 0.7,
+  "delayMs": 4000,
+  "synthetic": true,
+  "clips": {
+    "wake up": {
+      "text": "wake up",
+      "src": "audio/73a342884bb68061.mp3",
+      "duration": 1.872,
+      "voice": "en-US-BrianNeural",
+      "rate": "+0%",
+      "synthetic": true,
+      "words": [
+        {
+          "text": "wake",
+          "start": 0.1,
+          "end": 0.4
+        },
+        {
+          "text": "up",
+          "start": 0.4125,
+          "end": 0.6
+        }
+      ],
+      "sha256": "cdeb782ee11e0e2eb88f713b5a32ba30316d8d7d6b436c2cc26a8061d2f6d4a2"
+    },
+    "get up": {
+      "text": "get up",
+      "src": "audio/4553dee862f05c9f.mp3",
+      "duration": 0.864,
+      "voice": "en-US-BrianNeural",
+      "rate": "+0%",
+      "synthetic": true,
+      "words": [
+        {
+          "text": "get",
+          "start": 0.1,
+          "end": 0.3
+        },
+        {
+          "text": "up",
+          "start": 0.3125,
+          "end": 0.4875
+        }
+      ],
+      "sha256": "e74bc857d5924528895e791bddcefafbf952778e8233294950e36d0f88281ba1"
+    },
+    "eat breakfast": {
+      "text": "eat breakfast",
+      "src": "audio/9f90695031eb6faf.mp3",
+      "duration": 1.872,
+      "voice": "en-US-BrianNeural",
+      "rate": "+0%",
+      "synthetic": true,
+      "words": [
+        {
+          "text": "eat",
+          "start": 0.1,
+          "end": 0.325
+        },
+        {
+          "text": "breakfast",
+          "start": 0.3375,
+          "end": 0.875
+        }
+      ],
+      "sha256": "b285ef3dc93e1e2a5d03d7e8d529529aaeeb0d9615218179cb4286d6e618af21"
+    },
+    "go to school": {
+      "text": "go to school",
+      "src": "audio/dbf6a16362b0ccc5.mp3",
+      "duration": 1.872,
+      "voice": "en-US-BrianNeural",
+      "rate": "+0%",
+      "synthetic": true,
+      "words": [
+        {
+          "text": "go",
+          "start": 0.1,
+          "end": 0.2875
+        },
+        {
+          "text": "to",
+          "start": 0.3,
+          "end": 0.375
+        },
+        {
+          "text": "school",
+          "start": 0.3875,
+          "end": 0.7875
+        }
+      ],
+      "sha256": "5dfeee7101c68e52e07d08b00b389765353cb71bde486758580e170710b47b0e"
+    },
+    "do my homework": {
+      "text": "do my homework",
+      "src": "audio/1a0d29b116ddb16a.mp3",
+      "duration": 1.872,
+      "voice": "en-US-BrianNeural",
+      "rate": "+0%",
+      "synthetic": true,
+      "words": [
+        {
+          "text": "do",
+          "start": 0.1,
+          "end": 0.2375
+        },
+        {
+          "text": "my",
+          "start": 0.25,
+          "end": 0.3625
+        },
+        {
+          "text": "homework",
+          "start": 0.375,
+          "end": 0.8625
+        }
+      ],
+      "sha256": "5a1a744342b0af7aaa5de0dd67149b8f11c7db1ebf6fefbf06e5c52d2176b0ce"
+    },
+    "help my mother": {
+      "text": "help my mother",
+      "src": "audio/00a2a4e2248c5eb8.mp3",
+      "duration": 1.872,
+      "voice": "en-US-BrianNeural",
+      "rate": "+0%",
+      "synthetic": true,
+      "words": [
+        {
+          "text": "help",
+          "start": 0.1,
+          "end": 0.3375
+        },
+        {
+          "text": "my",
+          "start": 0.35,
+          "end": 0.4625
+        },
+        {
+          "text": "mother",
+          "start": 0.475,
+          "end": 0.825
+        }
+      ],
+      "sha256": "5f3b3aee185aedc61e77638597cf4d6a663589826bf3c768659939e29750eceb"
+    },
+    "I wake up.": {
+      "text": "I wake up.",
+      "src": "audio/e23e0f6babfa7258.mp3",
+      "duration": 1.872,
+      "voice": "en-US-BrianNeural",
+      "rate": "+0%",
+      "synthetic": true,
+      "words": [
+        {
+          "text": "I",
+          "start": 0.1,
+          "end": 0.3
+        },
+        {
+          "text": "wake",
+          "start": 0.3125,
+          "end": 0.55
+        },
+        {
+          "text": "up",
+          "start": 0.5625,
+          "end": 0.7375
+        }
+      ],
+      "sha256": "b7619e11dab15c6f545c65657821c0901218fd85744ae849db00d341568c0929"
+    },
+    "I eat breakfast at seven.": {
+      "text": "I eat breakfast at seven.",
+      "src": "audio/c6cfaa485e8c2469.mp3",
+      "duration": 1.872,
+      "voice": "en-US-BrianNeural",
+      "rate": "+0%",
+      "synthetic": true,
+      "words": [
+        {
+          "text": "I",
+          "start": 0.1,
+          "end": 0.3125
+        },
+        {
+          "text": "eat",
+          "start": 0.325,
+          "end": 0.45
+        },
+        {
+          "text": "breakfast",
+          "start": 0.4625,
+          "end": 0.8875
+        },
+        {
+          "text": "at",
+          "start": 0.9,
+          "end": 0.975
+        },
+        {
+          "text": "seven",
+          "start": 0.9875,
+          "end": 1.4
+        }
+      ],
+      "sha256": "335b7e0aac152c1d23457bb96a7b99e3f1889cf1190508afeb01faff42fce3c4"
+    },
+    "breakfast": {
+      "text": "breakfast",
+      "src": "audio/7c58ea253628feed.mp3",
+      "duration": 1.872,
+      "voice": "en-US-BrianNeural",
+      "rate": "+0%",
+      "synthetic": true,
+      "words": [
+        {
+          "text": "breakfast",
+          "start": 0.1,
+          "end": 0.7125
+        }
+      ],
+      "sha256": "3db2dba03119abac075c95ec0a72cb0da71f9ad7225f7690f447757074ac942b"
+    },
+    "every morning": {
+      "text": "every morning",
+      "src": "audio/267eb4e1a87052c5.mp3",
+      "duration": 1.872,
+      "voice": "en-US-BrianNeural",
+      "rate": "+0%",
+      "synthetic": true,
+      "words": [
+        {
+          "text": "every",
+          "start": 0.1,
+          "end": 0.3875
+        },
+        {
+          "text": "morning",
+          "start": 0.4,
+          "end": 0.7875
+        }
+      ],
+      "sha256": "a0ebe38509a94eb5a982b8455881c3df09549b390a6478659cfbbaebd9539ec1"
+    },
+    "I walk to school every morning.": {
+      "text": "I walk to school every morning.",
+      "src": "audio/32973504c9337cac.mp3",
+      "duration": 1.872,
+      "voice": "en-US-BrianNeural",
+      "rate": "+0%",
+      "synthetic": true,
+      "words": [
+        {
+          "text": "I",
+          "start": 0.1,
+          "end": 0.2875
+        },
+        {
+          "text": "walk",
+          "start": 0.3,
+          "end": 0.5125
+        },
+        {
+          "text": "to",
+          "start": 0.525,
+          "end": 0.6
+        },
+        {
+          "text": "school",
+          "start": 0.6125,
+          "end": 0.9
+        },
+        {
+          "text": "every",
+          "start": 0.9125,
+          "end": 1.1
+        },
+        {
+          "text": "morning",
+          "start": 1.1125,
+          "end": 1.5
+        }
+      ],
+      "sha256": "7f583723fc7ece30f34693374d6af47657c857a5e8b9445483ee74d436780a8d"
+    },
+    "I read a book.": {
+      "text": "I read a book.",
+      "src": "audio/0c597dd7b7fe3aa8.mp3",
+      "duration": 1.872,
+      "voice": "en-US-BrianNeural",
+      "rate": "+0%",
+      "synthetic": true,
+      "words": [
+        {
+          "text": "I",
+          "start": 0.1,
+          "end": 0.3
+        },
+        {
+          "text": "read",
+          "start": 0.3125,
+          "end": 0.45
+        },
+        {
+          "text": "a",
+          "start": 0.4625,
+          "end": 0.5
+        },
+        {
+          "text": "book",
+          "start": 0.5125,
+          "end": 0.7875
+        }
+      ],
+      "sha256": "fc413909702a47bbe481b475fae52c2f68de3dabea8112bcd1c99c49bc788422"
+    },
+    "with": {
+      "text": "with",
+      "src": "audio/0695b563acde461f.mp3",
+      "duration": 0.864,
+      "voice": "en-US-BrianNeural",
+      "rate": "+0%",
+      "synthetic": true,
+      "words": [
+        {
+          "text": "with",
+          "start": 0.1,
+          "end": 0.4875
+        }
+      ],
+      "sha256": "746be49f3cee781d7d1572b609686c1e11d6111c8e1ddaba8f96833f1b4d6306"
+    },
+    "I walk to school with my friend.": {
+      "text": "I walk to school with my friend.",
+      "src": "audio/c0699823f32ad9aa.mp3",
+      "duration": 1.944,
+      "voice": "en-US-BrianNeural",
+      "rate": "+0%",
+      "synthetic": true,
+      "words": [
+        {
+          "text": "I",
+          "start": 0.1,
+          "end": 0.2875
+        },
+        {
+          "text": "walk",
+          "start": 0.3,
+          "end": 0.5
+        },
+        {
+          "text": "to",
+          "start": 0.5125,
+          "end": 0.5875
+        },
+        {
+          "text": "school",
+          "start": 0.6,
+          "end": 0.8625
+        },
+        {
+          "text": "with",
+          "start": 0.875,
+          "end": 1.0125
+        },
+        {
+          "text": "my",
+          "start": 1.025,
+          "end": 1.125
+        },
+        {
+          "text": "friend",
+          "start": 1.1375,
+          "end": 1.5625
+        }
+      ],
+      "sha256": "658989c293e6e362a5d482aa10f955f3ef2df6cf9b94ad9ade92c1f52b8abe10"
+    },
+    "My school is near my house.": {
+      "text": "My school is near my house.",
+      "src": "audio/f4b3154f4ddbb795.mp3",
+      "duration": 1.92,
+      "voice": "en-US-BrianNeural",
+      "rate": "+0%",
+      "synthetic": true,
+      "words": [
+        {
+          "text": "My",
+          "start": 0.1,
+          "end": 0.3
+        },
+        {
+          "text": "school",
+          "start": 0.3125,
+          "end": 0.6125
+        },
+        {
+          "text": "is",
+          "start": 0.625,
+          "end": 0.7625
+        },
+        {
+          "text": "near",
+          "start": 0.775,
+          "end": 0.95
+        },
+        {
+          "text": "my",
+          "start": 0.9625,
+          "end": 1.0875
+        },
+        {
+          "text": "house",
+          "start": 1.1,
+          "end": 1.55
+        }
+      ],
+      "sha256": "4f349d26041922c6a1d0f03bf42573bac58df3471b24c2d248e638519a009f85"
+    },
+    "near": {
+      "text": "near",
+      "src": "audio/46ba34770bccfde7.mp3",
+      "duration": 0.84,
+      "voice": "en-US-BrianNeural",
+      "rate": "+0%",
+      "synthetic": true,
+      "words": [
+        {
+          "text": "near",
+          "start": 0.1,
+          "end": 0.475
+        }
+      ],
+      "sha256": "2ce7cb56fcbf41e3afb0942430a9381f800486d6f05df743efff0a7092285254"
+    },
+    "and": {
+      "text": "and",
+      "src": "audio/6201111b83a0cb5b.mp3",
+      "duration": 1.872,
+      "voice": "en-US-BrianNeural",
+      "rate": "+0%",
+      "synthetic": true,
+      "words": [
+        {
+          "text": "and",
+          "start": 0.1,
+          "end": 0.5
+        }
+      ],
+      "sha256": "a7e2d412656328f5bc117ea535b8c97cd7d72e6f2a13c43cead17ffb8c7cd7b0"
+    },
+    "Every morning, I wake up at seven and eat breakfast.": {
+      "text": "Every morning, I wake up at seven and eat breakfast.",
+      "src": "audio/a633235b916156cb.mp3",
+      "duration": 3.048,
+      "voice": "en-US-BrianNeural",
+      "rate": "+0%",
+      "synthetic": true,
+      "words": [
+        {
+          "text": "Every",
+          "start": 0.1,
+          "end": 0.3875
+        },
+        {
+          "text": "morning",
+          "start": 0.4,
+          "end": 0.8375
+        },
+        {
+          "text": "I",
+          "start": 0.875,
+          "end": 0.9375
+        },
+        {
+          "text": "wake",
+          "start": 0.95,
+          "end": 1.1625
+        },
+        {
+          "text": "up",
+          "start": 1.175,
+          "end": 1.275
+        },
+        {
+          "text": "at",
+          "start": 1.2875,
+          "end": 1.375
+        },
+        {
+          "text": "seven",
+          "start": 1.3875,
+          "end": 1.825
+        },
+        {
+          "text": "and",
+          "start": 1.8375,
+          "end": 1.9875
+        },
+        {
+          "text": "eat",
+          "start": 2.0,
+          "end": 2.125
+        },
+        {
+          "text": "breakfast",
+          "start": 2.1375,
+          "end": 2.6875
+        }
+      ],
+      "sha256": "61da39f3d8da7e9f0ee2c87a3e67f0bdecfb47a3c0bd4b26bbca08df71e48905"
+    },
+    "I help my mother.": {
+      "text": "I help my mother.",
+      "src": "audio/79f937e3b494b686.mp3",
+      "duration": 1.872,
+      "voice": "en-US-BrianNeural",
+      "rate": "+0%",
+      "synthetic": true,
+      "words": [
+        {
+          "text": "I",
+          "start": 0.1,
+          "end": 0.2875
+        },
+        {
+          "text": "help",
+          "start": 0.3,
+          "end": 0.4875
+        },
+        {
+          "text": "my",
+          "start": 0.5,
+          "end": 0.6125
+        },
+        {
+          "text": "mother",
+          "start": 0.625,
+          "end": 0.9875
+        }
+      ],
+      "sha256": "404385a66604a4ce02d85a75629a046d9ae4ac08b7f37f27e9cc0754dcab9c03"
+    },
+    "after school": {
+      "text": "after school",
+      "src": "audio/b86683e3b7db388c.mp3",
+      "duration": 1.872,
+      "voice": "en-US-BrianNeural",
+      "rate": "+0%",
+      "synthetic": true,
+      "words": [
+        {
+          "text": "after",
+          "start": 0.1,
+          "end": 0.4875
+        },
+        {
+          "text": "school",
+          "start": 0.5,
+          "end": 0.8875
+        }
+      ],
+      "sha256": "c246aa381914dab950c504a09ab97ddc36a55316fbc4ee89a4f527dc0c307521"
+    },
+    "I do my homework after school.": {
+      "text": "I do my homework after school.",
+      "src": "audio/310f1ad7d414833e.mp3",
+      "duration": 2.016,
+      "voice": "en-US-BrianNeural",
+      "rate": "+0%",
+      "synthetic": true,
+      "words": [
+        {
+          "text": "I",
+          "start": 0.1,
+          "end": 0.2625
+        },
+        {
+          "text": "do",
+          "start": 0.275,
+          "end": 0.3625
+        },
+        {
+          "text": "my",
+          "start": 0.375,
+          "end": 0.5
+        },
+        {
+          "text": "homework",
+          "start": 0.5125,
+          "end": 0.9375
+        },
+        {
+          "text": "after",
+          "start": 0.95,
+          "end": 1.2625
+        },
+        {
+          "text": "school",
+          "start": 1.275,
+          "end": 1.6375
+        }
+      ],
+      "sha256": "29db737bd4a05458cb897e70e05eec982302706f26b82645be88ab49494f79b0"
+    },
+    "I play football with my friends.": {
+      "text": "I play football with my friends.",
+      "src": "audio/d94bb60492e77a84.mp3",
+      "duration": 2.064,
+      "voice": "en-US-BrianNeural",
+      "rate": "+0%",
+      "synthetic": true,
+      "words": [
+        {
+          "text": "I",
+          "start": 0.1,
+          "end": 0.275
+        },
+        {
+          "text": "play",
+          "start": 0.2875,
+          "end": 0.4625
+        },
+        {
+          "text": "football",
+          "start": 0.475,
+          "end": 0.9
+        },
+        {
+          "text": "with",
+          "start": 0.9125,
+          "end": 1.0625
+        },
+        {
+          "text": "my",
+          "start": 1.075,
+          "end": 1.1875
+        },
+        {
+          "text": "friends",
+          "start": 1.2,
+          "end": 1.6875
+        }
+      ],
+      "sha256": "11d89d0d6c8e55414d60291adce8deca27c575c9aa76e72b273b58d8f71fd4dd"
+    },
+    "friends": {
+      "text": "friends",
+      "src": "audio/2e4b9cc2428beb7b.mp3",
+      "duration": 1.872,
+      "voice": "en-US-BrianNeural",
+      "rate": "+0%",
+      "synthetic": true,
+      "words": [
+        {
+          "text": "friends",
+          "start": 0.1,
+          "end": 0.6625
+        }
+      ],
+      "sha256": "8e6d2e4842ff7bc68b7a4d2b51d4f9e2c0dd6be5f60538dc9a8fac7b7342d1ea"
+    },
+    "I go home and eat lunch after school.": {
+      "text": "I go home and eat lunch after school.",
+      "src": "audio/a1f9a31856d2b156.mp3",
+      "duration": 2.304,
+      "voice": "en-US-BrianNeural",
+      "rate": "+0%",
+      "synthetic": true,
+      "words": [
+        {
+          "text": "I",
+          "start": 0.1,
+          "end": 0.2875
+        },
+        {
+          "text": "go",
+          "start": 0.3,
+          "end": 0.425
+        },
+        {
+          "text": "home",
+          "start": 0.4375,
+          "end": 0.7125
+        },
+        {
+          "text": "and",
+          "start": 0.7375,
+          "end": 0.8375
+        },
+        {
+          "text": "eat",
+          "start": 0.85,
+          "end": 1.0
+        },
+        {
+          "text": "lunch",
+          "start": 1.0125,
+          "end": 1.275
+        },
+        {
+          "text": "after",
+          "start": 1.2875,
+          "end": 1.575
+        },
+        {
+          "text": "school",
+          "start": 1.5875,
+          "end": 1.9375
+        }
+      ],
+      "sha256": "1c44b95e07ccb5d0cd233c4b2d5124207b31c67bbc6785d60c83a12ed34f7f32"
+    },
+    "lunch": {
+      "text": "lunch",
+      "src": "audio/f3bb79e48a7a8af1.mp3",
+      "duration": 1.872,
+      "voice": "en-US-BrianNeural",
+      "rate": "+0%",
+      "synthetic": true,
+      "words": [
+        {
+          "text": "lunch",
+          "start": 0.1,
+          "end": 0.6
+        }
+      ],
+      "sha256": "8d7a8625788c33a22342f04ee2645c9221e615e738d41f2ad4e376657955693e"
+    },
+    "in the evening": {
+      "text": "in the evening",
+      "src": "audio/e7c31f832731ea62.mp3",
+      "duration": 1.872,
+      "voice": "en-US-BrianNeural",
+      "rate": "+0%",
+      "synthetic": true,
+      "words": [
+        {
+          "text": "in",
+          "start": 0.1,
+          "end": 0.275
+        },
+        {
+          "text": "the",
+          "start": 0.2875,
+          "end": 0.3625
+        },
+        {
+          "text": "evening",
+          "start": 0.375,
+          "end": 0.75
+        }
+      ],
+      "sha256": "dbf1b74236d231d11df6448976c8cb44e01452ad41ac7b7bf7a1183fab095b08"
+    },
+    "I help my mother in the evening.": {
+      "text": "I help my mother in the evening.",
+      "src": "audio/1e757a58bd805caa.mp3",
+      "duration": 1.896,
+      "voice": "en-US-BrianNeural",
+      "rate": "+0%",
+      "synthetic": true,
+      "words": [
+        {
+          "text": "I",
+          "start": 0.1,
+          "end": 0.2875
+        },
+        {
+          "text": "help",
+          "start": 0.3,
+          "end": 0.5
+        },
+        {
+          "text": "my",
+          "start": 0.5125,
+          "end": 0.625
+        },
+        {
+          "text": "mother",
+          "start": 0.6375,
+          "end": 0.9375
+        },
+        {
+          "text": "in",
+          "start": 0.95,
+          "end": 1.05
+        },
+        {
+          "text": "the",
+          "start": 1.0625,
+          "end": 1.1375
+        },
+        {
+          "text": "evening",
+          "start": 1.15,
+          "end": 1.5125
+        }
+      ],
+      "sha256": "8940874b7f2a28a46901988b6d5d0d9bd8e3132c65d9e113cfdca4cd80535b56"
+    },
+    "I read a book in the evening, but my friends play football.": {
+      "text": "I read a book in the evening, but my friends play football.",
+      "src": "audio/e29ef0e26d955dc4.mp3",
+      "duration": 2.928,
+      "voice": "en-US-BrianNeural",
+      "rate": "+0%",
+      "synthetic": true,
+      "words": [
+        {
+          "text": "I",
+          "start": 0.1,
+          "end": 0.3
+        },
+        {
+          "text": "read",
+          "start": 0.3125,
+          "end": 0.4625
+        },
+        {
+          "text": "a",
+          "start": 0.475,
+          "end": 0.5125
+        },
+        {
+          "text": "book",
+          "start": 0.525,
+          "end": 0.725
+        },
+        {
+          "text": "in",
+          "start": 0.7375,
+          "end": 0.8
+        },
+        {
+          "text": "the",
+          "start": 0.8125,
+          "end": 0.875
+        },
+        {
+          "text": "evening",
+          "start": 0.8875,
+          "end": 1.2375
+        },
+        {
+          "text": "but",
+          "start": 1.25,
+          "end": 1.4
+        },
+        {
+          "text": "my",
+          "start": 1.4125,
+          "end": 1.525
+        },
+        {
+          "text": "friends",
+          "start": 1.5375,
+          "end": 1.85
+        },
+        {
+          "text": "play",
+          "start": 1.8625,
+          "end": 2.05
+        },
+        {
+          "text": "football",
+          "start": 2.0625,
+          "end": 2.5625
+        }
+      ],
+      "sha256": "c41d011da58bb375e80d2d69a8211f07697f4081f6a27b3c4c54faa2be1aaf71"
+    },
+    "but": {
+      "text": "but",
+      "src": "audio/cdc29937887188ad.mp3",
+      "duration": 0.792,
+      "voice": "en-US-BrianNeural",
+      "rate": "+0%",
+      "synthetic": true,
+      "words": [
+        {
+          "text": "but",
+          "start": 0.1,
+          "end": 0.425
+        }
+      ],
+      "sha256": "be39bc2d598dda0759d78b0e8d7fc4070ad803c07b1314ad0a2e29a9a8ad1d82"
+    },
+    "He is twelve.": {
+      "text": "He is twelve.",
+      "src": "audio/86a70f7770d0056b.mp3",
+      "duration": 1.872,
+      "voice": "en-US-BrianNeural",
+      "rate": "+0%",
+      "synthetic": true,
+      "words": [
+        {
+          "text": "He",
+          "start": 0.1,
+          "end": 0.275
+        },
+        {
+          "text": "is",
+          "start": 0.2875,
+          "end": 0.4125
+        },
+        {
+          "text": "twelve",
+          "start": 0.425,
+          "end": 0.8625
+        }
+      ],
+      "sha256": "1c2eabb084ffec8180c9ceb075e1ef381e5dfcd7bd959f0dd2903586a8629ffc"
+    },
+    "He wakes up at seven.": {
+      "text": "He wakes up at seven.",
+      "src": "audio/d6451380adebd9c9.mp3",
+      "duration": 1.872,
+      "voice": "en-US-BrianNeural",
+      "rate": "+0%",
+      "synthetic": true,
+      "words": [
+        {
+          "text": "He",
+          "start": 0.1,
+          "end": 0.2875
+        },
+        {
+          "text": "wakes",
+          "start": 0.3,
+          "end": 0.55
+        },
+        {
+          "text": "up",
+          "start": 0.5625,
+          "end": 0.7
+        },
+        {
+          "text": "at",
+          "start": 0.7125,
+          "end": 0.7875
+        },
+        {
+          "text": "seven",
+          "start": 0.8,
+          "end": 1.175
+        }
+      ],
+      "sha256": "03d53bbdea9674c75b5c8725fb4ac9dbeeccf8e1f7dc55f206652fd4855bd18c"
+    },
+    "wakes up": {
+      "text": "wakes up",
+      "src": "audio/fc0fd7a1df3ff3fd.mp3",
+      "duration": 1.872,
+      "voice": "en-US-BrianNeural",
+      "rate": "+0%",
+      "synthetic": true,
+      "words": [
+        {
+          "text": "wakes",
+          "start": 0.1,
+          "end": 0.4375
+        },
+        {
+          "text": "up",
+          "start": 0.45,
+          "end": 0.6375
+        }
+      ],
+      "sha256": "f73d73271501a766e3de6974370487fcaaeeb98061054a598730b76888284b82"
+    },
+    "likes": {
+      "text": "likes",
+      "src": "audio/b0aa8a6c35b4deec.mp3",
+      "duration": 1.872,
+      "voice": "en-US-BrianNeural",
+      "rate": "+0%",
+      "synthetic": true,
+      "words": [
+        {
+          "text": "likes",
+          "start": 0.1,
+          "end": 0.575
+        }
+      ],
+      "sha256": "66ff40879b00562d9295d8581c705402f221d1ea7aae157948c8fadace6b5df4"
+    },
+    "She likes English.": {
+      "text": "She likes English.",
+      "src": "audio/0e768ed46131d77a.mp3",
+      "duration": 1.872,
+      "voice": "en-US-BrianNeural",
+      "rate": "+0%",
+      "synthetic": true,
+      "words": [
+        {
+          "text": "She",
+          "start": 0.1,
+          "end": 0.375
+        },
+        {
+          "text": "likes",
+          "start": 0.3875,
+          "end": 0.625
+        },
+        {
+          "text": "English",
+          "start": 0.6375,
+          "end": 1.1125
+        }
+      ],
+      "sha256": "35591d500a260f424bc4c6498296ccab08033c2788c01694e28d818b3437cb51"
+    },
+    "His friend is David.": {
+      "text": "His friend is David.",
+      "src": "audio/0ee27e07fef3b081.mp3",
+      "duration": 1.872,
+      "voice": "en-US-BrianNeural",
+      "rate": "+0%",
+      "synthetic": true,
+      "words": [
+        {
+          "text": "His",
+          "start": 0.1,
+          "end": 0.3375
+        },
+        {
+          "text": "friend",
+          "start": 0.35,
+          "end": 0.6375
+        },
+        {
+          "text": "is",
+          "start": 0.65,
+          "end": 0.775
+        },
+        {
+          "text": "David",
+          "start": 0.7875,
+          "end": 1.1375
+        }
+      ],
+      "sha256": "6dfa8ca956c13bb8bba850d843a98a36c9f07a80a6b4c1882ecc55c04624b1c3"
+    },
+    "his": {
+      "text": "his",
+      "src": "audio/73c9c98668a34c54.mp3",
+      "duration": 1.872,
+      "voice": "en-US-BrianNeural",
+      "rate": "+0%",
+      "synthetic": true,
+      "words": [
+        {
+          "text": "his",
+          "start": 0.1,
+          "end": 0.55
+        }
+      ],
+      "sha256": "539c8d2c814fdfb2f6d0e24fb837e4e218c203edcd779395a57f4e19a89d5b15"
+    },
+    "He walks to school with his friend.": {
+      "text": "He walks to school with his friend.",
+      "src": "audio/316efbdf58539917.mp3",
+      "duration": 2.016,
+      "voice": "en-US-BrianNeural",
+      "rate": "+0%",
+      "synthetic": true,
+      "words": [
+        {
+          "text": "He",
+          "start": 0.1,
+          "end": 0.275
+        },
+        {
+          "text": "walks",
+          "start": 0.2875,
+          "end": 0.5625
+        },
+        {
+          "text": "to",
+          "start": 0.575,
+          "end": 0.6625
+        },
+        {
+          "text": "school",
+          "start": 0.675,
+          "end": 0.975
+        },
+        {
+          "text": "with",
+          "start": 0.9875,
+          "end": 1.1
+        },
+        {
+          "text": "his",
+          "start": 1.1125,
+          "end": 1.2375
+        },
+        {
+          "text": "friend",
+          "start": 1.25,
+          "end": 1.65
+        }
+      ],
+      "sha256": "87173d796b5a3fc0bfd155a0f6fd9a6e65dd745713ba22c644468a8e2274d855"
+    },
+    "She helps her mother in the evening.": {
+      "text": "She helps her mother in the evening.",
+      "src": "audio/ea9c949c2d8f70b2.mp3",
+      "duration": 1.968,
+      "voice": "en-US-BrianNeural",
+      "rate": "+0%",
+      "synthetic": true,
+      "words": [
+        {
+          "text": "She",
+          "start": 0.1,
+          "end": 0.35
+        },
+        {
+          "text": "helps",
+          "start": 0.3625,
+          "end": 0.625
+        },
+        {
+          "text": "her",
+          "start": 0.6375,
+          "end": 0.725
+        },
+        {
+          "text": "mother",
+          "start": 0.7375,
+          "end": 1.0375
+        },
+        {
+          "text": "in",
+          "start": 1.05,
+          "end": 1.15
+        },
+        {
+          "text": "the",
+          "start": 1.1625,
+          "end": 1.225
+        },
+        {
+          "text": "evening",
+          "start": 1.2375,
+          "end": 1.6
+        }
+      ],
+      "sha256": "0bf99111c2d8598f391cf2ac5b7a70550622546a363fb89b9ffed69be7aab57d"
+    },
+    "her mother": {
+      "text": "her mother",
+      "src": "audio/3b8aec7d2046e0d6.mp3",
+      "duration": 1.872,
+      "voice": "en-US-BrianNeural",
+      "rate": "+0%",
+      "synthetic": true,
+      "words": [
+        {
+          "text": "her",
+          "start": 0.1,
+          "end": 0.275
+        },
+        {
+          "text": "mother",
+          "start": 0.2875,
+          "end": 0.65
+        }
+      ],
+      "sha256": "2a7e48113dcf7d3e0a709c47b1b7adb74781304a1b76f70e17c58bdb832a0544"
+    },
+    "My friend likes.": {
+      "text": "My friend likes.",
+      "src": "audio/ae659bd61f1aa966.mp3",
+      "duration": 1.872,
+      "voice": "en-US-BrianNeural",
+      "rate": "+0%",
+      "synthetic": true,
+      "words": [
+        {
+          "text": "My",
+          "start": 0.1,
+          "end": 0.2875
+        },
+        {
+          "text": "friend",
+          "start": 0.3,
+          "end": 0.525
+        },
+        {
+          "text": "likes",
+          "start": 0.5375,
+          "end": 0.8875
+        }
+      ],
+      "sha256": "5722e7749181eff1c22bc6ead6769edc26fd036981e56912b7739a5f27949273"
+    },
+    "My friend likes English, but I like math.": {
+      "text": "My friend likes English, but I like math.",
+      "src": "audio/b0141f52b9a34a36.mp3",
+      "duration": 2.472,
+      "voice": "en-US-BrianNeural",
+      "rate": "+0%",
+      "synthetic": true,
+      "words": [
+        {
+          "text": "My",
+          "start": 0.1,
+          "end": 0.3
+        },
+        {
+          "text": "friend",
+          "start": 0.3125,
+          "end": 0.5375
+        },
+        {
+          "text": "likes",
+          "start": 0.55,
+          "end": 0.7625
+        },
+        {
+          "text": "English",
+          "start": 0.7875,
+          "end": 1.2
+        },
+        {
+          "text": "but",
+          "start": 1.225,
+          "end": 1.4
+        },
+        {
+          "text": "I",
+          "start": 1.4125,
+          "end": 1.45
+        },
+        {
+          "text": "like",
+          "start": 1.4625,
+          "end": 1.7
+        },
+        {
+          "text": "math",
+          "start": 1.7125,
+          "end": 2.1
+        }
+      ],
+      "sha256": "b65a7ecb60720a575f79c2244830c588576b4bc9cf083ea32a3689656affd339"
+    },
+    "We read stories.": {
+      "text": "We read stories.",
+      "src": "audio/4ea66efb77420d25.mp3",
+      "duration": 1.872,
+      "voice": "en-US-BrianNeural",
+      "rate": "+0%",
+      "synthetic": true,
+      "words": [
+        {
+          "text": "We",
+          "start": 0.1,
+          "end": 0.3125
+        },
+        {
+          "text": "read",
+          "start": 0.325,
+          "end": 0.5
+        },
+        {
+          "text": "stories",
+          "start": 0.5125,
+          "end": 1.075
+        }
+      ],
+      "sha256": "d0ed2253fd831ed7813beb762263693f59954798fd2149f254d1d21b81134025"
+    },
+    "a small town": {
+      "text": "a small town",
+      "src": "audio/b311a971a46d9258.mp3",
+      "duration": 1.872,
+      "voice": "en-US-BrianNeural",
+      "rate": "+0%",
+      "synthetic": true,
+      "words": [
+        {
+          "text": "a",
+          "start": 0.1,
+          "end": 0.275
+        },
+        {
+          "text": "small",
+          "start": 0.2875,
+          "end": 0.5875
+        },
+        {
+          "text": "town",
+          "start": 0.6,
+          "end": 0.9875
+        }
+      ],
+      "sha256": "2d370624db62a1dc53ffea61cf534228d3804136d6858b1f06d9d0bdb95773f4"
+    },
+    "I live in a small town with my family.": {
+      "text": "I live in a small town with my family.",
+      "src": "audio/d51675e869ae718f.mp3",
+      "duration": 2.304,
+      "voice": "en-US-BrianNeural",
+      "rate": "+0%",
+      "synthetic": true,
+      "words": [
+        {
+          "text": "I",
+          "start": 0.1,
+          "end": 0.275
+        },
+        {
+          "text": "live",
+          "start": 0.2875,
+          "end": 0.4375
+        },
+        {
+          "text": "in",
+          "start": 0.45,
+          "end": 0.525
+        },
+        {
+          "text": "a",
+          "start": 0.5375,
+          "end": 0.5875
+        },
+        {
+          "text": "small",
+          "start": 0.6,
+          "end": 0.925
+        },
+        {
+          "text": "town",
+          "start": 0.9375,
+          "end": 1.1625
+        },
+        {
+          "text": "with",
+          "start": 1.175,
+          "end": 1.3125
+        },
+        {
+          "text": "my",
+          "start": 1.325,
+          "end": 1.45
+        },
+        {
+          "text": "family",
+          "start": 1.4625,
+          "end": 1.9375
+        }
+      ],
+      "sha256": "8c888c504a8f603e09356707037c951cf2cf6b79214d8f4429651a4d89625128"
+    },
+    "We like English because we read interesting stories.": {
+      "text": "We like English because we read interesting stories.",
+      "src": "audio/f23421fc15053407.mp3",
+      "duration": 3.0,
+      "voice": "en-US-BrianNeural",
+      "rate": "+0%",
+      "synthetic": true,
+      "words": [
+        {
+          "text": "We",
+          "start": 0.1,
+          "end": 0.3
+        },
+        {
+          "text": "like",
+          "start": 0.3125,
+          "end": 0.5375
+        },
+        {
+          "text": "English",
+          "start": 0.55,
+          "end": 0.9125
+        },
+        {
+          "text": "because",
+          "start": 0.925,
+          "end": 1.2125
+        },
+        {
+          "text": "we",
+          "start": 1.225,
+          "end": 1.35
+        },
+        {
+          "text": "read",
+          "start": 1.3625,
+          "end": 1.575
+        },
+        {
+          "text": "interesting",
+          "start": 1.5875,
+          "end": 2.0625
+        },
+        {
+          "text": "stories",
+          "start": 2.075,
+          "end": 2.625
+        }
+      ],
+      "sha256": "af733269b3fadd897422aefb1492f80d62f1d62b983bfbfe3bebd84c02b43b67"
+    },
+    "because": {
+      "text": "because",
+      "src": "audio/a511aeeeb8a11993.mp3",
+      "duration": 1.872,
+      "voice": "en-US-BrianNeural",
+      "rate": "+0%",
+      "synthetic": true,
+      "words": [
+        {
+          "text": "because",
+          "start": 0.1,
+          "end": 0.7
+        }
+      ],
+      "sha256": "a13fdb2907e43a0cab3d74ae903bc29c3b14035994e8ed0a9a9a375a073c2d69"
+    },
+    "I do my homework.": {
+      "text": "I do my homework.",
+      "src": "audio/f7c58364fb57e81e.mp3",
+      "duration": 1.872,
+      "voice": "en-US-BrianNeural",
+      "rate": "+0%",
+      "synthetic": true,
+      "words": [
+        {
+          "text": "I",
+          "start": 0.1,
+          "end": 0.275
+        },
+        {
+          "text": "do",
+          "start": 0.2875,
+          "end": 0.3875
+        },
+        {
+          "text": "my",
+          "start": 0.4,
+          "end": 0.5125
+        },
+        {
+          "text": "homework",
+          "start": 0.525,
+          "end": 1.0
+        }
+      ],
+      "sha256": "5bdd5b597d1aef211de4077214348708fdae49b5d8b1a28f7fc4ae86753a2316"
+    },
+    "I sometimes play football after school.": {
+      "text": "I sometimes play football after school.",
+      "src": "audio/f67221ab70e7602c.mp3",
+      "duration": 2.544,
+      "voice": "en-US-BrianNeural",
+      "rate": "+0%",
+      "synthetic": true,
+      "words": [
+        {
+          "text": "I",
+          "start": 0.1,
+          "end": 0.275
+        },
+        {
+          "text": "sometimes",
+          "start": 0.2875,
+          "end": 0.775
+        },
+        {
+          "text": "play",
+          "start": 0.7875,
+          "end": 0.975
+        },
+        {
+          "text": "football",
+          "start": 0.9875,
+          "end": 1.5
+        },
+        {
+          "text": "after",
+          "start": 1.5125,
+          "end": 1.7875
+        },
+        {
+          "text": "school",
+          "start": 1.8,
+          "end": 2.1625
+        }
+      ],
+      "sha256": "1a09103cf7275a5f1a979c97c708c6ab829a3a6e501b86f939464b32b8d03199"
+    },
+    "sometimes": {
+      "text": "sometimes",
+      "src": "audio/28e5c066055aeb3d.mp3",
+      "duration": 1.872,
+      "voice": "en-US-BrianNeural",
+      "rate": "+0%",
+      "synthetic": true,
+      "words": [
+        {
+          "text": "sometimes",
+          "start": 0.1,
+          "end": 0.8625
+        }
+      ],
+      "sha256": "7f49f6e72c8115453ed3200640a60acb604b599ac4ea3ee1259c9f106b4929f5"
+    },
+    "I like English because we read books.": {
+      "text": "I like English because we read books.",
+      "src": "audio/936b518a701fe5bd.mp3",
+      "duration": 2.256,
+      "voice": "en-US-BrianNeural",
+      "rate": "+0%",
+      "synthetic": true,
+      "words": [
+        {
+          "text": "I",
+          "start": 0.1,
+          "end": 0.2875
+        },
+        {
+          "text": "like",
+          "start": 0.3,
+          "end": 0.5125
+        },
+        {
+          "text": "English",
+          "start": 0.525,
+          "end": 0.8625
+        },
+        {
+          "text": "because",
+          "start": 0.875,
+          "end": 1.15
+        },
+        {
+          "text": "we",
+          "start": 1.1625,
+          "end": 1.3
+        },
+        {
+          "text": "read",
+          "start": 1.3125,
+          "end": 1.4875
+        },
+        {
+          "text": "books",
+          "start": 1.5,
+          "end": 1.875
+        }
+      ],
+      "sha256": "ed613807d92bbce13b744fd8fe4288411801eb46e2ce03f4fc2ad5eafd4c0c7f"
+    },
+    "My school is near my house, so I walk to school with my friend.": {
+      "text": "My school is near my house, so I walk to school with my friend.",
+      "src": "audio/c65b7a7b6873a302.mp3",
+      "duration": 3.456,
+      "voice": "en-US-BrianNeural",
+      "rate": "+0%",
+      "synthetic": true,
+      "words": [
+        {
+          "text": "My",
+          "start": 0.1,
+          "end": 0.2875
+        },
+        {
+          "text": "school",
+          "start": 0.3,
+          "end": 0.5875
+        },
+        {
+          "text": "is",
+          "start": 0.6,
+          "end": 0.75
+        },
+        {
+          "text": "near",
+          "start": 0.7625,
+          "end": 0.925
+        },
+        {
+          "text": "my",
+          "start": 0.9375,
+          "end": 1.05
+        },
+        {
+          "text": "house",
+          "start": 1.0625,
+          "end": 1.45
+        },
+        {
+          "text": "so",
+          "start": 1.475,
+          "end": 1.675
+        },
+        {
+          "text": "I",
+          "start": 1.6875,
+          "end": 1.7625
+        },
+        {
+          "text": "walk",
+          "start": 1.775,
+          "end": 2.0125
+        },
+        {
+          "text": "to",
+          "start": 2.025,
+          "end": 2.1
+        },
+        {
+          "text": "school",
+          "start": 2.1125,
+          "end": 2.3875
+        },
+        {
+          "text": "with",
+          "start": 2.4,
+          "end": 2.5375
+        },
+        {
+          "text": "my",
+          "start": 2.55,
+          "end": 2.65
+        },
+        {
+          "text": "friend",
+          "start": 2.6625,
+          "end": 3.075
+        }
+      ],
+      "sha256": "c084ed54da91aea1cf69a1ab707eb3cf65cfc87d00d11afcb6ebaeaaa648433a"
+    },
+    "so": {
+      "text": "so",
+      "src": "audio/a1d9890884c1b4b9.mp3",
+      "duration": 1.872,
+      "voice": "en-US-BrianNeural",
+      "rate": "+0%",
+      "synthetic": true,
+      "words": [
+        {
+          "text": "so",
+          "start": 0.1,
+          "end": 0.575
+        }
+      ],
+      "sha256": "98b2d5e07fd3acdee33ecdaf9a7e766b96c2cd9ec00d8433745b4c2bc09b0fcc"
+    },
+    "I read a book with my friend after school.": {
+      "text": "I read a book with my friend after school.",
+      "src": "audio/0dbe6853a9f835f6.mp3",
+      "duration": 2.328,
+      "voice": "en-US-BrianNeural",
+      "rate": "+0%",
+      "synthetic": true,
+      "words": [
+        {
+          "text": "I",
+          "start": 0.1,
+          "end": 0.2875
+        },
+        {
+          "text": "read",
+          "start": 0.3,
+          "end": 0.425
+        },
+        {
+          "text": "a",
+          "start": 0.4375,
+          "end": 0.475
+        },
+        {
+          "text": "book",
+          "start": 0.4875,
+          "end": 0.65
+        },
+        {
+          "text": "with",
+          "start": 0.6625,
+          "end": 0.7875
+        },
+        {
+          "text": "my",
+          "start": 0.8,
+          "end": 0.925
+        },
+        {
+          "text": "friend",
+          "start": 0.9375,
+          "end": 1.275
+        },
+        {
+          "text": "after",
+          "start": 1.2875,
+          "end": 1.575
+        },
+        {
+          "text": "school",
+          "start": 1.5875,
+          "end": 1.95
+        }
+      ],
+      "sha256": "8291f07c960794574fd50448883d88195934c28268852dc15219eaa88cdae0a2"
+    },
+    "She likes English, but her brother likes math.": {
+      "text": "She likes English, but her brother likes math.",
+      "src": "audio/c3729be96e2c864d.mp3",
+      "duration": 2.736,
+      "voice": "en-US-BrianNeural",
+      "rate": "+0%",
+      "synthetic": true,
+      "words": [
+        {
+          "text": "She",
+          "start": 0.1,
+          "end": 0.375
+        },
+        {
+          "text": "likes",
+          "start": 0.3875,
+          "end": 0.6375
+        },
+        {
+          "text": "English",
+          "start": 0.6625,
+          "end": 1.1
+        },
+        {
+          "text": "but",
+          "start": 1.125,
+          "end": 1.275
+        },
+        {
+          "text": "her",
+          "start": 1.2875,
+          "end": 1.4
+        },
+        {
+          "text": "brother",
+          "start": 1.4125,
+          "end": 1.7125
+        },
+        {
+          "text": "likes",
+          "start": 1.725,
+          "end": 1.9625
+        },
+        {
+          "text": "math",
+          "start": 1.975,
+          "end": 2.3625
+        }
+      ],
+      "sha256": "48db957e2522cd50ae0dfa93a94b14d26a5a34c84a9760215cd5c6bb46c54f26"
+    },
+    "He wakes up at eight.": {
+      "text": "He wakes up at eight.",
+      "src": "audio/7ab7debe1e26f84b.mp3",
+      "duration": 1.872,
+      "voice": "en-US-BrianNeural",
+      "rate": "+0%",
+      "synthetic": true,
+      "words": [
+        {
+          "text": "He",
+          "start": 0.1,
+          "end": 0.2875
+        },
+        {
+          "text": "wakes",
+          "start": 0.3,
+          "end": 0.5625
+        },
+        {
+          "text": "up",
+          "start": 0.575,
+          "end": 0.725
+        },
+        {
+          "text": "at",
+          "start": 0.7375,
+          "end": 0.8375
+        },
+        {
+          "text": "eight",
+          "start": 0.85,
+          "end": 1.025
+        }
+      ],
+      "sha256": "5d7b01230cb0f7ef1f8aab0d0dd24175bb0cbcedc17a0c3f4414ca2dddff0b5a"
+    },
+    "His brother reads a book in the evening.": {
+      "text": "His brother reads a book in the evening.",
+      "src": "audio/3c052276d8a1459c.mp3",
+      "duration": 2.16,
+      "voice": "en-US-BrianNeural",
+      "rate": "+0%",
+      "synthetic": true,
+      "words": [
+        {
+          "text": "His",
+          "start": 0.1,
+          "end": 0.325
+        },
+        {
+          "text": "brother",
+          "start": 0.3375,
+          "end": 0.6875
+        },
+        {
+          "text": "reads",
+          "start": 0.7,
+          "end": 0.9125
+        },
+        {
+          "text": "a",
+          "start": 0.925,
+          "end": 0.9875
+        },
+        {
+          "text": "book",
+          "start": 1.0,
+          "end": 1.225
+        },
+        {
+          "text": "in",
+          "start": 1.2375,
+          "end": 1.325
+        },
+        {
+          "text": "the",
+          "start": 1.3375,
+          "end": 1.4125
+        },
+        {
+          "text": "evening",
+          "start": 1.425,
+          "end": 1.7875
+        }
+      ],
+      "sha256": "308221026396b64b1eba4a236baf75bad399771f1d73578b2e99d0d362b6495e"
+    }
+  }
+}
