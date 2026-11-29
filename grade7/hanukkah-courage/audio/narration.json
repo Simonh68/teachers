@@ -1,0 +1,5659 @@
+{
+  "version": 2,
+  "voice": "en-US-BrianNeural",
+  "synthesisRate": "+0%",
+  "synthetic": true,
+  "playbackRate": 0.7,
+  "delayMs": 4000,
+  "src": "audio/narration.mp3",
+  "duration": 343.236,
+  "sampleRate": 24000,
+  "paddingSeconds": 0.18,
+  "timing": "Original Microsoft WordBoundary timings relative to each clip. Clip start/end are exact decoded PCM sample offsets in the concatenated master.",
+  "sha256": "55125da292f61373b11827e5bc375b76a28f451660dd35f255d63cf1a98a0149",
+  "clips": {
+    "The Courage to Be Different": {
+      "file": "narration.mp3",
+      "src": "audio/narration.mp3",
+      "text": "The Courage to Be Different",
+      "start": 0.0,
+      "end": 1.872,
+      "duration": 1.872,
+      "startSample": 0,
+      "sampleCount": 44928,
+      "words": [
+        {
+          "text": "The",
+          "start": 0.1,
+          "end": 0.2625
+        },
+        {
+          "text": "Courage",
+          "start": 0.275,
+          "end": 0.625
+        },
+        {
+          "text": "to",
+          "start": 0.6375,
+          "end": 0.7125
+        },
+        {
+          "text": "Be",
+          "start": 0.725,
+          "end": 0.8125
+        },
+        {
+          "text": "Different",
+          "start": 0.825,
+          "end": 1.1875
+        }
+      ],
+      "sourceSha256": "ee05eb0dc83a4c0618533b75777d74904b4ff2fa4c1dddb63b96d210b5bd96ea"
+    },
+    "Look. Listen. Read. Speak. Write.": {
+      "file": "narration.mp3",
+      "src": "audio/narration.mp3",
+      "text": "Look. Listen. Read. Speak. Write.",
+      "start": 2.052,
+      "end": 6.18,
+      "duration": 4.128,
+      "startSample": 49248,
+      "sampleCount": 99072,
+      "words": [
+        {
+          "text": "Look",
+          "start": 0.1,
+          "end": 0.5125
+        },
+        {
+          "text": "Listen",
+          "start": 0.875,
+          "end": 1.325
+        },
+        {
+          "text": "Read",
+          "start": 1.6875,
+          "end": 2.15
+        },
+        {
+          "text": "Speak",
+          "start": 2.5125,
+          "end": 3.0125
+        },
+        {
+          "text": "Write",
+          "start": 3.375,
+          "end": 3.75
+        }
+      ],
+      "sourceSha256": "e9fb8e551f85053d36f2c4f6eac78861d1f40ca613e324d40e1165e11d1f2672"
+    },
+    "What is the problem?": {
+      "file": "narration.mp3",
+      "src": "audio/narration.mp3",
+      "text": "What is the problem?",
+      "start": 6.36,
+      "end": 8.232,
+      "duration": 1.872,
+      "startSample": 152640,
+      "sampleCount": 44928,
+      "words": [
+        {
+          "text": "What",
+          "start": 0.1,
+          "end": 0.2875
+        },
+        {
+          "text": "is",
+          "start": 0.3,
+          "end": 0.375
+        },
+        {
+          "text": "the",
+          "start": 0.3875,
+          "end": 0.4625
+        },
+        {
+          "text": "problem",
+          "start": 0.475,
+          "end": 0.9125
+        }
+      ],
+      "sourceSha256": "0aaf7e8b858d27d3ef1fcb2d22e44493671ca617acb27b7fa8088ab159900fae"
+    },
+    "Two boys laugh at another boy.": {
+      "file": "narration.mp3",
+      "src": "audio/narration.mp3",
+      "text": "Two boys laugh at another boy.",
+      "start": 8.412,
+      "end": 10.476,
+      "duration": 2.064,
+      "startSample": 201888,
+      "sampleCount": 49536,
+      "words": [
+        {
+          "text": "Two",
+          "start": 0.1,
+          "end": 0.35
+        },
+        {
+          "text": "boys",
+          "start": 0.3625,
+          "end": 0.6875
+        },
+        {
+          "text": "laugh",
+          "start": 0.7,
+          "end": 1.0125
+        },
+        {
+          "text": "at",
+          "start": 1.025,
+          "end": 1.1
+        },
+        {
+          "text": "another",
+          "start": 1.1125,
+          "end": 1.3875
+        },
+        {
+          "text": "boy",
+          "start": 1.4,
+          "end": 1.7
+        }
+      ],
+      "sourceSha256": "981aa87751b6d999c5886be55af5589f88877908d67e94461b3b2d961a444c95"
+    },
+    "What does the boy do?": {
+      "file": "narration.mp3",
+      "src": "audio/narration.mp3",
+      "text": "What does the boy do?",
+      "start": 10.656,
+      "end": 12.528,
+      "duration": 1.872,
+      "startSample": 255744,
+      "sampleCount": 44928,
+      "words": [
+        {
+          "text": "What",
+          "start": 0.1,
+          "end": 0.275
+        },
+        {
+          "text": "does",
+          "start": 0.2875,
+          "end": 0.375
+        },
+        {
+          "text": "the",
+          "start": 0.3875,
+          "end": 0.4625
+        },
+        {
+          "text": "boy",
+          "start": 0.475,
+          "end": 0.625
+        },
+        {
+          "text": "do",
+          "start": 0.6375,
+          "end": 0.9375
+        }
+      ],
+      "sourceSha256": "b22b6393cf3c0bb1aabb9526a710385427810cc79b2b5f7ce9fa74b2592e33ef"
+    },
+    "He tells them to stop. He helps the boy.": {
+      "file": "narration.mp3",
+      "src": "audio/narration.mp3",
+      "text": "He tells them to stop. He helps the boy.",
+      "start": 12.708,
+      "end": 15.516,
+      "duration": 2.808,
+      "startSample": 304992,
+      "sampleCount": 67392,
+      "words": [
+        {
+          "text": "He",
+          "start": 0.1,
+          "end": 0.2875
+        },
+        {
+          "text": "tells",
+          "start": 0.3,
+          "end": 0.55
+        },
+        {
+          "text": "them",
+          "start": 0.5625,
+          "end": 0.675
+        },
+        {
+          "text": "to",
+          "start": 0.6875,
+          "end": 0.775
+        },
+        {
+          "text": "stop",
+          "start": 0.7875,
+          "end": 1.15
+        },
+        {
+          "text": "He",
+          "start": 1.5125,
+          "end": 1.6875
+        },
+        {
+          "text": "helps",
+          "start": 1.7,
+          "end": 1.9875
+        },
+        {
+          "text": "the",
+          "start": 2.0,
+          "end": 2.0875
+        },
+        {
+          "text": "boy",
+          "start": 2.1,
+          "end": 2.4375
+        }
+      ],
+      "sourceSha256": "4a0684af5ad7c5e400576bae971686737decf2a481db3798d126f476a13dc50b"
+    },
+    "What happens?": {
+      "file": "narration.mp3",
+      "src": "audio/narration.mp3",
+      "text": "What happens?",
+      "start": 15.696,
+      "end": 17.568,
+      "duration": 1.872,
+      "startSample": 376704,
+      "sampleCount": 44928,
+      "words": [
+        {
+          "text": "What",
+          "start": 0.1,
+          "end": 0.2875
+        },
+        {
+          "text": "happens",
+          "start": 0.3,
+          "end": 0.85
+        }
+      ],
+      "sourceSha256": "7789dde1ce29c1378a7dd570126a3556add91ff1e04b7d9db0ff548768c9f672"
+    },
+    "She breaks a pot.": {
+      "file": "narration.mp3",
+      "src": "audio/narration.mp3",
+      "text": "She breaks a pot.",
+      "start": 17.748,
+      "end": 19.62,
+      "duration": 1.872,
+      "startSample": 425952,
+      "sampleCount": 44928,
+      "words": [
+        {
+          "text": "She",
+          "start": 0.1,
+          "end": 0.3625
+        },
+        {
+          "text": "breaks",
+          "start": 0.375,
+          "end": 0.6375
+        },
+        {
+          "text": "a",
+          "start": 0.65,
+          "end": 0.7125
+        },
+        {
+          "text": "pot",
+          "start": 0.725,
+          "end": 1.0375
+        }
+      ],
+      "sourceSha256": "c370cbb990ba006a793ae7a5cd709129ac26a1442b50c5f20fa3e4066533cbee"
+    },
+    "What does the girl decide to do?": {
+      "file": "narration.mp3",
+      "src": "audio/narration.mp3",
+      "text": "What does the girl decide to do?",
+      "start": 19.8,
+      "end": 21.72,
+      "duration": 1.92,
+      "startSample": 475200,
+      "sampleCount": 46080,
+      "words": [
+        {
+          "text": "What",
+          "start": 0.1,
+          "end": 0.2875
+        },
+        {
+          "text": "does",
+          "start": 0.3,
+          "end": 0.4125
+        },
+        {
+          "text": "the",
+          "start": 0.425,
+          "end": 0.5125
+        },
+        {
+          "text": "girl",
+          "start": 0.525,
+          "end": 0.7875
+        },
+        {
+          "text": "decide",
+          "start": 0.8,
+          "end": 1.1375
+        },
+        {
+          "text": "to",
+          "start": 1.15,
+          "end": 1.2125
+        },
+        {
+          "text": "do",
+          "start": 1.225,
+          "end": 1.5375
+        }
+      ],
+      "sourceSha256": "0b7bb522fa49b7b3ea68d597cebd904ba76b3253f48f35cf3cecb42a31e851e3"
+    },
+    "She tells the truth.": {
+      "file": "narration.mp3",
+      "src": "audio/narration.mp3",
+      "text": "She tells the truth.",
+      "start": 21.9,
+      "end": 23.772,
+      "duration": 1.872,
+      "startSample": 525600,
+      "sampleCount": 44928,
+      "words": [
+        {
+          "text": "She",
+          "start": 0.1,
+          "end": 0.3625
+        },
+        {
+          "text": "tells",
+          "start": 0.375,
+          "end": 0.65
+        },
+        {
+          "text": "the",
+          "start": 0.6625,
+          "end": 0.75
+        },
+        {
+          "text": "truth",
+          "start": 0.7625,
+          "end": 1.125
+        }
+      ],
+      "sourceSha256": "15c0b1aba3067267cb9e829d6dc48aa8eb12dd50295e78695fa143cf2f342bf6"
+    },
+    "Which person shows more courage?": {
+      "file": "narration.mp3",
+      "src": "audio/narration.mp3",
+      "text": "Which person shows more courage?",
+      "start": 23.952,
+      "end": 25.992,
+      "duration": 2.04,
+      "startSample": 574848,
+      "sampleCount": 48960,
+      "words": [
+        {
+          "text": "Which",
+          "start": 0.1,
+          "end": 0.3375
+        },
+        {
+          "text": "person",
+          "start": 0.35,
+          "end": 0.6375
+        },
+        {
+          "text": "shows",
+          "start": 0.65,
+          "end": 0.975
+        },
+        {
+          "text": "more",
+          "start": 0.9875,
+          "end": 1.2
+        },
+        {
+          "text": "courage",
+          "start": 1.2125,
+          "end": 1.6625
+        }
+      ],
+      "sourceSha256": "bfc78f63e9123a28ba5e7d866ecd3bb66bf4b5103d56808369c026dc7f03343f"
+    },
+    "I think blank shows courage because blank.": {
+      "file": "narration.mp3",
+      "src": "audio/narration.mp3",
+      "text": "I think blank shows courage because blank.",
+      "start": 26.172,
+      "end": 28.668,
+      "duration": 2.496,
+      "startSample": 628128,
+      "sampleCount": 59904,
+      "words": [
+        {
+          "text": "I",
+          "start": 0.1,
+          "end": 0.3
+        },
+        {
+          "text": "think",
+          "start": 0.3125,
+          "end": 0.5125
+        },
+        {
+          "text": "blank",
+          "start": 0.525,
+          "end": 0.7625
+        },
+        {
+          "text": "shows",
+          "start": 0.775,
+          "end": 1.05
+        },
+        {
+          "text": "courage",
+          "start": 1.0625,
+          "end": 1.425
+        },
+        {
+          "text": "because",
+          "start": 1.4375,
+          "end": 1.725
+        },
+        {
+          "text": "blank",
+          "start": 1.7375,
+          "end": 2.1125
+        }
+      ],
+      "sourceSha256": "62117ad7ca2a7056eafc2ca09512908ee70a2b40f4c4cbfdabb810a7aa39d34a"
+    },
+    "Try the five matches first. Then check with a partner.": {
+      "file": "narration.mp3",
+      "src": "audio/narration.mp3",
+      "text": "Try the five matches first. Then check with a partner.",
+      "start": 28.848,
+      "end": 32.352,
+      "duration": 3.504,
+      "startSample": 692352,
+      "sampleCount": 84096,
+      "words": [
+        {
+          "text": "Try",
+          "start": 0.1,
+          "end": 0.4
+        },
+        {
+          "text": "the",
+          "start": 0.4125,
+          "end": 0.5
+        },
+        {
+          "text": "five",
+          "start": 0.5125,
+          "end": 0.8125
+        },
+        {
+          "text": "matches",
+          "start": 0.825,
+          "end": 1.25
+        },
+        {
+          "text": "first",
+          "start": 1.2625,
+          "end": 1.7
+        },
+        {
+          "text": "Then",
+          "start": 2.0625,
+          "end": 2.275
+        },
+        {
+          "text": "check",
+          "start": 2.2875,
+          "end": 2.5125
+        },
+        {
+          "text": "with",
+          "start": 2.525,
+          "end": 2.6375
+        },
+        {
+          "text": "a",
+          "start": 2.65,
+          "end": 2.7
+        },
+        {
+          "text": "partner",
+          "start": 2.7125,
+          "end": 3.1375
+        }
+      ],
+      "sourceSha256": "da905ec4fbfe36075697e495b56e612a1316d13a51ca23d980fe2caaed4af2a7"
+    },
+    "fire": {
+      "file": "narration.mp3",
+      "src": "audio/narration.mp3",
+      "text": "fire",
+      "start": 32.532,
+      "end": 34.404,
+      "duration": 1.872,
+      "startSample": 780768,
+      "sampleCount": 44928,
+      "words": [
+        {
+          "text": "fire",
+          "start": 0.1,
+          "end": 0.6
+        }
+      ],
+      "sourceSha256": "3b78fa57eee94408f40fa7003de3364377615dcf8e45dc692ebba37b8afec0b5"
+    },
+    "burn": {
+      "file": "narration.mp3",
+      "src": "audio/narration.mp3",
+      "text": "burn",
+      "start": 34.584,
+      "end": 36.456,
+      "duration": 1.872,
+      "startSample": 830016,
+      "sampleCount": 44928,
+      "words": [
+        {
+          "text": "burn",
+          "start": 0.1,
+          "end": 0.525
+        }
+      ],
+      "sourceSha256": "65bfd6dae84c508fcab418fac02cac4ce8370269c6e81137386a649c274c9910"
+    },
+    "bright": {
+      "file": "narration.mp3",
+      "src": "audio/narration.mp3",
+      "text": "bright",
+      "start": 36.636,
+      "end": 38.508,
+      "duration": 1.872,
+      "startSample": 879264,
+      "sampleCount": 44928,
+      "words": [
+        {
+          "text": "bright",
+          "start": 0.1,
+          "end": 0.5
+        }
+      ],
+      "sourceSha256": "f3eb2d135b3fd1f29b5b2b75063114fa269b5c541bfac8977079945d701e2c6d"
+    },
+    "light it up": {
+      "file": "narration.mp3",
+      "src": "audio/narration.mp3",
+      "text": "light it up",
+      "start": 38.688,
+      "end": 40.56,
+      "duration": 1.872,
+      "startSample": 928512,
+      "sampleCount": 44928,
+      "words": [
+        {
+          "text": "light",
+          "start": 0.1,
+          "end": 0.375
+        },
+        {
+          "text": "it",
+          "start": 0.3875,
+          "end": 0.45
+        },
+        {
+          "text": "up",
+          "start": 0.4625,
+          "end": 0.625
+        }
+      ],
+      "sourceSha256": "2035887336710ad96939c37a848215bd82f0e0ee2c40995b474ed935da135e6d"
+    },
+    "let it burn": {
+      "file": "narration.mp3",
+      "src": "audio/narration.mp3",
+      "text": "let it burn",
+      "start": 40.74,
+      "end": 42.612,
+      "duration": 1.872,
+      "startSample": 977760,
+      "sampleCount": 44928,
+      "words": [
+        {
+          "text": "let",
+          "start": 0.1,
+          "end": 0.3
+        },
+        {
+          "text": "it",
+          "start": 0.3125,
+          "end": 0.375
+        },
+        {
+          "text": "burn",
+          "start": 0.3875,
+          "end": 0.6625
+        }
+      ],
+      "sourceSha256": "4b1a3386d9d8e7c5ebb4fb841c3935f6ca3d7b2c23b3d42c52c801f5da813a51"
+    },
+    "Can fire mean more than real flames?": {
+      "file": "narration.mp3",
+      "src": "audio/narration.mp3",
+      "text": "Can fire mean more than real flames?",
+      "start": 42.792,
+      "end": 45.192,
+      "duration": 2.4,
+      "startSample": 1027008,
+      "sampleCount": 57600,
+      "words": [
+        {
+          "text": "Can",
+          "start": 0.1,
+          "end": 0.3
+        },
+        {
+          "text": "fire",
+          "start": 0.3125,
+          "end": 0.6375
+        },
+        {
+          "text": "mean",
+          "start": 0.65,
+          "end": 0.875
+        },
+        {
+          "text": "more",
+          "start": 0.8875,
+          "end": 1.1
+        },
+        {
+          "text": "than",
+          "start": 1.1125,
+          "end": 1.3
+        },
+        {
+          "text": "real",
+          "start": 1.3125,
+          "end": 1.4875
+        },
+        {
+          "text": "flames",
+          "start": 1.5,
+          "end": 2.025
+        }
+      ],
+      "sourceSha256": "ee54740ef45f9c086d8917b0a4266b14ccb6dd0183b6a374c5245f9fa594e3bc"
+    },
+    "Watch first. Then share your idea.": {
+      "file": "narration.mp3",
+      "src": "audio/narration.mp3",
+      "text": "Watch first. Then share your idea.",
+      "start": 45.372,
+      "end": 48.036,
+      "duration": 2.664,
+      "startSample": 1088928,
+      "sampleCount": 63936,
+      "words": [
+        {
+          "text": "Watch",
+          "start": 0.1,
+          "end": 0.375
+        },
+        {
+          "text": "first",
+          "start": 0.3875,
+          "end": 0.825
+        },
+        {
+          "text": "Then",
+          "start": 1.1875,
+          "end": 1.4375
+        },
+        {
+          "text": "share",
+          "start": 1.45,
+          "end": 1.7125
+        },
+        {
+          "text": "your",
+          "start": 1.725,
+          "end": 1.8375
+        },
+        {
+          "text": "idea",
+          "start": 1.85,
+          "end": 2.2875
+        }
+      ],
+      "sourceSha256": "e8b4f18ed3fa297ac2a0dd94124e0acfb27183ca1ca900187ac7f1b49ad9810c"
+    },
+    "Listen for fire and burn. You do not need every word.": {
+      "file": "narration.mp3",
+      "src": "audio/narration.mp3",
+      "text": "Listen for fire and burn. You do not need every word.",
+      "start": 48.216,
+      "end": 51.768,
+      "duration": 3.552,
+      "startSample": 1157184,
+      "sampleCount": 85248,
+      "words": [
+        {
+          "text": "Listen",
+          "start": 0.1,
+          "end": 0.45
+        },
+        {
+          "text": "for",
+          "start": 0.4625,
+          "end": 0.6
+        },
+        {
+          "text": "fire",
+          "start": 0.6125,
+          "end": 1.075
+        },
+        {
+          "text": "and",
+          "start": 1.0875,
+          "end": 1.2
+        },
+        {
+          "text": "burn",
+          "start": 1.2125,
+          "end": 1.5375
+        },
+        {
+          "text": "You",
+          "start": 1.9,
+          "end": 2.0875
+        },
+        {
+          "text": "do",
+          "start": 2.1,
+          "end": 2.2125
+        },
+        {
+          "text": "not",
+          "start": 2.225,
+          "end": 2.4
+        },
+        {
+          "text": "need",
+          "start": 2.4125,
+          "end": 2.5875
+        },
+        {
+          "text": "every",
+          "start": 2.6,
+          "end": 2.825
+        },
+        {
+          "text": "word",
+          "start": 2.8375,
+          "end": 3.175
+        }
+      ],
+      "sourceSha256": "cae1735bf701dba6272eef48a02dd6ad7150c1099f534fdd4323be38b89c9324"
+    },
+    "What do you see?": {
+      "file": "narration.mp3",
+      "src": "audio/narration.mp3",
+      "text": "What do you see?",
+      "start": 51.948,
+      "end": 53.82,
+      "duration": 1.872,
+      "startSample": 1246752,
+      "sampleCount": 44928,
+      "words": [
+        {
+          "text": "What",
+          "start": 0.1,
+          "end": 0.2625
+        },
+        {
+          "text": "do",
+          "start": 0.275,
+          "end": 0.3125
+        },
+        {
+          "text": "you",
+          "start": 0.325,
+          "end": 0.4125
+        },
+        {
+          "text": "see",
+          "start": 0.425,
+          "end": 0.75
+        }
+      ],
+      "sourceSha256": "4531c3ca94abf4d777cd4251266b9bb70830e6dae75e2c0889899c4d1a1a4763"
+    },
+    "a school": {
+      "file": "narration.mp3",
+      "src": "audio/narration.mp3",
+      "text": "a school",
+      "start": 54.0,
+      "end": 55.872,
+      "duration": 1.872,
+      "startSample": 1296000,
+      "sampleCount": 44928,
+      "words": [
+        {
+          "text": "a",
+          "start": 0.1,
+          "end": 0.2625
+        },
+        {
+          "text": "school",
+          "start": 0.275,
+          "end": 0.65
+        }
+      ],
+      "sourceSha256": "1172f91f52fad213f2c854866fe944669c281cce76f7e1aef775875274fe3b3d"
+    },
+    "Hanukkah candles": {
+      "file": "narration.mp3",
+      "src": "audio/narration.mp3",
+      "text": "Hanukkah candles",
+      "start": 56.052,
+      "end": 57.924,
+      "duration": 1.872,
+      "startSample": 1345248,
+      "sampleCount": 44928,
+      "words": [
+        {
+          "text": "Hanukkah",
+          "start": 0.1,
+          "end": 0.525
+        },
+        {
+          "text": "candles",
+          "start": 0.5375,
+          "end": 1.0625
+        }
+      ],
+      "sourceSha256": "8f642740743d62b2bdbd700e8b6007dabebb24de90a6036c66ad83cacda05a08"
+    },
+    "a kippah": {
+      "file": "narration.mp3",
+      "src": "audio/narration.mp3",
+      "text": "a kippah",
+      "start": 58.104,
+      "end": 59.976,
+      "duration": 1.872,
+      "startSample": 1394496,
+      "sampleCount": 44928,
+      "words": [
+        {
+          "text": "a",
+          "start": 0.1,
+          "end": 0.2875
+        },
+        {
+          "text": "kippah",
+          "start": 0.3,
+          "end": 0.6375
+        }
+      ],
+      "sourceSha256": "aa959832743fd25af806c8e8a54bf54bb6aebe7f135e2cf3a957b5e8b3e0ecd9"
+    },
+    "a swimming pool": {
+      "file": "narration.mp3",
+      "src": "audio/narration.mp3",
+      "text": "a swimming pool",
+      "start": 60.156,
+      "end": 62.028,
+      "duration": 1.872,
+      "startSample": 1443744,
+      "sampleCount": 44928,
+      "words": [
+        {
+          "text": "a",
+          "start": 0.1,
+          "end": 0.275
+        },
+        {
+          "text": "swimming",
+          "start": 0.2875,
+          "end": 0.625
+        },
+        {
+          "text": "pool",
+          "start": 0.6375,
+          "end": 0.9375
+        }
+      ],
+      "sourceSha256": "132e2424d221b3160f1472721583f89a099e12ed10f034d5e7bcc3c787fb3c90"
+    },
+    "a zoo": {
+      "file": "narration.mp3",
+      "src": "audio/narration.mp3",
+      "text": "a zoo",
+      "start": 62.208,
+      "end": 64.08,
+      "duration": 1.872,
+      "startSample": 1492992,
+      "sampleCount": 44928,
+      "words": [
+        {
+          "text": "a",
+          "start": 0.1,
+          "end": 0.275
+        },
+        {
+          "text": "zoo",
+          "start": 0.2875,
+          "end": 0.575
+        }
+      ],
+      "sourceSha256": "df7318fc21dea4627f0eb2d970a3b03123d6019dd9b98dad6c37c80d8052e50d"
+    },
+    "a school . Hanukkah candles . a kippah": {
+      "file": "narration.mp3",
+      "src": "audio/narration.mp3",
+      "text": "a school . Hanukkah candles . a kippah",
+      "start": 64.26,
+      "end": 67.5,
+      "duration": 3.24,
+      "startSample": 1542240,
+      "sampleCount": 77760,
+      "words": [
+        {
+          "text": "a",
+          "start": 0.1,
+          "end": 0.2625
+        },
+        {
+          "text": "school",
+          "start": 0.275,
+          "end": 0.65
+        },
+        {
+          "text": "Hanukkah",
+          "start": 1.0125,
+          "end": 1.4375
+        },
+        {
+          "text": "candles",
+          "start": 1.45,
+          "end": 1.975
+        },
+        {
+          "text": "a",
+          "start": 2.3375,
+          "end": 2.525
+        },
+        {
+          "text": "kippah",
+          "start": 2.5375,
+          "end": 2.875
+        }
+      ],
+      "sourceSha256": "eddb1e017a742d1ff44736095c801009c8351a4332579105c2ae972338002e07"
+    },
+    "Are some students kind or unkind to the boy?": {
+      "file": "narration.mp3",
+      "src": "audio/narration.mp3",
+      "text": "Are some students kind or unkind to the boy?",
+      "start": 67.68,
+      "end": 70.416,
+      "duration": 2.736,
+      "startSample": 1624320,
+      "sampleCount": 65664,
+      "words": [
+        {
+          "text": "Are",
+          "start": 0.1,
+          "end": 0.275
+        },
+        {
+          "text": "some",
+          "start": 0.2875,
+          "end": 0.4625
+        },
+        {
+          "text": "students",
+          "start": 0.475,
+          "end": 0.8875
+        },
+        {
+          "text": "kind",
+          "start": 0.9,
+          "end": 1.3125
+        },
+        {
+          "text": "or",
+          "start": 1.325,
+          "end": 1.4875
+        },
+        {
+          "text": "unkind",
+          "start": 1.5,
+          "end": 1.8625
+        },
+        {
+          "text": "to",
+          "start": 1.875,
+          "end": 1.9375
+        },
+        {
+          "text": "the",
+          "start": 1.95,
+          "end": 2.0375
+        },
+        {
+          "text": "boy",
+          "start": 2.05,
+          "end": 2.375
+        }
+      ],
+      "sourceSha256": "f0729487338c9daff96f7b66f2cc67bada0d744c0003eb199f124fe9fe93d88b"
+    },
+    "Some students are unkind.": {
+      "file": "narration.mp3",
+      "src": "audio/narration.mp3",
+      "text": "Some students are unkind.",
+      "start": 70.596,
+      "end": 72.564,
+      "duration": 1.968,
+      "startSample": 1694304,
+      "sampleCount": 47232,
+      "words": [
+        {
+          "text": "Some",
+          "start": 0.1,
+          "end": 0.3875
+        },
+        {
+          "text": "students",
+          "start": 0.4,
+          "end": 0.8125
+        },
+        {
+          "text": "are",
+          "start": 0.825,
+          "end": 0.975
+        },
+        {
+          "text": "unkind",
+          "start": 0.9875,
+          "end": 1.6
+        }
+      ],
+      "sourceSha256": "63cd5269dc0b160be94dfd7ccab00cfa99b9868eaaed7bec887337c4e836bb03"
+    },
+    "At the end, does the boy look happy or sad?": {
+      "file": "narration.mp3",
+      "src": "audio/narration.mp3",
+      "text": "At the end, does the boy look happy or sad?",
+      "start": 72.744,
+      "end": 75.528,
+      "duration": 2.784,
+      "startSample": 1745856,
+      "sampleCount": 66816,
+      "words": [
+        {
+          "text": "At",
+          "start": 0.1,
+          "end": 0.3
+        },
+        {
+          "text": "the",
+          "start": 0.3125,
+          "end": 0.4
+        },
+        {
+          "text": "end",
+          "start": 0.4125,
+          "end": 0.75
+        },
+        {
+          "text": "does",
+          "start": 0.7875,
+          "end": 0.9625
+        },
+        {
+          "text": "the",
+          "start": 0.975,
+          "end": 1.0625
+        },
+        {
+          "text": "boy",
+          "start": 1.075,
+          "end": 1.2625
+        },
+        {
+          "text": "look",
+          "start": 1.275,
+          "end": 1.45
+        },
+        {
+          "text": "happy",
+          "start": 1.4625,
+          "end": 1.875
+        },
+        {
+          "text": "or",
+          "start": 1.8875,
+          "end": 2.0125
+        },
+        {
+          "text": "sad",
+          "start": 2.025,
+          "end": 2.4125
+        }
+      ],
+      "sourceSha256": "695366e62fe972397712002097cc01bb4f274b67aa9f755bea985a9a153b01e1"
+    },
+    "At the end, he looks happy.": {
+      "file": "narration.mp3",
+      "src": "audio/narration.mp3",
+      "text": "At the end, he looks happy.",
+      "start": 75.708,
+      "end": 77.58,
+      "duration": 1.872,
+      "startSample": 1816992,
+      "sampleCount": 44928,
+      "words": [
+        {
+          "text": "At",
+          "start": 0.1,
+          "end": 0.2875
+        },
+        {
+          "text": "the",
+          "start": 0.3,
+          "end": 0.3875
+        },
+        {
+          "text": "end",
+          "start": 0.4,
+          "end": 0.6875
+        },
+        {
+          "text": "he",
+          "start": 0.725,
+          "end": 0.85
+        },
+        {
+          "text": "looks",
+          "start": 0.8625,
+          "end": 1.075
+        },
+        {
+          "text": "happy",
+          "start": 1.0875,
+          "end": 1.475
+        }
+      ],
+      "sourceSha256": "e8ef47e30bc994355e18a4c7c332c89a2a2a81772c3bfec7769ac1e9231512eb"
+    },
+    "How is the video connected to Hanukkah?": {
+      "file": "narration.mp3",
+      "src": "audio/narration.mp3",
+      "text": "How is the video connected to Hanukkah?",
+      "start": 77.76,
+      "end": 79.992,
+      "duration": 2.232,
+      "startSample": 1866240,
+      "sampleCount": 53568,
+      "words": [
+        {
+          "text": "How",
+          "start": 0.1,
+          "end": 0.3125
+        },
+        {
+          "text": "is",
+          "start": 0.325,
+          "end": 0.4
+        },
+        {
+          "text": "the",
+          "start": 0.4125,
+          "end": 0.4875
+        },
+        {
+          "text": "video",
+          "start": 0.5,
+          "end": 0.8625
+        },
+        {
+          "text": "connected",
+          "start": 0.875,
+          "end": 1.25
+        },
+        {
+          "text": "to",
+          "start": 1.2625,
+          "end": 1.35
+        },
+        {
+          "text": "Hanukkah",
+          "start": 1.3625,
+          "end": 1.8625
+        }
+      ],
+      "sourceSha256": "6d1a0169aa713005965e1d870131571776b0eb4336a513c2cfc3818ad72680d2"
+    },
+    "I see blank. I think blank because blank.": {
+      "file": "narration.mp3",
+      "src": "audio/narration.mp3",
+      "text": "I see blank. I think blank because blank.",
+      "start": 80.172,
+      "end": 83.172,
+      "duration": 3.0,
+      "startSample": 1924128,
+      "sampleCount": 72000,
+      "words": [
+        {
+          "text": "I",
+          "start": 0.1,
+          "end": 0.3125
+        },
+        {
+          "text": "see",
+          "start": 0.325,
+          "end": 0.5125
+        },
+        {
+          "text": "blank",
+          "start": 0.525,
+          "end": 0.8875
+        },
+        {
+          "text": "I",
+          "start": 1.25,
+          "end": 1.45
+        },
+        {
+          "text": "think",
+          "start": 1.4625,
+          "end": 1.65
+        },
+        {
+          "text": "blank",
+          "start": 1.6625,
+          "end": 1.95
+        },
+        {
+          "text": "because",
+          "start": 1.9625,
+          "end": 2.2375
+        },
+        {
+          "text": "blank",
+          "start": 2.25,
+          "end": 2.6375
+        }
+      ],
+      "sourceSha256": "a6b12d4b03797cbdcc411ca75bc807e659d2e230d886e2215c1d8758393a6de7"
+    },
+    "Try the matches. Check in pairs. Then say the words.": {
+      "file": "narration.mp3",
+      "src": "audio/narration.mp3",
+      "text": "Try the matches. Check in pairs. Then say the words.",
+      "start": 83.352,
+      "end": 87.504,
+      "duration": 4.152,
+      "startSample": 2000448,
+      "sampleCount": 99648,
+      "words": [
+        {
+          "text": "Try",
+          "start": 0.1,
+          "end": 0.3875
+        },
+        {
+          "text": "the",
+          "start": 0.4,
+          "end": 0.475
+        },
+        {
+          "text": "matches",
+          "start": 0.4875,
+          "end": 1.0625
+        },
+        {
+          "text": "Check",
+          "start": 1.425,
+          "end": 1.775
+        },
+        {
+          "text": "in",
+          "start": 1.7875,
+          "end": 1.8875
+        },
+        {
+          "text": "pairs",
+          "start": 1.9,
+          "end": 2.3625
+        },
+        {
+          "text": "Then",
+          "start": 2.725,
+          "end": 3.0125
+        },
+        {
+          "text": "say",
+          "start": 3.025,
+          "end": 3.225
+        },
+        {
+          "text": "the",
+          "start": 3.2375,
+          "end": 3.35
+        },
+        {
+          "text": "words",
+          "start": 3.3625,
+          "end": 3.775
+        }
+      ],
+      "sourceSha256": "12c3a36572c8ee0912a216e91a1c720d10a43292cdb25a9283fb344f857ca6f6"
+    },
+    "brave": {
+      "file": "narration.mp3",
+      "src": "audio/narration.mp3",
+      "text": "brave",
+      "start": 87.684,
+      "end": 89.556,
+      "duration": 1.872,
+      "startSample": 2104416,
+      "sampleCount": 44928,
+      "words": [
+        {
+          "text": "brave",
+          "start": 0.1,
+          "end": 0.5375
+        }
+      ],
+      "sourceSha256": "5d0db20ce180825fe99039c0f65108afddb4d269aef6e1f2bb0443f3799387ed"
+    },
+    "afraid": {
+      "file": "narration.mp3",
+      "src": "audio/narration.mp3",
+      "text": "afraid",
+      "start": 89.736,
+      "end": 90.816,
+      "duration": 1.08,
+      "startSample": 2153664,
+      "sampleCount": 25920,
+      "words": [
+        {
+          "text": "afraid",
+          "start": 0.1,
+          "end": 0.7
+        }
+      ],
+      "sourceSha256": "6fa789f8089620bc3af7c627dff7c443154b649bb207cbc5a99143dad86e3eaf"
+    },
+    "proud": {
+      "file": "narration.mp3",
+      "src": "audio/narration.mp3",
+      "text": "proud",
+      "start": 90.996,
+      "end": 92.868,
+      "duration": 1.872,
+      "startSample": 2183904,
+      "sampleCount": 44928,
+      "words": [
+        {
+          "text": "proud",
+          "start": 0.1,
+          "end": 0.5875
+        }
+      ],
+      "sourceSha256": "56cd0b0b890d70537eac058e74bb7fd552295f1dba235663c9495b97c8e7f232"
+    },
+    "decision": {
+      "file": "narration.mp3",
+      "src": "audio/narration.mp3",
+      "text": "decision",
+      "start": 93.048,
+      "end": 94.92,
+      "duration": 1.872,
+      "startSample": 2233152,
+      "sampleCount": 44928,
+      "words": [
+        {
+          "text": "decision",
+          "start": 0.1,
+          "end": 0.6375
+        }
+      ],
+      "sourceSha256": "f91c1942eb5d4451741429c202e07a5d20e9d8ecf76fddb44f5212fd8856ec16"
+    },
+    "different": {
+      "file": "narration.mp3",
+      "src": "audio/narration.mp3",
+      "text": "different",
+      "start": 95.1,
+      "end": 96.972,
+      "duration": 1.872,
+      "startSample": 2282400,
+      "sampleCount": 44928,
+      "words": [
+        {
+          "text": "different",
+          "start": 0.1,
+          "end": 0.55
+        }
+      ],
+      "sourceSha256": "c771db7d67d51dbd9cfe64e088ddb178390540af09a0a292019eb8fe4452989b"
+    },
+    "bullies": {
+      "file": "narration.mp3",
+      "src": "audio/narration.mp3",
+      "text": "bullies",
+      "start": 97.152,
+      "end": 99.024,
+      "duration": 1.872,
+      "startSample": 2331648,
+      "sampleCount": 44928,
+      "words": [
+        {
+          "text": "bullies",
+          "start": 0.1,
+          "end": 0.625
+        }
+      ],
+      "sourceSha256": "ddc2426012e9a45983611a81bf05cb22504a4ea4548419eb15c182aaf8ab9ae9"
+    },
+    "Can someone be brave and afraid?": {
+      "file": "narration.mp3",
+      "src": "audio/narration.mp3",
+      "text": "Can someone be brave and afraid?",
+      "start": 99.204,
+      "end": 101.316,
+      "duration": 2.112,
+      "startSample": 2380896,
+      "sampleCount": 50688,
+      "words": [
+        {
+          "text": "Can",
+          "start": 0.1,
+          "end": 0.3125
+        },
+        {
+          "text": "someone",
+          "start": 0.325,
+          "end": 0.625
+        },
+        {
+          "text": "be",
+          "start": 0.6375,
+          "end": 0.75
+        },
+        {
+          "text": "brave",
+          "start": 0.7625,
+          "end": 1.175
+        },
+        {
+          "text": "and",
+          "start": 1.2,
+          "end": 1.2875
+        },
+        {
+          "text": "afraid",
+          "start": 1.3,
+          "end": 1.7375
+        }
+      ],
+      "sourceSha256": "a3a8bd467578b692d1f070129825ca2d6e7e615fe05721b391f326940e57d897"
+    },
+    "Yes. A brave person can feel afraid.": {
+      "file": "narration.mp3",
+      "src": "audio/narration.mp3",
+      "text": "Yes. A brave person can feel afraid.",
+      "start": 101.496,
+      "end": 104.712,
+      "duration": 3.216,
+      "startSample": 2435904,
+      "sampleCount": 77184,
+      "words": [
+        {
+          "text": "Yes",
+          "start": 0.1,
+          "end": 0.675
+        },
+        {
+          "text": "A",
+          "start": 1.0375,
+          "end": 1.2125
+        },
+        {
+          "text": "brave",
+          "start": 1.225,
+          "end": 1.55
+        },
+        {
+          "text": "person",
+          "start": 1.5625,
+          "end": 1.95
+        },
+        {
+          "text": "can",
+          "start": 1.9625,
+          "end": 2.125
+        },
+        {
+          "text": "feel",
+          "start": 2.1375,
+          "end": 2.35
+        },
+        {
+          "text": "afraid",
+          "start": 2.3625,
+          "end": 2.8375
+        }
+      ],
+      "sourceSha256": "a33ae3bd504da94b8817bde313dae39555d107a84c73c18a53b0b3a268b3f8da"
+    },
+    "The true story behind Burn": {
+      "file": "narration.mp3",
+      "src": "audio/narration.mp3",
+      "text": "The true story behind Burn",
+      "start": 104.892,
+      "end": 106.932,
+      "duration": 2.04,
+      "startSample": 2517408,
+      "sampleCount": 48960,
+      "words": [
+        {
+          "text": "The",
+          "start": 0.1,
+          "end": 0.2625
+        },
+        {
+          "text": "true",
+          "start": 0.275,
+          "end": 0.4875
+        },
+        {
+          "text": "story",
+          "start": 0.5,
+          "end": 0.875
+        },
+        {
+          "text": "behind",
+          "start": 0.8875,
+          "end": 1.35
+        },
+        {
+          "text": "Burn",
+          "start": 1.3625,
+          "end": 1.6625
+        }
+      ],
+      "sourceSha256": "57a92baa2af9bcd681556206f24867b54f7489b55a918df2dd6ec7b7acdffcf5"
+    },
+    "A Small Act of Courage": {
+      "file": "narration.mp3",
+      "src": "audio/narration.mp3",
+      "text": "A Small Act of Courage",
+      "start": 107.112,
+      "end": 108.984,
+      "duration": 1.872,
+      "startSample": 2570688,
+      "sampleCount": 44928,
+      "words": [
+        {
+          "text": "A",
+          "start": 0.1,
+          "end": 0.2625
+        },
+        {
+          "text": "Small",
+          "start": 0.275,
+          "end": 0.625
+        },
+        {
+          "text": "Act",
+          "start": 0.6375,
+          "end": 0.8125
+        },
+        {
+          "text": "of",
+          "start": 0.825,
+          "end": 0.8875
+        },
+        {
+          "text": "Courage",
+          "start": 0.9,
+          "end": 1.35
+        }
+      ],
+      "sourceSha256": "7348601f3478f5b704269f55d2315cd7ac768a4e0b039a6e5bf8611b241a75e5"
+    },
+    "A boy in the United States went to a school with about 3,000 students.": {
+      "file": "narration.mp3",
+      "src": "audio/narration.mp3",
+      "text": "A boy in the United States went to a school with about 3,000 students.",
+      "start": 109.164,
+      "end": 113.508,
+      "duration": 4.344,
+      "startSample": 2619936,
+      "sampleCount": 104256,
+      "words": [
+        {
+          "text": "A",
+          "start": 0.1,
+          "end": 0.2875
+        },
+        {
+          "text": "boy",
+          "start": 0.3,
+          "end": 0.5125
+        },
+        {
+          "text": "in",
+          "start": 0.525,
+          "end": 0.6125
+        },
+        {
+          "text": "the",
+          "start": 0.625,
+          "end": 0.6875
+        },
+        {
+          "text": "United",
+          "start": 0.7,
+          "end": 1.0875
+        },
+        {
+          "text": "States",
+          "start": 1.1,
+          "end": 1.475
+        },
+        {
+          "text": "went",
+          "start": 1.4875,
+          "end": 1.675
+        },
+        {
+          "text": "to",
+          "start": 1.6875,
+          "end": 1.775
+        },
+        {
+          "text": "a",
+          "start": 1.7875,
+          "end": 1.85
+        },
+        {
+          "text": "school",
+          "start": 1.8625,
+          "end": 2.225
+        },
+        {
+          "text": "with",
+          "start": 2.2375,
+          "end": 2.4125
+        },
+        {
+          "text": "about",
+          "start": 2.4375,
+          "end": 2.675
+        },
+        {
+          "text": "3,000",
+          "start": 2.6875,
+          "end": 3.45
+        },
+        {
+          "text": "students",
+          "start": 3.4625,
+          "end": 3.975
+        }
+      ],
+      "sourceSha256": "698b82c29faaf20218b6373e91bbd5e96816256c5391a3b46af40f2d15ff6816"
+    },
+    "He was the only Jewish student there.": {
+      "file": "narration.mp3",
+      "src": "audio/narration.mp3",
+      "text": "He was the only Jewish student there.",
+      "start": 113.688,
+      "end": 115.92,
+      "duration": 2.232,
+      "startSample": 2728512,
+      "sampleCount": 53568,
+      "words": [
+        {
+          "text": "He",
+          "start": 0.1,
+          "end": 0.275
+        },
+        {
+          "text": "was",
+          "start": 0.2875,
+          "end": 0.4125
+        },
+        {
+          "text": "the",
+          "start": 0.425,
+          "end": 0.5375
+        },
+        {
+          "text": "only",
+          "start": 0.6,
+          "end": 0.8875
+        },
+        {
+          "text": "Jewish",
+          "start": 0.9,
+          "end": 1.2625
+        },
+        {
+          "text": "student",
+          "start": 1.275,
+          "end": 1.6
+        },
+        {
+          "text": "there",
+          "start": 1.6125,
+          "end": 1.8625
+        }
+      ],
+      "sourceSha256": "a73507d0aadb6ef39a1c32cc4313fdecb1b4efae267f40ea345d463554c45809"
+    },
+    "He had never told anyone at school that he was Jewish.": {
+      "file": "narration.mp3",
+      "src": "audio/narration.mp3",
+      "text": "He had never told anyone at school that he was Jewish.",
+      "start": 116.1,
+      "end": 119.196,
+      "duration": 3.096,
+      "startSample": 2786400,
+      "sampleCount": 74304,
+      "words": [
+        {
+          "text": "He",
+          "start": 0.1,
+          "end": 0.2625
+        },
+        {
+          "text": "had",
+          "start": 0.275,
+          "end": 0.4
+        },
+        {
+          "text": "never",
+          "start": 0.4125,
+          "end": 0.6875
+        },
+        {
+          "text": "told",
+          "start": 0.7,
+          "end": 1.0125
+        },
+        {
+          "text": "anyone",
+          "start": 1.0625,
+          "end": 1.3875
+        },
+        {
+          "text": "at",
+          "start": 1.4,
+          "end": 1.475
+        },
+        {
+          "text": "school",
+          "start": 1.4875,
+          "end": 1.825
+        },
+        {
+          "text": "that",
+          "start": 1.8375,
+          "end": 1.9625
+        },
+        {
+          "text": "he",
+          "start": 1.975,
+          "end": 2.075
+        },
+        {
+          "text": "was",
+          "start": 2.0875,
+          "end": 2.225
+        },
+        {
+          "text": "Jewish",
+          "start": 2.2375,
+          "end": 2.7125
+        }
+      ],
+      "sourceSha256": "8edaa6a6e7ac12f6105c365b6b065b51b57c544fb146a87f261b06f74fde2b65"
+    },
+    "One day, he watched Candlelight, a Hanukkah video by a Jewish singing group called the Maccabeats.": {
+      "file": "narration.mp3",
+      "src": "audio/narration.mp3",
+      "text": "One day, he watched Candlelight, a Hanukkah video by a Jewish singing group called the Maccabeats.",
+      "start": 119.376,
+      "end": 124.776,
+      "duration": 5.4,
+      "startSample": 2865024,
+      "sampleCount": 129600,
+      "words": [
+        {
+          "text": "One",
+          "start": 0.1,
+          "end": 0.375
+        },
+        {
+          "text": "day",
+          "start": 0.3875,
+          "end": 0.6
+        },
+        {
+          "text": "he",
+          "start": 0.6375,
+          "end": 0.775
+        },
+        {
+          "text": "watched",
+          "start": 0.7875,
+          "end": 1.1
+        },
+        {
+          "text": "Candlelight",
+          "start": 1.1125,
+          "end": 1.725
+        },
+        {
+          "text": "a",
+          "start": 1.825,
+          "end": 1.875
+        },
+        {
+          "text": "Hanukkah",
+          "start": 1.8875,
+          "end": 2.3125
+        },
+        {
+          "text": "video",
+          "start": 2.325,
+          "end": 2.7
+        },
+        {
+          "text": "by",
+          "start": 2.7125,
+          "end": 2.9
+        },
+        {
+          "text": "a",
+          "start": 2.9125,
+          "end": 2.9875
+        },
+        {
+          "text": "Jewish",
+          "start": 3.0,
+          "end": 3.375
+        },
+        {
+          "text": "singing",
+          "start": 3.3875,
+          "end": 3.7
+        },
+        {
+          "text": "group",
+          "start": 3.7125,
+          "end": 4.0
+        },
+        {
+          "text": "called",
+          "start": 4.0125,
+          "end": 4.3
+        },
+        {
+          "text": "the",
+          "start": 4.3125,
+          "end": 4.375
+        },
+        {
+          "text": "Maccabeats",
+          "start": 4.3875,
+          "end": 5.025
+        }
+      ],
+      "sourceSha256": "c12d2749251a0f257c600c7750a03eefdad9ab0efd9bd851a4596a9c1731f3ae"
+    },
+    "The video helped him feel proud of being Jewish.": {
+      "file": "narration.mp3",
+      "src": "audio/narration.mp3",
+      "text": "The video helped him feel proud of being Jewish.",
+      "start": 124.956,
+      "end": 127.692,
+      "duration": 2.736,
+      "startSample": 2998944,
+      "sampleCount": 65664,
+      "words": [
+        {
+          "text": "The",
+          "start": 0.1,
+          "end": 0.25
+        },
+        {
+          "text": "video",
+          "start": 0.2625,
+          "end": 0.65
+        },
+        {
+          "text": "helped",
+          "start": 0.6625,
+          "end": 0.95
+        },
+        {
+          "text": "him",
+          "start": 0.9625,
+          "end": 1.075
+        },
+        {
+          "text": "feel",
+          "start": 1.0875,
+          "end": 1.3
+        },
+        {
+          "text": "proud",
+          "start": 1.3125,
+          "end": 1.5875
+        },
+        {
+          "text": "of",
+          "start": 1.6,
+          "end": 1.6625
+        },
+        {
+          "text": "being",
+          "start": 1.675,
+          "end": 1.8875
+        },
+        {
+          "text": "Jewish",
+          "start": 1.9,
+          "end": 2.3625
+        }
+      ],
+      "sourceSha256": "2e949daf7130c69af5323f888ba76fbf4f360dd6af168a8455887847cd38acc0"
+    },
+    "The boy made a brave decision.": {
+      "file": "narration.mp3",
+      "src": "audio/narration.mp3",
+      "text": "The boy made a brave decision.",
+      "start": 127.872,
+      "end": 129.816,
+      "duration": 1.944,
+      "startSample": 3068928,
+      "sampleCount": 46656,
+      "words": [
+        {
+          "text": "The",
+          "start": 0.1,
+          "end": 0.2625
+        },
+        {
+          "text": "boy",
+          "start": 0.275,
+          "end": 0.475
+        },
+        {
+          "text": "made",
+          "start": 0.4875,
+          "end": 0.7
+        },
+        {
+          "text": "a",
+          "start": 0.7125,
+          "end": 0.7625
+        },
+        {
+          "text": "brave",
+          "start": 0.775,
+          "end": 1.0875
+        },
+        {
+          "text": "decision",
+          "start": 1.1,
+          "end": 1.5625
+        }
+      ],
+      "sourceSha256": "bb54b6bdf41500749472acd527542a8779557f80916c7d764c79e60a93470f86"
+    },
+    "He wore his kippah to school for the first time.": {
+      "file": "narration.mp3",
+      "src": "audio/narration.mp3",
+      "text": "He wore his kippah to school for the first time.",
+      "start": 129.996,
+      "end": 132.588,
+      "duration": 2.592,
+      "startSample": 3119904,
+      "sampleCount": 62208,
+      "words": [
+        {
+          "text": "He",
+          "start": 0.1,
+          "end": 0.3
+        },
+        {
+          "text": "wore",
+          "start": 0.3125,
+          "end": 0.4875
+        },
+        {
+          "text": "his",
+          "start": 0.5,
+          "end": 0.6375
+        },
+        {
+          "text": "kippah",
+          "start": 0.65,
+          "end": 0.9
+        },
+        {
+          "text": "to",
+          "start": 0.9125,
+          "end": 0.9875
+        },
+        {
+          "text": "school",
+          "start": 1.0,
+          "end": 1.325
+        },
+        {
+          "text": "for",
+          "start": 1.3375,
+          "end": 1.4625
+        },
+        {
+          "text": "the",
+          "start": 1.475,
+          "end": 1.5625
+        },
+        {
+          "text": "first",
+          "start": 1.575,
+          "end": 1.9
+        },
+        {
+          "text": "time",
+          "start": 1.9125,
+          "end": 2.225
+        }
+      ],
+      "sourceSha256": "e7b3484e34d8a6be61cc71f4b1689fe6e57e4fe485291b69263da37a84055f9e"
+    },
+    "Later, he sent the Maccabeats an email about his experience.": {
+      "file": "narration.mp3",
+      "src": "audio/narration.mp3",
+      "text": "Later, he sent the Maccabeats an email about his experience.",
+      "start": 132.768,
+      "end": 136.392,
+      "duration": 3.624,
+      "startSample": 3186432,
+      "sampleCount": 86976,
+      "words": [
+        {
+          "text": "Later",
+          "start": 0.1,
+          "end": 0.5375
+        },
+        {
+          "text": "he",
+          "start": 0.5625,
+          "end": 0.675
+        },
+        {
+          "text": "sent",
+          "start": 0.6875,
+          "end": 0.9375
+        },
+        {
+          "text": "the",
+          "start": 0.95,
+          "end": 1.0125
+        },
+        {
+          "text": "Maccabeats",
+          "start": 1.025,
+          "end": 1.5875
+        },
+        {
+          "text": "an",
+          "start": 1.6,
+          "end": 1.7125
+        },
+        {
+          "text": "email",
+          "start": 1.775,
+          "end": 2.15
+        },
+        {
+          "text": "about",
+          "start": 2.1625,
+          "end": 2.4125
+        },
+        {
+          "text": "his",
+          "start": 2.425,
+          "end": 2.55
+        },
+        {
+          "text": "experience",
+          "start": 2.5625,
+          "end": 3.2625
+        }
+      ],
+      "sourceSha256": "ffbf2c7bb8bdb191dc8a064bde3cfc4efa9236bf5b03773771b9cbfa0eb9e0da"
+    },
+    "His courage gave the Maccabeats an idea for a new video called Burn.": {
+      "file": "narration.mp3",
+      "src": "audio/narration.mp3",
+      "text": "His courage gave the Maccabeats an idea for a new video called Burn.",
+      "start": 136.572,
+      "end": 140.508,
+      "duration": 3.936,
+      "startSample": 3277728,
+      "sampleCount": 94464,
+      "words": [
+        {
+          "text": "His",
+          "start": 0.1,
+          "end": 0.325
+        },
+        {
+          "text": "courage",
+          "start": 0.3375,
+          "end": 0.7125
+        },
+        {
+          "text": "gave",
+          "start": 0.725,
+          "end": 0.925
+        },
+        {
+          "text": "the",
+          "start": 0.9375,
+          "end": 1.0
+        },
+        {
+          "text": "Maccabeats",
+          "start": 1.0125,
+          "end": 1.55
+        },
+        {
+          "text": "an",
+          "start": 1.5625,
+          "end": 1.6625
+        },
+        {
+          "text": "idea",
+          "start": 1.675,
+          "end": 2.0875
+        },
+        {
+          "text": "for",
+          "start": 2.1,
+          "end": 2.2875
+        },
+        {
+          "text": "a",
+          "start": 2.3,
+          "end": 2.325
+        },
+        {
+          "text": "new",
+          "start": 2.3375,
+          "end": 2.55
+        },
+        {
+          "text": "video",
+          "start": 2.5625,
+          "end": 2.925
+        },
+        {
+          "text": "called",
+          "start": 2.9375,
+          "end": 3.275
+        },
+        {
+          "text": "Burn",
+          "start": 3.2875,
+          "end": 3.5625
+        }
+      ],
+      "sourceSha256": "cf91f82db543bac403cc97b40e416cd0194dfc280de2fd15c19f1e09e2204026"
+    },
+    "In Burn, a Jewish boy stands up to bullies at school.": {
+      "file": "narration.mp3",
+      "src": "audio/narration.mp3",
+      "text": "In Burn, a Jewish boy stands up to bullies at school.",
+      "start": 140.688,
+      "end": 143.928,
+      "duration": 3.24,
+      "startSample": 3376512,
+      "sampleCount": 77760,
+      "words": [
+        {
+          "text": "In",
+          "start": 0.1,
+          "end": 0.325
+        },
+        {
+          "text": "Burn",
+          "start": 0.3375,
+          "end": 0.6125
+        },
+        {
+          "text": "a",
+          "start": 0.7,
+          "end": 0.75
+        },
+        {
+          "text": "Jewish",
+          "start": 0.7625,
+          "end": 1.1
+        },
+        {
+          "text": "boy",
+          "start": 1.1125,
+          "end": 1.3125
+        },
+        {
+          "text": "stands",
+          "start": 1.325,
+          "end": 1.7375
+        },
+        {
+          "text": "up",
+          "start": 1.75,
+          "end": 1.8625
+        },
+        {
+          "text": "to",
+          "start": 1.875,
+          "end": 1.9625
+        },
+        {
+          "text": "bullies",
+          "start": 1.975,
+          "end": 2.3875
+        },
+        {
+          "text": "at",
+          "start": 2.4,
+          "end": 2.4875
+        },
+        {
+          "text": "school",
+          "start": 2.5,
+          "end": 2.875
+        }
+      ],
+      "sourceSha256": "3acb317586266fe03d41c5406ffb1ede35b9788337b476854cdcf4c2d0abbafb"
+    },
+    "That part was created for the video.": {
+      "file": "narration.mp3",
+      "src": "audio/narration.mp3",
+      "text": "That part was created for the video.",
+      "start": 144.108,
+      "end": 146.34,
+      "duration": 2.232,
+      "startSample": 3458592,
+      "sampleCount": 53568,
+      "words": [
+        {
+          "text": "That",
+          "start": 0.1,
+          "end": 0.35
+        },
+        {
+          "text": "part",
+          "start": 0.3625,
+          "end": 0.625
+        },
+        {
+          "text": "was",
+          "start": 0.6375,
+          "end": 0.775
+        },
+        {
+          "text": "created",
+          "start": 0.7875,
+          "end": 1.2125
+        },
+        {
+          "text": "for",
+          "start": 1.225,
+          "end": 1.35
+        },
+        {
+          "text": "the",
+          "start": 1.3625,
+          "end": 1.425
+        },
+        {
+          "text": "video",
+          "start": 1.4375,
+          "end": 1.85
+        }
+      ],
+      "sourceSha256": "b5cd8711108c0afeff3a438a6a3f12d6be8b4071c1f7a1545d4cf5568f097b39"
+    },
+    "We do not know if the real boy was bullied.": {
+      "file": "narration.mp3",
+      "src": "audio/narration.mp3",
+      "text": "We do not know if the real boy was bullied.",
+      "start": 146.52,
+      "end": 148.848,
+      "duration": 2.328,
+      "startSample": 3516480,
+      "sampleCount": 55872,
+      "words": [
+        {
+          "text": "We",
+          "start": 0.1,
+          "end": 0.275
+        },
+        {
+          "text": "do",
+          "start": 0.2875,
+          "end": 0.4
+        },
+        {
+          "text": "not",
+          "start": 0.4125,
+          "end": 0.5875
+        },
+        {
+          "text": "know",
+          "start": 0.6,
+          "end": 0.775
+        },
+        {
+          "text": "if",
+          "start": 0.7875,
+          "end": 0.875
+        },
+        {
+          "text": "the",
+          "start": 0.8875,
+          "end": 0.9625
+        },
+        {
+          "text": "real",
+          "start": 0.975,
+          "end": 1.2
+        },
+        {
+          "text": "boy",
+          "start": 1.2125,
+          "end": 1.375
+        },
+        {
+          "text": "was",
+          "start": 1.3875,
+          "end": 1.5375
+        },
+        {
+          "text": "bullied",
+          "start": 1.55,
+          "end": 1.95
+        }
+      ],
+      "sourceSha256": "5396f262ac09d286af1dbceb4db45551ba4be763d5d81a476dc2cfac61944345"
+    },
+    "Candlelight then the boy’s decision then blank": {
+      "file": "narration.mp3",
+      "src": "audio/narration.mp3",
+      "text": "Candlelight then the boy’s decision then blank",
+      "start": 149.028,
+      "end": 151.74,
+      "duration": 2.712,
+      "startSample": 3576672,
+      "sampleCount": 65088,
+      "words": [
+        {
+          "text": "Candlelight",
+          "start": 0.1,
+          "end": 0.6875
+        },
+        {
+          "text": "then",
+          "start": 0.7,
+          "end": 0.8375
+        },
+        {
+          "text": "the",
+          "start": 0.85,
+          "end": 0.925
+        },
+        {
+          "text": "boy’s",
+          "start": 0.9375,
+          "end": 1.3
+        },
+        {
+          "text": "decision",
+          "start": 1.3125,
+          "end": 1.775
+        },
+        {
+          "text": "then",
+          "start": 1.8,
+          "end": 1.975
+        },
+        {
+          "text": "blank",
+          "start": 1.9875,
+          "end": 2.3375
+        }
+      ],
+      "sourceSha256": "2bda336a894e0ecb7d78e107aa0b8dfd7892ec78c508194f34f35665294b5a47"
+    },
+    "Burn": {
+      "file": "narration.mp3",
+      "src": "audio/narration.mp3",
+      "text": "Burn",
+      "start": 151.92,
+      "end": 153.792,
+      "duration": 1.872,
+      "startSample": 3646080,
+      "sampleCount": 44928,
+      "words": [
+        {
+          "text": "Burn",
+          "start": 0.1,
+          "end": 0.525
+        }
+      ],
+      "sourceSha256": "db982d4f661d82b37015a54be14f1c9ae05396f5db63ff3ab69001b1f3bcf906"
+    },
+    "Do we know if the real boy was bullied?": {
+      "file": "narration.mp3",
+      "src": "audio/narration.mp3",
+      "text": "Do we know if the real boy was bullied?",
+      "start": 153.972,
+      "end": 156.036,
+      "duration": 2.064,
+      "startSample": 3695328,
+      "sampleCount": 49536,
+      "words": [
+        {
+          "text": "Do",
+          "start": 0.1,
+          "end": 0.25
+        },
+        {
+          "text": "we",
+          "start": 0.2625,
+          "end": 0.3375
+        },
+        {
+          "text": "know",
+          "start": 0.35,
+          "end": 0.525
+        },
+        {
+          "text": "if",
+          "start": 0.5375,
+          "end": 0.625
+        },
+        {
+          "text": "the",
+          "start": 0.6375,
+          "end": 0.725
+        },
+        {
+          "text": "real",
+          "start": 0.7375,
+          "end": 0.975
+        },
+        {
+          "text": "boy",
+          "start": 0.9875,
+          "end": 1.15
+        },
+        {
+          "text": "was",
+          "start": 1.1625,
+          "end": 1.325
+        },
+        {
+          "text": "bullied",
+          "start": 1.3375,
+          "end": 1.7
+        }
+      ],
+      "sourceSha256": "af51673adfc0fa1f98390a2cee7cba91919168ab4b19c572adad7c259121e19a"
+    },
+    "No. That part was created for the video.": {
+      "file": "narration.mp3",
+      "src": "audio/narration.mp3",
+      "text": "No. That part was created for the video.",
+      "start": 156.216,
+      "end": 159.216,
+      "duration": 3.0,
+      "startSample": 3749184,
+      "sampleCount": 72000,
+      "words": [
+        {
+          "text": "No.",
+          "start": 0.1,
+          "end": 0.525
+        },
+        {
+          "text": "That",
+          "start": 0.8875,
+          "end": 1.1375
+        },
+        {
+          "text": "part",
+          "start": 1.15,
+          "end": 1.4125
+        },
+        {
+          "text": "was",
+          "start": 1.425,
+          "end": 1.5625
+        },
+        {
+          "text": "created",
+          "start": 1.575,
+          "end": 2.0
+        },
+        {
+          "text": "for",
+          "start": 2.0125,
+          "end": 2.1375
+        },
+        {
+          "text": "the",
+          "start": 2.15,
+          "end": 2.2125
+        },
+        {
+          "text": "video",
+          "start": 2.225,
+          "end": 2.6375
+        }
+      ],
+      "sourceSha256": "5b448dbfc54dcf604ac94a3c8f02faf2641458843ec47548d3e5bf267bb1c48b"
+    },
+    "How many students went to the school?": {
+      "file": "narration.mp3",
+      "src": "audio/narration.mp3",
+      "text": "How many students went to the school?",
+      "start": 159.396,
+      "end": 161.412,
+      "duration": 2.016,
+      "startSample": 3825504,
+      "sampleCount": 48384,
+      "words": [
+        {
+          "text": "How",
+          "start": 0.1,
+          "end": 0.2875
+        },
+        {
+          "text": "many",
+          "start": 0.3,
+          "end": 0.4625
+        },
+        {
+          "text": "students",
+          "start": 0.475,
+          "end": 0.9
+        },
+        {
+          "text": "went",
+          "start": 0.9125,
+          "end": 1.075
+        },
+        {
+          "text": "to",
+          "start": 1.0875,
+          "end": 1.1625
+        },
+        {
+          "text": "the",
+          "start": 1.175,
+          "end": 1.275
+        },
+        {
+          "text": "school",
+          "start": 1.2875,
+          "end": 1.65
+        }
+      ],
+      "sourceSha256": "d306ebb90cb2bbe3cb50c7679cb8c0aacfd7f99b9fe051b79915f9ea568d47c4"
+    },
+    "B . About 3,000": {
+      "file": "narration.mp3",
+      "src": "audio/narration.mp3",
+      "text": "B . About 3,000",
+      "start": 161.592,
+      "end": 163.896,
+      "duration": 2.304,
+      "startSample": 3878208,
+      "sampleCount": 55296,
+      "words": [
+        {
+          "text": "B",
+          "start": 0.1,
+          "end": 0.4125
+        },
+        {
+          "text": "About",
+          "start": 0.775,
+          "end": 1.15
+        },
+        {
+          "text": "3,000",
+          "start": 1.1625,
+          "end": 1.925
+        }
+      ],
+      "sourceSha256": "c56e5fd54a5727009dd2a3ba68c983f1a1dd4b097a791349c86da3726fa96834"
+    },
+    "T . About 300": {
+      "file": "narration.mp3",
+      "src": "audio/narration.mp3",
+      "text": "T . About 300",
+      "start": 164.076,
+      "end": 166.356,
+      "duration": 2.28,
+      "startSample": 3937824,
+      "sampleCount": 54720,
+      "words": [
+        {
+          "text": "T",
+          "start": 0.1,
+          "end": 0.525
+        },
+        {
+          "text": "About",
+          "start": 0.8875,
+          "end": 1.2375
+        },
+        {
+          "text": "300",
+          "start": 1.25,
+          "end": 1.9125
+        }
+      ],
+      "sourceSha256": "a109ea56ddbba9e90efede7ce2153b8da12d0d7309a59e5bf5d933ff75e135d4"
+    },
+    "M . About 30": {
+      "file": "narration.mp3",
+      "src": "audio/narration.mp3",
+      "text": "M . About 30",
+      "start": 166.536,
+      "end": 168.528,
+      "duration": 1.992,
+      "startSample": 3996864,
+      "sampleCount": 47808,
+      "words": [
+        {
+          "text": "M",
+          "start": 0.1,
+          "end": 0.5
+        },
+        {
+          "text": "About",
+          "start": 0.8625,
+          "end": 1.2125
+        },
+        {
+          "text": "30",
+          "start": 1.225,
+          "end": 1.625
+        }
+      ],
+      "sourceSha256": "aa1f8ff124be893aeaf1100e44d9ef8696b6e03a0d71f921c57d80ee8684a917"
+    },
+    "B. About 3,000": {
+      "file": "narration.mp3",
+      "src": "audio/narration.mp3",
+      "text": "B. About 3,000",
+      "start": 168.708,
+      "end": 170.604,
+      "duration": 1.896,
+      "startSample": 4048992,
+      "sampleCount": 45504,
+      "words": [
+        {
+          "text": "B",
+          "start": 0.1,
+          "end": 0.375
+        },
+        {
+          "text": "About",
+          "start": 0.5375,
+          "end": 0.7625
+        },
+        {
+          "text": "3,000",
+          "start": 0.775,
+          "end": 1.525
+        }
+      ],
+      "sourceSha256": "ce729c1c7c5fd0e733d09d2f8e93c69dee14849d965a006d5c2d8e550bd9d5db"
+    },
+    "Who knew the boy was Jewish?": {
+      "file": "narration.mp3",
+      "src": "audio/narration.mp3",
+      "text": "Who knew the boy was Jewish?",
+      "start": 170.784,
+      "end": 172.656,
+      "duration": 1.872,
+      "startSample": 4098816,
+      "sampleCount": 44928,
+      "words": [
+        {
+          "text": "Who",
+          "start": 0.1,
+          "end": 0.2625
+        },
+        {
+          "text": "knew",
+          "start": 0.275,
+          "end": 0.3875
+        },
+        {
+          "text": "the",
+          "start": 0.4,
+          "end": 0.4875
+        },
+        {
+          "text": "boy",
+          "start": 0.5,
+          "end": 0.6375
+        },
+        {
+          "text": "was",
+          "start": 0.65,
+          "end": 0.7625
+        },
+        {
+          "text": "Jewish",
+          "start": 0.775,
+          "end": 1.225
+        }
+      ],
+      "sourceSha256": "c0ae6b00ff33b364b8d550ad691245cdbbaed96aa3c51c0ce84513c8de0f94b9"
+    },
+    "R . Nobody at school": {
+      "file": "narration.mp3",
+      "src": "audio/narration.mp3",
+      "text": "R . Nobody at school",
+      "start": 172.836,
+      "end": 175.02,
+      "duration": 2.184,
+      "startSample": 4148064,
+      "sampleCount": 52416,
+      "words": [
+        {
+          "text": "R",
+          "start": 0.1,
+          "end": 0.4875
+        },
+        {
+          "text": "Nobody",
+          "start": 0.85,
+          "end": 1.2875
+        },
+        {
+          "text": "at",
+          "start": 1.3,
+          "end": 1.3875
+        },
+        {
+          "text": "school",
+          "start": 1.4,
+          "end": 1.8
+        }
+      ],
+      "sourceSha256": "ab772f5e49be9073d2bd8466e81bd538d716d474f7044b8a6ae527bb8578b842"
+    },
+    "F . Everyone": {
+      "file": "narration.mp3",
+      "src": "audio/narration.mp3",
+      "text": "F . Everyone",
+      "start": 175.2,
+      "end": 177.072,
+      "duration": 1.872,
+      "startSample": 4204800,
+      "sampleCount": 44928,
+      "words": [
+        {
+          "text": "F",
+          "start": 0.1,
+          "end": 0.525
+        },
+        {
+          "text": "Everyone",
+          "start": 0.8875,
+          "end": 1.4125
+        }
+      ],
+      "sourceSha256": "9056a5722c55de2802f874bbfc6ad1261fafe107f20e8f6095bdfd237627230b"
+    },
+    "L . All his teachers": {
+      "file": "narration.mp3",
+      "src": "audio/narration.mp3",
+      "text": "L . All his teachers",
+      "start": 177.252,
+      "end": 179.412,
+      "duration": 2.16,
+      "startSample": 4254048,
+      "sampleCount": 51840,
+      "words": [
+        {
+          "text": "L",
+          "start": 0.1,
+          "end": 0.4875
+        },
+        {
+          "text": "All",
+          "start": 0.85,
+          "end": 1.1
+        },
+        {
+          "text": "his",
+          "start": 1.1125,
+          "end": 1.25
+        },
+        {
+          "text": "teachers",
+          "start": 1.2625,
+          "end": 1.7875
+        }
+      ],
+      "sourceSha256": "e502943762c8029080247e850600e92b5e06d1d8277392ca9fd995c6d8278b1b"
+    },
+    "R. Nobody at school": {
+      "file": "narration.mp3",
+      "src": "audio/narration.mp3",
+      "text": "R. Nobody at school",
+      "start": 179.592,
+      "end": 181.56,
+      "duration": 1.968,
+      "startSample": 4310208,
+      "sampleCount": 47232,
+      "words": [
+        {
+          "text": "R",
+          "start": 0.1,
+          "end": 0.4625
+        },
+        {
+          "text": "Nobody",
+          "start": 0.75,
+          "end": 1.075
+        },
+        {
+          "text": "at",
+          "start": 1.0875,
+          "end": 1.175
+        },
+        {
+          "text": "school",
+          "start": 1.1875,
+          "end": 1.6
+        }
+      ],
+      "sourceSha256": "3a4fa7ade3bde4582e3b95a27151aaf17c9311afa8104511080efa7258053cb7"
+    },
+    "Which video did the boy watch?": {
+      "file": "narration.mp3",
+      "src": "audio/narration.mp3",
+      "text": "Which video did the boy watch?",
+      "start": 181.74,
+      "end": 183.636,
+      "duration": 1.896,
+      "startSample": 4361760,
+      "sampleCount": 45504,
+      "words": [
+        {
+          "text": "Which",
+          "start": 0.1,
+          "end": 0.3625
+        },
+        {
+          "text": "video",
+          "start": 0.375,
+          "end": 0.7
+        },
+        {
+          "text": "did",
+          "start": 0.7125,
+          "end": 0.8375
+        },
+        {
+          "text": "the",
+          "start": 0.85,
+          "end": 0.9125
+        },
+        {
+          "text": "boy",
+          "start": 0.925,
+          "end": 1.0875
+        },
+        {
+          "text": "watch",
+          "start": 1.1,
+          "end": 1.5125
+        }
+      ],
+      "sourceSha256": "3c9923a14351ebed72f60256c4cd7e251482a7f93eb5f8ac391d286d4403834c"
+    },
+    "A . Candlelight": {
+      "file": "narration.mp3",
+      "src": "audio/narration.mp3",
+      "text": "A . Candlelight",
+      "start": 183.816,
+      "end": 185.688,
+      "duration": 1.872,
+      "startSample": 4411584,
+      "sampleCount": 44928,
+      "words": [
+        {
+          "text": "A",
+          "start": 0.1,
+          "end": 0.5125
+        },
+        {
+          "text": "Candlelight",
+          "start": 0.875,
+          "end": 1.475
+        }
+      ],
+      "sourceSha256": "d0f1830d70763dca9bc1f567025201f2c486a068dbe076e323a04e955ec90e80"
+    },
+    "O . Burn": {
+      "file": "narration.mp3",
+      "src": "audio/narration.mp3",
+      "text": "O . Burn",
+      "start": 185.868,
+      "end": 187.74,
+      "duration": 1.872,
+      "startSample": 4460832,
+      "sampleCount": 44928,
+      "words": [
+        {
+          "text": "O",
+          "start": 0.1,
+          "end": 0.525
+        },
+        {
+          "text": "Burn",
+          "start": 0.8875,
+          "end": 1.3125
+        }
+      ],
+      "sourceSha256": "f366b924f8fa91d31f311b38808e85c1e94d0bb2f6d286d02863069830dde085"
+    },
+    "P . Another video": {
+      "file": "narration.mp3",
+      "src": "audio/narration.mp3",
+      "text": "P . Another video",
+      "start": 187.92,
+      "end": 189.984,
+      "duration": 2.064,
+      "startSample": 4510080,
+      "sampleCount": 49536,
+      "words": [
+        {
+          "text": "P",
+          "start": 0.1,
+          "end": 0.5125
+        },
+        {
+          "text": "Another",
+          "start": 0.875,
+          "end": 1.2875
+        },
+        {
+          "text": "video",
+          "start": 1.3,
+          "end": 1.6875
+        }
+      ],
+      "sourceSha256": "b33777d9ab21702c0bd09ae2df2c19622fc728171dbc655e1073e8ac97548d1a"
+    },
+    "A. Candlelight": {
+      "file": "narration.mp3",
+      "src": "audio/narration.mp3",
+      "text": "A. Candlelight",
+      "start": 190.164,
+      "end": 192.036,
+      "duration": 1.872,
+      "startSample": 4563936,
+      "sampleCount": 44928,
+      "words": [
+        {
+          "text": "A",
+          "start": 0.1,
+          "end": 0.4875
+        },
+        {
+          "text": "Candlelight",
+          "start": 0.7125,
+          "end": 1.275
+        }
+      ],
+      "sourceSha256": "84339037261ec62bc66ff2680ed14870266401dfdc7c31e4a38e364ad1ea9afa"
+    },
+    "What did the boy decide to do?": {
+      "file": "narration.mp3",
+      "src": "audio/narration.mp3",
+      "text": "What did the boy decide to do?",
+      "start": 192.216,
+      "end": 194.088,
+      "duration": 1.872,
+      "startSample": 4613184,
+      "sampleCount": 44928,
+      "words": [
+        {
+          "text": "What",
+          "start": 0.1,
+          "end": 0.2875
+        },
+        {
+          "text": "did",
+          "start": 0.3,
+          "end": 0.4
+        },
+        {
+          "text": "the",
+          "start": 0.4125,
+          "end": 0.475
+        },
+        {
+          "text": "boy",
+          "start": 0.4875,
+          "end": 0.65
+        },
+        {
+          "text": "decide",
+          "start": 0.6625,
+          "end": 1.0125
+        },
+        {
+          "text": "to",
+          "start": 1.025,
+          "end": 1.0875
+        },
+        {
+          "text": "do",
+          "start": 1.1,
+          "end": 1.4
+        }
+      ],
+      "sourceSha256": "a44cec954154f2da9ef62ffd865c0be8d02d001d08e102c1d181ca90059eb4f4"
+    },
+    "V . Wear his kippah": {
+      "file": "narration.mp3",
+      "src": "audio/narration.mp3",
+      "text": "V . Wear his kippah",
+      "start": 194.268,
+      "end": 196.164,
+      "duration": 1.896,
+      "startSample": 4662432,
+      "sampleCount": 45504,
+      "words": [
+        {
+          "text": "V",
+          "start": 0.1,
+          "end": 0.45
+        },
+        {
+          "text": "Wear",
+          "start": 0.8125,
+          "end": 1.0125
+        },
+        {
+          "text": "his",
+          "start": 1.025,
+          "end": 1.1625
+        },
+        {
+          "text": "kippah",
+          "start": 1.175,
+          "end": 1.525
+        }
+      ],
+      "sourceSha256": "13512b23aea563813a6c60ec3edd4e06a40f6bbd0adb94be92379840f4fa7b54"
+    },
+    "I . Change schools": {
+      "file": "narration.mp3",
+      "src": "audio/narration.mp3",
+      "text": "I . Change schools",
+      "start": 196.344,
+      "end": 198.456,
+      "duration": 2.112,
+      "startSample": 4712256,
+      "sampleCount": 50688,
+      "words": [
+        {
+          "text": "I",
+          "start": 0.1,
+          "end": 0.525
+        },
+        {
+          "text": "Change",
+          "start": 0.8875,
+          "end": 1.2625
+        },
+        {
+          "text": "schools",
+          "start": 1.275,
+          "end": 1.75
+        }
+      ],
+      "sourceSha256": "68c2468f301cdd40e16e8de77b560e47b3f8def403bb6e36109e1db160311824"
+    },
+    "S . Join a band": {
+      "file": "narration.mp3",
+      "src": "audio/narration.mp3",
+      "text": "S . Join a band",
+      "start": 198.636,
+      "end": 200.748,
+      "duration": 2.112,
+      "startSample": 4767264,
+      "sampleCount": 50688,
+      "words": [
+        {
+          "text": "S",
+          "start": 0.1,
+          "end": 0.575
+        },
+        {
+          "text": "Join",
+          "start": 0.9375,
+          "end": 1.2875
+        },
+        {
+          "text": "a",
+          "start": 1.3,
+          "end": 1.35
+        },
+        {
+          "text": "band",
+          "start": 1.3625,
+          "end": 1.7375
+        }
+      ],
+      "sourceSha256": "044989af655d964b50bb7b0545d264d3b21e2dcab2da0519ec8be424af9a1b5c"
+    },
+    "V. Wear his kippah": {
+      "file": "narration.mp3",
+      "src": "audio/narration.mp3",
+      "text": "V. Wear his kippah",
+      "start": 200.928,
+      "end": 202.8,
+      "duration": 1.872,
+      "startSample": 4822272,
+      "sampleCount": 44928,
+      "words": [
+        {
+          "text": "V",
+          "start": 0.1,
+          "end": 0.4625
+        },
+        {
+          "text": "Wear",
+          "start": 0.8125,
+          "end": 0.95
+        },
+        {
+          "text": "his",
+          "start": 0.9625,
+          "end": 1.1125
+        },
+        {
+          "text": "kippah",
+          "start": 1.125,
+          "end": 1.475
+        }
+      ],
+      "sourceSha256": "7466a1d9cfa34d44dfe47a3d287750babf3762402437836bd889b2f00d0f5422"
+    },
+    "Why did the Maccabeats make Burn?": {
+      "file": "narration.mp3",
+      "src": "audio/narration.mp3",
+      "text": "Why did the Maccabeats make Burn?",
+      "start": 202.98,
+      "end": 204.9,
+      "duration": 1.92,
+      "startSample": 4871520,
+      "sampleCount": 46080,
+      "words": [
+        {
+          "text": "Why",
+          "start": 0.1,
+          "end": 0.3
+        },
+        {
+          "text": "did",
+          "start": 0.3125,
+          "end": 0.4125
+        },
+        {
+          "text": "the",
+          "start": 0.425,
+          "end": 0.4875
+        },
+        {
+          "text": "Maccabeats",
+          "start": 0.5,
+          "end": 1.0125
+        },
+        {
+          "text": "make",
+          "start": 1.025,
+          "end": 1.225
+        },
+        {
+          "text": "Burn",
+          "start": 1.2375,
+          "end": 1.5375
+        }
+      ],
+      "sourceSha256": "6d16374d7f547b0fe887ac5db6c7cd6c0788a34372f7191f8384f3df889406da"
+    },
+    "E . The boy’s story": {
+      "file": "narration.mp3",
+      "src": "audio/narration.mp3",
+      "text": "E . The boy’s story",
+      "start": 205.08,
+      "end": 207.168,
+      "duration": 2.088,
+      "startSample": 4921920,
+      "sampleCount": 50112,
+      "words": [
+        {
+          "text": "E",
+          "start": 0.1,
+          "end": 0.5
+        },
+        {
+          "text": "The",
+          "start": 0.8625,
+          "end": 1.025
+        },
+        {
+          "text": "boy’s",
+          "start": 1.0375,
+          "end": 1.3125
+        },
+        {
+          "text": "story",
+          "start": 1.325,
+          "end": 1.725
+        }
+      ],
+      "sourceSha256": "35faaad281fe64b94fafce9146780387c206d9b50a193677da5510cc1081ee92"
+    },
+    "K . A school contest": {
+      "file": "narration.mp3",
+      "src": "audio/narration.mp3",
+      "text": "K . A school contest",
+      "start": 207.348,
+      "end": 209.652,
+      "duration": 2.304,
+      "startSample": 4976352,
+      "sampleCount": 55296,
+      "words": [
+        {
+          "text": "K",
+          "start": 0.1,
+          "end": 0.5
+        },
+        {
+          "text": "A",
+          "start": 0.8625,
+          "end": 1.025
+        },
+        {
+          "text": "school",
+          "start": 1.0375,
+          "end": 1.3
+        },
+        {
+          "text": "contest",
+          "start": 1.3125,
+          "end": 1.925
+        }
+      ],
+      "sourceSha256": "e456716086ebb8d75d70ea23b1df9a7c50576035080647d62b5876944853906b"
+    },
+    "N . A Greek soldier": {
+      "file": "narration.mp3",
+      "src": "audio/narration.mp3",
+      "text": "N . A Greek soldier",
+      "start": 209.832,
+      "end": 211.968,
+      "duration": 2.136,
+      "startSample": 5035968,
+      "sampleCount": 51264,
+      "words": [
+        {
+          "text": "N",
+          "start": 0.1,
+          "end": 0.475
+        },
+        {
+          "text": "A",
+          "start": 0.8375,
+          "end": 1.025
+        },
+        {
+          "text": "Greek",
+          "start": 1.0375,
+          "end": 1.3
+        },
+        {
+          "text": "soldier",
+          "start": 1.3125,
+          "end": 1.7625
+        }
+      ],
+      "sourceSha256": "edce8e6f4ba634a07b592896d9a7ae0855818576ac5bb6c3fe5e23f5837ce149"
+    },
+    "E. The boy’s story": {
+      "file": "narration.mp3",
+      "src": "audio/narration.mp3",
+      "text": "E. The boy’s story",
+      "start": 212.148,
+      "end": 214.02,
+      "duration": 1.872,
+      "startSample": 5091552,
+      "sampleCount": 44928,
+      "words": [
+        {
+          "text": "E",
+          "start": 0.1,
+          "end": 0.525
+        },
+        {
+          "text": "The",
+          "start": 0.5625,
+          "end": 0.675
+        },
+        {
+          "text": "boy’s",
+          "start": 0.6875,
+          "end": 0.975
+        },
+        {
+          "text": "story",
+          "start": 0.9875,
+          "end": 1.4125
+        }
+      ],
+      "sourceSha256": "0611b3724f5e47c77f1907637725192bee3aa0ed62b16132c674f79fc481d527"
+    },
+    "You cracked the code!": {
+      "file": "narration.mp3",
+      "src": "audio/narration.mp3",
+      "text": "You cracked the code!",
+      "start": 214.2,
+      "end": 215.664,
+      "duration": 1.464,
+      "startSample": 5140800,
+      "sampleCount": 35136,
+      "words": [
+        {
+          "text": "You",
+          "start": 0.1,
+          "end": 0.3
+        },
+        {
+          "text": "cracked",
+          "start": 0.3125,
+          "end": 0.6375
+        },
+        {
+          "text": "the",
+          "start": 0.65,
+          "end": 0.725
+        },
+        {
+          "text": "code",
+          "start": 0.7375,
+          "end": 1.1
+        }
+      ],
+      "sourceSha256": "44c99c1557f94282a52b0a3332af4832aa863944fd5d292e6c2aa2303e7dc8fc"
+    },
+    "BRAVE": {
+      "file": "narration.mp3",
+      "src": "audio/narration.mp3",
+      "text": "BRAVE",
+      "start": 215.844,
+      "end": 217.716,
+      "duration": 1.872,
+      "startSample": 5180256,
+      "sampleCount": 44928,
+      "words": [
+        {
+          "text": "BRAVE",
+          "start": 0.1,
+          "end": 0.5375
+        }
+      ],
+      "sourceSha256": "28525254a083fb4f18ae7cf18df387b75ee6c0b141b2d0f5548cb4d486934eda"
+    },
+    "The boy felt blank of being Jewish.": {
+      "file": "narration.mp3",
+      "src": "audio/narration.mp3",
+      "text": "The boy felt blank of being Jewish.",
+      "start": 217.896,
+      "end": 220.128,
+      "duration": 2.232,
+      "startSample": 5229504,
+      "sampleCount": 53568,
+      "words": [
+        {
+          "text": "The",
+          "start": 0.1,
+          "end": 0.275
+        },
+        {
+          "text": "boy",
+          "start": 0.2875,
+          "end": 0.5125
+        },
+        {
+          "text": "felt",
+          "start": 0.525,
+          "end": 0.8125
+        },
+        {
+          "text": "blank",
+          "start": 0.825,
+          "end": 1.075
+        },
+        {
+          "text": "of",
+          "start": 1.0875,
+          "end": 1.1625
+        },
+        {
+          "text": "being",
+          "start": 1.175,
+          "end": 1.375
+        },
+        {
+          "text": "Jewish",
+          "start": 1.3875,
+          "end": 1.85
+        }
+      ],
+      "sourceSha256": "1359ade27d6a5ccdb0ee374013a67eb9ddf516d55380337148171f4cc3c84b08"
+    },
+    "The boy felt proud of being Jewish.": {
+      "file": "narration.mp3",
+      "src": "audio/narration.mp3",
+      "text": "The boy felt proud of being Jewish.",
+      "start": 220.308,
+      "end": 222.516,
+      "duration": 2.208,
+      "startSample": 5287392,
+      "sampleCount": 52992,
+      "words": [
+        {
+          "text": "The",
+          "start": 0.1,
+          "end": 0.2625
+        },
+        {
+          "text": "boy",
+          "start": 0.275,
+          "end": 0.5
+        },
+        {
+          "text": "felt",
+          "start": 0.5125,
+          "end": 0.8
+        },
+        {
+          "text": "proud",
+          "start": 0.8125,
+          "end": 1.0625
+        },
+        {
+          "text": "of",
+          "start": 1.075,
+          "end": 1.125
+        },
+        {
+          "text": "being",
+          "start": 1.1375,
+          "end": 1.3375
+        },
+        {
+          "text": "Jewish",
+          "start": 1.35,
+          "end": 1.825
+        }
+      ],
+      "sourceSha256": "cc0b4417749c5d0ab0ea7505edbfb7ffaffd719de621d0dd1b56837e67667dad"
+    },
+    "Wearing his kippah to school was a brave blank.": {
+      "file": "narration.mp3",
+      "src": "audio/narration.mp3",
+      "text": "Wearing his kippah to school was a brave blank.",
+      "start": 222.696,
+      "end": 225.36,
+      "duration": 2.664,
+      "startSample": 5344704,
+      "sampleCount": 63936,
+      "words": [
+        {
+          "text": "Wearing",
+          "start": 0.1,
+          "end": 0.425
+        },
+        {
+          "text": "his",
+          "start": 0.4375,
+          "end": 0.5875
+        },
+        {
+          "text": "kippah",
+          "start": 0.6,
+          "end": 0.85
+        },
+        {
+          "text": "to",
+          "start": 0.8625,
+          "end": 0.9375
+        },
+        {
+          "text": "school",
+          "start": 0.95,
+          "end": 1.3
+        },
+        {
+          "text": "was",
+          "start": 1.3125,
+          "end": 1.4625
+        },
+        {
+          "text": "a",
+          "start": 1.475,
+          "end": 1.525
+        },
+        {
+          "text": "brave",
+          "start": 1.5375,
+          "end": 1.9125
+        },
+        {
+          "text": "blank",
+          "start": 1.925,
+          "end": 2.3
+        }
+      ],
+      "sourceSha256": "754e9190ca375952aa951c8f9d43d7a73b8bad31d6cde292da07b81954755867"
+    },
+    "Wearing his kippah to school was a brave decision.": {
+      "file": "narration.mp3",
+      "src": "audio/narration.mp3",
+      "text": "Wearing his kippah to school was a brave decision.",
+      "start": 225.54,
+      "end": 228.324,
+      "duration": 2.784,
+      "startSample": 5412960,
+      "sampleCount": 66816,
+      "words": [
+        {
+          "text": "Wearing",
+          "start": 0.1,
+          "end": 0.425
+        },
+        {
+          "text": "his",
+          "start": 0.4375,
+          "end": 0.5875
+        },
+        {
+          "text": "kippah",
+          "start": 0.6,
+          "end": 0.85
+        },
+        {
+          "text": "to",
+          "start": 0.8625,
+          "end": 0.9375
+        },
+        {
+          "text": "school",
+          "start": 0.95,
+          "end": 1.325
+        },
+        {
+          "text": "was",
+          "start": 1.3375,
+          "end": 1.4875
+        },
+        {
+          "text": "a",
+          "start": 1.5,
+          "end": 1.55
+        },
+        {
+          "text": "brave",
+          "start": 1.5625,
+          "end": 1.9125
+        },
+        {
+          "text": "decision",
+          "start": 1.925,
+          "end": 2.4
+        }
+      ],
+      "sourceSha256": "ee0f232cb7d72fe1e261fd806e7e705a27c7731bf5f9e59ea5cf0c84ccaaf040"
+    },
+    "A brave person can feel blank.": {
+      "file": "narration.mp3",
+      "src": "audio/narration.mp3",
+      "text": "A brave person can feel blank.",
+      "start": 228.504,
+      "end": 230.616,
+      "duration": 2.112,
+      "startSample": 5484096,
+      "sampleCount": 50688,
+      "words": [
+        {
+          "text": "A",
+          "start": 0.1,
+          "end": 0.275
+        },
+        {
+          "text": "brave",
+          "start": 0.2875,
+          "end": 0.575
+        },
+        {
+          "text": "person",
+          "start": 0.5875,
+          "end": 0.975
+        },
+        {
+          "text": "can",
+          "start": 0.9875,
+          "end": 1.15
+        },
+        {
+          "text": "feel",
+          "start": 1.1625,
+          "end": 1.3625
+        },
+        {
+          "text": "blank",
+          "start": 1.375,
+          "end": 1.75
+        }
+      ],
+      "sourceSha256": "9964ab57efc0a497906c6a821ab3bc8d7d84ea9574316d85de60f471d95e7c13"
+    },
+    "A brave person can feel afraid.": {
+      "file": "narration.mp3",
+      "src": "audio/narration.mp3",
+      "text": "A brave person can feel afraid.",
+      "start": 230.796,
+      "end": 233.076,
+      "duration": 2.28,
+      "startSample": 5539104,
+      "sampleCount": 54720,
+      "words": [
+        {
+          "text": "A",
+          "start": 0.1,
+          "end": 0.275
+        },
+        {
+          "text": "brave",
+          "start": 0.2875,
+          "end": 0.6125
+        },
+        {
+          "text": "person",
+          "start": 0.625,
+          "end": 1.0125
+        },
+        {
+          "text": "can",
+          "start": 1.025,
+          "end": 1.1875
+        },
+        {
+          "text": "feel",
+          "start": 1.2,
+          "end": 1.4125
+        },
+        {
+          "text": "afraid",
+          "start": 1.425,
+          "end": 1.9
+        }
+      ],
+      "sourceSha256": "e012832ff7e5c36c7a347ca692616607961c8922cd5649ae953f3230776d9a7b"
+    },
+    "The boy was blank from the other students at his school.": {
+      "file": "narration.mp3",
+      "src": "audio/narration.mp3",
+      "text": "The boy was blank from the other students at his school.",
+      "start": 233.256,
+      "end": 236.184,
+      "duration": 2.928,
+      "startSample": 5598144,
+      "sampleCount": 70272,
+      "words": [
+        {
+          "text": "The",
+          "start": 0.1,
+          "end": 0.2625
+        },
+        {
+          "text": "boy",
+          "start": 0.275,
+          "end": 0.475
+        },
+        {
+          "text": "was",
+          "start": 0.4875,
+          "end": 0.65
+        },
+        {
+          "text": "blank",
+          "start": 0.6625,
+          "end": 0.925
+        },
+        {
+          "text": "from",
+          "start": 0.9375,
+          "end": 1.0625
+        },
+        {
+          "text": "the",
+          "start": 1.075,
+          "end": 1.1875
+        },
+        {
+          "text": "other",
+          "start": 1.2,
+          "end": 1.45
+        },
+        {
+          "text": "students",
+          "start": 1.4625,
+          "end": 1.95
+        },
+        {
+          "text": "at",
+          "start": 1.9625,
+          "end": 2.0375
+        },
+        {
+          "text": "his",
+          "start": 2.05,
+          "end": 2.1625
+        },
+        {
+          "text": "school",
+          "start": 2.175,
+          "end": 2.5625
+        }
+      ],
+      "sourceSha256": "be6ba9d2f98190376c6e1592cfbb18278a208d66ba2e56ec84a4bfbdb228b332"
+    },
+    "The boy was different from the other students at his school.": {
+      "file": "narration.mp3",
+      "src": "audio/narration.mp3",
+      "text": "The boy was different from the other students at his school.",
+      "start": 236.364,
+      "end": 239.364,
+      "duration": 3.0,
+      "startSample": 5672736,
+      "sampleCount": 72000,
+      "words": [
+        {
+          "text": "The",
+          "start": 0.1,
+          "end": 0.2625
+        },
+        {
+          "text": "boy",
+          "start": 0.275,
+          "end": 0.4625
+        },
+        {
+          "text": "was",
+          "start": 0.475,
+          "end": 0.65
+        },
+        {
+          "text": "different",
+          "start": 0.6625,
+          "end": 0.9875
+        },
+        {
+          "text": "from",
+          "start": 1.0,
+          "end": 1.1375
+        },
+        {
+          "text": "the",
+          "start": 1.15,
+          "end": 1.2625
+        },
+        {
+          "text": "other",
+          "start": 1.275,
+          "end": 1.5375
+        },
+        {
+          "text": "students",
+          "start": 1.55,
+          "end": 2.0125
+        },
+        {
+          "text": "at",
+          "start": 2.025,
+          "end": 2.1125
+        },
+        {
+          "text": "his",
+          "start": 2.125,
+          "end": 2.2375
+        },
+        {
+          "text": "school",
+          "start": 2.25,
+          "end": 2.6375
+        }
+      ],
+      "sourceSha256": "2051ae1ec137fe1adc3847ac31e22187d70a9fc6dd2bf658cbf6c34559d6e523"
+    },
+    "The mean students in the video are blank.": {
+      "file": "narration.mp3",
+      "src": "audio/narration.mp3",
+      "text": "The mean students in the video are blank.",
+      "start": 239.544,
+      "end": 242.064,
+      "duration": 2.52,
+      "startSample": 5749056,
+      "sampleCount": 60480,
+      "words": [
+        {
+          "text": "The",
+          "start": 0.1,
+          "end": 0.2375
+        },
+        {
+          "text": "mean",
+          "start": 0.25,
+          "end": 0.5
+        },
+        {
+          "text": "students",
+          "start": 0.5125,
+          "end": 0.975
+        },
+        {
+          "text": "in",
+          "start": 0.9875,
+          "end": 1.075
+        },
+        {
+          "text": "the",
+          "start": 1.0875,
+          "end": 1.1625
+        },
+        {
+          "text": "video",
+          "start": 1.175,
+          "end": 1.5875
+        },
+        {
+          "text": "are",
+          "start": 1.6,
+          "end": 1.7625
+        },
+        {
+          "text": "blank",
+          "start": 1.775,
+          "end": 2.1375
+        }
+      ],
+      "sourceSha256": "36c580633e872a8cd175cb22437f03a29a698bf163c177d6c2ad1d0864123eb3"
+    },
+    "The mean students in the video are bullies.": {
+      "file": "narration.mp3",
+      "src": "audio/narration.mp3",
+      "text": "The mean students in the video are bullies.",
+      "start": 242.244,
+      "end": 244.764,
+      "duration": 2.52,
+      "startSample": 5813856,
+      "sampleCount": 60480,
+      "words": [
+        {
+          "text": "The",
+          "start": 0.1,
+          "end": 0.225
+        },
+        {
+          "text": "mean",
+          "start": 0.2375,
+          "end": 0.475
+        },
+        {
+          "text": "students",
+          "start": 0.4875,
+          "end": 0.9375
+        },
+        {
+          "text": "in",
+          "start": 0.95,
+          "end": 1.025
+        },
+        {
+          "text": "the",
+          "start": 1.0375,
+          "end": 1.1
+        },
+        {
+          "text": "video",
+          "start": 1.1125,
+          "end": 1.5
+        },
+        {
+          "text": "are",
+          "start": 1.5125,
+          "end": 1.675
+        },
+        {
+          "text": "bullies",
+          "start": 1.6875,
+          "end": 2.1375
+        }
+      ],
+      "sourceSha256": "d84a199fea6e160c7b614ad7ca6b0e685358deaac50dd556f2528cfae4fda541"
+    },
+    "Spin & Speak": {
+      "file": "narration.mp3",
+      "src": "audio/narration.mp3",
+      "text": "Spin & Speak",
+      "start": 244.944,
+      "end": 246.816,
+      "duration": 1.872,
+      "startSample": 5878656,
+      "sampleCount": 44928,
+      "words": [
+        {
+          "text": "Spin",
+          "start": 0.1,
+          "end": 0.525
+        },
+        {
+          "text": "&",
+          "start": 0.5375,
+          "end": 0.675
+        },
+        {
+          "text": "Speak",
+          "start": 0.6875,
+          "end": 1.0625
+        }
+      ],
+      "sourceSha256": "56362543776aacd62f6bf09279b38f685232695f14b63707f71e75bd36cf8861"
+    },
+    "Work in groups of three or four.": {
+      "file": "narration.mp3",
+      "src": "audio/narration.mp3",
+      "text": "Work in groups of three or four.",
+      "start": 246.996,
+      "end": 249.252,
+      "duration": 2.256,
+      "startSample": 5927904,
+      "sampleCount": 54144,
+      "words": [
+        {
+          "text": "Work",
+          "start": 0.1,
+          "end": 0.4
+        },
+        {
+          "text": "in",
+          "start": 0.4125,
+          "end": 0.4875
+        },
+        {
+          "text": "groups",
+          "start": 0.5,
+          "end": 0.8
+        },
+        {
+          "text": "of",
+          "start": 0.8125,
+          "end": 0.9
+        },
+        {
+          "text": "three",
+          "start": 0.9125,
+          "end": 1.35
+        },
+        {
+          "text": "or",
+          "start": 1.375,
+          "end": 1.525
+        },
+        {
+          "text": "four",
+          "start": 1.5375,
+          "end": 1.8875
+        }
+      ],
+      "sourceSha256": "f116787ea8db734747b3f1e9385386b5d2a77a722e633f65cbedfeb82cd45e5c"
+    },
+    "Try first. Your friends can help after you try.": {
+      "file": "narration.mp3",
+      "src": "audio/narration.mp3",
+      "text": "Try first. Your friends can help after you try.",
+      "start": 249.432,
+      "end": 252.696,
+      "duration": 3.264,
+      "startSample": 5986368,
+      "sampleCount": 78336,
+      "words": [
+        {
+          "text": "Try",
+          "start": 0.1,
+          "end": 0.4
+        },
+        {
+          "text": "first",
+          "start": 0.4125,
+          "end": 0.8625
+        },
+        {
+          "text": "Your",
+          "start": 1.225,
+          "end": 1.4125
+        },
+        {
+          "text": "friends",
+          "start": 1.425,
+          "end": 1.75
+        },
+        {
+          "text": "can",
+          "start": 1.7625,
+          "end": 1.8875
+        },
+        {
+          "text": "help",
+          "start": 1.9,
+          "end": 2.125
+        },
+        {
+          "text": "after",
+          "start": 2.1375,
+          "end": 2.4125
+        },
+        {
+          "text": "you",
+          "start": 2.425,
+          "end": 2.5125
+        },
+        {
+          "text": "try",
+          "start": 2.525,
+          "end": 2.8875
+        }
+      ],
+      "sourceSha256": "5c381786e52d0112957cb339685c7ca0b669510de3e514e787afe66ee7acfc8c"
+    },
+    "I think ... because ... / I would ... because ... / I can help by ...": {
+      "file": "narration.mp3",
+      "src": "audio/narration.mp3",
+      "text": "I think ... because ... / I would ... because ... / I can help by ...",
+      "start": 252.876,
+      "end": 257.124,
+      "duration": 4.248,
+      "startSample": 6069024,
+      "sampleCount": 101952,
+      "words": [
+        {
+          "text": "I",
+          "start": 0.1,
+          "end": 0.3
+        },
+        {
+          "text": "think",
+          "start": 0.3125,
+          "end": 0.625
+        },
+        {
+          "text": "because",
+          "start": 0.65,
+          "end": 1.125
+        },
+        {
+          "text": "/",
+          "start": 1.2,
+          "end": 1.6
+        },
+        {
+          "text": "I",
+          "start": 1.6125,
+          "end": 1.675
+        },
+        {
+          "text": "would",
+          "start": 1.6875,
+          "end": 1.9625
+        },
+        {
+          "text": "because",
+          "start": 2.0125,
+          "end": 2.45
+        },
+        {
+          "text": "/",
+          "start": 2.5125,
+          "end": 2.925
+        },
+        {
+          "text": "I",
+          "start": 2.9375,
+          "end": 2.9875
+        },
+        {
+          "text": "can",
+          "start": 3.0,
+          "end": 3.1
+        },
+        {
+          "text": "help",
+          "start": 3.1125,
+          "end": 3.3125
+        },
+        {
+          "text": "by",
+          "start": 3.325,
+          "end": 3.6125
+        }
+      ],
+      "sourceSha256": "cb1117af060ed83fd9ecdab23500011aff189153e1f68c06c7c82695eedac944"
+    },
+    "Name one brave thing a student can do at school.": {
+      "file": "narration.mp3",
+      "src": "audio/narration.mp3",
+      "text": "Name one brave thing a student can do at school.",
+      "start": 257.304,
+      "end": 259.968,
+      "duration": 2.664,
+      "startSample": 6175296,
+      "sampleCount": 63936,
+      "words": [
+        {
+          "text": "Name",
+          "start": 0.1,
+          "end": 0.4125
+        },
+        {
+          "text": "one",
+          "start": 0.425,
+          "end": 0.6125
+        },
+        {
+          "text": "brave",
+          "start": 0.625,
+          "end": 0.875
+        },
+        {
+          "text": "thing",
+          "start": 0.8875,
+          "end": 1.05
+        },
+        {
+          "text": "a",
+          "start": 1.0625,
+          "end": 1.1125
+        },
+        {
+          "text": "student",
+          "start": 1.125,
+          "end": 1.525
+        },
+        {
+          "text": "can",
+          "start": 1.5375,
+          "end": 1.6625
+        },
+        {
+          "text": "do",
+          "start": 1.675,
+          "end": 1.825
+        },
+        {
+          "text": "at",
+          "start": 1.8375,
+          "end": 1.9125
+        },
+        {
+          "text": "school",
+          "start": 1.925,
+          "end": 2.3
+        }
+      ],
+      "sourceSha256": "5526f1a15629f7daa21e99a151c0e679be3444be552df972009f9ee1f3c64d4c"
+    },
+    "A student can ...": {
+      "file": "narration.mp3",
+      "src": "audio/narration.mp3",
+      "text": "A student can ...",
+      "start": 260.148,
+      "end": 262.02,
+      "duration": 1.872,
+      "startSample": 6243552,
+      "sampleCount": 44928,
+      "words": [
+        {
+          "text": "A",
+          "start": 0.1,
+          "end": 0.2625
+        },
+        {
+          "text": "student",
+          "start": 0.275,
+          "end": 0.6
+        },
+        {
+          "text": "can",
+          "start": 0.6125,
+          "end": 0.925
+        }
+      ],
+      "sourceSha256": "46638cfb585ce1b1b30a16729df0664a3e4560a762fa41d985b64fda93f645f4"
+    },
+    "A student can help someone.": {
+      "file": "narration.mp3",
+      "src": "audio/narration.mp3",
+      "text": "A student can help someone.",
+      "start": 262.2,
+      "end": 264.072,
+      "duration": 1.872,
+      "startSample": 6292800,
+      "sampleCount": 44928,
+      "words": [
+        {
+          "text": "A",
+          "start": 0.1,
+          "end": 0.2625
+        },
+        {
+          "text": "student",
+          "start": 0.275,
+          "end": 0.6
+        },
+        {
+          "text": "can",
+          "start": 0.6125,
+          "end": 0.7125
+        },
+        {
+          "text": "help",
+          "start": 0.725,
+          "end": 0.9375
+        },
+        {
+          "text": "someone",
+          "start": 0.95,
+          "end": 1.35
+        }
+      ],
+      "sourceSha256": "4a31660e363a0563b23f8229f3ada5f50057b59d14ff41ff42599ed2e7fa59ac"
+    },
+    "Can a person be brave and afraid at the same time? Why?": {
+      "file": "narration.mp3",
+      "src": "audio/narration.mp3",
+      "text": "Can a person be brave and afraid at the same time? Why?",
+      "start": 264.252,
+      "end": 268.02,
+      "duration": 3.768,
+      "startSample": 6342048,
+      "sampleCount": 90432,
+      "words": [
+        {
+          "text": "Can",
+          "start": 0.1,
+          "end": 0.3
+        },
+        {
+          "text": "a",
+          "start": 0.3125,
+          "end": 0.3625
+        },
+        {
+          "text": "person",
+          "start": 0.375,
+          "end": 0.6875
+        },
+        {
+          "text": "be",
+          "start": 0.7,
+          "end": 0.8125
+        },
+        {
+          "text": "brave",
+          "start": 0.825,
+          "end": 1.2375
+        },
+        {
+          "text": "and",
+          "start": 1.275,
+          "end": 1.3625
+        },
+        {
+          "text": "afraid",
+          "start": 1.375,
+          "end": 1.7625
+        },
+        {
+          "text": "at",
+          "start": 1.775,
+          "end": 1.8625
+        },
+        {
+          "text": "the",
+          "start": 1.875,
+          "end": 1.95
+        },
+        {
+          "text": "same",
+          "start": 1.9625,
+          "end": 2.225
+        },
+        {
+          "text": "time",
+          "start": 2.2375,
+          "end": 2.6
+        },
+        {
+          "text": "Why",
+          "start": 2.9625,
+          "end": 3.4
+        }
+      ],
+      "sourceSha256": "f4c1144377388e98fbcf146dea7271872445f025a4701605af527b48e2df4d15"
+    },
+    "I think ... because ...": {
+      "file": "narration.mp3",
+      "src": "audio/narration.mp3",
+      "text": "I think ... because ...",
+      "start": 268.2,
+      "end": 270.072,
+      "duration": 1.872,
+      "startSample": 6436800,
+      "sampleCount": 44928,
+      "words": [
+        {
+          "text": "I",
+          "start": 0.1,
+          "end": 0.3
+        },
+        {
+          "text": "think",
+          "start": 0.3125,
+          "end": 0.625
+        },
+        {
+          "text": "because",
+          "start": 0.65,
+          "end": 1.175
+        }
+      ],
+      "sourceSha256": "f3dbbb8648eddab33d0d128fdc7f40b799a46c7fdb6c9ad917bd48eb410bda98"
+    },
+    "Yes. A person can feel afraid and still help.": {
+      "file": "narration.mp3",
+      "src": "audio/narration.mp3",
+      "text": "Yes. A person can feel afraid and still help.",
+      "start": 270.252,
+      "end": 273.66,
+      "duration": 3.408,
+      "startSample": 6486048,
+      "sampleCount": 81792,
+      "words": [
+        {
+          "text": "Yes",
+          "start": 0.1,
+          "end": 0.675
+        },
+        {
+          "text": "A",
+          "start": 1.0375,
+          "end": 1.2125
+        },
+        {
+          "text": "person",
+          "start": 1.225,
+          "end": 1.55
+        },
+        {
+          "text": "can",
+          "start": 1.5625,
+          "end": 1.7
+        },
+        {
+          "text": "feel",
+          "start": 1.7125,
+          "end": 1.9125
+        },
+        {
+          "text": "afraid",
+          "start": 1.925,
+          "end": 2.375
+        },
+        {
+          "text": "and",
+          "start": 2.3875,
+          "end": 2.5125
+        },
+        {
+          "text": "still",
+          "start": 2.525,
+          "end": 2.7625
+        },
+        {
+          "text": "help",
+          "start": 2.775,
+          "end": 3.025
+        }
+      ],
+      "sourceSha256": "1e2c4c1cdf475c5c5e4c5b8f900cd2a4a43b41e5ea68ce04c6e95ea824c66752"
+    },
+    "A new student is sitting alone. What would you do?": {
+      "file": "narration.mp3",
+      "src": "audio/narration.mp3",
+      "text": "A new student is sitting alone. What would you do?",
+      "start": 273.84,
+      "end": 276.96,
+      "duration": 3.12,
+      "startSample": 6572160,
+      "sampleCount": 74880,
+      "words": [
+        {
+          "text": "A",
+          "start": 0.1,
+          "end": 0.25
+        },
+        {
+          "text": "new",
+          "start": 0.2625,
+          "end": 0.4375
+        },
+        {
+          "text": "student",
+          "start": 0.45,
+          "end": 0.8875
+        },
+        {
+          "text": "is",
+          "start": 0.9,
+          "end": 1.025
+        },
+        {
+          "text": "sitting",
+          "start": 1.0375,
+          "end": 1.3125
+        },
+        {
+          "text": "alone",
+          "start": 1.325,
+          "end": 1.7375
+        },
+        {
+          "text": "What",
+          "start": 2.1,
+          "end": 2.2875
+        },
+        {
+          "text": "would",
+          "start": 2.3,
+          "end": 2.3875
+        },
+        {
+          "text": "you",
+          "start": 2.4,
+          "end": 2.4875
+        },
+        {
+          "text": "do",
+          "start": 2.5,
+          "end": 2.75
+        }
+      ],
+      "sourceSha256": "e67d4e30c1410c53cd87de16934e452bf70a02edf5c6de2665aa969f0b09acd5"
+    },
+    "I would ... because ...": {
+      "file": "narration.mp3",
+      "src": "audio/narration.mp3",
+      "text": "I would ... because ...",
+      "start": 277.14,
+      "end": 279.012,
+      "duration": 1.872,
+      "startSample": 6651360,
+      "sampleCount": 44928,
+      "words": [
+        {
+          "text": "I",
+          "start": 0.1,
+          "end": 0.275
+        },
+        {
+          "text": "would",
+          "start": 0.2875,
+          "end": 0.525
+        },
+        {
+          "text": "because",
+          "start": 0.575,
+          "end": 1.1
+        }
+      ],
+      "sourceSha256": "62d6f4683eeb2108cef185f92d0801cd564182f41c30de3aa70ce67e83fc1155"
+    },
+    "I would sit with him because he is alone.": {
+      "file": "narration.mp3",
+      "src": "audio/narration.mp3",
+      "text": "I would sit with him because he is alone.",
+      "start": 279.192,
+      "end": 281.52,
+      "duration": 2.328,
+      "startSample": 6700608,
+      "sampleCount": 55872,
+      "words": [
+        {
+          "text": "I",
+          "start": 0.1,
+          "end": 0.2625
+        },
+        {
+          "text": "would",
+          "start": 0.275,
+          "end": 0.4125
+        },
+        {
+          "text": "sit",
+          "start": 0.425,
+          "end": 0.6125
+        },
+        {
+          "text": "with",
+          "start": 0.625,
+          "end": 0.725
+        },
+        {
+          "text": "him",
+          "start": 0.7375,
+          "end": 0.8875
+        },
+        {
+          "text": "because",
+          "start": 0.9,
+          "end": 1.2
+        },
+        {
+          "text": "he",
+          "start": 1.2125,
+          "end": 1.3625
+        },
+        {
+          "text": "is",
+          "start": 1.375,
+          "end": 1.475
+        },
+        {
+          "text": "alone",
+          "start": 1.4875,
+          "end": 1.95
+        }
+      ],
+      "sourceSha256": "3a42d94be863116dcaea18820a11a380d67ee5b206d2f3df6e57ecd557ed1270"
+    },
+    "MIME helping a student who fell. Others guess in English.": {
+      "file": "narration.mp3",
+      "src": "audio/narration.mp3",
+      "text": "MIME helping a student who fell. Others guess in English.",
+      "start": 281.7,
+      "end": 285.276,
+      "duration": 3.576,
+      "startSample": 6760800,
+      "sampleCount": 85824,
+      "words": [
+        {
+          "text": "MIME",
+          "start": 0.1,
+          "end": 0.3375
+        },
+        {
+          "text": "helping",
+          "start": 0.35,
+          "end": 0.6875
+        },
+        {
+          "text": "a",
+          "start": 0.7,
+          "end": 0.75
+        },
+        {
+          "text": "student",
+          "start": 0.7625,
+          "end": 1.1
+        },
+        {
+          "text": "who",
+          "start": 1.1125,
+          "end": 1.2625
+        },
+        {
+          "text": "fell",
+          "start": 1.275,
+          "end": 1.5875
+        },
+        {
+          "text": "Others",
+          "start": 1.95,
+          "end": 2.2875
+        },
+        {
+          "text": "guess",
+          "start": 2.3,
+          "end": 2.525
+        },
+        {
+          "text": "in",
+          "start": 2.5375,
+          "end": 2.7
+        },
+        {
+          "text": "English",
+          "start": 2.7125,
+          "end": 3.2
+        }
+      ],
+      "sourceSha256": "0c33c78505bb1dad101e71a930ccf95ed53ff53833117cae0548708b7fd72fe5"
+    },
+    "He is ... / She is ...": {
+      "file": "narration.mp3",
+      "src": "audio/narration.mp3",
+      "text": "He is ... / She is ...",
+      "start": 285.456,
+      "end": 287.544,
+      "duration": 2.088,
+      "startSample": 6850944,
+      "sampleCount": 50112,
+      "words": [
+        {
+          "text": "He",
+          "start": 0.1,
+          "end": 0.2875
+        },
+        {
+          "text": "is",
+          "start": 0.3,
+          "end": 0.5
+        },
+        {
+          "text": "/",
+          "start": 0.5375,
+          "end": 0.9375
+        },
+        {
+          "text": "She",
+          "start": 0.95,
+          "end": 1.125
+        },
+        {
+          "text": "is",
+          "start": 1.1375,
+          "end": 1.4375
+        }
+      ],
+      "sourceSha256": "ce40b34b12348c257852be14b99c36ebe1065fc2c058f635880ba1fff73230b0"
+    },
+    "He is helping a student.": {
+      "file": "narration.mp3",
+      "src": "audio/narration.mp3",
+      "text": "He is helping a student.",
+      "start": 287.724,
+      "end": 289.596,
+      "duration": 1.872,
+      "startSample": 6905376,
+      "sampleCount": 44928,
+      "words": [
+        {
+          "text": "He",
+          "start": 0.1,
+          "end": 0.25
+        },
+        {
+          "text": "is",
+          "start": 0.2625,
+          "end": 0.3625
+        },
+        {
+          "text": "helping",
+          "start": 0.375,
+          "end": 0.6875
+        },
+        {
+          "text": "a",
+          "start": 0.7,
+          "end": 0.75
+        },
+        {
+          "text": "student",
+          "start": 0.7625,
+          "end": 1.1875
+        }
+      ],
+      "sourceSha256": "0fc9d9db4ec51d0bfae4436fa6634978be2f0b6cc9be61e7c953b11361721483"
+    },
+    "DRAW something that shows courage. Others describe it in English.": {
+      "file": "narration.mp3",
+      "src": "audio/narration.mp3",
+      "text": "DRAW something that shows courage. Others describe it in English.",
+      "start": 289.776,
+      "end": 293.784,
+      "duration": 4.008,
+      "startSample": 6954624,
+      "sampleCount": 96192,
+      "words": [
+        {
+          "text": "DRAW",
+          "start": 0.1,
+          "end": 0.3875
+        },
+        {
+          "text": "something",
+          "start": 0.4,
+          "end": 0.75
+        },
+        {
+          "text": "that",
+          "start": 0.7625,
+          "end": 0.8625
+        },
+        {
+          "text": "shows",
+          "start": 0.875,
+          "end": 1.225
+        },
+        {
+          "text": "courage",
+          "start": 1.2375,
+          "end": 1.7125
+        },
+        {
+          "text": "Others",
+          "start": 2.075,
+          "end": 2.475
+        },
+        {
+          "text": "describe",
+          "start": 2.4875,
+          "end": 2.875
+        },
+        {
+          "text": "it",
+          "start": 2.8875,
+          "end": 2.975
+        },
+        {
+          "text": "in",
+          "start": 2.9875,
+          "end": 3.1375
+        },
+        {
+          "text": "English",
+          "start": 3.15,
+          "end": 3.625
+        }
+      ],
+      "sourceSha256": "229404276db7cc2d2da9f9335aa3efd3acfa0fc36a6ce68d19d3f67d07e89021"
+    },
+    "I can see ...": {
+      "file": "narration.mp3",
+      "src": "audio/narration.mp3",
+      "text": "I can see ...",
+      "start": 293.964,
+      "end": 295.836,
+      "duration": 1.872,
+      "startSample": 7055136,
+      "sampleCount": 44928,
+      "words": [
+        {
+          "text": "I",
+          "start": 0.1,
+          "end": 0.3
+        },
+        {
+          "text": "can",
+          "start": 0.3125,
+          "end": 0.425
+        },
+        {
+          "text": "see",
+          "start": 0.4375,
+          "end": 0.7375
+        }
+      ],
+      "sourceSha256": "366a3f687faa030b6d0364b8794d9c7e949e86a5701e7352c169663ad14b5192"
+    },
+    "I can see a student helping a friend.": {
+      "file": "narration.mp3",
+      "src": "audio/narration.mp3",
+      "text": "I can see a student helping a friend.",
+      "start": 296.016,
+      "end": 298.296,
+      "duration": 2.28,
+      "startSample": 7104384,
+      "sampleCount": 54720,
+      "words": [
+        {
+          "text": "I",
+          "start": 0.1,
+          "end": 0.275
+        },
+        {
+          "text": "can",
+          "start": 0.2875,
+          "end": 0.4125
+        },
+        {
+          "text": "see",
+          "start": 0.425,
+          "end": 0.6125
+        },
+        {
+          "text": "a",
+          "start": 0.625,
+          "end": 0.6875
+        },
+        {
+          "text": "student",
+          "start": 0.7,
+          "end": 1.075
+        },
+        {
+          "text": "helping",
+          "start": 1.0875,
+          "end": 1.425
+        },
+        {
+          "text": "a",
+          "start": 1.4375,
+          "end": 1.4875
+        },
+        {
+          "text": "friend",
+          "start": 1.5,
+          "end": 1.9
+        }
+      ],
+      "sourceSha256": "de7c4946df8ef22f6d5c279284a743214d91e8a005683fada80ac383e618fc34"
+    },
+    "Make a TWO-LINE dialogue: you make a mistake and tell the truth.": {
+      "file": "narration.mp3",
+      "src": "audio/narration.mp3",
+      "text": "Make a TWO-LINE dialogue: you make a mistake and tell the truth.",
+      "start": 298.476,
+      "end": 302.004,
+      "duration": 3.528,
+      "startSample": 7163424,
+      "sampleCount": 84672,
+      "words": [
+        {
+          "text": "Make",
+          "start": 0.1,
+          "end": 0.3125
+        },
+        {
+          "text": "a",
+          "start": 0.325,
+          "end": 0.3875
+        },
+        {
+          "text": "TWO-LINE",
+          "start": 0.4,
+          "end": 0.775
+        },
+        {
+          "text": "dialogue",
+          "start": 0.7875,
+          "end": 1.3625
+        },
+        {
+          "text": "you",
+          "start": 1.4125,
+          "end": 1.55
+        },
+        {
+          "text": "make",
+          "start": 1.5625,
+          "end": 1.7125
+        },
+        {
+          "text": "a",
+          "start": 1.725,
+          "end": 1.7625
+        },
+        {
+          "text": "mistake",
+          "start": 1.775,
+          "end": 2.3125
+        },
+        {
+          "text": "and",
+          "start": 2.375,
+          "end": 2.4625
+        },
+        {
+          "text": "tell",
+          "start": 2.475,
+          "end": 2.675
+        },
+        {
+          "text": "the",
+          "start": 2.6875,
+          "end": 2.7625
+        },
+        {
+          "text": "truth",
+          "start": 2.775,
+          "end": 3.1625
+        }
+      ],
+      "sourceSha256": "39e02b4c5840fb1d5614702b0394acf764242d88104ea065280a1b10332b33ba"
+    },
+    "A: I ... I am sorry. / B: Thank you ...": {
+      "file": "narration.mp3",
+      "src": "audio/narration.mp3",
+      "text": "A: I ... I am sorry. / B: Thank you ...",
+      "start": 302.184,
+      "end": 306.792,
+      "duration": 4.608,
+      "startSample": 7252416,
+      "sampleCount": 110592,
+      "words": [
+        {
+          "text": "A",
+          "start": 0.1,
+          "end": 0.5875
+        },
+        {
+          "text": "I",
+          "start": 0.6375,
+          "end": 0.9125
+        },
+        {
+          "text": "I",
+          "start": 1.5125,
+          "end": 1.7125
+        },
+        {
+          "text": "am",
+          "start": 1.725,
+          "end": 1.8125
+        },
+        {
+          "text": "sorry",
+          "start": 1.825,
+          "end": 2.2875
+        },
+        {
+          "text": "/",
+          "start": 2.65,
+          "end": 3.1375
+        },
+        {
+          "text": "B",
+          "start": 3.15,
+          "end": 3.3875
+        },
+        {
+          "text": "Thank",
+          "start": 3.45,
+          "end": 3.7125
+        },
+        {
+          "text": "you",
+          "start": 3.725,
+          "end": 3.925
+        }
+      ],
+      "sourceSha256": "e1e7ea208a7396dc519b3ada76484d0edbd3365bb3fe0e6879cb12362fbc59c0"
+    },
+    "A: I broke the pot. I am sorry.\nB: Thank you for telling me.": {
+      "file": "narration.mp3",
+      "src": "audio/narration.mp3",
+      "text": "A: I broke the pot. I am sorry.\nB: Thank you for telling me.",
+      "start": 306.972,
+      "end": 311.652,
+      "duration": 4.68,
+      "startSample": 7367328,
+      "sampleCount": 112320,
+      "words": [
+        {
+          "text": "A",
+          "start": 0.1,
+          "end": 0.525
+        },
+        {
+          "text": "I",
+          "start": 0.775,
+          "end": 0.9
+        },
+        {
+          "text": "broke",
+          "start": 0.9125,
+          "end": 1.1375
+        },
+        {
+          "text": "the",
+          "start": 1.15,
+          "end": 1.225
+        },
+        {
+          "text": "pot",
+          "start": 1.2375,
+          "end": 1.5125
+        },
+        {
+          "text": "I",
+          "start": 1.875,
+          "end": 2.075
+        },
+        {
+          "text": "am",
+          "start": 2.0875,
+          "end": 2.175
+        },
+        {
+          "text": "sorry",
+          "start": 2.1875,
+          "end": 2.65
+        },
+        {
+          "text": "B",
+          "start": 3.0125,
+          "end": 3.325
+        },
+        {
+          "text": "Thank",
+          "start": 3.3875,
+          "end": 3.6125
+        },
+        {
+          "text": "you",
+          "start": 3.625,
+          "end": 3.7125
+        },
+        {
+          "text": "for",
+          "start": 3.725,
+          "end": 3.8375
+        },
+        {
+          "text": "telling",
+          "start": 3.85,
+          "end": 4.125
+        },
+        {
+          "text": "me",
+          "start": 4.1375,
+          "end": 4.3125
+        }
+      ],
+      "sourceSha256": "a55892adc866e4a41e540364c536ae9ade291e5b6d9d46d828bcf762fbee512c"
+    },
+    "Write 3–4 sentences. Use at least TWO new words.": {
+      "file": "narration.mp3",
+      "src": "audio/narration.mp3",
+      "text": "Write 3–4 sentences. Use at least TWO new words.",
+      "start": 311.832,
+      "end": 315.48,
+      "duration": 3.648,
+      "startSample": 7483968,
+      "sampleCount": 87552,
+      "words": [
+        {
+          "text": "Write",
+          "start": 0.1,
+          "end": 0.375
+        },
+        {
+          "text": "3–4",
+          "start": 0.3875,
+          "end": 0.9375
+        },
+        {
+          "text": "sentences",
+          "start": 0.95,
+          "end": 1.5875
+        },
+        {
+          "text": "Use",
+          "start": 1.95,
+          "end": 2.2375
+        },
+        {
+          "text": "at",
+          "start": 2.25,
+          "end": 2.3375
+        },
+        {
+          "text": "least",
+          "start": 2.35,
+          "end": 2.5625
+        },
+        {
+          "text": "TWO",
+          "start": 2.575,
+          "end": 2.725
+        },
+        {
+          "text": "new",
+          "start": 2.7375,
+          "end": 2.875
+        },
+        {
+          "text": "words",
+          "start": 2.8875,
+          "end": 3.2875
+        }
+      ],
+      "sourceSha256": "1a7105487b53ff85dadb6b0b0e70553fabc2620d9816d628ea40dafe2f96566a"
+    },
+    "The boy in the comic. The girl with the pot. The real boy. An imaginary brave choice.": {
+      "file": "narration.mp3",
+      "src": "audio/narration.mp3",
+      "text": "The boy in the comic. The girl with the pot. The real boy. An imaginary brave choice.",
+      "start": 315.66,
+      "end": 321.492,
+      "duration": 5.832,
+      "startSample": 7575840,
+      "sampleCount": 139968,
+      "words": [
+        {
+          "text": "The",
+          "start": 0.1,
+          "end": 0.2625
+        },
+        {
+          "text": "boy",
+          "start": 0.275,
+          "end": 0.4875
+        },
+        {
+          "text": "in",
+          "start": 0.5,
+          "end": 0.575
+        },
+        {
+          "text": "the",
+          "start": 0.5875,
+          "end": 0.6625
+        },
+        {
+          "text": "comic",
+          "start": 0.675,
+          "end": 1.1125
+        },
+        {
+          "text": "The",
+          "start": 1.475,
+          "end": 1.65
+        },
+        {
+          "text": "girl",
+          "start": 1.6625,
+          "end": 1.9125
+        },
+        {
+          "text": "with",
+          "start": 1.925,
+          "end": 2.0125
+        },
+        {
+          "text": "the",
+          "start": 2.025,
+          "end": 2.1
+        },
+        {
+          "text": "pot",
+          "start": 2.1125,
+          "end": 2.425
+        },
+        {
+          "text": "The",
+          "start": 2.7875,
+          "end": 2.9625
+        },
+        {
+          "text": "real",
+          "start": 2.975,
+          "end": 3.1875
+        },
+        {
+          "text": "boy",
+          "start": 3.2,
+          "end": 3.5
+        },
+        {
+          "text": "An",
+          "start": 3.8625,
+          "end": 4.0375
+        },
+        {
+          "text": "imaginary",
+          "start": 4.05,
+          "end": 4.675
+        },
+        {
+          "text": "brave",
+          "start": 4.6875,
+          "end": 4.975
+        },
+        {
+          "text": "choice",
+          "start": 4.9875,
+          "end": 5.4625
+        }
+      ],
+      "sourceSha256": "0c69d47a4f108a79f3d6b373fa832658793f13e7898a27376db0d9cdca9e553f"
+    },
+    "I think blank is brave because blank.\nHe or she felt blank.\nHe or she decided to blank.\nI would blank.": {
+      "file": "narration.mp3",
+      "src": "audio/narration.mp3",
+      "text": "I think blank is brave because blank.\nHe or she felt blank.\nHe or she decided to blank.\nI would blank.",
+      "start": 321.672,
+      "end": 328.584,
+      "duration": 6.912,
+      "startSample": 7720128,
+      "sampleCount": 165888,
+      "words": [
+        {
+          "text": "I",
+          "start": 0.1,
+          "end": 0.3
+        },
+        {
+          "text": "think",
+          "start": 0.3125,
+          "end": 0.5
+        },
+        {
+          "text": "blank",
+          "start": 0.5125,
+          "end": 0.775
+        },
+        {
+          "text": "is",
+          "start": 0.7875,
+          "end": 0.9
+        },
+        {
+          "text": "brave",
+          "start": 0.9125,
+          "end": 1.25
+        },
+        {
+          "text": "because",
+          "start": 1.2625,
+          "end": 1.5625
+        },
+        {
+          "text": "blank",
+          "start": 1.575,
+          "end": 1.975
+        },
+        {
+          "text": "He",
+          "start": 2.3375,
+          "end": 2.6375
+        },
+        {
+          "text": "or",
+          "start": 2.65,
+          "end": 2.8
+        },
+        {
+          "text": "she",
+          "start": 2.8125,
+          "end": 2.9625
+        },
+        {
+          "text": "felt",
+          "start": 2.975,
+          "end": 3.2375
+        },
+        {
+          "text": "blank",
+          "start": 3.25,
+          "end": 3.6125
+        },
+        {
+          "text": "He",
+          "start": 3.975,
+          "end": 4.2375
+        },
+        {
+          "text": "or",
+          "start": 4.25,
+          "end": 4.425
+        },
+        {
+          "text": "she",
+          "start": 4.4375,
+          "end": 4.6
+        },
+        {
+          "text": "decided",
+          "start": 4.6125,
+          "end": 5.05
+        },
+        {
+          "text": "to",
+          "start": 5.0625,
+          "end": 5.1375
+        },
+        {
+          "text": "blank",
+          "start": 5.15,
+          "end": 5.5
+        },
+        {
+          "text": "I",
+          "start": 5.8625,
+          "end": 6.05
+        },
+        {
+          "text": "would",
+          "start": 6.0625,
+          "end": 6.1875
+        },
+        {
+          "text": "blank",
+          "start": 6.2,
+          "end": 6.55
+        }
+      ],
+      "sourceSha256": "8986a351dafc04dee1b388135d34ddbd35521fbd1183181d4c5deba87ae3b6f1"
+    },
+    "The boy is brave.\nHe helps another boy.\nHe is afraid, but he helps.\nI think this is a good decision.": {
+      "file": "narration.mp3",
+      "src": "audio/narration.mp3",
+      "text": "The boy is brave.\nHe helps another boy.\nHe is afraid, but he helps.\nI think this is a good decision.",
+      "start": 328.764,
+      "end": 335.268,
+      "duration": 6.504,
+      "startSample": 7890336,
+      "sampleCount": 156096,
+      "words": [
+        {
+          "text": "The",
+          "start": 0.1,
+          "end": 0.275
+        },
+        {
+          "text": "boy",
+          "start": 0.2875,
+          "end": 0.525
+        },
+        {
+          "text": "is",
+          "start": 0.5375,
+          "end": 0.6625
+        },
+        {
+          "text": "brave",
+          "start": 0.675,
+          "end": 1.075
+        },
+        {
+          "text": "He",
+          "start": 1.4375,
+          "end": 1.6125
+        },
+        {
+          "text": "helps",
+          "start": 1.625,
+          "end": 1.875
+        },
+        {
+          "text": "another",
+          "start": 1.8875,
+          "end": 2.2125
+        },
+        {
+          "text": "boy",
+          "start": 2.225,
+          "end": 2.55
+        },
+        {
+          "text": "He",
+          "start": 2.9125,
+          "end": 3.0875
+        },
+        {
+          "text": "is",
+          "start": 3.1,
+          "end": 3.2125
+        },
+        {
+          "text": "afraid",
+          "start": 3.225,
+          "end": 3.7125
+        },
+        {
+          "text": "but",
+          "start": 3.75,
+          "end": 3.9
+        },
+        {
+          "text": "he",
+          "start": 3.9125,
+          "end": 4.025
+        },
+        {
+          "text": "helps",
+          "start": 4.0375,
+          "end": 4.425
+        },
+        {
+          "text": "I",
+          "start": 4.7875,
+          "end": 4.975
+        },
+        {
+          "text": "think",
+          "start": 4.9875,
+          "end": 5.1875
+        },
+        {
+          "text": "this",
+          "start": 5.2,
+          "end": 5.35
+        },
+        {
+          "text": "is",
+          "start": 5.3625,
+          "end": 5.4625
+        },
+        {
+          "text": "a",
+          "start": 5.475,
+          "end": 5.525
+        },
+        {
+          "text": "good",
+          "start": 5.5375,
+          "end": 5.675
+        },
+        {
+          "text": "decision",
+          "start": 5.6875,
+          "end": 6.1375
+        }
+      ],
+      "sourceSha256": "0c188739bf1fc612a177f2ff8ab439140b7d6db0a63ff5af350e00745c14cc8a"
+    },
+    "3–4 sentences. Two lesson words. A brave choice. Clear meaning.": {
+      "file": "narration.mp3",
+      "src": "audio/narration.mp3",
+      "text": "3–4 sentences. Two lesson words. A brave choice. Clear meaning.",
+      "start": 335.448,
+      "end": 340.872,
+      "duration": 5.424,
+      "startSample": 8050752,
+      "sampleCount": 130176,
+      "words": [
+        {
+          "text": "3–4",
+          "start": 0.1,
+          "end": 0.725
+        },
+        {
+          "text": "sentences",
+          "start": 0.7375,
+          "end": 1.4
+        },
+        {
+          "text": "Two",
+          "start": 1.7625,
+          "end": 2.0
+        },
+        {
+          "text": "lesson",
+          "start": 2.0125,
+          "end": 2.3
+        },
+        {
+          "text": "words",
+          "start": 2.3125,
+          "end": 2.7125
+        },
+        {
+          "text": "A",
+          "start": 3.075,
+          "end": 3.25
+        },
+        {
+          "text": "brave",
+          "start": 3.2625,
+          "end": 3.5125
+        },
+        {
+          "text": "choice",
+          "start": 3.525,
+          "end": 4.0125
+        },
+        {
+          "text": "Clear",
+          "start": 4.375,
+          "end": 4.6625
+        },
+        {
+          "text": "meaning",
+          "start": 4.675,
+          "end": 5.05
+        }
+      ],
+      "sourceSha256": "cc0370588765c2a4c6daef7ed28ff03c67d85e7534ff2f040ffa1742ac98c5ac"
+    },
+    "One brave thing I can do is blank.": {
+      "file": "narration.mp3",
+      "src": "audio/narration.mp3",
+      "text": "One brave thing I can do is blank.",
+      "start": 341.052,
+      "end": 343.236,
+      "duration": 2.184,
+      "startSample": 8185248,
+      "sampleCount": 52416,
+      "words": [
+        {
+          "text": "One",
+          "start": 0.1,
+          "end": 0.4
+        },
+        {
+          "text": "brave",
+          "start": 0.4125,
+          "end": 0.6375
+        },
+        {
+          "text": "thing",
+          "start": 0.65,
+          "end": 0.8125
+        },
+        {
+          "text": "I",
+          "start": 0.825,
+          "end": 0.9
+        },
+        {
+          "text": "can",
+          "start": 0.9125,
+          "end": 1.05
+        },
+        {
+          "text": "do",
+          "start": 1.0625,
+          "end": 1.2625
+        },
+        {
+          "text": "is",
+          "start": 1.275,
+          "end": 1.4
+        },
+        {
+          "text": "blank",
+          "start": 1.4125,
+          "end": 1.8125
+        }
+      ],
+      "sourceSha256": "b2b2977115c4a6cefa5493eb1077da47a78ff63f2f3100dc3f1d617343682472"
+    }
+  }
+}

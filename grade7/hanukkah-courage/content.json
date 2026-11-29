@@ -1,0 +1,2078 @@
+{
+  "title": "The Courage to Be Different",
+  "target": "A1–A2 Junior High",
+  "coreMinutes": 45,
+  "sourceGuide": "Hannuka_LessonJHS.pdf",
+  "worksheetUrl": "https://drive.google.com/file/d/14YApwJOQIZ7M4_hEut6pN-j_G2zvt8wf/view?usp=sharing",
+  "videoUrl": "https://www.youtube.com/watch?v=vbec3WSPanw",
+  "audio": {
+    "delayMs": 4000,
+    "rate": 0.7,
+    "language": "en",
+    "cancelOnNavigation": true,
+    "supportSlidesReplay": false
+  },
+  "slides": [
+    {
+      "id": "s001",
+      "section": "welcome",
+      "type": "title",
+      "title": "The Courage to Be Different",
+      "en": "",
+      "he": "",
+      "image": "dreidel-original.png",
+      "note": "Original educational material: רנה לונדון. A1–A2; original 45-minute sequence. English-only instruction; Hebrew only from original vocabulary tasks. Press Down once per physical step. Do not reveal the true story before the video.",
+      "credit": "Original learning materials by רנה לונדון",
+      "audioTexts": [
+        "The Courage to Be Different"
+      ]
+    },
+    {
+      "id": "s002",
+      "section": "welcome",
+      "type": "goal",
+      "title": "Today we will…",
+      "en": "Look. Listen. Read. Speak. Write.",
+      "he": "",
+      "note": "Say: You can use simple English. A short answer is a good start.",
+      "audioTexts": [
+        "Look. Listen. Read. Speak. Write."
+      ]
+    },
+    {
+      "id": "s003",
+      "section": "comics",
+      "type": "question",
+      "title": "Comic 1 · Look carefully",
+      "en": "What is the problem?",
+      "he": "",
+      "pair": "comics-3",
+      "stage": "question",
+      "image": "comic-1-original.png",
+      "note": "Show all four original frames left-to-right. Quiet thinking, then a short answer. Accept: They laugh at him.",
+      "audioTexts": [
+        "What is the problem?"
+      ]
+    },
+    {
+      "id": "s004",
+      "section": "comics",
+      "type": "answer",
+      "title": "Comic 1 · Look carefully",
+      "en": "What is the problem?",
+      "he": "",
+      "pair": "comics-3",
+      "stage": "answer",
+      "answer": "Two boys laugh at another boy.",
+      "image": "comic-1-original.png",
+      "note": "Show all four original frames left-to-right. Quiet thinking, then a short answer. Accept: They laugh at him.",
+      "audioTexts": [
+        "Two boys laugh at another boy."
+      ]
+    },
+    {
+      "id": "s005",
+      "section": "comics",
+      "type": "question",
+      "title": "Comic 1 · A brave choice",
+      "en": "What does the boy do?",
+      "he": "",
+      "pair": "comics-5",
+      "stage": "question",
+      "image": "comic-1-original.png",
+      "note": "Point to frames 3 and 4. Helping and intervening are both valid observations.",
+      "audioTexts": [
+        "What does the boy do?"
+      ]
+    },
+    {
+      "id": "s006",
+      "section": "comics",
+      "type": "answer",
+      "title": "Comic 1 · A brave choice",
+      "en": "What does the boy do?",
+      "he": "",
+      "pair": "comics-5",
+      "stage": "answer",
+      "answer": "He tells them to stop. He helps the boy.",
+      "image": "comic-1-original.png",
+      "note": "Point to frames 3 and 4. Helping and intervening are both valid observations.",
+      "audioTexts": [
+        "He tells them to stop. He helps the boy."
+      ]
+    },
+    {
+      "id": "s007",
+      "section": "comics",
+      "type": "question",
+      "title": "Comic 2 · What happened?",
+      "en": "What happens?",
+      "he": "",
+      "pair": "comic-2-event",
+      "stage": "question",
+      "image": "comic-2-original.png",
+      "note": "Ask first question, accept short responses, then second. She is worried and tells her teacher; they clean together.",
+      "audioTexts": [
+        "What happens?"
+      ]
+    },
+    {
+      "id": "s008",
+      "section": "comics",
+      "type": "answer",
+      "title": "Comic 2 · What happened?",
+      "en": "What happens?",
+      "he": "",
+      "pair": "comic-2-event",
+      "stage": "answer",
+      "image": "comic-2-original.png",
+      "note": "Ask first question, accept short responses, then second. She is worried and tells her teacher; they clean together.",
+      "audioTexts": [
+        "She breaks a pot."
+      ],
+      "answer": "She breaks a pot."
+    },
+    {
+      "id": "s009",
+      "section": "comics",
+      "type": "question",
+      "title": "Comic 2 · A brave choice",
+      "en": "What does the girl decide to do?",
+      "he": "",
+      "pair": "comic-2-choice",
+      "stage": "question",
+      "image": "comic-2-original.png",
+      "note": "Ask first question, accept short responses, then second. She is worried and tells her teacher; they clean together.",
+      "audioTexts": [
+        "What does the girl decide to do?"
+      ]
+    },
+    {
+      "id": "s010",
+      "section": "comics",
+      "type": "answer",
+      "title": "Comic 2 · A brave choice",
+      "en": "What does the girl decide to do?",
+      "he": "",
+      "pair": "comic-2-choice",
+      "stage": "answer",
+      "image": "comic-2-original.png",
+      "note": "Ask first question, accept short responses, then second. She is worried and tells her teacher; they clean together.",
+      "audioTexts": [
+        "She tells the truth."
+      ],
+      "answer": "She tells the truth."
+    },
+    {
+      "id": "s011",
+      "section": "comics",
+      "type": "question",
+      "title": "Think · Pair · Share",
+      "en": "Which person shows more courage?",
+      "he": "",
+      "pair": "comics-9",
+      "stage": "question",
+      "images": [
+        "comic-1-original.png",
+        "comic-2-original.png"
+      ],
+      "note": "Open response; no single right choice. Allow 30 seconds pair talk. Follow up: Can you feel afraid and still be brave?",
+      "openAnswer": true,
+      "audioTexts": [
+        "Which person shows more courage?"
+      ]
+    },
+    {
+      "id": "s012",
+      "section": "comics",
+      "type": "answer",
+      "title": "Think · Pair · Share",
+      "en": "Which person shows more courage?",
+      "he": "",
+      "pair": "comics-9",
+      "stage": "answer",
+      "answer": "I think _____ shows courage because _____.",
+      "images": [
+        "comic-1-original.png",
+        "comic-2-original.png"
+      ],
+      "note": "Open response; no single right choice. Allow 30 seconds pair talk. Follow up: Can you feel afraid and still be brave?",
+      "openAnswer": true,
+      "audioTexts": [
+        "I think blank shows courage because blank."
+      ]
+    },
+    {
+      "id": "s013",
+      "section": "song_words",
+      "type": "instruction",
+      "title": "Before we watch",
+      "en": "Try the five matches first. Then check with a partner.",
+      "he": "",
+      "note": "Use original matching letters. These words support listening; do not teach the full lyrics.",
+      "audioTexts": [
+        "Try the five matches first. Then check with a partner."
+      ]
+    },
+    {
+      "id": "s014",
+      "section": "song_words",
+      "type": "vocabulary",
+      "title": "Words in the song",
+      "en": "fire",
+      "he": "",
+      "pair": "song-fire",
+      "stage": "question",
+      "options": [
+        "A · בוהק",
+        "B · אש",
+        "C · להדליק / להאיר",
+        "D · לתת לאש להמשיך לבעור",
+        "E · לבעור"
+      ],
+      "note": "Give thinking time; model English pronunciation after four seconds.",
+      "audioTexts": [
+        "fire"
+      ]
+    },
+    {
+      "id": "s015",
+      "section": "song_words",
+      "type": "vocabulary",
+      "title": "Words in the song",
+      "en": "fire",
+      "he": "אש",
+      "pair": "song-fire",
+      "stage": "answer",
+      "answer": "B · אש",
+      "note": "Brief repetition once; phrase meaning only. Do not extend into song-lyric translation.",
+      "audioTexts": [
+        "fire"
+      ],
+      "options": [
+        "A · בוהק",
+        "B · אש",
+        "C · להדליק / להאיר",
+        "D · לתת לאש להמשיך לבעור",
+        "E · לבעור"
+      ]
+    },
+    {
+      "id": "s016",
+      "section": "song_words",
+      "type": "vocabulary",
+      "title": "Words in the song",
+      "en": "burn",
+      "he": "",
+      "pair": "song-burn",
+      "stage": "question",
+      "options": [
+        "A · בוהק",
+        "B · אש",
+        "C · להדליק / להאיר",
+        "D · לתת לאש להמשיך לבעור",
+        "E · לבעור"
+      ],
+      "note": "Give thinking time; model English pronunciation after four seconds.",
+      "audioTexts": [
+        "burn"
+      ]
+    },
+    {
+      "id": "s017",
+      "section": "song_words",
+      "type": "vocabulary",
+      "title": "Words in the song",
+      "en": "burn",
+      "he": "לבעור",
+      "pair": "song-burn",
+      "stage": "answer",
+      "answer": "E · לבעור",
+      "note": "Brief repetition once; phrase meaning only. Do not extend into song-lyric translation.",
+      "audioTexts": [
+        "burn"
+      ],
+      "options": [
+        "A · בוהק",
+        "B · אש",
+        "C · להדליק / להאיר",
+        "D · לתת לאש להמשיך לבעור",
+        "E · לבעור"
+      ]
+    },
+    {
+      "id": "s018",
+      "section": "song_words",
+      "type": "vocabulary",
+      "title": "Words in the song",
+      "en": "bright",
+      "he": "",
+      "pair": "song-bright",
+      "stage": "question",
+      "options": [
+        "A · בוהק",
+        "B · אש",
+        "C · להדליק / להאיר",
+        "D · לתת לאש להמשיך לבעור",
+        "E · לבעור"
+      ],
+      "note": "Give thinking time; model English pronunciation after four seconds.",
+      "audioTexts": [
+        "bright"
+      ]
+    },
+    {
+      "id": "s019",
+      "section": "song_words",
+      "type": "vocabulary",
+      "title": "Words in the song",
+      "en": "bright",
+      "he": "בוהק",
+      "pair": "song-bright",
+      "stage": "answer",
+      "answer": "A · בוהק",
+      "note": "Brief repetition once; phrase meaning only. Do not extend into song-lyric translation.",
+      "audioTexts": [
+        "bright"
+      ],
+      "options": [
+        "A · בוהק",
+        "B · אש",
+        "C · להדליק / להאיר",
+        "D · לתת לאש להמשיך לבעור",
+        "E · לבעור"
+      ]
+    },
+    {
+      "id": "s020",
+      "section": "song_words",
+      "type": "vocabulary",
+      "title": "Words in the song",
+      "en": "light it up",
+      "he": "",
+      "pair": "song-light it up",
+      "stage": "question",
+      "options": [
+        "A · בוהק",
+        "B · אש",
+        "C · להדליק / להאיר",
+        "D · לתת לאש להמשיך לבעור",
+        "E · לבעור"
+      ],
+      "note": "Give thinking time; model English pronunciation after four seconds.",
+      "audioTexts": [
+        "light it up"
+      ]
+    },
+    {
+      "id": "s021",
+      "section": "song_words",
+      "type": "vocabulary",
+      "title": "Words in the song",
+      "en": "light it up",
+      "he": "להדליק / להאיר",
+      "pair": "song-light it up",
+      "stage": "answer",
+      "answer": "C · להדליק / להאיר",
+      "note": "Brief repetition once; phrase meaning only. Do not extend into song-lyric translation.",
+      "audioTexts": [
+        "light it up"
+      ],
+      "options": [
+        "A · בוהק",
+        "B · אש",
+        "C · להדליק / להאיר",
+        "D · לתת לאש להמשיך לבעור",
+        "E · לבעור"
+      ]
+    },
+    {
+      "id": "s022",
+      "section": "song_words",
+      "type": "vocabulary",
+      "title": "Words in the song",
+      "en": "let it burn",
+      "he": "",
+      "pair": "song-let it burn",
+      "stage": "question",
+      "options": [
+        "A · בוהק",
+        "B · אש",
+        "C · להדליק / להאיר",
+        "D · לתת לאש להמשיך לבעור",
+        "E · לבעור"
+      ],
+      "note": "Give thinking time; model English pronunciation after four seconds.",
+      "audioTexts": [
+        "let it burn"
+      ]
+    },
+    {
+      "id": "s023",
+      "section": "song_words",
+      "type": "vocabulary",
+      "title": "Words in the song",
+      "en": "let it burn",
+      "he": "לתת לאש להמשיך לבעור",
+      "pair": "song-let it burn",
+      "stage": "answer",
+      "answer": "D · לתת לאש להמשיך לבעור",
+      "note": "Brief repetition once; phrase meaning only. Do not extend into song-lyric translation.",
+      "audioTexts": [
+        "let it burn"
+      ],
+      "options": [
+        "A · בוהק",
+        "B · אש",
+        "C · להדליק / להאיר",
+        "D · לתת לאש להמשיך לבעור",
+        "E · לבעור"
+      ]
+    },
+    {
+      "id": "s024",
+      "section": "song_words",
+      "type": "question",
+      "title": "Keep this question in mind",
+      "en": "Can fire mean more than real flames?",
+      "he": "",
+      "pair": "song_words-22",
+      "stage": "question",
+      "note": "Do not settle symbolism before the video; accept hypotheses without confirming the story.",
+      "openAnswer": true,
+      "audioTexts": [
+        "Can fire mean more than real flames?"
+      ]
+    },
+    {
+      "id": "s025",
+      "section": "song_words",
+      "type": "answer",
+      "title": "Keep this question in mind",
+      "en": "Can fire mean more than real flames?",
+      "he": "",
+      "pair": "song_words-22",
+      "stage": "answer",
+      "answer": "Watch first. Then share your idea.",
+      "note": "Do not settle symbolism before the video; accept hypotheses without confirming the story.",
+      "openAnswer": true,
+      "audioTexts": [
+        "Watch first. Then share your idea."
+      ]
+    },
+    {
+      "id": "s026",
+      "section": "video",
+      "type": "instruction",
+      "title": "Watch the story",
+      "en": "Listen for fire and burn. You do not need every word.",
+      "he": "",
+      "note": "Play once. Keep worksheet reading face down.",
+      "audioTexts": [
+        "Listen for fire and burn. You do not need every word."
+      ]
+    },
+    {
+      "id": "s027",
+      "section": "video",
+      "type": "question",
+      "title": "Look for THREE things",
+      "en": "What do you see?",
+      "he": "",
+      "options": [
+        "a school",
+        "Hanukkah candles",
+        "a kippah",
+        "a swimming pool",
+        "a zoo"
+      ],
+      "note": "Students tick the three things during watching; no answers yet.",
+      "audioTexts": [
+        "What do you see?",
+        "a school",
+        "Hanukkah candles",
+        "a kippah",
+        "a swimming pool",
+        "a zoo"
+      ]
+    },
+    {
+      "id": "s028",
+      "section": "video",
+      "type": "video",
+      "title": "Burn · The Maccabeats",
+      "en": "",
+      "he": "",
+      "videoUrl": "https://www.youtube.com/watch?v=vbec3WSPanw",
+      "note": "Use original source link. Video control should be one-arrow compatible when possible. No real-life story explanation yet.",
+      "audioTexts": []
+    },
+    {
+      "id": "s029",
+      "section": "video",
+      "type": "answer",
+      "title": "What did you see?",
+      "en": "A school. Hanukkah candles. A kippah.",
+      "he": "",
+      "answer": "a school · Hanukkah candles · a kippah",
+      "note": "Students self-check the original three ticks.",
+      "audioTexts": [
+        "a school . Hanukkah candles . a kippah"
+      ]
+    },
+    {
+      "id": "s030",
+      "section": "video",
+      "type": "question",
+      "title": "Watch & notice",
+      "en": "Are some students kind or unkind to the boy?",
+      "he": "",
+      "pair": "video-kind",
+      "stage": "question",
+      "note": "Make clear these observations are about the video character, not yet the real boy.",
+      "audioTexts": [
+        "Are some students kind or unkind to the boy?"
+      ]
+    },
+    {
+      "id": "s031",
+      "section": "video",
+      "type": "answer",
+      "title": "Watch & notice",
+      "en": "Are some students kind or unkind to the boy?",
+      "he": "",
+      "pair": "video-kind",
+      "stage": "answer",
+      "note": "Make clear these observations are about the video character, not yet the real boy.",
+      "audioTexts": [
+        "Some students are unkind."
+      ],
+      "answer": "Some students are unkind."
+    },
+    {
+      "id": "s032",
+      "section": "video",
+      "type": "question",
+      "title": "Watch & notice",
+      "en": "At the end, does the boy look happy or sad?",
+      "he": "",
+      "pair": "video-feeling",
+      "stage": "question",
+      "note": "Make clear these observations are about the video character, not yet the real boy.",
+      "audioTexts": [
+        "At the end, does the boy look happy or sad?"
+      ]
+    },
+    {
+      "id": "s033",
+      "section": "video",
+      "type": "answer",
+      "title": "Watch & notice",
+      "en": "At the end, does the boy look happy or sad?",
+      "he": "",
+      "pair": "video-feeling",
+      "stage": "answer",
+      "note": "Make clear these observations are about the video character, not yet the real boy.",
+      "audioTexts": [
+        "At the end, he looks happy."
+      ],
+      "answer": "At the end, he looks happy."
+    },
+    {
+      "id": "s034",
+      "section": "video",
+      "type": "discussion",
+      "title": "Why Hanukkah?",
+      "en": "How is the video connected to Hanukkah?",
+      "he": "",
+      "frame": "I see _____. I think _____ because _____.",
+      "note": "Accept candles; courage; Jewish pride with a simple reason. Do not force one symbolism interpretation.",
+      "audioTexts": [
+        "How is the video connected to Hanukkah?",
+        "I see blank. I think blank because blank."
+      ]
+    },
+    {
+      "id": "s035",
+      "section": "reading_words",
+      "type": "instruction",
+      "title": "Six words for the story",
+      "en": "Try the matches. Check in pairs. Then say the words.",
+      "he": "",
+      "note": "One independent minute then pair-check. This is support, not a test.",
+      "audioTexts": [
+        "Try the matches. Check in pairs. Then say the words."
+      ]
+    },
+    {
+      "id": "s036",
+      "section": "reading_words",
+      "type": "vocabulary",
+      "title": "Before you read",
+      "en": "brave",
+      "he": "",
+      "pair": "reading-word-brave",
+      "stage": "question",
+      "options": [
+        "A · שונה",
+        "B · גאה",
+        "C · ילדים שמציקים לאחרים",
+        "D · אמיץ",
+        "E · החלטה",
+        "F · מפחד"
+      ],
+      "note": "Let students try before revealing the meaning.",
+      "audioTexts": [
+        "brave"
+      ]
+    },
+    {
+      "id": "s037",
+      "section": "reading_words",
+      "type": "vocabulary",
+      "title": "Before you read",
+      "en": "brave",
+      "he": "אמיץ",
+      "pair": "reading-word-brave",
+      "stage": "answer",
+      "answer": "D · אמיץ",
+      "note": "Model pronunciation of brave, afraid, proud and decision clearly.",
+      "audioTexts": [
+        "brave"
+      ],
+      "options": [
+        "A · שונה",
+        "B · גאה",
+        "C · ילדים שמציקים לאחרים",
+        "D · אמיץ",
+        "E · החלטה",
+        "F · מפחד"
+      ]
+    },
+    {
+      "id": "s038",
+      "section": "reading_words",
+      "type": "vocabulary",
+      "title": "Before you read",
+      "en": "afraid",
+      "he": "",
+      "pair": "reading-word-afraid",
+      "stage": "question",
+      "options": [
+        "A · שונה",
+        "B · גאה",
+        "C · ילדים שמציקים לאחרים",
+        "D · אמיץ",
+        "E · החלטה",
+        "F · מפחד"
+      ],
+      "note": "Let students try before revealing the meaning.",
+      "audioTexts": [
+        "afraid"
+      ]
+    },
+    {
+      "id": "s039",
+      "section": "reading_words",
+      "type": "vocabulary",
+      "title": "Before you read",
+      "en": "afraid",
+      "he": "מפחד",
+      "pair": "reading-word-afraid",
+      "stage": "answer",
+      "answer": "F · מפחד",
+      "note": "Model pronunciation of brave, afraid, proud and decision clearly.",
+      "audioTexts": [
+        "afraid"
+      ],
+      "options": [
+        "A · שונה",
+        "B · גאה",
+        "C · ילדים שמציקים לאחרים",
+        "D · אמיץ",
+        "E · החלטה",
+        "F · מפחד"
+      ]
+    },
+    {
+      "id": "s040",
+      "section": "reading_words",
+      "type": "vocabulary",
+      "title": "Before you read",
+      "en": "proud",
+      "he": "",
+      "pair": "reading-word-proud",
+      "stage": "question",
+      "options": [
+        "A · שונה",
+        "B · גאה",
+        "C · ילדים שמציקים לאחרים",
+        "D · אמיץ",
+        "E · החלטה",
+        "F · מפחד"
+      ],
+      "note": "Let students try before revealing the meaning.",
+      "audioTexts": [
+        "proud"
+      ]
+    },
+    {
+      "id": "s041",
+      "section": "reading_words",
+      "type": "vocabulary",
+      "title": "Before you read",
+      "en": "proud",
+      "he": "גאה",
+      "pair": "reading-word-proud",
+      "stage": "answer",
+      "answer": "B · גאה",
+      "note": "Model pronunciation of brave, afraid, proud and decision clearly.",
+      "audioTexts": [
+        "proud"
+      ],
+      "options": [
+        "A · שונה",
+        "B · גאה",
+        "C · ילדים שמציקים לאחרים",
+        "D · אמיץ",
+        "E · החלטה",
+        "F · מפחד"
+      ]
+    },
+    {
+      "id": "s042",
+      "section": "reading_words",
+      "type": "vocabulary",
+      "title": "Before you read",
+      "en": "decision",
+      "he": "",
+      "pair": "reading-word-decision",
+      "stage": "question",
+      "options": [
+        "A · שונה",
+        "B · גאה",
+        "C · ילדים שמציקים לאחרים",
+        "D · אמיץ",
+        "E · החלטה",
+        "F · מפחד"
+      ],
+      "note": "Let students try before revealing the meaning.",
+      "audioTexts": [
+        "decision"
+      ]
+    },
+    {
+      "id": "s043",
+      "section": "reading_words",
+      "type": "vocabulary",
+      "title": "Before you read",
+      "en": "decision",
+      "he": "החלטה",
+      "pair": "reading-word-decision",
+      "stage": "answer",
+      "answer": "E · החלטה",
+      "note": "Model pronunciation of brave, afraid, proud and decision clearly.",
+      "audioTexts": [
+        "decision"
+      ],
+      "options": [
+        "A · שונה",
+        "B · גאה",
+        "C · ילדים שמציקים לאחרים",
+        "D · אמיץ",
+        "E · החלטה",
+        "F · מפחד"
+      ]
+    },
+    {
+      "id": "s044",
+      "section": "reading_words",
+      "type": "vocabulary",
+      "title": "Before you read",
+      "en": "different",
+      "he": "",
+      "pair": "reading-word-different",
+      "stage": "question",
+      "options": [
+        "A · שונה",
+        "B · גאה",
+        "C · ילדים שמציקים לאחרים",
+        "D · אמיץ",
+        "E · החלטה",
+        "F · מפחד"
+      ],
+      "note": "Let students try before revealing the meaning.",
+      "audioTexts": [
+        "different"
+      ]
+    },
+    {
+      "id": "s045",
+      "section": "reading_words",
+      "type": "vocabulary",
+      "title": "Before you read",
+      "en": "different",
+      "he": "שונה",
+      "pair": "reading-word-different",
+      "stage": "answer",
+      "answer": "A · שונה",
+      "note": "Model pronunciation of brave, afraid, proud and decision clearly.",
+      "audioTexts": [
+        "different"
+      ],
+      "options": [
+        "A · שונה",
+        "B · גאה",
+        "C · ילדים שמציקים לאחרים",
+        "D · אמיץ",
+        "E · החלטה",
+        "F · מפחד"
+      ]
+    },
+    {
+      "id": "s046",
+      "section": "reading_words",
+      "type": "vocabulary",
+      "title": "Before you read",
+      "en": "bullies",
+      "he": "",
+      "pair": "reading-word-bullies",
+      "stage": "question",
+      "options": [
+        "A · שונה",
+        "B · גאה",
+        "C · ילדים שמציקים לאחרים",
+        "D · אמיץ",
+        "E · החלטה",
+        "F · מפחד"
+      ],
+      "note": "Let students try before revealing the meaning.",
+      "audioTexts": [
+        "bullies"
+      ]
+    },
+    {
+      "id": "s047",
+      "section": "reading_words",
+      "type": "vocabulary",
+      "title": "Before you read",
+      "en": "bullies",
+      "he": "ילדים שמציקים לאחרים",
+      "pair": "reading-word-bullies",
+      "stage": "answer",
+      "answer": "C · ילדים שמציקים לאחרים",
+      "note": "Model pronunciation of brave, afraid, proud and decision clearly.",
+      "audioTexts": [
+        "bullies"
+      ],
+      "options": [
+        "A · שונה",
+        "B · גאה",
+        "C · ילדים שמציקים לאחרים",
+        "D · אמיץ",
+        "E · החלטה",
+        "F · מפחד"
+      ]
+    },
+    {
+      "id": "s048",
+      "section": "reading_words",
+      "type": "question",
+      "title": "Two words can be true",
+      "en": "Can someone be brave and afraid?",
+      "he": "",
+      "pair": "reading_words-44",
+      "stage": "question",
+      "note": "Return to the comics. Accept a brief example without requiring personal disclosure.",
+      "audioTexts": [
+        "Can someone be brave and afraid?"
+      ]
+    },
+    {
+      "id": "s049",
+      "section": "reading_words",
+      "type": "answer",
+      "title": "Two words can be true",
+      "en": "Can someone be brave and afraid?",
+      "he": "",
+      "pair": "reading_words-44",
+      "stage": "answer",
+      "answer": "Yes. A brave person can feel afraid.",
+      "note": "Return to the comics. Accept a brief example without requiring personal disclosure.",
+      "audioTexts": [
+        "Yes. A brave person can feel afraid."
+      ]
+    },
+    {
+      "id": "s050",
+      "section": "reading",
+      "type": "section",
+      "title": "The true story behind Burn",
+      "en": "A Small Act of Courage",
+      "he": "",
+      "note": "Only now reveal the real-life inspiration. Text is the exact original worksheet adaptation.",
+      "audioTexts": [
+        "The true story behind Burn",
+        "A Small Act of Courage"
+      ]
+    },
+    {
+      "id": "s051",
+      "section": "reading",
+      "type": "reading",
+      "title": "A Small Act of Courage · 1/12",
+      "en": "A boy in the United States went to a school with about 3,000 students.",
+      "he": "",
+      "stage": "english",
+      "sentenceIndex": 1,
+      "note": "Exact original English sentence. Read/listen first, then allow a learner to paraphrase in simple English. No added Hebrew translations. Keep the current paragraph visible or provide a paragraph overview when useful.",
+      "audioTexts": [
+        "A boy in the United States went to a school with about 3,000 students."
+      ]
+    },
+    {
+      "id": "s052",
+      "section": "reading",
+      "type": "reading",
+      "title": "A Small Act of Courage · 2/12",
+      "en": "He was the only Jewish student there.",
+      "he": "",
+      "stage": "english",
+      "sentenceIndex": 2,
+      "note": "Exact original English sentence. Read/listen first, then allow a learner to paraphrase in simple English. No added Hebrew translations. Keep the current paragraph visible or provide a paragraph overview when useful.",
+      "audioTexts": [
+        "He was the only Jewish student there."
+      ]
+    },
+    {
+      "id": "s053",
+      "section": "reading",
+      "type": "reading",
+      "title": "A Small Act of Courage · 3/12",
+      "en": "He had never told anyone at school that he was Jewish.",
+      "he": "",
+      "stage": "english",
+      "sentenceIndex": 3,
+      "note": "Exact original English sentence. Read/listen first, then allow a learner to paraphrase in simple English. No added Hebrew translations. Keep the current paragraph visible or provide a paragraph overview when useful.",
+      "audioTexts": [
+        "He had never told anyone at school that he was Jewish."
+      ]
+    },
+    {
+      "id": "s054",
+      "section": "reading",
+      "type": "reading",
+      "title": "A Small Act of Courage · 4/12",
+      "en": "One day, he watched Candlelight, a Hanukkah video by a Jewish singing group called the Maccabeats.",
+      "he": "",
+      "stage": "english",
+      "sentenceIndex": 4,
+      "note": "Exact original English sentence. Read/listen first, then allow a learner to paraphrase in simple English. No added Hebrew translations. Keep the current paragraph visible or provide a paragraph overview when useful.",
+      "audioTexts": [
+        "One day, he watched Candlelight, a Hanukkah video by a Jewish singing group called the Maccabeats."
+      ]
+    },
+    {
+      "id": "s055",
+      "section": "reading",
+      "type": "reading",
+      "title": "A Small Act of Courage · 5/12",
+      "en": "The video helped him feel proud of being Jewish.",
+      "he": "",
+      "stage": "english",
+      "sentenceIndex": 5,
+      "note": "Exact original English sentence. Read/listen first, then allow a learner to paraphrase in simple English. No added Hebrew translations. Keep the current paragraph visible or provide a paragraph overview when useful.",
+      "audioTexts": [
+        "The video helped him feel proud of being Jewish."
+      ]
+    },
+    {
+      "id": "s056",
+      "section": "reading",
+      "type": "reading",
+      "title": "A Small Act of Courage · 6/12",
+      "en": "The boy made a brave decision.",
+      "he": "",
+      "stage": "english",
+      "sentenceIndex": 6,
+      "note": "Exact original English sentence. Read/listen first, then allow a learner to paraphrase in simple English. No added Hebrew translations. Keep the current paragraph visible or provide a paragraph overview when useful.",
+      "audioTexts": [
+        "The boy made a brave decision."
+      ]
+    },
+    {
+      "id": "s057",
+      "section": "reading",
+      "type": "reading",
+      "title": "A Small Act of Courage · 7/12",
+      "en": "He wore his kippah to school for the first time.",
+      "he": "",
+      "stage": "english",
+      "sentenceIndex": 7,
+      "note": "Exact original English sentence. Read/listen first, then allow a learner to paraphrase in simple English. No added Hebrew translations. Keep the current paragraph visible or provide a paragraph overview when useful.",
+      "audioTexts": [
+        "He wore his kippah to school for the first time."
+      ]
+    },
+    {
+      "id": "s058",
+      "section": "reading",
+      "type": "reading",
+      "title": "A Small Act of Courage · 8/12",
+      "en": "Later, he sent the Maccabeats an email about his experience.",
+      "he": "",
+      "stage": "english",
+      "sentenceIndex": 8,
+      "note": "Exact original English sentence. Read/listen first, then allow a learner to paraphrase in simple English. No added Hebrew translations. Keep the current paragraph visible or provide a paragraph overview when useful.",
+      "audioTexts": [
+        "Later, he sent the Maccabeats an email about his experience."
+      ]
+    },
+    {
+      "id": "s059",
+      "section": "reading",
+      "type": "reading",
+      "title": "A Small Act of Courage · 9/12",
+      "en": "His courage gave the Maccabeats an idea for a new video called Burn.",
+      "he": "",
+      "stage": "english",
+      "sentenceIndex": 9,
+      "note": "Exact original English sentence. Read/listen first, then allow a learner to paraphrase in simple English. No added Hebrew translations. Keep the current paragraph visible or provide a paragraph overview when useful.",
+      "audioTexts": [
+        "His courage gave the Maccabeats an idea for a new video called Burn."
+      ]
+    },
+    {
+      "id": "s060",
+      "section": "reading",
+      "type": "reading",
+      "title": "A Small Act of Courage · 10/12",
+      "en": "In Burn, a Jewish boy stands up to bullies at school.",
+      "he": "",
+      "stage": "english",
+      "sentenceIndex": 10,
+      "note": "Exact original English sentence. Read/listen first, then allow a learner to paraphrase in simple English. No added Hebrew translations. Keep the current paragraph visible or provide a paragraph overview when useful.",
+      "audioTexts": [
+        "In Burn, a Jewish boy stands up to bullies at school."
+      ]
+    },
+    {
+      "id": "s061",
+      "section": "reading",
+      "type": "reading",
+      "title": "A Small Act of Courage · 11/12",
+      "en": "That part was created for the video.",
+      "he": "",
+      "stage": "english",
+      "sentenceIndex": 11,
+      "note": "Exact original English sentence. Read/listen first, then allow a learner to paraphrase in simple English. No added Hebrew translations. Keep the current paragraph visible or provide a paragraph overview when useful.",
+      "audioTexts": [
+        "That part was created for the video."
+      ]
+    },
+    {
+      "id": "s062",
+      "section": "reading",
+      "type": "reading",
+      "title": "A Small Act of Courage · 12/12",
+      "en": "We do not know if the real boy was bullied.",
+      "he": "",
+      "stage": "english",
+      "sentenceIndex": 12,
+      "note": "Exact original English sentence. Read/listen first, then allow a learner to paraphrase in simple English. No added Hebrew translations. Keep the current paragraph visible or provide a paragraph overview when useful.",
+      "audioTexts": [
+        "We do not know if the real boy was bullied."
+      ]
+    },
+    {
+      "id": "s063",
+      "section": "reading",
+      "type": "question",
+      "title": "What came first?",
+      "en": "Candlelight → the boy’s decision → _____",
+      "he": "",
+      "pair": "reading-71",
+      "stage": "question",
+      "note": "Candlelight inspired him; his experience inspired Burn. Do not swap the two videos.",
+      "audioTexts": [
+        "Candlelight then the boy’s decision then blank"
+      ]
+    },
+    {
+      "id": "s064",
+      "section": "reading",
+      "type": "answer",
+      "title": "What came first?",
+      "en": "Candlelight → the boy’s decision → _____",
+      "he": "",
+      "pair": "reading-71",
+      "stage": "answer",
+      "answer": "Burn",
+      "note": "Candlelight inspired him; his experience inspired Burn. Do not swap the two videos.",
+      "audioTexts": [
+        "Burn"
+      ]
+    },
+    {
+      "id": "s065",
+      "section": "reading",
+      "type": "question",
+      "title": "True story or video story?",
+      "en": "Do we know if the real boy was bullied?",
+      "he": "",
+      "pair": "reading-73",
+      "stage": "question",
+      "note": "Important accuracy distinction from original worksheet; the dramatized bullying is not established biography.",
+      "audioTexts": [
+        "Do we know if the real boy was bullied?"
+      ]
+    },
+    {
+      "id": "s066",
+      "section": "reading",
+      "type": "answer",
+      "title": "True story or video story?",
+      "en": "Do we know if the real boy was bullied?",
+      "he": "",
+      "pair": "reading-73",
+      "stage": "answer",
+      "answer": "No. That part was created for the video.",
+      "note": "Important accuracy distinction from original worksheet; the dramatized bullying is not established biography.",
+      "audioTexts": [
+        "No. That part was created for the video."
+      ]
+    },
+    {
+      "id": "s067",
+      "section": "code",
+      "type": "question",
+      "title": "The Courage Code · 1/5",
+      "en": "How many students went to the school?",
+      "he": "",
+      "pair": "code-75",
+      "stage": "question",
+      "options": [
+        "B · About 3,000",
+        "T · About 300",
+        "M · About 30"
+      ],
+      "correctLetter": "B",
+      "codeBefore": "",
+      "codeAfter": "B",
+      "note": "Keep the original answer letters. Students choose before reveal. Accumulate only the earned letter; do not show future letters.",
+      "audioTexts": [
+        "How many students went to the school?",
+        "B . About 3,000",
+        "T . About 300",
+        "M . About 30"
+      ]
+    },
+    {
+      "id": "s068",
+      "section": "code",
+      "type": "answer",
+      "title": "The Courage Code · 1/5",
+      "en": "How many students went to the school?",
+      "he": "",
+      "pair": "code-75",
+      "stage": "answer",
+      "answer": "About 3,000",
+      "options": [
+        "B · About 3,000",
+        "T · About 300",
+        "M · About 30"
+      ],
+      "correctLetter": "B",
+      "codeBefore": "",
+      "codeAfter": "B",
+      "note": "Keep the original answer letters. Students choose before reveal. Accumulate only the earned letter; do not show future letters.",
+      "audioTexts": [
+        "B. About 3,000"
+      ]
+    },
+    {
+      "id": "s069",
+      "section": "code",
+      "type": "question",
+      "title": "The Courage Code · 2/5",
+      "en": "Who knew the boy was Jewish?",
+      "he": "",
+      "pair": "code-77",
+      "stage": "question",
+      "options": [
+        "R · Nobody at school",
+        "F · Everyone",
+        "L · All his teachers"
+      ],
+      "correctLetter": "R",
+      "codeBefore": "B",
+      "codeAfter": "BR",
+      "note": "Keep the original answer letters. Students choose before reveal. Accumulate only the earned letter; do not show future letters.",
+      "audioTexts": [
+        "Who knew the boy was Jewish?",
+        "R . Nobody at school",
+        "F . Everyone",
+        "L . All his teachers"
+      ]
+    },
+    {
+      "id": "s070",
+      "section": "code",
+      "type": "answer",
+      "title": "The Courage Code · 2/5",
+      "en": "Who knew the boy was Jewish?",
+      "he": "",
+      "pair": "code-77",
+      "stage": "answer",
+      "answer": "Nobody at school",
+      "options": [
+        "R · Nobody at school",
+        "F · Everyone",
+        "L · All his teachers"
+      ],
+      "correctLetter": "R",
+      "codeBefore": "B",
+      "codeAfter": "BR",
+      "note": "Keep the original answer letters. Students choose before reveal. Accumulate only the earned letter; do not show future letters.",
+      "audioTexts": [
+        "R. Nobody at school"
+      ]
+    },
+    {
+      "id": "s071",
+      "section": "code",
+      "type": "question",
+      "title": "The Courage Code · 3/5",
+      "en": "Which video did the boy watch?",
+      "he": "",
+      "pair": "code-79",
+      "stage": "question",
+      "options": [
+        "A · Candlelight",
+        "O · Burn",
+        "P · Another video"
+      ],
+      "correctLetter": "A",
+      "codeBefore": "BR",
+      "codeAfter": "BRA",
+      "note": "Keep the original answer letters. Students choose before reveal. Accumulate only the earned letter; do not show future letters.",
+      "audioTexts": [
+        "Which video did the boy watch?",
+        "A . Candlelight",
+        "O . Burn",
+        "P . Another video"
+      ]
+    },
+    {
+      "id": "s072",
+      "section": "code",
+      "type": "answer",
+      "title": "The Courage Code · 3/5",
+      "en": "Which video did the boy watch?",
+      "he": "",
+      "pair": "code-79",
+      "stage": "answer",
+      "answer": "Candlelight",
+      "options": [
+        "A · Candlelight",
+        "O · Burn",
+        "P · Another video"
+      ],
+      "correctLetter": "A",
+      "codeBefore": "BR",
+      "codeAfter": "BRA",
+      "note": "Keep the original answer letters. Students choose before reveal. Accumulate only the earned letter; do not show future letters.",
+      "audioTexts": [
+        "A. Candlelight"
+      ]
+    },
+    {
+      "id": "s073",
+      "section": "code",
+      "type": "question",
+      "title": "The Courage Code · 4/5",
+      "en": "What did the boy decide to do?",
+      "he": "",
+      "pair": "code-81",
+      "stage": "question",
+      "options": [
+        "V · Wear his kippah",
+        "I · Change schools",
+        "S · Join a band"
+      ],
+      "correctLetter": "V",
+      "codeBefore": "BRA",
+      "codeAfter": "BRAV",
+      "note": "Keep the original answer letters. Students choose before reveal. Accumulate only the earned letter; do not show future letters.",
+      "audioTexts": [
+        "What did the boy decide to do?",
+        "V . Wear his kippah",
+        "I . Change schools",
+        "S . Join a band"
+      ]
+    },
+    {
+      "id": "s074",
+      "section": "code",
+      "type": "answer",
+      "title": "The Courage Code · 4/5",
+      "en": "What did the boy decide to do?",
+      "he": "",
+      "pair": "code-81",
+      "stage": "answer",
+      "answer": "Wear his kippah",
+      "options": [
+        "V · Wear his kippah",
+        "I · Change schools",
+        "S · Join a band"
+      ],
+      "correctLetter": "V",
+      "codeBefore": "BRA",
+      "codeAfter": "BRAV",
+      "note": "Keep the original answer letters. Students choose before reveal. Accumulate only the earned letter; do not show future letters.",
+      "audioTexts": [
+        "V. Wear his kippah"
+      ]
+    },
+    {
+      "id": "s075",
+      "section": "code",
+      "type": "question",
+      "title": "The Courage Code · 5/5",
+      "en": "Why did the Maccabeats make Burn?",
+      "he": "",
+      "pair": "code-83",
+      "stage": "question",
+      "options": [
+        "E · The boy’s story",
+        "K · A school contest",
+        "N · A Greek soldier"
+      ],
+      "correctLetter": "E",
+      "codeBefore": "BRAV",
+      "codeAfter": "BRAVE",
+      "note": "Keep the original answer letters. Students choose before reveal. Accumulate only the earned letter; do not show future letters.",
+      "audioTexts": [
+        "Why did the Maccabeats make Burn?",
+        "E . The boy’s story",
+        "K . A school contest",
+        "N . A Greek soldier"
+      ]
+    },
+    {
+      "id": "s076",
+      "section": "code",
+      "type": "answer",
+      "title": "The Courage Code · 5/5",
+      "en": "Why did the Maccabeats make Burn?",
+      "he": "",
+      "pair": "code-83",
+      "stage": "answer",
+      "answer": "The boy’s story",
+      "options": [
+        "E · The boy’s story",
+        "K · A school contest",
+        "N · A Greek soldier"
+      ],
+      "correctLetter": "E",
+      "codeBefore": "BRAV",
+      "codeAfter": "BRAVE",
+      "note": "Keep the original answer letters. Students choose before reveal. Accumulate only the earned letter; do not show future letters.",
+      "audioTexts": [
+        "E. The boy’s story"
+      ]
+    },
+    {
+      "id": "s077",
+      "section": "code",
+      "type": "celebrate",
+      "title": "You cracked the code!",
+      "en": "BRAVE",
+      "he": "",
+      "note": "No scoring. Ask students to say one brave action from the lesson.",
+      "audioTexts": [
+        "You cracked the code!",
+        "BRAVE"
+      ]
+    },
+    {
+      "id": "s078",
+      "section": "word_power",
+      "type": "question",
+      "title": "Word Power · 1/5",
+      "en": "The boy felt _____ of being Jewish.",
+      "he": "",
+      "pair": "word_power-86",
+      "stage": "question",
+      "wordBank": [
+        "afraid",
+        "proud",
+        "decision",
+        "different",
+        "bullies"
+      ],
+      "completed": "The boy felt proud of being Jewish.",
+      "note": "Reuse the known words in context. Allow pair check. On answer show the completed sentence with the chosen word highlighted.",
+      "audioTexts": [
+        "The boy felt blank of being Jewish."
+      ]
+    },
+    {
+      "id": "s079",
+      "section": "word_power",
+      "type": "answer",
+      "title": "Word Power · 1/5",
+      "en": "The boy felt _____ of being Jewish.",
+      "he": "",
+      "pair": "word_power-86",
+      "stage": "answer",
+      "answer": "proud",
+      "wordBank": [
+        "afraid",
+        "proud",
+        "decision",
+        "different",
+        "bullies"
+      ],
+      "completed": "The boy felt proud of being Jewish.",
+      "note": "Reuse the known words in context. Allow pair check. On answer show the completed sentence with the chosen word highlighted.",
+      "audioTexts": [
+        "The boy felt proud of being Jewish."
+      ]
+    },
+    {
+      "id": "s080",
+      "section": "word_power",
+      "type": "question",
+      "title": "Word Power · 2/5",
+      "en": "Wearing his kippah to school was a brave _____.",
+      "he": "",
+      "pair": "word_power-88",
+      "stage": "question",
+      "wordBank": [
+        "afraid",
+        "proud",
+        "decision",
+        "different",
+        "bullies"
+      ],
+      "completed": "Wearing his kippah to school was a brave decision.",
+      "note": "Reuse the known words in context. Allow pair check. On answer show the completed sentence with the chosen word highlighted.",
+      "audioTexts": [
+        "Wearing his kippah to school was a brave blank."
+      ]
+    },
+    {
+      "id": "s081",
+      "section": "word_power",
+      "type": "answer",
+      "title": "Word Power · 2/5",
+      "en": "Wearing his kippah to school was a brave _____.",
+      "he": "",
+      "pair": "word_power-88",
+      "stage": "answer",
+      "answer": "decision",
+      "wordBank": [
+        "afraid",
+        "proud",
+        "decision",
+        "different",
+        "bullies"
+      ],
+      "completed": "Wearing his kippah to school was a brave decision.",
+      "note": "Reuse the known words in context. Allow pair check. On answer show the completed sentence with the chosen word highlighted.",
+      "audioTexts": [
+        "Wearing his kippah to school was a brave decision."
+      ]
+    },
+    {
+      "id": "s082",
+      "section": "word_power",
+      "type": "question",
+      "title": "Word Power · 3/5",
+      "en": "A brave person can feel _____.",
+      "he": "",
+      "pair": "word_power-90",
+      "stage": "question",
+      "wordBank": [
+        "afraid",
+        "proud",
+        "decision",
+        "different",
+        "bullies"
+      ],
+      "completed": "A brave person can feel afraid.",
+      "note": "Reuse the known words in context. Allow pair check. On answer show the completed sentence with the chosen word highlighted.",
+      "audioTexts": [
+        "A brave person can feel blank."
+      ]
+    },
+    {
+      "id": "s083",
+      "section": "word_power",
+      "type": "answer",
+      "title": "Word Power · 3/5",
+      "en": "A brave person can feel _____.",
+      "he": "",
+      "pair": "word_power-90",
+      "stage": "answer",
+      "answer": "afraid",
+      "wordBank": [
+        "afraid",
+        "proud",
+        "decision",
+        "different",
+        "bullies"
+      ],
+      "completed": "A brave person can feel afraid.",
+      "note": "Reuse the known words in context. Allow pair check. On answer show the completed sentence with the chosen word highlighted.",
+      "audioTexts": [
+        "A brave person can feel afraid."
+      ]
+    },
+    {
+      "id": "s084",
+      "section": "word_power",
+      "type": "question",
+      "title": "Word Power · 4/5",
+      "en": "The boy was _____ from the other students at his school.",
+      "he": "",
+      "pair": "word_power-92",
+      "stage": "question",
+      "wordBank": [
+        "afraid",
+        "proud",
+        "decision",
+        "different",
+        "bullies"
+      ],
+      "completed": "The boy was different from the other students at his school.",
+      "note": "Reuse the known words in context. Allow pair check. On answer show the completed sentence with the chosen word highlighted.",
+      "audioTexts": [
+        "The boy was blank from the other students at his school."
+      ]
+    },
+    {
+      "id": "s085",
+      "section": "word_power",
+      "type": "answer",
+      "title": "Word Power · 4/5",
+      "en": "The boy was _____ from the other students at his school.",
+      "he": "",
+      "pair": "word_power-92",
+      "stage": "answer",
+      "answer": "different",
+      "wordBank": [
+        "afraid",
+        "proud",
+        "decision",
+        "different",
+        "bullies"
+      ],
+      "completed": "The boy was different from the other students at his school.",
+      "note": "Reuse the known words in context. Allow pair check. On answer show the completed sentence with the chosen word highlighted.",
+      "audioTexts": [
+        "The boy was different from the other students at his school."
+      ]
+    },
+    {
+      "id": "s086",
+      "section": "word_power",
+      "type": "question",
+      "title": "Word Power · 5/5",
+      "en": "The mean students in the video are _____.",
+      "he": "",
+      "pair": "word_power-94",
+      "stage": "question",
+      "wordBank": [
+        "afraid",
+        "proud",
+        "decision",
+        "different",
+        "bullies"
+      ],
+      "completed": "The mean students in the video are bullies.",
+      "note": "Reuse the known words in context. Allow pair check. On answer show the completed sentence with the chosen word highlighted.",
+      "audioTexts": [
+        "The mean students in the video are blank."
+      ]
+    },
+    {
+      "id": "s087",
+      "section": "word_power",
+      "type": "answer",
+      "title": "Word Power · 5/5",
+      "en": "The mean students in the video are _____.",
+      "he": "",
+      "pair": "word_power-94",
+      "stage": "answer",
+      "answer": "bullies",
+      "wordBank": [
+        "afraid",
+        "proud",
+        "decision",
+        "different",
+        "bullies"
+      ],
+      "completed": "The mean students in the video are bullies.",
+      "note": "Reuse the known words in context. Allow pair check. On answer show the completed sentence with the chosen word highlighted.",
+      "audioTexts": [
+        "The mean students in the video are bullies."
+      ]
+    },
+    {
+      "id": "s088",
+      "section": "speaking",
+      "type": "section",
+      "title": "Spin & Speak",
+      "en": "Work in groups of three or four.",
+      "he": "",
+      "image": "dreidel-original.png",
+      "note": "Source uses groups of 3–4, dreidel + die, 10–13 minutes. Six model rounds are in this linear path; full 24-task bank supplied separately. Teacher may project grid/use physical dice. No scoring per Simon’s established rule.",
+      "audioTexts": [
+        "Spin & Speak",
+        "Work in groups of three or four."
+      ]
+    },
+    {
+      "id": "s089",
+      "section": "speaking",
+      "type": "instruction",
+      "title": "Everyone has a turn",
+      "en": "Try first. Your friends can help after you try.",
+      "he": "",
+      "frame": "I think … because … / I would … because … / I can help by …",
+      "note": "Mime/drawing must lead to spoken English. Do not require personal disclosure.",
+      "audioTexts": [
+        "Try first. Your friends can help after you try.",
+        "I think ... because ... / I would ... because ... / I can help by ..."
+      ]
+    },
+    {
+      "id": "s090",
+      "section": "speaking",
+      "type": "question",
+      "title": "נ · Name It · 1",
+      "en": "Name one brave thing a student can do at school.",
+      "he": "",
+      "pair": "speaking-98",
+      "stage": "question",
+      "frame": "A student can …",
+      "openAnswer": true,
+      "note": "One possible answer, not a required script. Let the group respond before revealing. Encourage understandable English; no points.",
+      "audioTexts": [
+        "Name one brave thing a student can do at school.",
+        "A student can ..."
+      ]
+    },
+    {
+      "id": "s091",
+      "section": "speaking",
+      "type": "answer",
+      "title": "נ · Name It · 1",
+      "en": "Name one brave thing a student can do at school.",
+      "he": "",
+      "pair": "speaking-98",
+      "stage": "answer",
+      "answer": "A student can help someone.",
+      "frame": "A student can …",
+      "openAnswer": true,
+      "note": "One possible answer, not a required script. Let the group respond before revealing. Encourage understandable English; no points.",
+      "audioTexts": [
+        "A student can help someone."
+      ]
+    },
+    {
+      "id": "s092",
+      "section": "speaking",
+      "type": "question",
+      "title": "ג · Give an Opinion · 1",
+      "en": "Can a person be brave and afraid at the same time? Why?",
+      "he": "",
+      "pair": "speaking-100",
+      "stage": "question",
+      "frame": "I think … because …",
+      "openAnswer": true,
+      "note": "One possible answer, not a required script. Let the group respond before revealing. Encourage understandable English; no points.",
+      "audioTexts": [
+        "Can a person be brave and afraid at the same time? Why?",
+        "I think ... because ..."
+      ]
+    },
+    {
+      "id": "s093",
+      "section": "speaking",
+      "type": "answer",
+      "title": "ג · Give an Opinion · 1",
+      "en": "Can a person be brave and afraid at the same time? Why?",
+      "he": "",
+      "pair": "speaking-100",
+      "stage": "answer",
+      "answer": "Yes. A person can feel afraid and still help.",
+      "frame": "I think … because …",
+      "openAnswer": true,
+      "note": "One possible answer, not a required script. Let the group respond before revealing. Encourage understandable English; no points.",
+      "audioTexts": [
+        "Yes. A person can feel afraid and still help."
+      ]
+    },
+    {
+      "id": "s094",
+      "section": "speaking",
+      "type": "question",
+      "title": "ה · How Would You · 2",
+      "en": "A new student is sitting alone. What would you do?",
+      "he": "",
+      "pair": "speaking-102",
+      "stage": "question",
+      "frame": "I would … because …",
+      "openAnswer": true,
+      "note": "One possible answer, not a required script. Let the group respond before revealing. Encourage understandable English; no points.",
+      "audioTexts": [
+        "A new student is sitting alone. What would you do?",
+        "I would ... because ..."
+      ]
+    },
+    {
+      "id": "s095",
+      "section": "speaking",
+      "type": "answer",
+      "title": "ה · How Would You · 2",
+      "en": "A new student is sitting alone. What would you do?",
+      "he": "",
+      "pair": "speaking-102",
+      "stage": "answer",
+      "answer": "I would sit with him because he is alone.",
+      "frame": "I would … because …",
+      "openAnswer": true,
+      "note": "One possible answer, not a required script. Let the group respond before revealing. Encourage understandable English; no points.",
+      "audioTexts": [
+        "I would sit with him because he is alone."
+      ]
+    },
+    {
+      "id": "s096",
+      "section": "speaking",
+      "type": "question",
+      "title": "פ · Perform It · 1",
+      "en": "MIME helping a student who fell. Others guess in English.",
+      "he": "",
+      "pair": "speaking-104",
+      "stage": "question",
+      "frame": "He is … / She is …",
+      "openAnswer": true,
+      "note": "One possible answer, not a required script. Let the group respond before revealing. Encourage understandable English; no points.",
+      "audioTexts": [
+        "MIME helping a student who fell. Others guess in English.",
+        "He is ... / She is ..."
+      ]
+    },
+    {
+      "id": "s097",
+      "section": "speaking",
+      "type": "answer",
+      "title": "פ · Perform It · 1",
+      "en": "MIME helping a student who fell. Others guess in English.",
+      "he": "",
+      "pair": "speaking-104",
+      "stage": "answer",
+      "answer": "He is helping a student.",
+      "frame": "He is … / She is …",
+      "openAnswer": true,
+      "note": "One possible answer, not a required script. Let the group respond before revealing. Encourage understandable English; no points.",
+      "audioTexts": [
+        "He is helping a student."
+      ]
+    },
+    {
+      "id": "s098",
+      "section": "speaking",
+      "type": "question",
+      "title": "פ · Perform It · 2",
+      "en": "DRAW something that shows courage. Others describe it in English.",
+      "he": "",
+      "pair": "speaking-106",
+      "stage": "question",
+      "frame": "I can see …",
+      "openAnswer": true,
+      "note": "One possible answer, not a required script. Let the group respond before revealing. Encourage understandable English; no points.",
+      "audioTexts": [
+        "DRAW something that shows courage. Others describe it in English.",
+        "I can see ..."
+      ]
+    },
+    {
+      "id": "s099",
+      "section": "speaking",
+      "type": "answer",
+      "title": "פ · Perform It · 2",
+      "en": "DRAW something that shows courage. Others describe it in English.",
+      "he": "",
+      "pair": "speaking-106",
+      "stage": "answer",
+      "answer": "I can see a student helping a friend.",
+      "frame": "I can see …",
+      "openAnswer": true,
+      "note": "One possible answer, not a required script. Let the group respond before revealing. Encourage understandable English; no points.",
+      "audioTexts": [
+        "I can see a student helping a friend."
+      ]
+    },
+    {
+      "id": "s100",
+      "section": "speaking",
+      "type": "question",
+      "title": "פ · Perform It · 6",
+      "en": "Make a TWO-LINE dialogue: you make a mistake and tell the truth.",
+      "he": "",
+      "pair": "speaking-108",
+      "stage": "question",
+      "frame": "A: I … I am sorry. / B: Thank you …",
+      "openAnswer": true,
+      "note": "One possible answer, not a required script. Let the group respond before revealing. Encourage understandable English; no points.",
+      "audioTexts": [
+        "Make a TWO-LINE dialogue: you make a mistake and tell the truth.",
+        "A: I ... I am sorry. / B: Thank you ..."
+      ]
+    },
+    {
+      "id": "s101",
+      "section": "speaking",
+      "type": "answer",
+      "title": "פ · Perform It · 6",
+      "en": "Make a TWO-LINE dialogue: you make a mistake and tell the truth.",
+      "he": "",
+      "pair": "speaking-108",
+      "stage": "answer",
+      "answer": "A: I broke the pot. I am sorry.\nB: Thank you for telling me.",
+      "frame": "A: I … I am sorry. / B: Thank you …",
+      "openAnswer": true,
+      "note": "One possible answer, not a required script. Let the group respond before revealing. Encourage understandable English; no points.",
+      "audioTexts": [
+        "A: I broke the pot. I am sorry.\nB: Thank you for telling me."
+      ]
+    },
+    {
+      "id": "s102",
+      "section": "writing",
+      "type": "instruction",
+      "title": "My Brave Choice",
+      "en": "Write 3–4 sentences. Use at least TWO new words.",
+      "he": "",
+      "wordBank": [
+        "brave",
+        "afraid",
+        "proud",
+        "decision",
+        "different",
+        "bullies"
+      ],
+      "note": "Choose a comic, the text or an imaginary brave choice. Start in the last two minutes; finish at home if needed.",
+      "audioTexts": [
+        "Write 3–4 sentences. Use at least TWO new words."
+      ]
+    },
+    {
+      "id": "s103",
+      "section": "writing",
+      "type": "writing",
+      "title": "Choose your idea",
+      "en": "The boy in the comic. The girl with the pot. The real boy. An imaginary brave choice.",
+      "he": "",
+      "note": "No pressure to share a personal bullying experience.",
+      "audioTexts": [
+        "The boy in the comic. The girl with the pot. The real boy. An imaginary brave choice."
+      ]
+    },
+    {
+      "id": "s104",
+      "section": "writing",
+      "type": "writing",
+      "title": "Build your sentences",
+      "en": "I think _____ is brave because _____.\nHe or she felt _____.\nHe or she decided to _____.\nI would _____.",
+      "he": "",
+      "note": "A1 can use frames. A2 add because or a comparison with the Maccabees.",
+      "audioTexts": [
+        "I think blank is brave because blank.\nHe or she felt blank.\nHe or she decided to blank.\nI would blank."
+      ]
+    },
+    {
+      "id": "s105",
+      "section": "writing",
+      "type": "model",
+      "title": "One possible paragraph",
+      "en": "The boy is brave.\nHe helps another boy.\nHe is afraid, but he helps.\nI think this is a good decision.",
+      "he": "",
+      "note": "A1 adaptation; model is not the only answer. Highlight brave, afraid, decision. Source’s more advanced model remains in teacher notes.",
+      "audioTexts": [
+        "The boy is brave.\nHe helps another boy.\nHe is afraid, but he helps.\nI think this is a good decision."
+      ]
+    },
+    {
+      "id": "s106",
+      "section": "writing",
+      "type": "checklist",
+      "title": "Check your work",
+      "en": "3–4 sentences. Two lesson words. A brave choice. Clear meaning.",
+      "he": "",
+      "note": "Self-assessment, not a score. Accept comprehensible A1–A2 English.",
+      "audioTexts": [
+        "3–4 sentences. Two lesson words. A brave choice. Clear meaning."
+      ]
+    },
+    {
+      "id": "s107",
+      "section": "end",
+      "type": "exit",
+      "title": "One small brave choice",
+      "en": "One brave thing I can do is _____.",
+      "he": "",
+      "image": "dreidel-original.png",
+      "note": "Finish the core lesson here. Any remaining speaking tasks are optional extension, not required before ending.",
+      "credit": "Original learning materials by רנה לונדון",
+      "audioTexts": [
+        "One brave thing I can do is blank."
+      ]
+    }
+  ],
+  "originalCreator": "רנה לונדון",
+  "originalCredit": "Original learning materials by רנה לונדון",
+  "languagePolicy": "Instructional content is English only. Hebrew is retained only where it appears in the original program: vocabulary meanings, dreidel letters, and the requested creator credit.",
+  "slideCount": 107,
+  "audioTexts": [
+    "The Courage to Be Different",
+    "Look. Listen. Read. Speak. Write.",
+    "What is the problem?",
+    "Two boys laugh at another boy.",
+    "What does the boy do?",
+    "He tells them to stop. He helps the boy.",
+    "What happens?",
+    "She breaks a pot.",
+    "What does the girl decide to do?",
+    "She tells the truth.",
+    "Which person shows more courage?",
+    "I think blank shows courage because blank.",
+    "Try the five matches first. Then check with a partner.",
+    "fire",
+    "burn",
+    "bright",
+    "light it up",
+    "let it burn",
+    "Can fire mean more than real flames?",
+    "Watch first. Then share your idea.",
+    "Listen for fire and burn. You do not need every word.",
+    "What do you see?",
+    "a school",
+    "Hanukkah candles",
+    "a kippah",
+    "a swimming pool",
+    "a zoo",
+    "a school . Hanukkah candles . a kippah",
+    "Are some students kind or unkind to the boy?",
+    "Some students are unkind.",
+    "At the end, does the boy look happy or sad?",
+    "At the end, he looks happy.",
+    "How is the video connected to Hanukkah?",
+    "I see blank. I think blank because blank.",
+    "Try the matches. Check in pairs. Then say the words.",
+    "brave",
+    "afraid",
+    "proud",
+    "decision",
+    "different",
+    "bullies",
+    "Can someone be brave and afraid?",
+    "Yes. A brave person can feel afraid.",
+    "The true story behind Burn",
+    "A Small Act of Courage",
+    "A boy in the United States went to a school with about 3,000 students.",
+    "He was the only Jewish student there.",
+    "He had never told anyone at school that he was Jewish.",
+    "One day, he watched Candlelight, a Hanukkah video by a Jewish singing group called the Maccabeats.",
+    "The video helped him feel proud of being Jewish.",
+    "The boy made a brave decision.",
+    "He wore his kippah to school for the first time.",
+    "Later, he sent the Maccabeats an email about his experience.",
+    "His courage gave the Maccabeats an idea for a new video called Burn.",
+    "In Burn, a Jewish boy stands up to bullies at school.",
+    "That part was created for the video.",
+    "We do not know if the real boy was bullied.",
+    "Candlelight then the boy’s decision then blank",
+    "Burn",
+    "Do we know if the real boy was bullied?",
+    "No. That part was created for the video.",
+    "How many students went to the school?",
+    "B . About 3,000",
+    "T . About 300",
+    "M . About 30",
+    "B. About 3,000",
+    "Who knew the boy was Jewish?",
+    "R . Nobody at school",
+    "F . Everyone",
+    "L . All his teachers",
+    "R. Nobody at school",
+    "Which video did the boy watch?",
+    "A . Candlelight",
+    "O . Burn",
+    "P . Another video",
+    "A. Candlelight",
+    "What did the boy decide to do?",
+    "V . Wear his kippah",
+    "I . Change schools",
+    "S . Join a band",
+    "V. Wear his kippah",
+    "Why did the Maccabeats make Burn?",
+    "E . The boy’s story",
+    "K . A school contest",
+    "N . A Greek soldier",
+    "E. The boy’s story",
+    "You cracked the code!",
+    "BRAVE",
+    "The boy felt blank of being Jewish.",
+    "The boy felt proud of being Jewish.",
+    "Wearing his kippah to school was a brave blank.",
+    "Wearing his kippah to school was a brave decision.",
+    "A brave person can feel blank.",
+    "A brave person can feel afraid.",
+    "The boy was blank from the other students at his school.",
+    "The boy was different from the other students at his school.",
+    "The mean students in the video are blank.",
+    "The mean students in the video are bullies.",
+    "Spin & Speak",
+    "Work in groups of three or four.",
+    "Try first. Your friends can help after you try.",
+    "I think ... because ... / I would ... because ... / I can help by ...",
+    "Name one brave thing a student can do at school.",
+    "A student can ...",
+    "A student can help someone.",
+    "Can a person be brave and afraid at the same time? Why?",
+    "I think ... because ...",
+    "Yes. A person can feel afraid and still help.",
+    "A new student is sitting alone. What would you do?",
+    "I would ... because ...",
+    "I would sit with him because he is alone.",
+    "MIME helping a student who fell. Others guess in English.",
+    "He is ... / She is ...",
+    "He is helping a student.",
+    "DRAW something that shows courage. Others describe it in English.",
+    "I can see ...",
+    "I can see a student helping a friend.",
+    "Make a TWO-LINE dialogue: you make a mistake and tell the truth.",
+    "A: I ... I am sorry. / B: Thank you ...",
+    "A: I broke the pot. I am sorry.\nB: Thank you for telling me.",
+    "Write 3–4 sentences. Use at least TWO new words.",
+    "The boy in the comic. The girl with the pot. The real boy. An imaginary brave choice.",
+    "I think blank is brave because blank.\nHe or she felt blank.\nHe or she decided to blank.\nI would blank.",
+    "The boy is brave.\nHe helps another boy.\nHe is afraid, but he helps.\nI think this is a good decision.",
+    "3–4 sentences. Two lesson words. A brave choice. Clear meaning.",
+    "One brave thing I can do is blank."
+  ],
+  "notes": [
+    "Preserve the original 45-minute teaching flow. The 107 steps are short physical reveals, not 107 long teaching activities.",
+    "Use English-only instruction. Original Hebrew vocabulary banks and the requested name credit are allowed. No added Hebrew translation of sentences, questions, directions or reading.",
+    "Inferred intent is grounded in the stated lesson purpose and sequence; avoid claiming knowledge of the author’s unspoken thoughts.",
+    "Six linear speaking rounds are selected from the original 24-task bank. Label as classroom adaptation. The full original Spin & Speak grid may be projected for physical dreidel/die play.",
+    "The source game guide has inconsistent scoring; Simon’s no-scoring rule is followed. Use discussion feedback and possible answers.",
+    "Credit the original educational material prominently to רנה לונדון on the cover, closing screen, teacher notes and website listing."
+  ]
+}
