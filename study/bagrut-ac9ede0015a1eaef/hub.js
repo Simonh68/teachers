@@ -3,14 +3,14 @@
   'use strict';
   const main = document.querySelector('#main');
   const nav = document.querySelector('#subject-nav');
-  const state = { data: null, grade: 'all', subject: 'all', schoolKind: 'all', past: false };
+  const state = { data: null, grade: 'all', subject: 'all', past: false };
   const esc = value => String(value ?? '').replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]));
   const gradeName = grade => ({ 10: 'כיתה י׳', 11: 'כיתה י״א', 12: 'כיתה י״ב' }[grade] || 'שכבה לא צוינה');
   const subjectURL = id => '#subject/' + encodeURIComponent(id);
   const moduleURL = (subjectId, moduleId) => '#module/' + encodeURIComponent(subjectId) + '/' + encodeURIComponent(moduleId);
   const subjectById = id => state.data.subjects.find(subject => subject.id === id);
   const sourceById = id => state.data.sources.find(source => source.id === id);
-  const currentDate = () => state.data.today || new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Jerusalem' }).format(new Date());
+  const currentDate = () => new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Jerusalem' }).format(new Date());
   const isPast = event => (event.endDate || event.date) < currentDate();
   const sortDates = (a, b) => a.date.localeCompare(b.date) || (a.start || '').localeCompare(b.start || '');
   const safeURL = value => {
@@ -103,9 +103,73 @@
       return `<tr><th scope="row"><a href="${esc(subjectURL(subject.id))}">${esc(subject.title)}</a></th><td>${esc(subject.unitLabel)}</td><td>${componentLinks(subject, external)}</td><td>${componentLinks(subject, internal)}</td><td>${subject.note ? `<p>${esc(subject.note)}</p>` : `<p>${esc(subject.summary)}</p>`}${alternatives.length ? `<details><summary>חלופות למסלול הבסיס</summary><p>חלופות אלה אינן חובות נוספות במסלול המורחב.</p>${componentLinks(subject, alternatives)}</details>` : ''}</td></tr>`;
     }).join('')}</tbody></table></div>`;
   }
+  function mergedUpcomingEvents() {
+    const events = state.data.subjects.flatMap(subject => allSubjectEvents(subject));
+    events.push(...state.data.schoolEvents.filter(event => event.kind === 'מתכונת' && subjectById(event.subjectId)).map(event => ({ ...event, school: true })));
+    const grouped = new Map();
+    for (const event of events) {
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(event.date || '') || isPast(event)) continue;
+      const type = event.school ? 'mock' : event.window ? 'oral' : 'bagrut';
+      const key = [event.subjectId, event.date, event.endDate || '', event.start || '', event.end || '', type].join('|');
+      if (!grouped.has(key)) grouped.set(key, { ...event, type, codes: [], grades: [], sourceIds: [], moduleIds: [], pendingCode: false });
+      const merged = grouped.get(key);
+      if (event.module?.code && !merged.codes.includes(event.module.code)) merged.codes.push(event.module.code);
+      if (event.moduleId && !merged.moduleIds.includes(event.moduleId)) merged.moduleIds.push(event.moduleId);
+      if (event.grade && !merged.grades.includes(event.grade)) merged.grades.push(event.grade);
+      if (event.sourceId && !merged.sourceIds.includes(event.sourceId)) merged.sourceIds.push(event.sourceId);
+      if (event.module?.route === 'pending') merged.pendingCode = true;
+    }
+    return [...grouped.values()].sort(sortDates);
+  }
+  function calendarMonthBefore(iso) {
+    const [year, month, day] = iso.split('-').map(Number);
+    const previousYear = month === 1 ? year - 1 : year;
+    const previousMonth = month === 1 ? 12 : month - 1;
+    const lastDay = new Date(Date.UTC(previousYear, previousMonth, 0)).getUTCDate();
+    return `${previousYear}-${String(previousMonth).padStart(2, '0')}-${String(Math.min(day, lastDay)).padStart(2, '0')}`;
+  }
+  function upcomingCard(event) {
+    const today = currentDate();
+    const difference = Math.round((Date.parse(event.date + 'T12:00:00Z') - Date.parse(today + 'T12:00:00Z')) / 86400000);
+    const ongoing = event.window && event.date <= today && (event.endDate || event.date) >= today;
+    const distance = ongoing ? 'החלון פתוח כעת' : difference === 0 ? 'היום' : difference === 1 ? 'מחר' : `בעוד ${difference} ימים`;
+    const types = { bagrut: 'בגרות חיצונית', oral: 'בעל־פה · חלון בחינה', mock: 'מתכונת' };
+    const subject = subjectById(event.subjectId);
+    const target = event.moduleIds.length === 1 ? moduleURL(event.subjectId, event.moduleIds[0]) : subjectURL(event.subjectId);
+    const schoolNote = event.school ? 'מתכונת שכבתית; התאמה לשאלון ולרישום האישי טעונה אישור.' : '';
+    const note = event.window ? 'היום והשעה האישיים נקבעים בשיבוץ בית הספר.' : schoolNote || (event.scope === 'מקצוע' ? 'טיוטת מועד לפי מקצוע; השאלונים והשעות טרם אומתו.' : '');
+    return `<article class="upcoming-item ${event.type}" data-event-date="${esc(event.date)}"><div class="upcoming-main"><h3><a href="${esc(target)}">${esc(subject.title)}</a></h3><div class="tag-row"><span class="tag ${event.type === 'mock' ? 'lime' : event.window ? 'draft' : ''}">${types[event.type]}</span>${event.grades.sort().map(grade => `<span class="tag grade-tag">${esc(gradeName(grade))}</span>`).join('')}</div>${event.codes.length ? `<div class="upcoming-codes">שאלון ${event.codes.map(code => `<bdi>${esc(code)}</bdi>`).join(' · ')}${event.pendingCode ? ' · הסמל האישי בבירור' : ''}</div>` : ''}</div><div class="upcoming-details"><p class="upcoming-date">${esc(dateRange(event))}${timeLabel(event) ? ` · <bdi>${esc(timeLabel(event))}</bdi>` : ''}</p>${note ? `<p class="upcoming-note">${esc(note)}</p>` : ''}<div class="upcoming-sources">${event.sourceIds.map(sourceLink).join(' ')}</div></div><div class="upcoming-distance"><strong>${esc(distance)}</strong><span>${esc(event.status || 'טרם אושר')}</span></div></article>`;
+  }
+  let upcomingRenderedDate = null;
+  let dayRefreshTimer;
+  function refreshUpcomingHome(force = false) {
+    if (!state.data) return;
+    const list = document.querySelector('#upcoming-events-list');
+    const math = document.querySelector('#math-alert-list');
+    if (!list || !math) return;
+    const today = currentDate();
+    if (!force && upcomingRenderedDate === today) return;
+    const events = mergedUpcomingEvents();
+    const nearest = events.slice(0, 5);
+    list.innerHTML = nearest.length ? nearest.map(upcomingCard).join('') : '<p class="upcoming-empty">אין כרגע מועדי בגרויות או מתכונות עתידיים בלוחות שהוזנו.</p>';
+    const mathEvents = events.filter(event => event.subjectId === 'math' && calendarMonthBefore(event.date) <= today);
+    math.innerHTML = mathEvents.length ? mathEvents.map(upcomingCard).join('') : '<p class="upcoming-empty">אין כרגע בגרות או מתכונת במתמטיקה שנכנסה לטווח ההתראה של חודש מראש.</p>';
+    document.querySelector('#upcoming-as-of').textContent = 'מעודכן לפי היום: ' + fullDate(today);
+    upcomingRenderedDate = today;
+  }
+  function scheduleDayRefresh() {
+    clearTimeout(dayRefreshTimer);
+    if (document.visibilityState === 'hidden') return;
+    const now = new Date();
+    const time = Object.fromEntries(new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Jerusalem', hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23' }).formatToParts(now).map(part => [part.type, part.value]));
+    const untilMidnight = (86400 - Number(time.hour) * 3600 - Number(time.minute) * 60 - Number(time.second)) * 1000 - now.getMilliseconds() + 100;
+    dayRefreshTimer = setTimeout(() => { refreshUpcomingHome(); scheduleDayRefresh(); }, Math.min(untilMidnight, 3600000));
+  }
   function renderHome() {
     main.innerHTML = header('כל המקצועות', state.data.intro || 'בוחרים מקצוע, פותחים שאלון ומגיעים לחומרי הלמידה ולמועדי הבחינות.') + `
       <div class="toolbar"><div class="search"><label class="sr-only" for="subject-search">חיפוש מקצוע או שאלון</label><input id="subject-search" type="search" placeholder="חיפוש מקצוע, מודולה או מספר שאלון…" autocomplete="off"></div><a class="button-link" href="#calendar/winter">לוח הבחינות המלא ↗</a></div>
+      <section class="upcoming-panel" aria-labelledby="upcoming-title"><div class="upcoming-heading"><div><span class="eyebrow">בגרויות ומתכונות</span><h2 id="upcoming-title">הבחינות הקרובות</h2><p id="upcoming-as-of" class="small-note"></p></div><a class="button-link" href="#calendar/winter">ללוחות המלאים ↗</a></div><div class="upcoming-list" id="upcoming-events-list"></div><p class="upcoming-footnote">עד חמשת המועדים הקרובים מכל המקצועות. מתכונות מוצגות לפי שכבה ואינן אישור לרישום אישי.</p></section>
+      <section class="math-alert-panel" aria-labelledby="math-alert-title"><div class="upcoming-heading"><div><span class="eyebrow">תזכורת חודש מראש</span><h2 id="math-alert-title">מתמטיקה — בחינות בטווח ההתראה</h2></div><a class="source-link" href="#subject/math">למקצוע מתמטיקה ↗</a></div><div class="upcoming-list" id="math-alert-list"></div></section>
       <section id="academic-section"><div class="section-title"><h2>מקצועות הבגרות</h2><p>שאלונים וחומרי למידה</p></div><div class="cards" id="academic-cards"></div></section>
       <section id="school-section"><div class="section-title"><h2>רכיבים בית־ספריים</h2><p>השלמות והערכה פנימית</p></div><div class="cards" id="school-cards"></div></section><section id="questionnaire-summary" aria-label="רשימת המקצועות והשאלונים"></section><div id="no-results" hidden>${empty('לא נמצאו מקצועות', 'אפשר לחפש לפי שם המקצוע או מספר השאלון.')}</div>`;
     const fill = query => {
@@ -120,6 +184,7 @@
       document.querySelector('#questionnaire-summary').innerHTML = filtered.length ? questionnaireSummary(filtered) : '';
     };
     fill('');
+    refreshUpcomingHome(true);
     document.querySelector('#subject-search').addEventListener('input', event => fill(event.target.value));
   }
   function moduleCard(subject, module) {
@@ -130,10 +195,8 @@
     return `<nav class="breadcrumb" aria-label="מיקום במרחב"><a href="#home">כל המקצועות</a><span aria-hidden="true">/</span>${module ? `<a href="${esc(subjectURL(subject.id))}">${esc(subject.title)}</a><span aria-hidden="true">/</span><span>${esc(module.title)}</span>` : `<span>${esc(subject.title)}</span>`}</nav>`;
   }
   function schoolSubjectSection(subject) {
-    const events = state.data.schoolEvents.filter(event => event.subjectId === subject.id && !isPast(event)).sort(sortDates);
-    const mocks = events.filter(event => event.kind === 'מתכונת');
-    const tests = events.filter(event => event.kind !== 'מתכונת');
-    return `<section><div class="section-title"><h2>בבית הספר · י׳–י״ב</h2><a class="source-link" href="#calendar/school">לכל לוח הבחינות ↗</a></div>${mocks.length ? `<div class="calendar-list">${mocks.map(event => eventCard(event, true)).join('')}</div>` : '<div class="empty-state compact">לא נמצאה מתכונת למקצוע זה בלוחות י׳–י״ב שנבדקו.</div>'}${tests.length ? `<details class="archive"><summary>מבחנים רגילים שפורסמו (${tests.length})</summary><div class="calendar-list">${tests.map(event => eventCard(event, true)).join('')}</div><p class="small-note">מבחנים אלה לא סומנו במקור כמתכונות.</p></details>` : ''}</section>`;
+    const mocks = state.data.schoolEvents.filter(event => event.subjectId === subject.id && event.kind === 'מתכונת' && !isPast(event)).sort(sortDates);
+    return `<section><div class="section-title"><h2>מתכונות בבית הספר · י׳–י״ב</h2><a class="source-link" href="#calendar/school">לכל המתכונות ↗</a></div>${mocks.length ? `<div class="calendar-list">${mocks.map(event => eventCard(event, true)).join('')}</div>` : '<div class="empty-state compact">לא נמצאה מתכונת למקצוע זה בלוחות י׳–י״ב שנבדקו.</div>'}</section>`;
   }
   function renderSubject(subject) {
     const primary = subject.modules.filter(module => module.route !== 'alternative');
@@ -156,7 +219,7 @@
     return `<article class="event-card ${isPast(event) ? 'past' : ''}"><div class="event-date"><span class="day">${esc(d.weekday)}</span><span class="hebrew-date">${esc(d.hebrew)}</span><time class="civil-date" datetime="${esc(event.date)}">(${esc(d.civil)})</time>${event.endDate && event.endDate !== event.date ? `<span class="small-note">עד ${esc(fullDate(event.endDate))}</span>` : ''}${timeLabel(event) ? `<span class="time">${esc(timeLabel(event))}</span>` : ''}</div><div class="event-body"><h3><a href="${esc(link)}">${esc(title)}</a></h3><div class="tag-row">${school ? `<span class="tag ${event.kind === 'מתכונת' ? 'lime' : 'alternative'}">${esc(event.kind)}</span><span class="tag">${esc(gradeName(event.grade))}</span>` : `<span class="tag">${esc(event.window ? 'בעל־פה' : event.kind || 'בגרות')}</span>${event.codes?.length ? `<span class="tag alternative">${event.codes.map(code => `<bdi>${esc(code)}</bdi>`).join(' · ')}</span>` : event.module?.code ? `<span class="tag alternative"><bdi>${esc(event.module.code)}</bdi></span>` : ''}`}${statusTag(event)}${isPast(event) ? '<span class="tag alternative">המועד עבר</span>' : ''}</div>${event.note || event.label ? `<p>${esc(event.note || event.label)}</p>` : ''}${event.window ? '<p>חלון ארצי לבחינה; אין בכך אישור לשיבוץ ביום מסוים.</p>' : ''}${event.scope === 'מקצוע' ? '<p>מועד למקצוע בטיוטת הקיץ; פרטי השאלונים והשעות טרם אומתו.</p>' : ''}<div class="event-meta">${sourceLink(event.sourceId)}</div></div></article>`;
   }
   function calendarEvents(season) {
-    if (season === 'school') return state.data.schoolEvents.map(event => ({ ...event }));
+    if (season === 'school') return state.data.schoolEvents.filter(event => event.kind === 'מתכונת').map(event => ({ ...event }));
     const events = state.data.subjects.flatMap(subject => allSubjectEvents(subject)).filter(event => event.season === season);
     const grouped = new Map();
     for (const event of events) {
@@ -172,18 +235,17 @@
     const notes = {
       winter: 'מועדי חורף לפי לוח הבחינות הארצי. מספר השאלון קובע את המועד; חלון בחינה בעל־פה דורש שיבוץ של בית הספר.',
       summer: 'מועדי הקיץ מבוססים על טיוטה לפי מקצוע. השעות והשאלונים המדויקים ייקבעו בפרסום המפורט.',
-      school: 'מועדי י׳, י״א וי״ב מתוך לוחות בית הספר שנבדקו. מתכונת ומבחן רגיל מוצגים בנפרד; השיוך למסלול או לשאלון דורש אישור בית הספר.'
+      school: 'מתכונות י׳, י״א וי״ב מתוך לוחות בית הספר שנבדקו. השיוך למסלול, לשאלון ולרישום האישי דורש אישור בית הספר.'
     };
-    main.innerHTML = header('לוח בחינות', 'בגרויות, מתכונות ומבחנים לפי מקצוע ושכבה.', { copy: true }) + `<nav class="tabs" aria-label="בחירת לוח"><a class="tab ${season === 'winter' ? 'active' : ''}" href="#calendar/winter" ${season === 'winter' ? 'aria-current="page"' : ''}>בגרויות חורף</a><a class="tab ${season === 'summer' ? 'active' : ''}" href="#calendar/summer" ${season === 'summer' ? 'aria-current="page"' : ''}>בגרויות קיץ</a><a class="tab ${school ? 'active' : ''}" href="#calendar/school" ${school ? 'aria-current="page"' : ''}>לוח בית הספר</a></nav>` + notice(notes[season], season === 'summer') + `<div class="toolbar"><div class="filter-group"><label for="calendar-subject">מקצוע</label><select id="calendar-subject"><option value="all">כל המקצועות</option>${state.data.subjects.map(subject => `<option value="${esc(subject.id)}" ${state.subject === subject.id ? 'selected' : ''}>${esc(subject.title)}</option>`).join('')}</select>${school ? `<label for="calendar-grade">שכבה</label><select id="calendar-grade"><option value="all">י׳–י״ב</option>${[10,11,12].map(grade => `<option value="${grade}" ${String(grade) === state.grade ? 'selected' : ''}>${esc(gradeName(grade))}</option>`).join('')}</select><label for="calendar-kind">סוג</label><select id="calendar-kind"><option value="all" ${state.schoolKind === 'all' ? 'selected' : ''}>כל הבחינות</option><option value="מתכונת" ${state.schoolKind === 'מתכונת' ? 'selected' : ''}>מתכונות</option><option value="מבחן" ${state.schoolKind === 'מבחן' ? 'selected' : ''}>מבחנים רגילים</option></select>` : ''}</div><label class="check-label"><input type="checkbox" id="show-past" ${state.past ? 'checked' : ''}>גם מועדים שעברו</label></div><div class="calendar-list" id="calendar-list"></div><p class="small-note" id="calendar-caption"></p>`;
+    main.innerHTML = header('לוח בחינות', 'בגרויות ומתכונות לפי מקצוע ושכבה.', { copy: true }) + `<nav class="tabs" aria-label="בחירת לוח"><a class="tab ${season === 'winter' ? 'active' : ''}" href="#calendar/winter" ${season === 'winter' ? 'aria-current="page"' : ''}>בגרויות חורף</a><a class="tab ${season === 'summer' ? 'active' : ''}" href="#calendar/summer" ${season === 'summer' ? 'aria-current="page"' : ''}>בגרויות קיץ</a><a class="tab ${school ? 'active' : ''}" href="#calendar/school" ${school ? 'aria-current="page"' : ''}>מתכונות בית הספר</a></nav>` + notice(notes[season], season === 'summer') + `<div class="toolbar"><div class="filter-group"><label for="calendar-subject">מקצוע</label><select id="calendar-subject"><option value="all">כל המקצועות</option>${state.data.subjects.map(subject => `<option value="${esc(subject.id)}" ${state.subject === subject.id ? 'selected' : ''}>${esc(subject.title)}</option>`).join('')}</select>${school ? `<label for="calendar-grade">שכבה</label><select id="calendar-grade"><option value="all">י׳–י״ב</option>${[10,11,12].map(grade => `<option value="${grade}" ${String(grade) === state.grade ? 'selected' : ''}>${esc(gradeName(grade))}</option>`).join('')}</select>` : ''}</div><label class="check-label"><input type="checkbox" id="show-past" ${state.past ? 'checked' : ''}>גם מועדים שעברו</label></div><div class="calendar-list" id="calendar-list"></div><p class="small-note" id="calendar-caption"></p>`;
     function fillCalendar() {
-      let events = calendarEvents(season).filter(event => (state.subject === 'all' || event.subjectId === state.subject) && (!school || state.grade === 'all' || String(event.grade) === state.grade) && (!school || state.schoolKind === 'all' || event.kind === state.schoolKind));
+      let events = calendarEvents(season).filter(event => (state.subject === 'all' || event.subjectId === state.subject) && (!school || state.grade === 'all' || String(event.grade) === state.grade));
       events = events.filter(event => state.past || !isPast(event)).sort((a, b) => Number(isPast(a)) - Number(isPast(b)) || sortDates(a, b));
-      document.querySelector('#calendar-list').innerHTML = events.length ? events.map(event => eventCard(event, school)).join('') : empty('אין מועדים להצגה בבחירה זו', 'אפשר לשנות מקצוע, שכבה או סוג בחינה. היעדר תאריך בלוח אינו אישור לפטור מהשלמת הרכיב.');
-      document.querySelector('#calendar-caption').textContent = school ? 'הלוחות כוללים מידע שכבות. במקצוע שבו לא צוינה מתכונת, אין להסיק שמבחן רגיל הוא מתכונת.' : 'השאלונים החלופיים למסלול הבסיס מופיעים בתוך המקצוע ואינם נספרים כאן כחובות נוספות.';
+      document.querySelector('#calendar-list').innerHTML = events.length ? events.map(event => eventCard(event, school)).join('') : empty('אין מועדים להצגה בבחירה זו', 'אפשר לשנות מקצוע או שכבה. היעדר תאריך בלוח אינו אישור לפטור מהשלמת הרכיב.');
+      document.querySelector('#calendar-caption').textContent = school ? 'מוצגים מועדים שסומנו במקור כמתכונות. יש לאשר התאמה לשאלון ולרישום האישי.' : 'השאלונים החלופיים למסלול הבסיס מופיעים בתוך המקצוע ואינם נספרים כאן כחובות נוספות.';
     }
     document.querySelector('#calendar-subject').addEventListener('change', event => { state.subject = event.target.value; fillCalendar(); });
     document.querySelector('#calendar-grade')?.addEventListener('change', event => { state.grade = event.target.value; fillCalendar(); });
-    document.querySelector('#calendar-kind')?.addEventListener('change', event => { state.schoolKind = event.target.value; fillCalendar(); });
     document.querySelector('#show-past').addEventListener('change', event => { state.past = event.target.checked; fillCalendar(); });
     fillCalendar();
   }
@@ -231,9 +293,15 @@
     }
   }
   document.addEventListener('click', event => { if (event.target.closest('[data-copy]')) copyCurrentLink(); });
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState !== 'hidden') refreshUpcomingHome();
+    scheduleDayRefresh();
+  });
+  window.addEventListener('focus', () => { refreshUpcomingHome(); scheduleDayRefresh(); });
   window.addEventListener('hashchange', () => {
     if (!state.data) return;
     render();
+    scheduleDayRefresh();
     main.focus({ preventScroll: true });
     if (window.matchMedia('(max-width: 780px)').matches) document.querySelector('.subject-nav-wrap').open = false;
     window.scrollTo({ top: 0, behavior: 'instant' });
@@ -249,6 +317,7 @@
     document.querySelector('#updated-at').textContent = data.updated ? 'עודכן: ' + fullDate(data.updated) : '';
     if (window.matchMedia('(max-width: 780px)').matches) document.querySelector('.subject-nav-wrap').open = false;
     render();
+    scheduleDayRefresh();
   }).catch(() => {
     main.setAttribute('aria-busy', 'false');
     main.innerHTML = '<div class="empty-state"><h1>המרחב לא נטען</h1><p>ייתכן שיש עיכוב בחיבור. אפשר לרענן את העמוד ולנסות שוב.</p><button class="button" id="reload-page">טעינה מחדש</button></div>';
