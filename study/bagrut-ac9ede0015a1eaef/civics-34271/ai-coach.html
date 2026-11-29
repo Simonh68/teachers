@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#050b14">
+  <title>אימון באזרחות עם AI · שאלון 34271</title>
+  <link rel="stylesheet" href="../hub.css">
+  <link rel="stylesheet" href="./ai-coach.css">
+</head>
+<body>
+  <a class="skip-link" href="#coach-main">דילוג לתוכן</a>
+  <header class="site-header"><div class="bar"><a class="brand" href="../#module/civics/external-confirmation"><span class="logo" aria-hidden="true">STUDY</span><span><strong>מרחב למידה לבגרות</strong><small>אזרחות · שאלון 34271</small></span></a><span class="year">תשפ״ז</span></div></header>
+  <main class="coach-shell" id="coach-main">
+    <nav class="breadcrumb" aria-label="מיקום במרחב"><a href="../#module/civics/external-confirmation">אזרחות</a><span aria-hidden="true">/</span><a href="./">מצגת הסיכום</a><span aria-hidden="true">/</span><span>אימון עם AI</span></nav>
+    <div class="page-head"><div><p class="eyebrow">לומדים · מנסים · משפרים</p><h1>מתרגלים אזרחות<br>שאלה אחת בכל פעם</h1><p>פותחים שיחת AI חדשה עם הוראות האימון וחומר הלימוד, ועונים בכתב במילים שלכם.</p></div></div>
+    <ol class="coach-steps">
+      <li><span class="step-number" aria-hidden="true">1</span><div><h2>מעתיקים את הפרומפט והחומר</h2><p>הכפתור מחבר את הוראות האימון עם סיכום הלימוד.</p></div></li>
+      <li><span class="step-number" aria-hidden="true">2</span><div><h2>מדביקים בשיחת AI חדשה</h2><p>מדביקים את הטקסט שהועתק ושולחים אותו בתחילת השיחה.</p></div></li>
+      <li><span class="step-number" aria-hidden="true">3</span><div><h2>עונים בכתב, שאלה אחת בכל פעם</h2><p>מנסים לענות לבד, קוראים את המשוב ומשפרים את התשובה לפני שממשיכים.</p></div></li>
+    </ol>
+    <section class="coach-copy-panel" aria-labelledby="copy-heading">
+      <span class="tag lime">מוכנים לתרגול</span><h2 id="copy-heading">העתקה לשיחה חדשה</h2>
+      <p>ההעתקה המלאה כוללת את הפרומפט ואת חומר הלימוד. אם חומר הלימוד כבר נמצא בשיחה, אפשר להעתיק את הפרומפט בלבד.</p>
+      <div class="coach-buttons"><button class="button primary" type="button" id="copy-complete">העתקת הפרומפט והחומר</button><button class="button secondary" type="button" id="copy-prompt">העתקת הפרומפט בלבד</button></div>
+      <p class="coach-status" id="copy-feedback" role="status" aria-live="polite"></p>
+      <details class="coach-preview" id="preview-panel"><summary>קריאת הטקסט והעתקה ידנית</summary><div class="preview-content"><p id="preview-help">בחרו את הגרסה שתרצו לקרוא או להעתיק.</p><div class="coach-preview-actions"><button class="button secondary" type="button" id="read-complete">הצגת הפרומפט והחומר</button><button class="button secondary" type="button" id="read-prompt">הצגת הפרומפט בלבד</button></div><label for="coach-text">הטקסט לשיחת האימון</label><textarea id="coach-text" readonly spellcheck="false" aria-describedby="preview-help" placeholder="הטקסט יופיע כאן לאחר בחירת הגרסה."></textarea><button class="button secondary" type="button" id="select-text" disabled>בחירת כל הטקסט</button></div></details>
+    </section>
+    <section class="coach-files" aria-labelledby="files-heading"><div class="section-title"><h2 id="files-heading">הקבצים לקריאה ולהורדה</h2></div><div class="coach-file-grid"><a href="./ai-coach.txt" download="civics-34271-ai-coach.txt"><strong>פרומפט האימון</strong><span>ההנחיות לשיחת התרגול · TXT</span><span aria-hidden="true">↓</span></a><a href="./study-notes.txt" download="civics-34271-study-notes.txt"><strong>חומר הלימוד</strong><span>סיכום אזרחות ללמידה · TXT</span><span aria-hidden="true">↓</span></a></div></section>
+    <div class="coach-return"><a class="button-link" href="./">חזרה למצגת הסיכום</a><a class="button-link" href="../#module/civics/external-confirmation">למודולת אזרחות</a></div>
+    <noscript><div class="notice">אפשר להוריד את שני הקבצים, לפתוח אותם ולהעתיק את תוכנם לשיחת AI חדשה. כפתורי ההעתקה דורשים JavaScript.</div></noscript>
+  </main>
+  <footer class="site-footer"><span>אזרחות · שאלון 34271 · תשפ״ז</span><span>נוצר: יום ראשון, י״ט בכסלו תשפ״ז (<time datetime="2026-11-29">29.11.2026</time>)</span></footer>
+  <script>
+  (() => {
+    'use strict';
+    const cache = new Map();
+    const textarea = document.querySelector('#coach-text');
+    const feedback = document.querySelector('#copy-feedback');
+    const panel = document.querySelector('#preview-panel');
+    const selection = document.querySelector('#select-text');
+    const buttons = ['copy-complete', 'copy-prompt', 'read-complete', 'read-prompt'].map(id => document.getElementById(id));
+    function readFile(path) {
+      if (!cache.has(path)) cache.set(path, fetch(path, { cache: 'no-cache' }).then(response => {
+        if (!response.ok) throw new Error('File unavailable');
+        return response.text();
+      }).then(text => { if (!text.trim()) throw new Error('Empty file'); return text.trim(); }).catch(error => { cache.delete(path); throw error; }));
+      return cache.get(path);
+    }
+    async function buildText(complete) {
+      if (!complete) return readFile('./ai-coach.txt');
+      const [prompt, notes] = await Promise.all([readFile('./ai-coach.txt'), readFile('./study-notes.txt')]);
+      return '# הוראות האימון באזרחות — שאלון 34271\n\n' + prompt + '\n\n---\n\n# חומר הלימוד לאימון\n\n' + notes;
+    }
+    function busy(value) { buttons.forEach(button => { button.disabled = value; }); document.querySelector('.coach-copy-panel').setAttribute('aria-busy', String(value)); }
+    function showText(text, complete) {
+      textarea.value = text; selection.disabled = false;
+      document.querySelector('#preview-help').textContent = complete ? 'מוצגים הפרומפט וחומר הלימוד. אפשר לקרוא, לבחור ולהעתיק את כל הטקסט.' : 'מוצג פרומפט האימון בלבד. אפשר לקרוא, לבחור ולהעתיק את הטקסט.';
+    }
+    async function prepare(complete, copy) {
+      busy(true); feedback.dataset.state = 'loading'; feedback.textContent = 'טוען את הטקסט…';
+      try {
+        const text = await buildText(complete); showText(text, complete);
+        if (!copy) { panel.open = true; feedback.textContent = 'הטקסט מוכן לקריאה ולהעתקה ידנית.'; feedback.dataset.state = 'ready'; return; }
+        try {
+          if (!navigator.clipboard?.writeText) throw new Error('Clipboard unavailable');
+          await navigator.clipboard.writeText(text);
+          feedback.dataset.state = 'success'; feedback.textContent = complete ? 'הפרומפט וחומר הלימוד הועתקו. כעת הדביקו אותם בשיחת AI חדשה.' : 'פרומפט האימון הועתק. כעת הדביקו אותו בשיחת AI חדשה.';
+        } catch (_) {
+          panel.open = true; feedback.dataset.state = 'manual'; feedback.textContent = 'ההעתקה האוטומטית לא זמינה. הטקסט מוצג למטה; בחרו אותו והעתיקו ידנית.';
+          textarea.focus(); textarea.select(); textarea.setSelectionRange(0, textarea.value.length);
+        }
+      } catch (_) {
+        feedback.dataset.state = 'error'; feedback.textContent = 'לא ניתן לטעון כרגע את הקובץ המבוקש. נסו שוב או פתחו את קישורי ההורדה למטה.';
+      } finally { busy(false); }
+    }
+    document.querySelector('#copy-complete').addEventListener('click', () => prepare(true, true));
+    document.querySelector('#copy-prompt').addEventListener('click', () => prepare(false, true));
+    document.querySelector('#read-complete').addEventListener('click', () => prepare(true, false));
+    document.querySelector('#read-prompt').addEventListener('click', () => prepare(false, false));
+    selection.addEventListener('click', () => { textarea.focus(); textarea.select(); textarea.setSelectionRange(0, textarea.value.length); });
+  })();
+  </script>
+</body>
+</html>

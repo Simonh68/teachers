@@ -22,4 +22,14 @@ Mathematics has a separate home-page panel showing all its exams and mocks from 
 
 Thought-study resources distinguish the current 5787 focus from historical practice papers and general summaries. Existing Drive links retain their permissions and are labeled as requiring an authorized account. Do not infer a selected external chapter or an assigned internal task from a resource being listed.
 
-No analytics, login, personal storage, or remote presentation control is included. This is a menu and calendar, not a teaching slide deck.
+The hub menu and calendar have no analytics, login, or personal record storage. Teaching decks linked from a module use the central presentation and phone-remote standards described below.
+
+## Civics 34271 learning package
+
+The external civics questionnaire is confirmed as `34271`, 70%, without a cluster question. Keep the stable module ID `external-confirmation` for existing deep links. The internal reporting symbol still requires school confirmation; do not create cumulative obligations from the old/new alternatives.
+
+`civics-34271/` contains a Hebrew course of 172 slides (92 learning/opening slides and 40 question/model-answer pairs), a copyable AI coach, learning notes without practice solutions, and a topic coverage map. It uses `/teachers/shared/deck/standard.js`, its central stylesheet, and `/teachers/shared/phone-remote/remote.js`. Do not fork these engines locally.
+
+The course covers the broad core curriculum. The latest 2027 focus and answer-selection rules have **not** been verified: an early official 2027 document conflicts with the 2026 paper and purported later updates could not be read. Preserve the visible scope notice until a later official document is actually verified. Do not relabel 2026 exclusions or point allocations as final 2027 instructions. `coverage.html` records the distinction and sources.
+
+To rebuild content after an edit, run `python3 civics-34271/source/build_course.py` and then `python3 civics-34271/source/build_coverage.py`. The generated `course.json` is generic learning content, not student data. `ai-coach.txt` instructs an external AI conversation; this site does not send any student answers to an AI service.
