@@ -37,10 +37,12 @@ READER=re.compile(r"(?:read-along|read-alone|readalone|follow-along|track-engine
 BOOT=re.compile(r"(?:(?:unit-data|bootstrap|phrase-data|track-engine|reader)\.js)",re.I)
 EXISTING=re.compile(r"(?:firebase-remote\.js|remote-sync\.js|id=['\"]remoteToggle['\"]|id=['\"]pairDialog['\"])",re.I)
 TAG=re.compile(r"phone-remote/remote\.js",re.I)
+DISABLED=re.compile(r"<html\b[^>]*\sdata-phone-remote-disabled(?:\s|=|>)",re.I)
 
 def classify(path:str, html:str):
     if not path.startswith(PREF):return "out-of-scope"
     if path.endswith(".html") is False:return "not-html"
+    if DISABLED.search(html):return "explicitly-disabled"
     if Path(path).name in SKIP_BASENAMES:return "support-document"
     if "<script" not in html.lower():return "support-document"
     if TAG.search(html):return "enabled"

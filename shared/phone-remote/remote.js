@@ -3,6 +3,7 @@
    Existing Sentence Detective remote modules are intentionally excluded. */
 (() => {
 "use strict";
+if (document.documentElement.hasAttribute("data-phone-remote-disabled")) return;
 if (window.teachersPhoneRemote || document.querySelector("#remoteToggle,#pairDialog")) return;
 const params=new URLSearchParams(location.search), pairing=params.get("teacherRemote");
 const controller=pairing!==null;
