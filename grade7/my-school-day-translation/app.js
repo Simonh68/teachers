@@ -3,6 +3,7 @@
   const $ = id => document.getElementById(id);
   const DELAY_MS = 4000;
   const PLAYBACK_RATE = 0.7;
+  const ASSET_VERSION = '20261129-120';
   const controllerMode = new URLSearchParams(location.search).has('teacherRemote');
   const player = $('narration');
   let data, manifest = {clips:{}}, index = 0, ready = false, started = false, muted = false;
@@ -266,6 +267,7 @@
   }
   function writeHash() { history.replaceState(null, '', '#slide=' + (index + 1)); }
   function updateMenu() {
+    $('menu-description').textContent = data.slides.length + ' שקפים · ' + data.tasks.length + ' משפטים · ' + data.metadata.durationMinutes + ' דקות';
     $('play').textContent = muted ? 'הפעלת ההקראה' : 'השתקת ההקראה';
     $('play').setAttribute('aria-pressed', String(muted));
     $('audio-icon').setAttribute('aria-label',muted ? 'הפעלת ההקראה' : 'השתקת ההקראה');
@@ -294,7 +296,7 @@
     $('level').textContent = s.levelLabelHe || '';
     $('level').className = 'level-badge ' + (s.level || '');
     $('instruction').textContent = s.taskId ? (s.direction === 'he-en' ? 'מעברית לאנגלית' : 'מאנגלית לעברית') : s.titleHe;
-    $('task-count').textContent = s.taskId ? 'משפט ' + s.taskId + ' מתוך 32' : '';
+    $('task-count').textContent = s.taskId ? 'משפט ' + s.taskId + ' מתוך ' + data.tasks.length : '';
     for (const id of ['task-panel','intro-panel','vocab-panel','closing-panel']) $(id).hidden = true;
     if (s.taskId) {
       $('task-panel').hidden = false;
@@ -379,7 +381,7 @@
   }
   window.next = next; window.prev = previous; window.toggleAudio = toggleAudio;
   window.grade7Lesson = Object.freeze({
-    get state() { return {ready,slide:index+1,total:data?.slides.length || 88,taskId:slide()?.taskId,stage:slide()?.stage,started,muted,controllerMode,renderedAt,scheduledAt:audioState.scheduledAt,actualAudioStartAt:audioState.startedAt,delayMs:DELAY_MS,playbackRate:PLAYBACK_RATE,currentText:audioState.text,pendingQueue:[...pendingQueue],events:audioEvents.map(event=>({...event,texts:event.texts?[...event.texts]:undefined})),englishToSpeak:[...(slide()?.englishToSpeak || [])],audio:{...audioState,mediaPlaybackRate:player.playbackRate,mediaCurrentTime:player.currentTime},recordingsAvailable:Object.keys(manifest?.clips || {}).length}; }
+    get state() { return {ready,slide:index+1,total:data?.slides.length || 120,taskId:slide()?.taskId,stage:slide()?.stage,started,muted,controllerMode,renderedAt,scheduledAt:audioState.scheduledAt,actualAudioStartAt:audioState.startedAt,delayMs:DELAY_MS,playbackRate:PLAYBACK_RATE,currentText:audioState.text,pendingQueue:[...pendingQueue],events:audioEvents.map(event=>({...event,texts:event.texts?[...event.texts]:undefined})),englishToSpeak:[...(slide()?.englishToSpeak || [])],audio:{...audioState,mediaPlaybackRate:player.playbackRate,mediaCurrentTime:player.currentTime},recordingsAvailable:Object.keys(manifest?.clips || {}).length}; }
   });
   $('next').addEventListener('click',next);
   $('prev').addEventListener('click',previous);
@@ -442,10 +444,11 @@
   if(controllerMode)loadPhoneRemote().catch(()=>{document.body.classList.remove('controller-mode');showToast('לא ניתן לטעון את שלט הטלפון. נסו לרענן.');});
 
   Promise.all([
-    fetch('lesson.json').then(response=>{if(!response.ok)throw new Error('Lesson data unavailable');return response.json();}),
-    fetch('audio/narration.json').then(response=>{if(!response.ok)throw new Error('Recorded audio unavailable');return response.json();}).catch(()=>({clips:{}}))
+    fetch('lesson.json?v=' + ASSET_VERSION).then(response=>{if(!response.ok)throw new Error('Lesson data unavailable');return response.json();}),
+    fetch('audio/narration.json?v=' + ASSET_VERSION).then(response=>{if(!response.ok)throw new Error('Recorded audio unavailable');return response.json();}).catch(()=>({clips:{}}))
   ]).then(([lesson,audio])=>{
-    if(!Array.isArray(lesson.slides)||lesson.slides.length!==88||lesson.slides.some((s,n)=>s.number!==n+1))throw new Error('Incomplete slide sequence');
+    if(!Array.isArray(lesson.slides)||lesson.slides.length!==120||lesson.metadata.slideCount!==lesson.slides.length||lesson.slides.some((s,n)=>s.number!==n+1))throw new Error('Incomplete slide sequence');
+    if(!Array.isArray(lesson.tasks)||lesson.tasks.length!==44||lesson.metadata.taskCount!==lesson.tasks.length)throw new Error('Incomplete task sequence');
     data=lesson;manifest=audio;ready=true;readHash();render();
     if(!controllerMode)$('lesson').focus({preventScroll:true});
   }).catch(error=>{

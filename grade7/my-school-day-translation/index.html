@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#10364b">
-  <meta name="description" content="היום שלי באנגלית: 88 שקפים לכיתה ז׳, תרגום מדורג בשני הכיוונים והקראה מוקלטת באנגלית לאחר ארבע שניות, במהירות 0.7.">
+  <meta name="theme-color" content="#07111f">
+  <meta name="description" content="היום שלי באנגלית: 120 שקפים לכיתה ז׳, שיעור של 75 דקות, תרגום מדורג בשני הכיוונים והקראה מוקלטת באנגלית לאחר ארבע שניות, במהירות 0.7.">
   <title>היום שלי באנגלית · כיתה ז׳</title>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=20261129-120">
 </head>
 <body>
   <div class="app-shell">
@@ -60,9 +60,9 @@
     </main>
 
     <footer class="footer">
-      <div class="progress" id="progress" role="progressbar" aria-label="התקדמות בשיעור" aria-valuemin="1" aria-valuemax="88" aria-valuenow="1"><span id="progress-fill"></span></div>
+      <div class="progress" id="progress" role="progressbar" aria-label="התקדמות בשיעור" aria-valuemin="1" aria-valuemax="120" aria-valuenow="1"><span id="progress-fill"></span></div>
       <div class="footer-content">
-        <div class="position"><span class="small-label">שקף</span><strong id="counter" dir="ltr">1 / 88</strong></div>
+        <div class="position"><span class="small-label">שקף</span><strong id="counter" dir="ltr">1 / 120</strong></div>
         <span class="keyboard-help" id="keyboard-help"><kbd>↓</kbd> מתחילים וממשיכים באותו מקש</span>
         <nav class="navigation" aria-label="ניווט במצגת">
           <button id="prev" class="previous" type="button" disabled>הקודם</button>
@@ -74,7 +74,7 @@
 
   <dialog id="menu" aria-labelledby="menu-title">
     <div class="menu-heading"><h2 id="menu-title">השיעור שלך</h2><button id="menu-close" class="quiet-button" aria-label="סגירת התפריט" type="button">סגירה</button></div>
-    <p class="menu-description">88 שקפים · 32 משפטים · שעה אחת</p>
+    <p class="menu-description" id="menu-description">120 שקפים · 44 משפטים · 75 דקות</p>
     <div class="menu-actions">
       <button id="repeat-audio" type="button">הקראה שוב</button>
       <button id="play" data-audio-action="toggle" type="button" aria-pressed="false">השתקת ההקראה</button>
@@ -89,6 +89,6 @@
   </dialog>
   <div id="toast" class="toast" role="status" hidden></div>
   <audio id="narration" preload="auto" data-playback-rate="0.7" hidden></audio>
-  <script src="app.js" defer></script>
+  <script src="app.js?v=20261129-120" defer></script>
 </body>
 </html>

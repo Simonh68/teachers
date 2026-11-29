@@ -6,10 +6,10 @@
     "titleEn": "My School Day",
     "grade": 7,
     "group": "ז׳2",
-    "durationMinutes": 60,
-    "slideCount": 88,
-    "taskCount": 32,
-    "coreTaskCount": 28,
+    "durationMinutes": 75,
+    "slideCount": 120,
+    "taskCount": 44,
+    "coreTaskCount": 40,
     "defaultAudioDelayMs": 4000,
     "defaultPlaybackRate": 0.7,
     "audioLanguage": "en",
@@ -31,56 +31,56 @@
     {
       "id": "morning",
       "titleHe": "הבוקר והדרך לבית הספר",
-      "minutes": 11,
+      "minutes": 15,
       "fromMinute": 5,
-      "toMinute": 16,
+      "toMinute": 20,
       "slideStart": 4,
-      "slideEnd": 22
+      "slideEnd": 33
     },
     {
       "id": "afternoon",
       "titleHe": "בבית ואחרי הלימודים",
-      "minutes": 11,
-      "fromMinute": 16,
-      "toMinute": 27,
-      "slideStart": 23,
-      "slideEnd": 41
+      "minutes": 14,
+      "fromMinute": 20,
+      "toMinute": 34,
+      "slideStart": 34,
+      "slideEnd": 57
     },
     {
       "id": "other_people",
       "titleHe": "מספרים על אדם אחר",
-      "minutes": 11,
-      "fromMinute": 27,
-      "toMinute": 38,
-      "slideStart": 42,
-      "slideEnd": 60
+      "minutes": 15,
+      "fromMinute": 34,
+      "toMinute": 49,
+      "slideStart": 58,
+      "slideEnd": 87
     },
     {
       "id": "connections",
       "titleHe": "משלבים רעיונות",
-      "minutes": 11,
-      "fromMinute": 38,
-      "toMinute": 49,
-      "slideStart": 61,
-      "slideEnd": 79
+      "minutes": 15,
+      "fromMinute": 49,
+      "toMinute": 64,
+      "slideStart": 88,
+      "slideEnd": 111
     },
     {
       "id": "application",
       "titleHe": "יישום עצמאי",
       "minutes": 8,
-      "fromMinute": 49,
-      "toMinute": 57,
-      "slideStart": 80,
-      "slideEnd": 87
+      "fromMinute": 64,
+      "toMinute": 72,
+      "slideStart": 112,
+      "slideEnd": 119
     },
     {
       "id": "closing",
       "titleHe": "בדיקה ותיקון אישי",
       "minutes": 3,
-      "fromMinute": 57,
-      "toMinute": 60,
-      "slideStart": 88,
-      "slideEnd": 88
+      "fromMinute": 72,
+      "toMinute": 75,
+      "slideStart": 120,
+      "slideEnd": 120
     }
   ],
   "tasks": [
@@ -115,7 +115,37 @@
       "slideEnd": 8
     },
     {
+      "level": "easy",
+      "direction": "he-en",
+      "en": "I eat breakfast.",
+      "he": "אני אוכל ארוחת בוקר.",
+      "hintEn": null,
+      "hintHe": null,
       "id": 3,
+      "section": "morning",
+      "levelLabelHe": "חימום",
+      "recommendedSeconds": 45,
+      "slideStart": 9,
+      "slideEnd": 10,
+      "slideCount": 2
+    },
+    {
+      "level": "medium",
+      "direction": "en-he",
+      "en": "I eat breakfast with my family every morning.",
+      "he": "אני אוכל ארוחת בוקר עם המשפחה שלי בכל בוקר.",
+      "hintEn": "family",
+      "hintHe": "משפחה",
+      "id": 4,
+      "section": "morning",
+      "levelLabelHe": "בונים משפט",
+      "recommendedSeconds": 100,
+      "slideStart": 11,
+      "slideEnd": 13,
+      "slideCount": 3
+    },
+    {
+      "id": 5,
       "level": "medium",
       "levelLabelHe": "בונים משפט",
       "direction": "he-en",
@@ -124,13 +154,13 @@
       "he": "אני הולך ברגל לבית הספר בכל בוקר.",
       "hintEn": "every morning",
       "hintHe": null,
-      "slideStart": 9,
+      "slideStart": 14,
       "slideCount": 3,
       "recommendedSeconds": 100,
-      "slideEnd": 11
+      "slideEnd": 16
     },
     {
-      "id": 4,
+      "id": 6,
       "level": "easy",
       "levelLabelHe": "חימום",
       "direction": "en-he",
@@ -139,13 +169,13 @@
       "he": "אני קורא ספר.",
       "hintEn": null,
       "hintHe": null,
-      "slideStart": 12,
+      "slideStart": 17,
       "slideCount": 2,
       "recommendedSeconds": 45,
-      "slideEnd": 13
+      "slideEnd": 18
     },
     {
-      "id": 5,
+      "id": 7,
       "level": "medium",
       "levelLabelHe": "בונים משפט",
       "direction": "he-en",
@@ -154,13 +184,43 @@
       "he": "אני הולך ברגל לבית הספר עם חבר שלי.",
       "hintEn": "with",
       "hintHe": "עם",
-      "slideStart": 14,
+      "slideStart": 19,
       "slideCount": 3,
       "recommendedSeconds": 100,
-      "slideEnd": 16
+      "slideEnd": 21
     },
     {
-      "id": 6,
+      "level": "medium",
+      "direction": "en-he",
+      "en": "I walk to school after breakfast.",
+      "he": "אני הולך ברגל לבית הספר אחרי ארוחת הבוקר.",
+      "hintEn": "after",
+      "hintHe": "אחרי",
+      "id": 8,
+      "section": "morning",
+      "levelLabelHe": "בונים משפט",
+      "recommendedSeconds": 100,
+      "slideStart": 22,
+      "slideEnd": 24,
+      "slideCount": 3
+    },
+    {
+      "level": "medium",
+      "direction": "he-en",
+      "en": "I wake up at seven every morning.",
+      "he": "אני מתעורר בשבע בכל בוקר.",
+      "hintEn": "every morning",
+      "hintHe": null,
+      "id": 9,
+      "section": "morning",
+      "levelLabelHe": "בונים משפט",
+      "recommendedSeconds": 100,
+      "slideStart": 25,
+      "slideEnd": 27,
+      "slideCount": 3
+    },
+    {
+      "id": 10,
       "level": "medium",
       "levelLabelHe": "בונים משפט",
       "direction": "en-he",
@@ -169,13 +229,13 @@
       "he": "בית הספר שלי נמצא קרוב לבית שלי.",
       "hintEn": "near",
       "hintHe": "קרוב ל־",
-      "slideStart": 17,
+      "slideStart": 28,
       "slideCount": 3,
       "recommendedSeconds": 100,
-      "slideEnd": 19
+      "slideEnd": 30
     },
     {
-      "id": 7,
+      "id": 11,
       "level": "high",
       "levelLabelHe": "אתגר",
       "direction": "he-en",
@@ -184,13 +244,13 @@
       "he": "בכל בוקר אני מתעורר בשבע ואוכל ארוחת בוקר.",
       "hintEn": "and",
       "hintHe": "ו־",
-      "slideStart": 20,
+      "slideStart": 31,
       "slideCount": 3,
       "recommendedSeconds": 135,
-      "slideEnd": 22
+      "slideEnd": 33
     },
     {
-      "id": 8,
+      "id": 12,
       "level": "easy",
       "levelLabelHe": "חימום",
       "direction": "en-he",
@@ -199,69 +259,9 @@
       "he": "אני עוזר לאמא שלי.",
       "hintEn": null,
       "hintHe": null,
-      "slideStart": 23,
+      "slideStart": 34,
       "slideCount": 2,
       "recommendedSeconds": 45,
-      "slideEnd": 24
-    },
-    {
-      "id": 9,
-      "level": "medium",
-      "levelLabelHe": "בונים משפט",
-      "direction": "he-en",
-      "section": "afternoon",
-      "en": "I do my homework after school.",
-      "he": "אני מכין את שיעורי הבית שלי אחרי בית הספר.",
-      "hintEn": "after school",
-      "hintHe": null,
-      "slideStart": 25,
-      "slideCount": 3,
-      "recommendedSeconds": 100,
-      "slideEnd": 27
-    },
-    {
-      "id": 10,
-      "level": "medium",
-      "levelLabelHe": "בונים משפט",
-      "direction": "en-he",
-      "section": "afternoon",
-      "en": "I play football with my friends.",
-      "he": "אני משחק כדורגל עם החברים שלי.",
-      "hintEn": "friends",
-      "hintHe": "חברים",
-      "slideStart": 28,
-      "slideCount": 3,
-      "recommendedSeconds": 100,
-      "slideEnd": 30
-    },
-    {
-      "id": 11,
-      "level": "easy",
-      "levelLabelHe": "חימום",
-      "direction": "he-en",
-      "section": "afternoon",
-      "en": "I read a book.",
-      "he": "אני קורא ספר.",
-      "hintEn": null,
-      "hintHe": null,
-      "slideStart": 31,
-      "slideCount": 2,
-      "recommendedSeconds": 45,
-      "slideEnd": 32
-    },
-    {
-      "id": 12,
-      "level": "medium",
-      "levelLabelHe": "בונים משפט",
-      "direction": "en-he",
-      "section": "afternoon",
-      "en": "I go home and eat lunch after school.",
-      "he": "אני הולך הביתה ואוכל ארוחת צהריים אחרי בית הספר.",
-      "hintEn": "lunch",
-      "hintHe": "ארוחת צהריים",
-      "slideStart": 33,
-      "slideCount": 3,
-      "recommendedSeconds": 100,
       "slideEnd": 35
     },
     {
@@ -270,9 +270,9 @@
       "levelLabelHe": "בונים משפט",
       "direction": "he-en",
       "section": "afternoon",
-      "en": "I help my mother in the evening.",
-      "he": "אני עוזר לאמא שלי בערב.",
-      "hintEn": "in the evening",
+      "en": "I do my homework after school.",
+      "he": "אני מכין את שיעורי הבית שלי אחרי בית הספר.",
+      "hintEn": "after school",
       "hintHe": null,
       "slideStart": 36,
       "slideCount": 3,
@@ -281,17 +281,17 @@
     },
     {
       "id": 14,
-      "level": "high",
-      "levelLabelHe": "אתגר",
+      "level": "medium",
+      "levelLabelHe": "בונים משפט",
       "direction": "en-he",
       "section": "afternoon",
-      "en": "I read a book in the evening, but my friends play football.",
-      "he": "אני קורא ספר בערב, אבל החברים שלי משחקים כדורגל.",
-      "hintEn": "but",
-      "hintHe": "אבל",
+      "en": "I play football with my friends.",
+      "he": "אני משחק כדורגל עם החברים שלי.",
+      "hintEn": "friends",
+      "hintHe": "חברים",
       "slideStart": 39,
       "slideCount": 3,
-      "recommendedSeconds": 135,
+      "recommendedSeconds": 100,
       "slideEnd": 41
     },
     {
@@ -299,9 +299,9 @@
       "level": "easy",
       "levelLabelHe": "חימום",
       "direction": "he-en",
-      "section": "other_people",
-      "en": "He is twelve.",
-      "he": "הוא בן שתים עשרה.",
+      "section": "afternoon",
+      "en": "I read a book.",
+      "he": "אני קורא ספר.",
       "hintEn": null,
       "hintHe": null,
       "slideStart": 42,
@@ -310,7 +310,97 @@
       "slideEnd": 43
     },
     {
+      "level": "easy",
+      "direction": "en-he",
+      "en": "I eat lunch at home.",
+      "he": "אני אוכל ארוחת צהריים בבית.",
+      "hintEn": null,
+      "hintHe": null,
       "id": 16,
+      "section": "afternoon",
+      "levelLabelHe": "חימום",
+      "recommendedSeconds": 45,
+      "slideStart": 44,
+      "slideEnd": 45,
+      "slideCount": 2
+    },
+    {
+      "level": "medium",
+      "direction": "he-en",
+      "en": "I read a book with my brother in the evening.",
+      "he": "אני קורא ספר עם אח שלי בערב.",
+      "hintEn": "my brother",
+      "hintHe": "אח שלי",
+      "id": 17,
+      "section": "afternoon",
+      "levelLabelHe": "בונים משפט",
+      "recommendedSeconds": 100,
+      "slideStart": 46,
+      "slideEnd": 48,
+      "slideCount": 3
+    },
+    {
+      "id": 18,
+      "level": "medium",
+      "levelLabelHe": "בונים משפט",
+      "direction": "en-he",
+      "section": "afternoon",
+      "en": "I go home and eat lunch after school.",
+      "he": "אני הולך הביתה ואוכל ארוחת צהריים אחרי בית הספר.",
+      "hintEn": "lunch",
+      "hintHe": "ארוחת צהריים",
+      "slideStart": 49,
+      "slideCount": 3,
+      "recommendedSeconds": 100,
+      "slideEnd": 51
+    },
+    {
+      "id": 19,
+      "level": "medium",
+      "levelLabelHe": "בונים משפט",
+      "direction": "he-en",
+      "section": "afternoon",
+      "en": "I help my mother in the evening.",
+      "he": "אני עוזר לאמא שלי בערב.",
+      "hintEn": "in the evening",
+      "hintHe": null,
+      "slideStart": 52,
+      "slideCount": 3,
+      "recommendedSeconds": 100,
+      "slideEnd": 54
+    },
+    {
+      "id": 20,
+      "level": "high",
+      "levelLabelHe": "אתגר",
+      "direction": "en-he",
+      "section": "afternoon",
+      "en": "I read a book in the evening, but my friends play football.",
+      "he": "אני קורא ספר בערב, אבל החברים שלי משחקים כדורגל.",
+      "hintEn": "but",
+      "hintHe": "אבל",
+      "slideStart": 55,
+      "slideCount": 3,
+      "recommendedSeconds": 135,
+      "slideEnd": 57
+    },
+    {
+      "id": 21,
+      "level": "easy",
+      "levelLabelHe": "חימום",
+      "direction": "he-en",
+      "section": "other_people",
+      "en": "He is twelve.",
+      "he": "הוא בן שתים עשרה.",
+      "hintEn": null,
+      "hintHe": null,
+      "slideStart": 58,
+      "slideCount": 2,
+      "recommendedSeconds": 45,
+      "slideEnd": 59
+    },
+    {
+      "id": 22,
       "level": "medium",
       "levelLabelHe": "בונים משפט",
       "direction": "en-he",
@@ -319,13 +409,43 @@
       "he": "הוא מתעורר בשבע.",
       "hintEn": "wakes up",
       "hintHe": "מתעורר",
-      "slideStart": 44,
+      "slideStart": 60,
       "slideCount": 3,
       "recommendedSeconds": 100,
-      "slideEnd": 46
+      "slideEnd": 62
     },
     {
-      "id": 17,
+      "level": "easy",
+      "direction": "he-en",
+      "en": "She reads a book.",
+      "he": "היא קוראת ספר.",
+      "hintEn": null,
+      "hintHe": null,
+      "id": 23,
+      "section": "other_people",
+      "levelLabelHe": "חימום",
+      "recommendedSeconds": 45,
+      "slideStart": 63,
+      "slideEnd": 64,
+      "slideCount": 2
+    },
+    {
+      "level": "medium",
+      "direction": "en-he",
+      "en": "He eats breakfast with his brother.",
+      "he": "הוא אוכל ארוחת בוקר עם אח שלו.",
+      "hintEn": "his brother",
+      "hintHe": "אח שלו",
+      "id": 24,
+      "section": "other_people",
+      "levelLabelHe": "בונים משפט",
+      "recommendedSeconds": 100,
+      "slideStart": 65,
+      "slideEnd": 67,
+      "slideCount": 3
+    },
+    {
+      "id": 25,
       "level": "medium",
       "levelLabelHe": "בונים משפט",
       "direction": "he-en",
@@ -334,13 +454,13 @@
       "he": "היא אוהבת אנגלית.",
       "hintEn": "likes",
       "hintHe": null,
-      "slideStart": 47,
+      "slideStart": 68,
       "slideCount": 3,
       "recommendedSeconds": 100,
-      "slideEnd": 49
+      "slideEnd": 70
     },
     {
-      "id": 18,
+      "id": 26,
       "level": "easy",
       "levelLabelHe": "חימום",
       "direction": "en-he",
@@ -349,13 +469,13 @@
       "he": "החבר שלו הוא דויד.",
       "hintEn": null,
       "hintHe": null,
-      "slideStart": 50,
+      "slideStart": 71,
       "slideCount": 2,
       "recommendedSeconds": 45,
-      "slideEnd": 51
+      "slideEnd": 72
     },
     {
-      "id": 19,
+      "id": 27,
       "level": "medium",
       "levelLabelHe": "בונים משפט",
       "direction": "he-en",
@@ -364,13 +484,43 @@
       "he": "הוא הולך ברגל לבית הספר עם חבר שלו.",
       "hintEn": "his",
       "hintHe": "שלו",
-      "slideStart": 52,
+      "slideStart": 73,
       "slideCount": 3,
       "recommendedSeconds": 100,
-      "slideEnd": 54
+      "slideEnd": 75
     },
     {
-      "id": 20,
+      "level": "medium",
+      "direction": "en-he",
+      "en": "She walks to school with her sister.",
+      "he": "היא הולכת ברגל לבית הספר עם אחות שלה.",
+      "hintEn": "her sister",
+      "hintHe": "אחות שלה",
+      "id": 28,
+      "section": "other_people",
+      "levelLabelHe": "בונים משפט",
+      "recommendedSeconds": 100,
+      "slideStart": 76,
+      "slideEnd": 78,
+      "slideCount": 3
+    },
+    {
+      "level": "medium",
+      "direction": "he-en",
+      "en": "He helps his mother after school.",
+      "he": "הוא עוזר לאמא שלו אחרי בית הספר.",
+      "hintEn": "his mother",
+      "hintHe": "אמא שלו",
+      "id": 29,
+      "section": "other_people",
+      "levelLabelHe": "בונים משפט",
+      "recommendedSeconds": 100,
+      "slideStart": 79,
+      "slideEnd": 81,
+      "slideCount": 3
+    },
+    {
+      "id": 30,
       "level": "medium",
       "levelLabelHe": "בונים משפט",
       "direction": "en-he",
@@ -379,13 +529,13 @@
       "he": "היא עוזרת לאמא שלה בערב.",
       "hintEn": "her mother",
       "hintHe": "אמא שלה",
-      "slideStart": 55,
+      "slideStart": 82,
       "slideCount": 3,
       "recommendedSeconds": 100,
-      "slideEnd": 57
+      "slideEnd": 84
     },
     {
-      "id": 21,
+      "id": 31,
       "level": "high",
       "levelLabelHe": "אתגר",
       "direction": "he-en",
@@ -394,13 +544,13 @@
       "he": "חבר שלי אוהב אנגלית, אבל אני אוהב חשבון.",
       "hintEn": "My friend likes …",
       "hintHe": null,
-      "slideStart": 58,
+      "slideStart": 85,
       "slideCount": 3,
       "recommendedSeconds": 135,
-      "slideEnd": 60
+      "slideEnd": 87
     },
     {
-      "id": 22,
+      "id": 32,
       "level": "easy",
       "levelLabelHe": "חימום",
       "direction": "en-he",
@@ -409,13 +559,13 @@
       "he": "אנחנו קוראים סיפורים.",
       "hintEn": null,
       "hintHe": null,
-      "slideStart": 61,
+      "slideStart": 88,
       "slideCount": 2,
       "recommendedSeconds": 45,
-      "slideEnd": 62
+      "slideEnd": 89
     },
     {
-      "id": 23,
+      "id": 33,
       "level": "medium",
       "levelLabelHe": "בונים משפט",
       "direction": "he-en",
@@ -424,13 +574,13 @@
       "he": "אני גר בעיר קטנה עם המשפחה שלי.",
       "hintEn": "a small town",
       "hintHe": null,
-      "slideStart": 63,
+      "slideStart": 90,
       "slideCount": 3,
       "recommendedSeconds": 100,
-      "slideEnd": 65
+      "slideEnd": 92
     },
     {
-      "id": 24,
+      "id": 34,
       "level": "medium",
       "levelLabelHe": "בונים משפט",
       "direction": "en-he",
@@ -439,13 +589,13 @@
       "he": "אנחנו אוהבים אנגלית כי אנחנו קוראים סיפורים מעניינים.",
       "hintEn": "because",
       "hintHe": "כי",
-      "slideStart": 66,
+      "slideStart": 93,
       "slideCount": 3,
       "recommendedSeconds": 100,
-      "slideEnd": 68
+      "slideEnd": 95
     },
     {
-      "id": 25,
+      "id": 35,
       "level": "easy",
       "levelLabelHe": "חימום",
       "direction": "he-en",
@@ -454,13 +604,43 @@
       "he": "אני מכין את שיעורי הבית שלי.",
       "hintEn": null,
       "hintHe": null,
-      "slideStart": 69,
+      "slideStart": 96,
       "slideCount": 2,
       "recommendedSeconds": 45,
-      "slideEnd": 70
+      "slideEnd": 97
     },
     {
-      "id": 26,
+      "level": "easy",
+      "direction": "en-he",
+      "en": "We like football.",
+      "he": "אנחנו אוהבים כדורגל.",
+      "hintEn": null,
+      "hintHe": null,
+      "id": 36,
+      "section": "connections",
+      "levelLabelHe": "חימום",
+      "recommendedSeconds": 45,
+      "slideStart": 98,
+      "slideEnd": 99,
+      "slideCount": 2
+    },
+    {
+      "level": "medium",
+      "direction": "he-en",
+      "en": "We read books at home after school.",
+      "he": "אנחנו קוראים ספרים בבית אחרי בית הספר.",
+      "hintEn": "at home",
+      "hintHe": "בבית",
+      "id": 37,
+      "section": "connections",
+      "levelLabelHe": "בונים משפט",
+      "recommendedSeconds": 100,
+      "slideStart": 100,
+      "slideEnd": 102,
+      "slideCount": 3
+    },
+    {
+      "id": 38,
       "level": "medium",
       "levelLabelHe": "בונים משפט",
       "direction": "en-he",
@@ -469,13 +649,13 @@
       "he": "לפעמים אני משחק כדורגל אחרי בית הספר.",
       "hintEn": "sometimes",
       "hintHe": "לפעמים",
-      "slideStart": 71,
+      "slideStart": 103,
       "slideCount": 3,
       "recommendedSeconds": 100,
-      "slideEnd": 73
+      "slideEnd": 105
     },
     {
-      "id": 27,
+      "id": 39,
       "level": "medium",
       "levelLabelHe": "בונים משפט",
       "direction": "he-en",
@@ -484,13 +664,13 @@
       "he": "אני אוהב אנגלית כי אנחנו קוראים ספרים.",
       "hintEn": "because",
       "hintHe": null,
-      "slideStart": 74,
+      "slideStart": 106,
       "slideCount": 3,
       "recommendedSeconds": 100,
-      "slideEnd": 76
+      "slideEnd": 108
     },
     {
-      "id": 28,
+      "id": 40,
       "level": "high",
       "levelLabelHe": "אתגר",
       "direction": "en-he",
@@ -499,13 +679,13 @@
       "he": "בית הספר שלי נמצא קרוב לבית שלי, ולכן אני הולך ברגל לבית הספר עם חבר שלי.",
       "hintEn": "so",
       "hintHe": "ולכן",
-      "slideStart": 77,
+      "slideStart": 109,
       "slideCount": 3,
       "recommendedSeconds": 135,
-      "slideEnd": 79
+      "slideEnd": 111
     },
     {
-      "id": 29,
+      "id": 41,
       "level": "application",
       "levelLabelHe": "יישום עצמאי",
       "direction": "he-en",
@@ -514,13 +694,13 @@
       "he": "אני קורא ספר עם חבר שלי אחרי בית הספר.",
       "hintEn": null,
       "hintHe": null,
-      "slideStart": 80,
+      "slideStart": 112,
       "slideCount": 2,
       "recommendedSeconds": 120,
-      "slideEnd": 81
+      "slideEnd": 113
     },
     {
-      "id": 30,
+      "id": 42,
       "level": "application",
       "levelLabelHe": "יישום עצמאי",
       "direction": "en-he",
@@ -529,13 +709,13 @@
       "he": "היא אוהבת אנגלית, אבל אח שלה אוהב חשבון.",
       "hintEn": null,
       "hintHe": null,
-      "slideStart": 82,
+      "slideStart": 114,
       "slideCount": 2,
       "recommendedSeconds": 120,
-      "slideEnd": 83
+      "slideEnd": 115
     },
     {
-      "id": 31,
+      "id": 43,
       "level": "application",
       "levelLabelHe": "יישום עצמאי",
       "direction": "he-en",
@@ -544,13 +724,13 @@
       "he": "הוא מתעורר בשמונה.",
       "hintEn": null,
       "hintHe": null,
-      "slideStart": 84,
+      "slideStart": 116,
       "slideCount": 2,
       "recommendedSeconds": 120,
-      "slideEnd": 85
+      "slideEnd": 117
     },
     {
-      "id": 32,
+      "id": 44,
       "level": "application",
       "levelLabelHe": "יישום עצמאי",
       "direction": "en-he",
@@ -559,10 +739,10 @@
       "he": "אח שלו קורא ספר בערב.",
       "hintEn": null,
       "hintHe": null,
-      "slideStart": 86,
+      "slideStart": 118,
       "slideCount": 2,
       "recommendedSeconds": 120,
-      "slideEnd": 87
+      "slideEnd": 119
     }
   ],
   "slides": [
@@ -825,9 +1005,127 @@
       "instructionHe": "בדקו ותקנו את הניסיון שלכם."
     },
     {
-      "id": "slide-009",
-      "number": 9,
       "taskId": 3,
+      "section": "morning",
+      "stage": "prompt",
+      "titleHe": "הבוקר והדרך לבית הספר",
+      "sourceLang": "he",
+      "sourceText": "אני אוכל ארוחת בוקר.",
+      "hintEn": null,
+      "hintHe": null,
+      "answerLang": null,
+      "answerText": null,
+      "visibleEnglish": [],
+      "englishToSpeak": [],
+      "level": "easy",
+      "levelLabelHe": "חימום",
+      "direction": "he-en",
+      "instructionHe": "כתבו באנגלית.",
+      "id": "slide-009",
+      "number": 9
+    },
+    {
+      "taskId": 3,
+      "section": "morning",
+      "stage": "answer",
+      "titleHe": "הבוקר והדרך לבית הספר",
+      "sourceLang": "he",
+      "sourceText": "אני אוכל ארוחת בוקר.",
+      "hintEn": null,
+      "hintHe": null,
+      "answerLang": "en",
+      "answerText": "I eat breakfast.",
+      "visibleEnglish": [
+        "I eat breakfast."
+      ],
+      "englishToSpeak": [
+        "I eat breakfast."
+      ],
+      "level": "easy",
+      "levelLabelHe": "חימום",
+      "direction": "he-en",
+      "instructionHe": "בדקו ותקנו את הניסיון שלכם.",
+      "id": "slide-010",
+      "number": 10
+    },
+    {
+      "taskId": 4,
+      "section": "morning",
+      "stage": "prompt",
+      "titleHe": "הבוקר והדרך לבית הספר",
+      "sourceLang": "en",
+      "sourceText": "I eat breakfast with my family every morning.",
+      "hintEn": null,
+      "hintHe": null,
+      "answerLang": null,
+      "answerText": null,
+      "visibleEnglish": [
+        "I eat breakfast with my family every morning."
+      ],
+      "englishToSpeak": [
+        "I eat breakfast with my family every morning."
+      ],
+      "level": "medium",
+      "levelLabelHe": "בונים משפט",
+      "direction": "en-he",
+      "instructionHe": "תרגמו לעברית.",
+      "id": "slide-011",
+      "number": 11
+    },
+    {
+      "taskId": 4,
+      "section": "morning",
+      "stage": "hint",
+      "titleHe": "הבוקר והדרך לבית הספר",
+      "sourceLang": "en",
+      "sourceText": "I eat breakfast with my family every morning.",
+      "hintEn": "family",
+      "hintHe": "משפחה",
+      "answerLang": null,
+      "answerText": null,
+      "visibleEnglish": [
+        "I eat breakfast with my family every morning.",
+        "family"
+      ],
+      "englishToSpeak": [
+        "I eat breakfast with my family every morning.",
+        "family"
+      ],
+      "level": "medium",
+      "levelLabelHe": "בונים משפט",
+      "direction": "en-he",
+      "instructionHe": "היעזרו ברמז ונסו שוב.",
+      "id": "slide-012",
+      "number": 12
+    },
+    {
+      "taskId": 4,
+      "section": "morning",
+      "stage": "answer",
+      "titleHe": "הבוקר והדרך לבית הספר",
+      "sourceLang": "en",
+      "sourceText": "I eat breakfast with my family every morning.",
+      "hintEn": null,
+      "hintHe": null,
+      "answerLang": "he",
+      "answerText": "אני אוכל ארוחת בוקר עם המשפחה שלי בכל בוקר.",
+      "visibleEnglish": [
+        "I eat breakfast with my family every morning."
+      ],
+      "englishToSpeak": [
+        "I eat breakfast with my family every morning."
+      ],
+      "level": "medium",
+      "levelLabelHe": "בונים משפט",
+      "direction": "en-he",
+      "instructionHe": "בדקו ותקנו את הניסיון שלכם.",
+      "id": "slide-013",
+      "number": 13
+    },
+    {
+      "id": "slide-014",
+      "number": 14,
+      "taskId": 5,
       "section": "morning",
       "stage": "prompt",
       "titleHe": "הבוקר והדרך לבית הספר",
@@ -845,9 +1143,9 @@
       "instructionHe": "כתבו באנגלית."
     },
     {
-      "id": "slide-010",
-      "number": 10,
-      "taskId": 3,
+      "id": "slide-015",
+      "number": 15,
+      "taskId": 5,
       "section": "morning",
       "stage": "hint",
       "titleHe": "הבוקר והדרך לבית הספר",
@@ -869,9 +1167,9 @@
       "instructionHe": "היעזרו ברמז ונסו שוב."
     },
     {
-      "id": "slide-011",
-      "number": 11,
-      "taskId": 3,
+      "id": "slide-016",
+      "number": 16,
+      "taskId": 5,
       "section": "morning",
       "stage": "answer",
       "titleHe": "הבוקר והדרך לבית הספר",
@@ -893,9 +1191,9 @@
       "instructionHe": "בדקו ותקנו את הניסיון שלכם."
     },
     {
-      "id": "slide-012",
-      "number": 12,
-      "taskId": 4,
+      "id": "slide-017",
+      "number": 17,
+      "taskId": 6,
       "section": "morning",
       "stage": "prompt",
       "titleHe": "הבוקר והדרך לבית הספר",
@@ -917,9 +1215,9 @@
       "instructionHe": "תרגמו לעברית."
     },
     {
-      "id": "slide-013",
-      "number": 13,
-      "taskId": 4,
+      "id": "slide-018",
+      "number": 18,
+      "taskId": 6,
       "section": "morning",
       "stage": "answer",
       "titleHe": "הבוקר והדרך לבית הספר",
@@ -941,9 +1239,9 @@
       "instructionHe": "בדקו ותקנו את הניסיון שלכם."
     },
     {
-      "id": "slide-014",
-      "number": 14,
-      "taskId": 5,
+      "id": "slide-019",
+      "number": 19,
+      "taskId": 7,
       "section": "morning",
       "stage": "prompt",
       "titleHe": "הבוקר והדרך לבית הספר",
@@ -961,9 +1259,9 @@
       "instructionHe": "כתבו באנגלית."
     },
     {
-      "id": "slide-015",
-      "number": 15,
-      "taskId": 5,
+      "id": "slide-020",
+      "number": 20,
+      "taskId": 7,
       "section": "morning",
       "stage": "hint",
       "titleHe": "הבוקר והדרך לבית הספר",
@@ -985,9 +1283,9 @@
       "instructionHe": "היעזרו ברמז ונסו שוב."
     },
     {
-      "id": "slide-016",
-      "number": 16,
-      "taskId": 5,
+      "id": "slide-021",
+      "number": 21,
+      "taskId": 7,
       "section": "morning",
       "stage": "answer",
       "titleHe": "הבוקר והדרך לבית הספר",
@@ -1009,9 +1307,151 @@
       "instructionHe": "בדקו ותקנו את הניסיון שלכם."
     },
     {
-      "id": "slide-017",
-      "number": 17,
-      "taskId": 6,
+      "taskId": 8,
+      "section": "morning",
+      "stage": "prompt",
+      "titleHe": "הבוקר והדרך לבית הספר",
+      "sourceLang": "en",
+      "sourceText": "I walk to school after breakfast.",
+      "hintEn": null,
+      "hintHe": null,
+      "answerLang": null,
+      "answerText": null,
+      "visibleEnglish": [
+        "I walk to school after breakfast."
+      ],
+      "englishToSpeak": [
+        "I walk to school after breakfast."
+      ],
+      "level": "medium",
+      "levelLabelHe": "בונים משפט",
+      "direction": "en-he",
+      "instructionHe": "תרגמו לעברית.",
+      "id": "slide-022",
+      "number": 22
+    },
+    {
+      "taskId": 8,
+      "section": "morning",
+      "stage": "hint",
+      "titleHe": "הבוקר והדרך לבית הספר",
+      "sourceLang": "en",
+      "sourceText": "I walk to school after breakfast.",
+      "hintEn": "after",
+      "hintHe": "אחרי",
+      "answerLang": null,
+      "answerText": null,
+      "visibleEnglish": [
+        "I walk to school after breakfast.",
+        "after"
+      ],
+      "englishToSpeak": [
+        "I walk to school after breakfast.",
+        "after"
+      ],
+      "level": "medium",
+      "levelLabelHe": "בונים משפט",
+      "direction": "en-he",
+      "instructionHe": "היעזרו ברמז ונסו שוב.",
+      "id": "slide-023",
+      "number": 23
+    },
+    {
+      "taskId": 8,
+      "section": "morning",
+      "stage": "answer",
+      "titleHe": "הבוקר והדרך לבית הספר",
+      "sourceLang": "en",
+      "sourceText": "I walk to school after breakfast.",
+      "hintEn": null,
+      "hintHe": null,
+      "answerLang": "he",
+      "answerText": "אני הולך ברגל לבית הספר אחרי ארוחת הבוקר.",
+      "visibleEnglish": [
+        "I walk to school after breakfast."
+      ],
+      "englishToSpeak": [
+        "I walk to school after breakfast."
+      ],
+      "level": "medium",
+      "levelLabelHe": "בונים משפט",
+      "direction": "en-he",
+      "instructionHe": "בדקו ותקנו את הניסיון שלכם.",
+      "id": "slide-024",
+      "number": 24
+    },
+    {
+      "taskId": 9,
+      "section": "morning",
+      "stage": "prompt",
+      "titleHe": "הבוקר והדרך לבית הספר",
+      "sourceLang": "he",
+      "sourceText": "אני מתעורר בשבע בכל בוקר.",
+      "hintEn": null,
+      "hintHe": null,
+      "answerLang": null,
+      "answerText": null,
+      "visibleEnglish": [],
+      "englishToSpeak": [],
+      "level": "medium",
+      "levelLabelHe": "בונים משפט",
+      "direction": "he-en",
+      "instructionHe": "כתבו באנגלית.",
+      "id": "slide-025",
+      "number": 25
+    },
+    {
+      "taskId": 9,
+      "section": "morning",
+      "stage": "hint",
+      "titleHe": "הבוקר והדרך לבית הספר",
+      "sourceLang": "he",
+      "sourceText": "אני מתעורר בשבע בכל בוקר.",
+      "hintEn": "every morning",
+      "hintHe": null,
+      "answerLang": null,
+      "answerText": null,
+      "visibleEnglish": [
+        "every morning"
+      ],
+      "englishToSpeak": [
+        "every morning"
+      ],
+      "level": "medium",
+      "levelLabelHe": "בונים משפט",
+      "direction": "he-en",
+      "instructionHe": "היעזרו ברמז ונסו שוב.",
+      "id": "slide-026",
+      "number": 26
+    },
+    {
+      "taskId": 9,
+      "section": "morning",
+      "stage": "answer",
+      "titleHe": "הבוקר והדרך לבית הספר",
+      "sourceLang": "he",
+      "sourceText": "אני מתעורר בשבע בכל בוקר.",
+      "hintEn": null,
+      "hintHe": null,
+      "answerLang": "en",
+      "answerText": "I wake up at seven every morning.",
+      "visibleEnglish": [
+        "I wake up at seven every morning."
+      ],
+      "englishToSpeak": [
+        "I wake up at seven every morning."
+      ],
+      "level": "medium",
+      "levelLabelHe": "בונים משפט",
+      "direction": "he-en",
+      "instructionHe": "בדקו ותקנו את הניסיון שלכם.",
+      "id": "slide-027",
+      "number": 27
+    },
+    {
+      "id": "slide-028",
+      "number": 28,
+      "taskId": 10,
       "section": "morning",
       "stage": "prompt",
       "titleHe": "הבוקר והדרך לבית הספר",
@@ -1033,9 +1473,9 @@
       "instructionHe": "תרגמו לעברית."
     },
     {
-      "id": "slide-018",
-      "number": 18,
-      "taskId": 6,
+      "id": "slide-029",
+      "number": 29,
+      "taskId": 10,
       "section": "morning",
       "stage": "hint",
       "titleHe": "הבוקר והדרך לבית הספר",
@@ -1059,9 +1499,9 @@
       "instructionHe": "היעזרו ברמז ונסו שוב."
     },
     {
-      "id": "slide-019",
-      "number": 19,
-      "taskId": 6,
+      "id": "slide-030",
+      "number": 30,
+      "taskId": 10,
       "section": "morning",
       "stage": "answer",
       "titleHe": "הבוקר והדרך לבית הספר",
@@ -1083,9 +1523,9 @@
       "instructionHe": "בדקו ותקנו את הניסיון שלכם."
     },
     {
-      "id": "slide-020",
-      "number": 20,
-      "taskId": 7,
+      "id": "slide-031",
+      "number": 31,
+      "taskId": 11,
       "section": "morning",
       "stage": "prompt",
       "titleHe": "הבוקר והדרך לבית הספר",
@@ -1103,9 +1543,9 @@
       "instructionHe": "כתבו באנגלית."
     },
     {
-      "id": "slide-021",
-      "number": 21,
-      "taskId": 7,
+      "id": "slide-032",
+      "number": 32,
+      "taskId": 11,
       "section": "morning",
       "stage": "hint",
       "titleHe": "הבוקר והדרך לבית הספר",
@@ -1127,9 +1567,9 @@
       "instructionHe": "היעזרו ברמז ונסו שוב."
     },
     {
-      "id": "slide-022",
-      "number": 22,
-      "taskId": 7,
+      "id": "slide-033",
+      "number": 33,
+      "taskId": 11,
       "section": "morning",
       "stage": "answer",
       "titleHe": "הבוקר והדרך לבית הספר",
@@ -1151,9 +1591,9 @@
       "instructionHe": "בדקו ותקנו את הניסיון שלכם."
     },
     {
-      "id": "slide-023",
-      "number": 23,
-      "taskId": 8,
+      "id": "slide-034",
+      "number": 34,
+      "taskId": 12,
       "section": "afternoon",
       "stage": "prompt",
       "titleHe": "בבית ואחרי הלימודים",
@@ -1175,9 +1615,9 @@
       "instructionHe": "תרגמו לעברית."
     },
     {
-      "id": "slide-024",
-      "number": 24,
-      "taskId": 8,
+      "id": "slide-035",
+      "number": 35,
+      "taskId": 12,
       "section": "afternoon",
       "stage": "answer",
       "titleHe": "בבית ואחרי הלימודים",
@@ -1199,9 +1639,9 @@
       "instructionHe": "בדקו ותקנו את הניסיון שלכם."
     },
     {
-      "id": "slide-025",
-      "number": 25,
-      "taskId": 9,
+      "id": "slide-036",
+      "number": 36,
+      "taskId": 13,
       "section": "afternoon",
       "stage": "prompt",
       "titleHe": "בבית ואחרי הלימודים",
@@ -1219,9 +1659,9 @@
       "instructionHe": "כתבו באנגלית."
     },
     {
-      "id": "slide-026",
-      "number": 26,
-      "taskId": 9,
+      "id": "slide-037",
+      "number": 37,
+      "taskId": 13,
       "section": "afternoon",
       "stage": "hint",
       "titleHe": "בבית ואחרי הלימודים",
@@ -1243,9 +1683,9 @@
       "instructionHe": "היעזרו ברמז ונסו שוב."
     },
     {
-      "id": "slide-027",
-      "number": 27,
-      "taskId": 9,
+      "id": "slide-038",
+      "number": 38,
+      "taskId": 13,
       "section": "afternoon",
       "stage": "answer",
       "titleHe": "בבית ואחרי הלימודים",
@@ -1267,9 +1707,9 @@
       "instructionHe": "בדקו ותקנו את הניסיון שלכם."
     },
     {
-      "id": "slide-028",
-      "number": 28,
-      "taskId": 10,
+      "id": "slide-039",
+      "number": 39,
+      "taskId": 14,
       "section": "afternoon",
       "stage": "prompt",
       "titleHe": "בבית ואחרי הלימודים",
@@ -1291,9 +1731,9 @@
       "instructionHe": "תרגמו לעברית."
     },
     {
-      "id": "slide-029",
-      "number": 29,
-      "taskId": 10,
+      "id": "slide-040",
+      "number": 40,
+      "taskId": 14,
       "section": "afternoon",
       "stage": "hint",
       "titleHe": "בבית ואחרי הלימודים",
@@ -1317,9 +1757,9 @@
       "instructionHe": "היעזרו ברמז ונסו שוב."
     },
     {
-      "id": "slide-030",
-      "number": 30,
-      "taskId": 10,
+      "id": "slide-041",
+      "number": 41,
+      "taskId": 14,
       "section": "afternoon",
       "stage": "answer",
       "titleHe": "בבית ואחרי הלימודים",
@@ -1341,9 +1781,9 @@
       "instructionHe": "בדקו ותקנו את הניסיון שלכם."
     },
     {
-      "id": "slide-031",
-      "number": 31,
-      "taskId": 11,
+      "id": "slide-042",
+      "number": 42,
+      "taskId": 15,
       "section": "afternoon",
       "stage": "prompt",
       "titleHe": "בבית ואחרי הלימודים",
@@ -1361,9 +1801,9 @@
       "instructionHe": "כתבו באנגלית."
     },
     {
-      "id": "slide-032",
-      "number": 32,
-      "taskId": 11,
+      "id": "slide-043",
+      "number": 43,
+      "taskId": 15,
       "section": "afternoon",
       "stage": "answer",
       "titleHe": "בבית ואחרי הלימודים",
@@ -1385,9 +1825,125 @@
       "instructionHe": "בדקו ותקנו את הניסיון שלכם."
     },
     {
-      "id": "slide-033",
-      "number": 33,
-      "taskId": 12,
+      "taskId": 16,
+      "section": "afternoon",
+      "stage": "prompt",
+      "titleHe": "בבית ואחרי הלימודים",
+      "sourceLang": "en",
+      "sourceText": "I eat lunch at home.",
+      "hintEn": null,
+      "hintHe": null,
+      "answerLang": null,
+      "answerText": null,
+      "visibleEnglish": [
+        "I eat lunch at home."
+      ],
+      "englishToSpeak": [
+        "I eat lunch at home."
+      ],
+      "level": "easy",
+      "levelLabelHe": "חימום",
+      "direction": "en-he",
+      "instructionHe": "תרגמו לעברית.",
+      "id": "slide-044",
+      "number": 44
+    },
+    {
+      "taskId": 16,
+      "section": "afternoon",
+      "stage": "answer",
+      "titleHe": "בבית ואחרי הלימודים",
+      "sourceLang": "en",
+      "sourceText": "I eat lunch at home.",
+      "hintEn": null,
+      "hintHe": null,
+      "answerLang": "he",
+      "answerText": "אני אוכל ארוחת צהריים בבית.",
+      "visibleEnglish": [
+        "I eat lunch at home."
+      ],
+      "englishToSpeak": [
+        "I eat lunch at home."
+      ],
+      "level": "easy",
+      "levelLabelHe": "חימום",
+      "direction": "en-he",
+      "instructionHe": "בדקו ותקנו את הניסיון שלכם.",
+      "id": "slide-045",
+      "number": 45
+    },
+    {
+      "taskId": 17,
+      "section": "afternoon",
+      "stage": "prompt",
+      "titleHe": "בבית ואחרי הלימודים",
+      "sourceLang": "he",
+      "sourceText": "אני קורא ספר עם אח שלי בערב.",
+      "hintEn": null,
+      "hintHe": null,
+      "answerLang": null,
+      "answerText": null,
+      "visibleEnglish": [],
+      "englishToSpeak": [],
+      "level": "medium",
+      "levelLabelHe": "בונים משפט",
+      "direction": "he-en",
+      "instructionHe": "כתבו באנגלית.",
+      "id": "slide-046",
+      "number": 46
+    },
+    {
+      "taskId": 17,
+      "section": "afternoon",
+      "stage": "hint",
+      "titleHe": "בבית ואחרי הלימודים",
+      "sourceLang": "he",
+      "sourceText": "אני קורא ספר עם אח שלי בערב.",
+      "hintEn": "my brother",
+      "hintHe": "אח שלי",
+      "answerLang": null,
+      "answerText": null,
+      "visibleEnglish": [
+        "my brother"
+      ],
+      "englishToSpeak": [
+        "my brother"
+      ],
+      "level": "medium",
+      "levelLabelHe": "בונים משפט",
+      "direction": "he-en",
+      "instructionHe": "היעזרו ברמז ונסו שוב.",
+      "id": "slide-047",
+      "number": 47
+    },
+    {
+      "taskId": 17,
+      "section": "afternoon",
+      "stage": "answer",
+      "titleHe": "בבית ואחרי הלימודים",
+      "sourceLang": "he",
+      "sourceText": "אני קורא ספר עם אח שלי בערב.",
+      "hintEn": null,
+      "hintHe": null,
+      "answerLang": "en",
+      "answerText": "I read a book with my brother in the evening.",
+      "visibleEnglish": [
+        "I read a book with my brother in the evening."
+      ],
+      "englishToSpeak": [
+        "I read a book with my brother in the evening."
+      ],
+      "level": "medium",
+      "levelLabelHe": "בונים משפט",
+      "direction": "he-en",
+      "instructionHe": "בדקו ותקנו את הניסיון שלכם.",
+      "id": "slide-048",
+      "number": 48
+    },
+    {
+      "id": "slide-049",
+      "number": 49,
+      "taskId": 18,
       "section": "afternoon",
       "stage": "prompt",
       "titleHe": "בבית ואחרי הלימודים",
@@ -1409,9 +1965,9 @@
       "instructionHe": "תרגמו לעברית."
     },
     {
-      "id": "slide-034",
-      "number": 34,
-      "taskId": 12,
+      "id": "slide-050",
+      "number": 50,
+      "taskId": 18,
       "section": "afternoon",
       "stage": "hint",
       "titleHe": "בבית ואחרי הלימודים",
@@ -1435,9 +1991,9 @@
       "instructionHe": "היעזרו ברמז ונסו שוב."
     },
     {
-      "id": "slide-035",
-      "number": 35,
-      "taskId": 12,
+      "id": "slide-051",
+      "number": 51,
+      "taskId": 18,
       "section": "afternoon",
       "stage": "answer",
       "titleHe": "בבית ואחרי הלימודים",
@@ -1459,9 +2015,9 @@
       "instructionHe": "בדקו ותקנו את הניסיון שלכם."
     },
     {
-      "id": "slide-036",
-      "number": 36,
-      "taskId": 13,
+      "id": "slide-052",
+      "number": 52,
+      "taskId": 19,
       "section": "afternoon",
       "stage": "prompt",
       "titleHe": "בבית ואחרי הלימודים",
@@ -1479,9 +2035,9 @@
       "instructionHe": "כתבו באנגלית."
     },
     {
-      "id": "slide-037",
-      "number": 37,
-      "taskId": 13,
+      "id": "slide-053",
+      "number": 53,
+      "taskId": 19,
       "section": "afternoon",
       "stage": "hint",
       "titleHe": "בבית ואחרי הלימודים",
@@ -1503,9 +2059,9 @@
       "instructionHe": "היעזרו ברמז ונסו שוב."
     },
     {
-      "id": "slide-038",
-      "number": 38,
-      "taskId": 13,
+      "id": "slide-054",
+      "number": 54,
+      "taskId": 19,
       "section": "afternoon",
       "stage": "answer",
       "titleHe": "בבית ואחרי הלימודים",
@@ -1527,9 +2083,9 @@
       "instructionHe": "בדקו ותקנו את הניסיון שלכם."
     },
     {
-      "id": "slide-039",
-      "number": 39,
-      "taskId": 14,
+      "id": "slide-055",
+      "number": 55,
+      "taskId": 20,
       "section": "afternoon",
       "stage": "prompt",
       "titleHe": "בבית ואחרי הלימודים",
@@ -1551,9 +2107,9 @@
       "instructionHe": "תרגמו לעברית."
     },
     {
-      "id": "slide-040",
-      "number": 40,
-      "taskId": 14,
+      "id": "slide-056",
+      "number": 56,
+      "taskId": 20,
       "section": "afternoon",
       "stage": "hint",
       "titleHe": "בבית ואחרי הלימודים",
@@ -1577,9 +2133,9 @@
       "instructionHe": "היעזרו ברמז ונסו שוב."
     },
     {
-      "id": "slide-041",
-      "number": 41,
-      "taskId": 14,
+      "id": "slide-057",
+      "number": 57,
+      "taskId": 20,
       "section": "afternoon",
       "stage": "answer",
       "titleHe": "בבית ואחרי הלימודים",
@@ -1601,9 +2157,9 @@
       "instructionHe": "בדקו ותקנו את הניסיון שלכם."
     },
     {
-      "id": "slide-042",
-      "number": 42,
-      "taskId": 15,
+      "id": "slide-058",
+      "number": 58,
+      "taskId": 21,
       "section": "other_people",
       "stage": "prompt",
       "titleHe": "מספרים על אדם אחר",
@@ -1621,9 +2177,9 @@
       "instructionHe": "כתבו באנגלית."
     },
     {
-      "id": "slide-043",
-      "number": 43,
-      "taskId": 15,
+      "id": "slide-059",
+      "number": 59,
+      "taskId": 21,
       "section": "other_people",
       "stage": "answer",
       "titleHe": "מספרים על אדם אחר",
@@ -1645,9 +2201,9 @@
       "instructionHe": "בדקו ותקנו את הניסיון שלכם."
     },
     {
-      "id": "slide-044",
-      "number": 44,
-      "taskId": 16,
+      "id": "slide-060",
+      "number": 60,
+      "taskId": 22,
       "section": "other_people",
       "stage": "prompt",
       "titleHe": "מספרים על אדם אחר",
@@ -1669,9 +2225,9 @@
       "instructionHe": "תרגמו לעברית."
     },
     {
-      "id": "slide-045",
-      "number": 45,
-      "taskId": 16,
+      "id": "slide-061",
+      "number": 61,
+      "taskId": 22,
       "section": "other_people",
       "stage": "hint",
       "titleHe": "מספרים על אדם אחר",
@@ -1695,9 +2251,9 @@
       "instructionHe": "היעזרו ברמז ונסו שוב."
     },
     {
-      "id": "slide-046",
-      "number": 46,
-      "taskId": 16,
+      "id": "slide-062",
+      "number": 62,
+      "taskId": 22,
       "section": "other_people",
       "stage": "answer",
       "titleHe": "מספרים על אדם אחר",
@@ -1719,9 +2275,127 @@
       "instructionHe": "בדקו ותקנו את הניסיון שלכם."
     },
     {
-      "id": "slide-047",
-      "number": 47,
-      "taskId": 17,
+      "taskId": 23,
+      "section": "other_people",
+      "stage": "prompt",
+      "titleHe": "מספרים על אדם אחר",
+      "sourceLang": "he",
+      "sourceText": "היא קוראת ספר.",
+      "hintEn": null,
+      "hintHe": null,
+      "answerLang": null,
+      "answerText": null,
+      "visibleEnglish": [],
+      "englishToSpeak": [],
+      "level": "easy",
+      "levelLabelHe": "חימום",
+      "direction": "he-en",
+      "instructionHe": "כתבו באנגלית.",
+      "id": "slide-063",
+      "number": 63
+    },
+    {
+      "taskId": 23,
+      "section": "other_people",
+      "stage": "answer",
+      "titleHe": "מספרים על אדם אחר",
+      "sourceLang": "he",
+      "sourceText": "היא קוראת ספר.",
+      "hintEn": null,
+      "hintHe": null,
+      "answerLang": "en",
+      "answerText": "She reads a book.",
+      "visibleEnglish": [
+        "She reads a book."
+      ],
+      "englishToSpeak": [
+        "She reads a book."
+      ],
+      "level": "easy",
+      "levelLabelHe": "חימום",
+      "direction": "he-en",
+      "instructionHe": "בדקו ותקנו את הניסיון שלכם.",
+      "id": "slide-064",
+      "number": 64
+    },
+    {
+      "taskId": 24,
+      "section": "other_people",
+      "stage": "prompt",
+      "titleHe": "מספרים על אדם אחר",
+      "sourceLang": "en",
+      "sourceText": "He eats breakfast with his brother.",
+      "hintEn": null,
+      "hintHe": null,
+      "answerLang": null,
+      "answerText": null,
+      "visibleEnglish": [
+        "He eats breakfast with his brother."
+      ],
+      "englishToSpeak": [
+        "He eats breakfast with his brother."
+      ],
+      "level": "medium",
+      "levelLabelHe": "בונים משפט",
+      "direction": "en-he",
+      "instructionHe": "תרגמו לעברית.",
+      "id": "slide-065",
+      "number": 65
+    },
+    {
+      "taskId": 24,
+      "section": "other_people",
+      "stage": "hint",
+      "titleHe": "מספרים על אדם אחר",
+      "sourceLang": "en",
+      "sourceText": "He eats breakfast with his brother.",
+      "hintEn": "his brother",
+      "hintHe": "אח שלו",
+      "answerLang": null,
+      "answerText": null,
+      "visibleEnglish": [
+        "He eats breakfast with his brother.",
+        "his brother"
+      ],
+      "englishToSpeak": [
+        "He eats breakfast with his brother.",
+        "his brother"
+      ],
+      "level": "medium",
+      "levelLabelHe": "בונים משפט",
+      "direction": "en-he",
+      "instructionHe": "היעזרו ברמז ונסו שוב.",
+      "id": "slide-066",
+      "number": 66
+    },
+    {
+      "taskId": 24,
+      "section": "other_people",
+      "stage": "answer",
+      "titleHe": "מספרים על אדם אחר",
+      "sourceLang": "en",
+      "sourceText": "He eats breakfast with his brother.",
+      "hintEn": null,
+      "hintHe": null,
+      "answerLang": "he",
+      "answerText": "הוא אוכל ארוחת בוקר עם אח שלו.",
+      "visibleEnglish": [
+        "He eats breakfast with his brother."
+      ],
+      "englishToSpeak": [
+        "He eats breakfast with his brother."
+      ],
+      "level": "medium",
+      "levelLabelHe": "בונים משפט",
+      "direction": "en-he",
+      "instructionHe": "בדקו ותקנו את הניסיון שלכם.",
+      "id": "slide-067",
+      "number": 67
+    },
+    {
+      "id": "slide-068",
+      "number": 68,
+      "taskId": 25,
       "section": "other_people",
       "stage": "prompt",
       "titleHe": "מספרים על אדם אחר",
@@ -1739,9 +2413,9 @@
       "instructionHe": "כתבו באנגלית."
     },
     {
-      "id": "slide-048",
-      "number": 48,
-      "taskId": 17,
+      "id": "slide-069",
+      "number": 69,
+      "taskId": 25,
       "section": "other_people",
       "stage": "hint",
       "titleHe": "מספרים על אדם אחר",
@@ -1763,9 +2437,9 @@
       "instructionHe": "היעזרו ברמז ונסו שוב."
     },
     {
-      "id": "slide-049",
-      "number": 49,
-      "taskId": 17,
+      "id": "slide-070",
+      "number": 70,
+      "taskId": 25,
       "section": "other_people",
       "stage": "answer",
       "titleHe": "מספרים על אדם אחר",
@@ -1787,9 +2461,9 @@
       "instructionHe": "בדקו ותקנו את הניסיון שלכם."
     },
     {
-      "id": "slide-050",
-      "number": 50,
-      "taskId": 18,
+      "id": "slide-071",
+      "number": 71,
+      "taskId": 26,
       "section": "other_people",
       "stage": "prompt",
       "titleHe": "מספרים על אדם אחר",
@@ -1811,9 +2485,9 @@
       "instructionHe": "תרגמו לעברית."
     },
     {
-      "id": "slide-051",
-      "number": 51,
-      "taskId": 18,
+      "id": "slide-072",
+      "number": 72,
+      "taskId": 26,
       "section": "other_people",
       "stage": "answer",
       "titleHe": "מספרים על אדם אחר",
@@ -1835,9 +2509,9 @@
       "instructionHe": "בדקו ותקנו את הניסיון שלכם."
     },
     {
-      "id": "slide-052",
-      "number": 52,
-      "taskId": 19,
+      "id": "slide-073",
+      "number": 73,
+      "taskId": 27,
       "section": "other_people",
       "stage": "prompt",
       "titleHe": "מספרים על אדם אחר",
@@ -1855,9 +2529,9 @@
       "instructionHe": "כתבו באנגלית."
     },
     {
-      "id": "slide-053",
-      "number": 53,
-      "taskId": 19,
+      "id": "slide-074",
+      "number": 74,
+      "taskId": 27,
       "section": "other_people",
       "stage": "hint",
       "titleHe": "מספרים על אדם אחר",
@@ -1879,9 +2553,9 @@
       "instructionHe": "היעזרו ברמז ונסו שוב."
     },
     {
-      "id": "slide-054",
-      "number": 54,
-      "taskId": 19,
+      "id": "slide-075",
+      "number": 75,
+      "taskId": 27,
       "section": "other_people",
       "stage": "answer",
       "titleHe": "מספרים על אדם אחר",
@@ -1903,9 +2577,151 @@
       "instructionHe": "בדקו ותקנו את הניסיון שלכם."
     },
     {
-      "id": "slide-055",
-      "number": 55,
-      "taskId": 20,
+      "taskId": 28,
+      "section": "other_people",
+      "stage": "prompt",
+      "titleHe": "מספרים על אדם אחר",
+      "sourceLang": "en",
+      "sourceText": "She walks to school with her sister.",
+      "hintEn": null,
+      "hintHe": null,
+      "answerLang": null,
+      "answerText": null,
+      "visibleEnglish": [
+        "She walks to school with her sister."
+      ],
+      "englishToSpeak": [
+        "She walks to school with her sister."
+      ],
+      "level": "medium",
+      "levelLabelHe": "בונים משפט",
+      "direction": "en-he",
+      "instructionHe": "תרגמו לעברית.",
+      "id": "slide-076",
+      "number": 76
+    },
+    {
+      "taskId": 28,
+      "section": "other_people",
+      "stage": "hint",
+      "titleHe": "מספרים על אדם אחר",
+      "sourceLang": "en",
+      "sourceText": "She walks to school with her sister.",
+      "hintEn": "her sister",
+      "hintHe": "אחות שלה",
+      "answerLang": null,
+      "answerText": null,
+      "visibleEnglish": [
+        "She walks to school with her sister.",
+        "her sister"
+      ],
+      "englishToSpeak": [
+        "She walks to school with her sister.",
+        "her sister"
+      ],
+      "level": "medium",
+      "levelLabelHe": "בונים משפט",
+      "direction": "en-he",
+      "instructionHe": "היעזרו ברמז ונסו שוב.",
+      "id": "slide-077",
+      "number": 77
+    },
+    {
+      "taskId": 28,
+      "section": "other_people",
+      "stage": "answer",
+      "titleHe": "מספרים על אדם אחר",
+      "sourceLang": "en",
+      "sourceText": "She walks to school with her sister.",
+      "hintEn": null,
+      "hintHe": null,
+      "answerLang": "he",
+      "answerText": "היא הולכת ברגל לבית הספר עם אחות שלה.",
+      "visibleEnglish": [
+        "She walks to school with her sister."
+      ],
+      "englishToSpeak": [
+        "She walks to school with her sister."
+      ],
+      "level": "medium",
+      "levelLabelHe": "בונים משפט",
+      "direction": "en-he",
+      "instructionHe": "בדקו ותקנו את הניסיון שלכם.",
+      "id": "slide-078",
+      "number": 78
+    },
+    {
+      "taskId": 29,
+      "section": "other_people",
+      "stage": "prompt",
+      "titleHe": "מספרים על אדם אחר",
+      "sourceLang": "he",
+      "sourceText": "הוא עוזר לאמא שלו אחרי בית הספר.",
+      "hintEn": null,
+      "hintHe": null,
+      "answerLang": null,
+      "answerText": null,
+      "visibleEnglish": [],
+      "englishToSpeak": [],
+      "level": "medium",
+      "levelLabelHe": "בונים משפט",
+      "direction": "he-en",
+      "instructionHe": "כתבו באנגלית.",
+      "id": "slide-079",
+      "number": 79
+    },
+    {
+      "taskId": 29,
+      "section": "other_people",
+      "stage": "hint",
+      "titleHe": "מספרים על אדם אחר",
+      "sourceLang": "he",
+      "sourceText": "הוא עוזר לאמא שלו אחרי בית הספר.",
+      "hintEn": "his mother",
+      "hintHe": "אמא שלו",
+      "answerLang": null,
+      "answerText": null,
+      "visibleEnglish": [
+        "his mother"
+      ],
+      "englishToSpeak": [
+        "his mother"
+      ],
+      "level": "medium",
+      "levelLabelHe": "בונים משפט",
+      "direction": "he-en",
+      "instructionHe": "היעזרו ברמז ונסו שוב.",
+      "id": "slide-080",
+      "number": 80
+    },
+    {
+      "taskId": 29,
+      "section": "other_people",
+      "stage": "answer",
+      "titleHe": "מספרים על אדם אחר",
+      "sourceLang": "he",
+      "sourceText": "הוא עוזר לאמא שלו אחרי בית הספר.",
+      "hintEn": null,
+      "hintHe": null,
+      "answerLang": "en",
+      "answerText": "He helps his mother after school.",
+      "visibleEnglish": [
+        "He helps his mother after school."
+      ],
+      "englishToSpeak": [
+        "He helps his mother after school."
+      ],
+      "level": "medium",
+      "levelLabelHe": "בונים משפט",
+      "direction": "he-en",
+      "instructionHe": "בדקו ותקנו את הניסיון שלכם.",
+      "id": "slide-081",
+      "number": 81
+    },
+    {
+      "id": "slide-082",
+      "number": 82,
+      "taskId": 30,
       "section": "other_people",
       "stage": "prompt",
       "titleHe": "מספרים על אדם אחר",
@@ -1927,9 +2743,9 @@
       "instructionHe": "תרגמו לעברית."
     },
     {
-      "id": "slide-056",
-      "number": 56,
-      "taskId": 20,
+      "id": "slide-083",
+      "number": 83,
+      "taskId": 30,
       "section": "other_people",
       "stage": "hint",
       "titleHe": "מספרים על אדם אחר",
@@ -1953,9 +2769,9 @@
       "instructionHe": "היעזרו ברמז ונסו שוב."
     },
     {
-      "id": "slide-057",
-      "number": 57,
-      "taskId": 20,
+      "id": "slide-084",
+      "number": 84,
+      "taskId": 30,
       "section": "other_people",
       "stage": "answer",
       "titleHe": "מספרים על אדם אחר",
@@ -1977,9 +2793,9 @@
       "instructionHe": "בדקו ותקנו את הניסיון שלכם."
     },
     {
-      "id": "slide-058",
-      "number": 58,
-      "taskId": 21,
+      "id": "slide-085",
+      "number": 85,
+      "taskId": 31,
       "section": "other_people",
       "stage": "prompt",
       "titleHe": "מספרים על אדם אחר",
@@ -1997,9 +2813,9 @@
       "instructionHe": "כתבו באנגלית."
     },
     {
-      "id": "slide-059",
-      "number": 59,
-      "taskId": 21,
+      "id": "slide-086",
+      "number": 86,
+      "taskId": 31,
       "section": "other_people",
       "stage": "hint",
       "titleHe": "מספרים על אדם אחר",
@@ -2021,9 +2837,9 @@
       "instructionHe": "היעזרו ברמז ונסו שוב."
     },
     {
-      "id": "slide-060",
-      "number": 60,
-      "taskId": 21,
+      "id": "slide-087",
+      "number": 87,
+      "taskId": 31,
       "section": "other_people",
       "stage": "answer",
       "titleHe": "מספרים על אדם אחר",
@@ -2045,9 +2861,9 @@
       "instructionHe": "בדקו ותקנו את הניסיון שלכם."
     },
     {
-      "id": "slide-061",
-      "number": 61,
-      "taskId": 22,
+      "id": "slide-088",
+      "number": 88,
+      "taskId": 32,
       "section": "connections",
       "stage": "prompt",
       "titleHe": "משלבים רעיונות",
@@ -2069,9 +2885,9 @@
       "instructionHe": "תרגמו לעברית."
     },
     {
-      "id": "slide-062",
-      "number": 62,
-      "taskId": 22,
+      "id": "slide-089",
+      "number": 89,
+      "taskId": 32,
       "section": "connections",
       "stage": "answer",
       "titleHe": "משלבים רעיונות",
@@ -2093,9 +2909,9 @@
       "instructionHe": "בדקו ותקנו את הניסיון שלכם."
     },
     {
-      "id": "slide-063",
-      "number": 63,
-      "taskId": 23,
+      "id": "slide-090",
+      "number": 90,
+      "taskId": 33,
       "section": "connections",
       "stage": "prompt",
       "titleHe": "משלבים רעיונות",
@@ -2113,9 +2929,9 @@
       "instructionHe": "כתבו באנגלית."
     },
     {
-      "id": "slide-064",
-      "number": 64,
-      "taskId": 23,
+      "id": "slide-091",
+      "number": 91,
+      "taskId": 33,
       "section": "connections",
       "stage": "hint",
       "titleHe": "משלבים רעיונות",
@@ -2137,9 +2953,9 @@
       "instructionHe": "היעזרו ברמז ונסו שוב."
     },
     {
-      "id": "slide-065",
-      "number": 65,
-      "taskId": 23,
+      "id": "slide-092",
+      "number": 92,
+      "taskId": 33,
       "section": "connections",
       "stage": "answer",
       "titleHe": "משלבים רעיונות",
@@ -2161,9 +2977,9 @@
       "instructionHe": "בדקו ותקנו את הניסיון שלכם."
     },
     {
-      "id": "slide-066",
-      "number": 66,
-      "taskId": 24,
+      "id": "slide-093",
+      "number": 93,
+      "taskId": 34,
       "section": "connections",
       "stage": "prompt",
       "titleHe": "משלבים רעיונות",
@@ -2185,9 +3001,9 @@
       "instructionHe": "תרגמו לעברית."
     },
     {
-      "id": "slide-067",
-      "number": 67,
-      "taskId": 24,
+      "id": "slide-094",
+      "number": 94,
+      "taskId": 34,
       "section": "connections",
       "stage": "hint",
       "titleHe": "משלבים רעיונות",
@@ -2211,9 +3027,9 @@
       "instructionHe": "היעזרו ברמז ונסו שוב."
     },
     {
-      "id": "slide-068",
-      "number": 68,
-      "taskId": 24,
+      "id": "slide-095",
+      "number": 95,
+      "taskId": 34,
       "section": "connections",
       "stage": "answer",
       "titleHe": "משלבים רעיונות",
@@ -2235,9 +3051,9 @@
       "instructionHe": "בדקו ותקנו את הניסיון שלכם."
     },
     {
-      "id": "slide-069",
-      "number": 69,
-      "taskId": 25,
+      "id": "slide-096",
+      "number": 96,
+      "taskId": 35,
       "section": "connections",
       "stage": "prompt",
       "titleHe": "משלבים רעיונות",
@@ -2255,9 +3071,9 @@
       "instructionHe": "כתבו באנגלית."
     },
     {
-      "id": "slide-070",
-      "number": 70,
-      "taskId": 25,
+      "id": "slide-097",
+      "number": 97,
+      "taskId": 35,
       "section": "connections",
       "stage": "answer",
       "titleHe": "משלבים רעיונות",
@@ -2279,9 +3095,125 @@
       "instructionHe": "בדקו ותקנו את הניסיון שלכם."
     },
     {
-      "id": "slide-071",
-      "number": 71,
-      "taskId": 26,
+      "taskId": 36,
+      "section": "connections",
+      "stage": "prompt",
+      "titleHe": "משלבים רעיונות",
+      "sourceLang": "en",
+      "sourceText": "We like football.",
+      "hintEn": null,
+      "hintHe": null,
+      "answerLang": null,
+      "answerText": null,
+      "visibleEnglish": [
+        "We like football."
+      ],
+      "englishToSpeak": [
+        "We like football."
+      ],
+      "level": "easy",
+      "levelLabelHe": "חימום",
+      "direction": "en-he",
+      "instructionHe": "תרגמו לעברית.",
+      "id": "slide-098",
+      "number": 98
+    },
+    {
+      "taskId": 36,
+      "section": "connections",
+      "stage": "answer",
+      "titleHe": "משלבים רעיונות",
+      "sourceLang": "en",
+      "sourceText": "We like football.",
+      "hintEn": null,
+      "hintHe": null,
+      "answerLang": "he",
+      "answerText": "אנחנו אוהבים כדורגל.",
+      "visibleEnglish": [
+        "We like football."
+      ],
+      "englishToSpeak": [
+        "We like football."
+      ],
+      "level": "easy",
+      "levelLabelHe": "חימום",
+      "direction": "en-he",
+      "instructionHe": "בדקו ותקנו את הניסיון שלכם.",
+      "id": "slide-099",
+      "number": 99
+    },
+    {
+      "taskId": 37,
+      "section": "connections",
+      "stage": "prompt",
+      "titleHe": "משלבים רעיונות",
+      "sourceLang": "he",
+      "sourceText": "אנחנו קוראים ספרים בבית אחרי בית הספר.",
+      "hintEn": null,
+      "hintHe": null,
+      "answerLang": null,
+      "answerText": null,
+      "visibleEnglish": [],
+      "englishToSpeak": [],
+      "level": "medium",
+      "levelLabelHe": "בונים משפט",
+      "direction": "he-en",
+      "instructionHe": "כתבו באנגלית.",
+      "id": "slide-100",
+      "number": 100
+    },
+    {
+      "taskId": 37,
+      "section": "connections",
+      "stage": "hint",
+      "titleHe": "משלבים רעיונות",
+      "sourceLang": "he",
+      "sourceText": "אנחנו קוראים ספרים בבית אחרי בית הספר.",
+      "hintEn": "at home",
+      "hintHe": "בבית",
+      "answerLang": null,
+      "answerText": null,
+      "visibleEnglish": [
+        "at home"
+      ],
+      "englishToSpeak": [
+        "at home"
+      ],
+      "level": "medium",
+      "levelLabelHe": "בונים משפט",
+      "direction": "he-en",
+      "instructionHe": "היעזרו ברמז ונסו שוב.",
+      "id": "slide-101",
+      "number": 101
+    },
+    {
+      "taskId": 37,
+      "section": "connections",
+      "stage": "answer",
+      "titleHe": "משלבים רעיונות",
+      "sourceLang": "he",
+      "sourceText": "אנחנו קוראים ספרים בבית אחרי בית הספר.",
+      "hintEn": null,
+      "hintHe": null,
+      "answerLang": "en",
+      "answerText": "We read books at home after school.",
+      "visibleEnglish": [
+        "We read books at home after school."
+      ],
+      "englishToSpeak": [
+        "We read books at home after school."
+      ],
+      "level": "medium",
+      "levelLabelHe": "בונים משפט",
+      "direction": "he-en",
+      "instructionHe": "בדקו ותקנו את הניסיון שלכם.",
+      "id": "slide-102",
+      "number": 102
+    },
+    {
+      "id": "slide-103",
+      "number": 103,
+      "taskId": 38,
       "section": "connections",
       "stage": "prompt",
       "titleHe": "משלבים רעיונות",
@@ -2303,9 +3235,9 @@
       "instructionHe": "תרגמו לעברית."
     },
     {
-      "id": "slide-072",
-      "number": 72,
-      "taskId": 26,
+      "id": "slide-104",
+      "number": 104,
+      "taskId": 38,
       "section": "connections",
       "stage": "hint",
       "titleHe": "משלבים רעיונות",
@@ -2329,9 +3261,9 @@
       "instructionHe": "היעזרו ברמז ונסו שוב."
     },
     {
-      "id": "slide-073",
-      "number": 73,
-      "taskId": 26,
+      "id": "slide-105",
+      "number": 105,
+      "taskId": 38,
       "section": "connections",
       "stage": "answer",
       "titleHe": "משלבים רעיונות",
@@ -2353,9 +3285,9 @@
       "instructionHe": "בדקו ותקנו את הניסיון שלכם."
     },
     {
-      "id": "slide-074",
-      "number": 74,
-      "taskId": 27,
+      "id": "slide-106",
+      "number": 106,
+      "taskId": 39,
       "section": "connections",
       "stage": "prompt",
       "titleHe": "משלבים רעיונות",
@@ -2373,9 +3305,9 @@
       "instructionHe": "כתבו באנגלית."
     },
     {
-      "id": "slide-075",
-      "number": 75,
-      "taskId": 27,
+      "id": "slide-107",
+      "number": 107,
+      "taskId": 39,
       "section": "connections",
       "stage": "hint",
       "titleHe": "משלבים רעיונות",
@@ -2397,9 +3329,9 @@
       "instructionHe": "היעזרו ברמז ונסו שוב."
     },
     {
-      "id": "slide-076",
-      "number": 76,
-      "taskId": 27,
+      "id": "slide-108",
+      "number": 108,
+      "taskId": 39,
       "section": "connections",
       "stage": "answer",
       "titleHe": "משלבים רעיונות",
@@ -2421,9 +3353,9 @@
       "instructionHe": "בדקו ותקנו את הניסיון שלכם."
     },
     {
-      "id": "slide-077",
-      "number": 77,
-      "taskId": 28,
+      "id": "slide-109",
+      "number": 109,
+      "taskId": 40,
       "section": "connections",
       "stage": "prompt",
       "titleHe": "משלבים רעיונות",
@@ -2445,9 +3377,9 @@
       "instructionHe": "תרגמו לעברית."
     },
     {
-      "id": "slide-078",
-      "number": 78,
-      "taskId": 28,
+      "id": "slide-110",
+      "number": 110,
+      "taskId": 40,
       "section": "connections",
       "stage": "hint",
       "titleHe": "משלבים רעיונות",
@@ -2471,9 +3403,9 @@
       "instructionHe": "היעזרו ברמז ונסו שוב."
     },
     {
-      "id": "slide-079",
-      "number": 79,
-      "taskId": 28,
+      "id": "slide-111",
+      "number": 111,
+      "taskId": 40,
       "section": "connections",
       "stage": "answer",
       "titleHe": "משלבים רעיונות",
@@ -2495,9 +3427,9 @@
       "instructionHe": "בדקו ותקנו את הניסיון שלכם."
     },
     {
-      "id": "slide-080",
-      "number": 80,
-      "taskId": 29,
+      "id": "slide-112",
+      "number": 112,
+      "taskId": 41,
       "section": "application",
       "stage": "prompt",
       "titleHe": "יישום עצמאי",
@@ -2515,9 +3447,9 @@
       "instructionHe": "כתבו באנגלית."
     },
     {
-      "id": "slide-081",
-      "number": 81,
-      "taskId": 29,
+      "id": "slide-113",
+      "number": 113,
+      "taskId": 41,
       "section": "application",
       "stage": "answer",
       "titleHe": "יישום עצמאי",
@@ -2539,9 +3471,9 @@
       "instructionHe": "בדקו ותקנו את הניסיון שלכם."
     },
     {
-      "id": "slide-082",
-      "number": 82,
-      "taskId": 30,
+      "id": "slide-114",
+      "number": 114,
+      "taskId": 42,
       "section": "application",
       "stage": "prompt",
       "titleHe": "יישום עצמאי",
@@ -2563,9 +3495,9 @@
       "instructionHe": "תרגמו לעברית."
     },
     {
-      "id": "slide-083",
-      "number": 83,
-      "taskId": 30,
+      "id": "slide-115",
+      "number": 115,
+      "taskId": 42,
       "section": "application",
       "stage": "answer",
       "titleHe": "יישום עצמאי",
@@ -2587,9 +3519,9 @@
       "instructionHe": "בדקו ותקנו את הניסיון שלכם."
     },
     {
-      "id": "slide-084",
-      "number": 84,
-      "taskId": 31,
+      "id": "slide-116",
+      "number": 116,
+      "taskId": 43,
       "section": "application",
       "stage": "prompt",
       "titleHe": "יישום עצמאי",
@@ -2607,9 +3539,9 @@
       "instructionHe": "כתבו באנגלית."
     },
     {
-      "id": "slide-085",
-      "number": 85,
-      "taskId": 31,
+      "id": "slide-117",
+      "number": 117,
+      "taskId": 43,
       "section": "application",
       "stage": "answer",
       "titleHe": "יישום עצמאי",
@@ -2631,9 +3563,9 @@
       "instructionHe": "בדקו ותקנו את הניסיון שלכם."
     },
     {
-      "id": "slide-086",
-      "number": 86,
-      "taskId": 32,
+      "id": "slide-118",
+      "number": 118,
+      "taskId": 44,
       "section": "application",
       "stage": "prompt",
       "titleHe": "יישום עצמאי",
@@ -2655,9 +3587,9 @@
       "instructionHe": "תרגמו לעברית."
     },
     {
-      "id": "slide-087",
-      "number": 87,
-      "taskId": 32,
+      "id": "slide-119",
+      "number": 119,
+      "taskId": 44,
       "section": "application",
       "stage": "answer",
       "titleHe": "יישום עצמאי",
@@ -2679,8 +3611,8 @@
       "instructionHe": "בדקו ותקנו את הניסיון שלכם."
     },
     {
-      "id": "slide-088",
-      "number": 88,
+      "id": "slide-120",
+      "number": 120,
       "taskId": null,
       "section": "closing",
       "stage": "closing",
@@ -2712,11 +3644,17 @@
     "I wake up.",
     "I eat breakfast at seven.",
     "breakfast",
+    "I eat breakfast.",
+    "I eat breakfast with my family every morning.",
+    "family",
     "every morning",
     "I walk to school every morning.",
     "I read a book.",
     "with",
     "I walk to school with my friend.",
+    "I walk to school after breakfast.",
+    "after",
+    "I wake up at seven every morning.",
     "My school is near my house.",
     "near",
     "and",
@@ -2726,6 +3664,9 @@
     "I do my homework after school.",
     "I play football with my friends.",
     "friends",
+    "I eat lunch at home.",
+    "my brother",
+    "I read a book with my brother in the evening.",
     "I go home and eat lunch after school.",
     "lunch",
     "in the evening",
@@ -2735,11 +3676,18 @@
     "He is twelve.",
     "He wakes up at seven.",
     "wakes up",
+    "She reads a book.",
+    "He eats breakfast with his brother.",
+    "his brother",
     "likes",
     "She likes English.",
     "His friend is David.",
     "his",
     "He walks to school with his friend.",
+    "She walks to school with her sister.",
+    "her sister",
+    "his mother",
+    "He helps his mother after school.",
     "She helps her mother in the evening.",
     "her mother",
     "My friend likes.",
@@ -2750,6 +3698,9 @@
     "We like English because we read interesting stories.",
     "because",
     "I do my homework.",
+    "We like football.",
+    "at home",
+    "We read books at home after school.",
     "I sometimes play football after school.",
     "sometimes",
     "I like English because we read books.",
