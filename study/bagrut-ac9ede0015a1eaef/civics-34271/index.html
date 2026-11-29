@@ -1,14 +1,24 @@
 <!doctype html>
-<html lang="he" dir="rtl" data-deck-layout="natural">
+<html lang="he" dir="rtl" data-deck-layout="natural" data-phone-remote-disabled data-civics-course="full">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="robots" content="noindex,nofollow,noarchive">
   <meta name="referrer" content="no-referrer">
   <meta name="theme-color" content="#07111f">
-  <title>אזרחות 34271 — סיכום, אתגרים ותשובות לדוגמה · תשפ״ז</title>
+  <title>אזרחות 34271 — המצגת המלאה לעיון · תשפ״ז</title>
+  <script>
+  (() => {
+    const fullView = new URLSearchParams(location.search).get('view') === 'full';
+    const directSlide = /^#slide-[1-9]\d*$/.test(location.hash);
+    if (!fullView && !directSlide) {
+      document.documentElement.dataset.learningRedirect = 'true';
+      location.replace(new URL('./learn.html', location.href).href);
+    }
+  })();
+  </script>
   <link rel="stylesheet" href="/teachers/shared/deck/standard.css?v=20261129">
-  <link rel="stylesheet" href="./civics.css?v=20261129-focus">
+  <link rel="stylesheet" href="./civics.css?v=20261129-linear">
 </head>
 <body>
   <a class="home" href="../#module/civics/external-confirmation" title="חזרה למודולת אזרחות" aria-label="חזרה למודולת אזרחות">⌂</a>
@@ -16,6 +26,7 @@
     <summary>☰ פרקים</summary>
     <div class="civics-menu-panel">
       <div class="civics-menu-intro"><strong>אזרחות · שאלון 34271</strong><span id="deck-overview">טוען את הפרקים…</span></div>
+      <a class="civics-coach" href="./learn.html">מסלול למידה מהבסיס<small>הסברים, דוגמאות ותרגול ברצף · ממשיכים מהמקום שנשמר</small></a>
       <a class="civics-coach" href="./ai-coach.html">אימון אישי עם AI ↗<small>בחירת נושא והעתקת פרומפט חדש לתרגול</small></a>
       <a class="civics-coach" href="./coverage.html">מפת מיקוד תשפ״ז ↗<small>מה נכלל, מה מסומן כהעשרה ומה עדיין טעון אימות</small></a>
       <nav class="section-nav" aria-label="פרקי המצגת"></nav>
@@ -36,11 +47,13 @@
     <form method="dialog"><h2 id="copy-dialog-title">קישור ישיר לשקף</h2><p>אפשר לבחור את הקישור ולהעתיק אותו ידנית.</p><label for="copy-field">כתובת השקף</label><input id="copy-field" readonly dir="ltr"><button type="submit">סגירה</button></form>
   </dialog>
   <noscript><p class="civics-loading">יש להפעיל JavaScript כדי לדפדף במצגת. <a href="./slides.html">פתיחת תוכן השקפים</a></p></noscript>
+  <script src="./resume.js?v=20261129-linear"></script>
   <script>
-  /* Local content bootstrap only. Slide navigation, gestures, fitting and QR
-     pairing are supplied by the central Teachers implementations. */
+  /* Local content bootstrap only. Navigation, gestures and layout use the
+     central deck. Phone remote disabled by the user's explicit instruction. */
   (() => {
     'use strict';
+    if (document.documentElement.dataset.learningRedirect === 'true') return;
     const stage = document.querySelector('.stage');
     const menu = document.querySelector('#chapter-menu');
     const sectionNav = document.querySelector('.section-nav');
@@ -69,7 +82,7 @@
         field.focus(); field.select();
       }
     });
-    fetch('./slides.html?v=20261129-focus', { cache: 'no-cache' }).then(response => {
+    fetch('./slides.html?v=20261129-linear', { cache: 'no-cache' }).then(response => {
       if (!response.ok) throw new Error('Slide content unavailable');
       return response.text();
     }).then(async source => {
@@ -88,9 +101,12 @@
       });
       stage.replaceChildren(content.content);
       document.querySelector('#deck-overview').textContent = `${slides.length} שקפים · ${chapters.size} פרקים`;
+      if (window.CivicsResume) {
+        window.CivicsResume.prepare(slides.length);
+        window.CivicsResume.observe(stage);
+      }
       await loadScript('/teachers/shared/deck/standard.js?v=20261129');
       stage.setAttribute('aria-busy', 'false');
-      await loadScript('/teachers/shared/phone-remote/remote.js?v=20261129');
     }).catch(() => {
       stage.setAttribute('aria-busy', 'false');
       if (stage.querySelector('.slide.active')) return;

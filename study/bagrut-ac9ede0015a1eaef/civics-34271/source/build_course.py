@@ -48,11 +48,13 @@ chapter('01 · מתחילים וכותבים תשובה')
 add('cover', 'אזרחות · 34271', '''
 <p><strong>סיכום, שאלות מקוריות ותשובות לדוגמה</strong> למסלול הבחינה החיצונית של 70%, ללא שאלת אשכול.</p>
 <p>לומדים רעיון אחד, מנסים להסביר אותו, ומיישמים במקרה חדש. השאלות והתשובות נמצאות בשקפים נפרדים.</p>
-<p>פתחו את <strong>תפריט הפרקים</strong> כדי ללמוד נושא אחד בכל פעם. בטלפון: החליקו שמאלה להמשך, או השתמשו בחצים; בשקף ארוך גללו לקריאת ההמשך.</p>
+<p><a href="./learn.html"><strong>ללמידה מהבסיס פתחו את המסלול הרציף</strong></a>: הסברים ודוגמאות לפני תרגול, עם שמירת המקום. כאן נמצאת המצגת המלאה לעיון לפי פרקים, כולל העשרה מסומנת.</p>
+<p>אפשר להתקדם בחצים; בשקף ארוך גללו לקריאת ההמשך. גם במצגת הזאת נשמר השקף האחרון באותו דפדפן ומכשיר.</p>
 <p class="civics-note">כל שאלות התרגול כאן מקוריות. תשובות הדוגמה הן כלי לימוד ואינן מחוון רשמי של משרד החינוך.</p>
 ''')
 lesson('איך עובדים עם החומר?', '''
-<ol class="steps"><li><strong>הבנה:</strong> קראו את ההסבר ותנו דוגמה משלכם.</li><li><strong>שליפה:</strong> בשקף אתגר נסחו תשובה בלי לחזור להגדרה.</li><li><strong>בדיקה:</strong> דפדפו לתשובת הדוגמה ובדקו מה היה חסר.</li><li><strong>העברה:</strong> עברו ל<a href="./ai-coach.html">מאמן השאלות החדשות</a>, שמבקש מכם לפתור מקרה אחר.</li></ol>
+<p>אם הנושא חדש לכם, התחילו ב<a href="./learn.html">מסלול הלימוד מהבסיס</a>. הוא מלמד את המושגים עם דוגמאות מוסברות לפני ניסיון עצמאי.</p>
+<ol class="steps"><li><strong>הבנה:</strong> קראו את ההסבר ותנו דוגמה משלכם.</li><li><strong>ניסיון:</strong> אחרי הלימוד נסחו תשובה לשקף האתגר.</li><li><strong>בדיקה:</strong> דפדפו לתשובת הדוגמה ובדקו מה היה חסר.</li><li><strong>העברה:</strong> אחרי הלימוד אפשר לעבוד עם <a href="./ai-coach.html">מאמן הלמידה והתרגול</a>, שמלמד ובודק הבנה לפני מקרה חדש.</li></ol>
 <p>תשובה שנשמעת מוכרת אינה תמיד תשובה שאפשר לכתוב לבד. חזרו אחרי יום לנושאים שבהם נעזרתם ברמז.</p>
 ''', 'דרך הלמידה')
 lesson('ארבע פעולות בשאלת אירוע', '''
@@ -877,6 +879,9 @@ def build():
         banner = scope_banner(s, next_focus)
         if index == 1:
             body += '<p class="civics-note"><strong>מיקוד תשפ״ז:</strong> נבדק לפי עותק מצולם של מסמך יולי 2026. העשרה מסומנת בנפרד. כללי הבחירה והניקוד הסופיים עדיין טעונים אימות. <a href="./coverage.html">מפת המיקוד והמקור</a>.</p>'
+        if index in (7, 40):
+            prerequisite = ('חופש הביטוי', 2) if index == 7 else ('שוויון ואפליה פסולה', 3)
+            body = f'<p class="civics-note"><strong>לפני הניסיון:</strong> אם {prerequisite[0]} עדיין חדש לכם, <a href="./learn.html#slide-{prerequisite[1]}">קראו קודם הסבר ודוגמה מוסברת במסלול הלימוד</a>.</p>' + body
         rows.append(f'<section class="{classes}" data-section="{escape(s["chapter"])}" data-exam-scope="{s["examScope"]}"><div class="frame"><div class="slide-meta"><p class="eyebrow">{escape(label)}</p></div><h2 class="civics-title">{escape(s["title"])}</h2>{banner}<div class="civics-body">{body}</div>{sources}</div></section>')
         if s['type'] in ('explain','cover') and s['examScope'] != 'enrichment':
             if s['chapter'] != prev:

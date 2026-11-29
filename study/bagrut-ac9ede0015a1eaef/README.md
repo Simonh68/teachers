@@ -24,13 +24,19 @@ Mathematics has a separate home-page panel showing all its exams and mocks from 
 
 Thought-study resources distinguish the current 5787 focus from historical practice papers and general summaries. Existing Drive links retain their permissions and are labeled as requiring an authorized account. Do not infer a selected external chapter or an assigned internal task from a resource being listed.
 
-The hub menu and calendar have no analytics, login, or personal record storage. Teaching decks linked from a module use the central presentation and phone-remote standards described below.
+The hub menu and calendar have no analytics, login, or personal record storage. Teaching decks linked from a module use the central presentation engine described below. The civics deck stores only the last slide number locally in the device's browser.
 
 ## Civics 34271 learning package
 
 The external civics questionnaire is confirmed as `34271`, 70%, without a cluster question. Keep the stable module ID `external-confirmation` for existing deep links. The internal reporting symbol still requires school confirmation; do not create cumulative obligations from the old/new alternatives.
 
-`civics-34271/` contains a Hebrew course of 172 slides (92 learning/opening slides and 40 question/model-answer pairs), a copyable AI coach, learning notes without practice solutions, and a topic coverage map. It uses `/teachers/shared/deck/standard.js`, its central stylesheet, and `/teachers/shared/phone-remote/remote.js`. Do not fork these engines locally.
+`civics-34271/` contains the original Hebrew course of 172 slides (92 learning/opening slides and 40 question/model-answer pairs), a primary linear learning path, a copyable AI coach, learning notes without practice solutions, and a topic coverage map. Both players use `/teachers/shared/deck/standard.js` and its central stylesheet. Do not fork the shared navigation engine locally.
+
+On 2026-11-29 the user explicitly requested removal of the QR remote. Both players set the supported `data-phone-remote-disabled` attribute and do not load `shared/phone-remote/remote.js`. This explicit request supersedes the repository's default remote requirement for this project. QR pairing is no longer an outstanding project task.
+
+The default civics URL opens `learn.html`. The continuous path contains eight beginner lessons with newly written worked examples, 149 in-focus slides, and one closing slide (158 steps). It strips enrichment paragraphs and preserves the 37 focus question/answer pairs. The learner advances with one primary button and does not need a chapter menu. `source/build_learning.py` generates the path and `learn-map.json` records its mapping to the full course. Existing `index.html#slide-N` links still reach the original slides; `index.html?view=full` opens the full reference deck without selecting a slide.
+
+`resume.js` stores only the most recently displayed slide number, separately for the linear and full courses, in localStorage. An explicit valid slide link takes priority over saved progress. A regular return resumes automatically; a new browser starts at the beginning. Invalid storage and denied access fall back safely to normal navigation. Device/browser changes, private browsing and clearing site data can remove this memory. No names, answers, grades or history are stored or transmitted. Arrival at a slide is not evidence of understanding or completed requirements.
 
 All four pages of the July 2026 ministry focus document for 2027 were read in a photographed copy hosted by teacher Arnon Ben-Dor. The ministry PDF itself was unavailable for byte comparison; retain this provenance. The course preserves its 172 slides and stable numbering, labels 23 slides as enrichment, and marks omitted paragraphs in seven mixed slides. There are 37 focus challenges and three enrichment challenges (7, 35, 36), each with a separate answer.
 
@@ -38,7 +44,7 @@ All four pages of the July 2026 ministry focus document for 2027 were read in a 
 
 The **final 2027 answer-selection and scoring rules remain unverified**. An early official document conflicts with the later reported rules, and the full later answer-rules document has not been read. Preserve that specific warning. Do not infer point allocations or selection counts from the focus table or present 2026 rules as final 2027 instructions.
 
-To rebuild content after an edit, run `python3 civics-34271/source/build_course.py` and then `python3 civics-34271/source/build_coverage.py`. The generated `course.json` is generic learning content, not student data. `ai-coach.txt` instructs an external AI conversation; this site does not send any student answers to an AI service.
+To rebuild content after an edit, run `python3 civics-34271/source/build_course.py`, then `python3 civics-34271/source/build_learning.py`, then `python3 civics-34271/source/build_coverage.py`. The generated `course.json` and `learn-map.json` are generic learning content, not student data. `source/beginner_lessons.py` supplies the eight introductory lessons and `beginner-notes.txt`. The AI coach's complete copy combines instructions, beginner lessons with separate worked examples, and the in-focus study notes. It starts with teaching and a comprehension check before independent answer practice; the original 40 challenges and answers remain excluded from the copied notes. This site does not send any student answers to an AI service.
 
 ## Bagrut Bekaf Hayad resources
 
@@ -52,4 +58,4 @@ The dedicated Oral Torah URL was verified by following the Bible portal's Oral T
 
 The three subject pages and all 13 associated module routes were checked in the live browser; each announcement appeared once with its target link. The previous missing-card state did not recur; its cause was not established. The HTML now versions the local JS and CSS together for this UI update; `data.json` continues to revalidate with `cache: no-cache`.
 
-Remaining validation: provider content availability and syllabus fit; physical phone touch/long-slide scrolling; real computer-phone remote pairing, approval and navigation; and final official 5787 answer-selection/scoring rules for Civics 34271. The July 2026 focus was subsequently read in the facsimile described above. A new two-tab QR pairing attempt still timed out before computer approval. Source review locates that timeout before DataConnection.open; it does not establish the network cause. Keep this distinct from a confirmed local presentation defect, and do not fork or alter shared engines in this scope.
+Remaining validation: provider content availability and syllabus fit; physical phone touch/long-slide scrolling; and final official 5787 answer-selection/scoring rules for Civics 34271. The July 2026 focus was subsequently read in the facsimile described above. Earlier QR tests timed out before computer approval and did not establish a network cause. They are historical findings only: the user has since requested removal of the remote, and it is disabled in both players.
