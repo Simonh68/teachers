@@ -43,6 +43,13 @@ jobs:
           for n in 7 8 9 10 11 12; do
             git clone --quiet --depth 1 --branch "classroom/grade${n}" "https://github.com/${{ github.repository }}.git" "sources/grade${n}"
           done
+      - name: Checkout unlisted study hub
+        uses: actions/checkout@v4
+        with:
+          ref: work/bagrut-hub
+          path: sources/bagrut
+          fetch-depth: 1
+          persist-credentials: false
       - name: Assemble site without merging histories
         shell: bash
         run: |
@@ -55,6 +62,10 @@ jobs:
             cp "sources/grade${n}/grade${n}/manifest.json" "public/data/grade${n}.json"
             rsync -a --exclude manifest.json --exclude '.git' "sources/grade${n}/grade${n}/" "public/grade${n}/"
           done
+          hub_path=study/bagrut-ac9ede0015a1eaef
+          test -s "sources/bagrut/$hub_path/index.html"
+          mkdir -p "public/$hub_path"
+          rsync -a --exclude README.md --exclude '.git' "sources/bagrut/$hub_path/" "public/$hub_path/"
           for withdrawn in grade8/monkey-festival grade8/monkey-festival-challenges grade8/monkey-writing-workshop grade8/unit-1 grade8/unit-1-reading-pilot grade8/exam-01-preparation grade8/read-along/audio grade8/read-along/phrase-data.js tools/monkey-festival; do rm -rf "public/$withdrawn"; done
           python3 base/tools/validate-publication.py public
           python3 base/tools/instrument-teacher-pages.py
@@ -90,6 +101,57 @@ jobs:
           assert any(item['url']==target for item in d['materials']), 'Grade 11 full course is missing from the manifest'
           assert sum(x['url']==target for x in d['materials'])==1, 'Duplicate or missing full course'
           print('Verified Grade 11 homepage manifest:', target)
+          PY
+      - name: Validate unlisted hub and record source revision
+        shell: bash
+        run: |
+          set -euo pipefail
+          node --check public/study/bagrut-ac9ede0015a1eaef/hub.js
+          python3 - <<'PY'
+          import json, os, subprocess
+          from pathlib import Path
+          from urllib.parse import urlsplit, unquote
+          root = Path('public')
+          owned = 'study/bagrut-ac9ede0015a1eaef'
+          hub = root / owned
+          for name in ('index.html', 'hub.css', 'hub.js', 'data.json'):
+              assert (hub / name).is_file() and (hub / name).stat().st_size, f'Missing hub asset: {name}'
+          for page in hub.rglob('*.html'):
+              assert 'noindex' in page.read_text(encoding='utf-8').lower(), f'Indexable hub page: {page}'
+          data = json.loads((hub / 'data.json').read_text(encoding='utf-8'))
+          assert data['schemaVersion'] == 1 and data['subjects'], 'Invalid hub catalog'
+          source_ids = {s['id'] for s in data['sources']}
+          subject_ids = [s['id'] for s in data['subjects']]
+          assert len(subject_ids) == len(set(subject_ids)), 'Duplicate subject'
+          for subject in data['subjects']:
+              module_ids = [m['id'] for m in subject['modules']]
+              assert module_ids and len(module_ids) == len(set(module_ids)), 'Missing or duplicate module'
+              for module in subject['modules']:
+                  for event in module['events']:
+                      assert event['sourceId'] in source_ids, 'Unattributed exam date'
+                  for resource in module['resources']:
+                      url = urlsplit(resource['url'])
+                      assert url.scheme in ('', 'https'), 'Unsafe resource scheme'
+                      if not url.scheme:
+                          assert not url.netloc, 'Protocol-relative resource'
+                          target = (hub / unquote(url.path)).resolve()
+                          assert target.is_relative_to(hub.resolve()), 'Resource outside owned hub'
+                          assert target.is_file() or (target / 'index.html').is_file(), 'Missing learning resource'
+          for event in data['schoolEvents']:
+              assert event['subjectId'] in subject_ids and event['sourceId'] in source_ids, 'Invalid school event'
+              assert event['grade'] in (10, 11, 12), 'Invalid school grade'
+          for entry in [root / 'index.html', root / 'index2.html', *list((root / 'data').glob('grade*.json'))]:
+              assert owned not in entry.read_text(encoding='utf-8'), 'Unlisted hub linked from public navigation'
+          revision = {
+              'branch': 'work/bagrut-hub',
+              'sourceRevision': subprocess.check_output(['git','-C','sources/bagrut','rev-parse','HEAD'], text=True).strip(),
+              'publisherRevision': subprocess.check_output(['git','-C','base','rev-parse','HEAD'], text=True).strip(),
+              'deploymentRun': 'https://github.com/' + os.environ['GITHUB_REPOSITORY'] + '/actions/runs/' + os.environ['GITHUB_RUN_ID']
+          }
+          (hub / 'revision.json').write_text(json.dumps(revision, indent=2) + '\n', encoding='utf-8')
+          print('Validated unlisted hub:', len(subject_ids), 'subjects; source', revision['sourceRevision'])
+          with open(os.environ['GITHUB_STEP_SUMMARY'], 'a') as summary:
+              summary.write('\nUnlisted study hub source revision: `' + revision['sourceRevision'] + '`\n')
           PY
       - name: Record pinned classroom revisions
         shell: bash
@@ -218,3 +280,4 @@ jobs:
             echo "$code $path"
             [[ "$code" == 404 || "$code" == 410 ]]
           done
+

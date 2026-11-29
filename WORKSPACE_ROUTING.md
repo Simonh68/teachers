@@ -13,6 +13,9 @@ This file is the cross-project routing reference for ChatGPT work. It is a conve
 | English for Noar site | Simonh68/english-for-noar-home | work/english-for-noar | site application excluding reports |
 | Usage reports / דוחות שימוש | Simonh68/english-for-noar-home | work/usage-reports | reports and usage analytics |
 | Exams tracking / מבחנים ומעקב | Simonh68/teachers | work/exams-tracking | tooling only; no student personal data |
+| Bagrut study hub / מרחב למידה לבגרות | Simonh68/teachers | work/bagrut-hub | study/bagrut-ac9ede0015a1eaef/** |
+
+The Bagrut study hub is an explicitly unlisted scope: do not add it to the homepage, class menus, grade manifests, or sitemaps. Its own subject and questionnaire menus may link within the hub. Publish generic learning resources and examination calendars only; personal student records stay outside this repository. The central publisher assembles the owned directory from `work/bagrut-hub` without merging that branch into `main`.
 
 Rules:
 1. The first explicit user scope in a conversation selects its repository and branch. Never infer a different branch from the current Git checkout.
@@ -40,3 +43,4 @@ Chosen architecture: **option 3, assemble and publish validated outputs from ind
 - No student personal data in public repositories or public build artifacts.
 
 This section supersedes any earlier instruction that requires merging each classroom change into main to publish.
+
