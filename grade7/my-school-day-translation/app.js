@@ -443,7 +443,7 @@
 
   Promise.all([
     fetch('lesson.json').then(response=>{if(!response.ok)throw new Error('Lesson data unavailable');return response.json();}),
-    fetch('audio/manifest.json').then(response=>{if(!response.ok)throw new Error('Recorded audio unavailable');return response.json();}).catch(()=>({clips:{}}))
+    fetch('audio/narration.json').then(response=>{if(!response.ok)throw new Error('Recorded audio unavailable');return response.json();}).catch(()=>({clips:{}}))
   ]).then(([lesson,audio])=>{
     if(!Array.isArray(lesson.slides)||lesson.slides.length!==88||lesson.slides.some((s,n)=>s.number!==n+1))throw new Error('Incomplete slide sequence');
     data=lesson;manifest=audio;ready=true;readHash();render();

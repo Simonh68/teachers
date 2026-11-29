@@ -8,7 +8,7 @@ The opening explains **wake up = להתעורר** and **get up = לקום מהמ
 
 The first Down Arrow unlocks browser audio and keeps slide 1 visible. Every slide with English schedules narration after 4000 ms. Recorded English MP3 files play at `playbackRate = 0.7` with pitch preservation. Advancing cancels both pending narration and current playback. Hebrew-only prompts stay silent. A menu provides repeat audio, mute, fullscreen, copy link and section navigation.
 
-`audio/manifest.json` maps exact texts to files, durations, checksums and real word boundaries. The 56 clips are synthetic speech recorded with Microsoft en-US-BrianNeural using edge-tts 7.3.1 at normal synthesis speed. Playback is slowed by the browser, without embedding four-second pauses in the files. Browser English speech synthesis is a fallback when a recording cannot play.
+`audio/narration.json` maps exact texts to files, durations, checksums and real word boundaries. The 56 clips are synthetic speech recorded with Microsoft en-US-BrianNeural using edge-tts 7.3.1 at normal synthesis speed. Playback is slowed by the browser, without embedding four-second pauses in the files. Browser English speech synthesis is a fallback when a recording cannot play.
 
 ## Site integration
 
