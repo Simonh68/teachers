@@ -38,4 +38,14 @@ To rebuild content after an edit, run `python3 civics-34271/source/build_course.
 
 ## Bagrut Bekaf Hayad resources
 
-On 2026-11-29 the user supplied an updated Emunah Ugeulah announcement and requested equivalent portal links for Bible and Oral Torah. These are subject resources, shown first on the subject and module material lists. Questionnaire symbols in the thought announcement describe the provider's announcement; they do not create additional personal exam requirements. The Bible portal has a verified subject URL and offers 3-unit, 5-unit and immigrant routes. The Torah link uses the user-supplied general portal; coverage of a specific Gemara questionnaire or tractate has not been established. Existing material links and calendar records remain intact.
+On 2026-11-29 the user supplied an updated Emunah Ugeulah announcement and requested equivalent portal links for Bible and Oral Torah. These are subject resources, shown first on the subject and module material lists. Questionnaire symbols in the thought announcement describe the provider's announcement; they do not create additional personal exam requirements. The Bible portal has a verified subject URL and offers 3-unit, 5-unit and immigrant routes. The Torah link originally used the user-supplied general portal; the dedicated URL and remaining coverage limits are recorded in the update below. Existing material links and calendar records remain intact.
+
+## Resource links and availability — 2026-11-29
+
+The three Bagrut Bekaf Hayad announcements have explicit `linkLabel` calls to action and optional escaped `statusNote` text. Keep the original thought announcement while showing the provider's current availability: its public student landing page says the thought section is in preparation and will open soon. Do not imply that all advertised materials are already accessible.
+
+The dedicated Oral Torah URL was verified by following the Bible portal's Oral Torah link: `https://tanakh.bagrut-bekaf-hayad.co.il/tushba/#/login`. Both dedicated portals require a provider account for full content. No account was created, and specific Gemara 5391 or tractate coverage remains unverified. This supersedes the earlier note that no dedicated Oral Torah address had been verified.
+
+The three subject pages and all 13 associated module routes were checked in the live browser; each announcement appeared once with its target link. The previous missing-card state did not recur; its cause was not established. The HTML now versions the local JS and CSS together for this UI update; `data.json` continues to revalidate with `cache: no-cache`.
+
+Remaining validation: provider content availability and syllabus fit; physical phone touch/long-slide scrolling; real computer-phone remote pairing, approval and navigation; and accessible final official 5787 focus/answer rules for Civics 34271. A new two-tab QR pairing attempt still timed out before computer approval. Keep this distinct from a confirmed shared-engine defect.

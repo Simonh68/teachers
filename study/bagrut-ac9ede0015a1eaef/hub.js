@@ -210,7 +210,7 @@
   }
   function resourceCard(resource) {
     const paragraphs = Array.isArray(resource.paragraphs) ? resource.paragraphs.filter(paragraph => typeof paragraph === 'string' && paragraph.trim()) : [];
-    return `<a class="resource-link" href="${esc(safeURL(resource.url))}" target="_blank" rel="noopener noreferrer"><div><h3>${esc(resource.title)}</h3>${resource.description ? `<p>${esc(resource.description)}</p>` : ''}${paragraphs.map(paragraph => `<p>${esc(paragraph)}</p>`).join('')}${resource.created ? `<p class="small-note">נוצר: ${esc(fullDate(resource.created))}</p>` : ''}</div><span class="resource-arrow" aria-hidden="true">↗</span></a>`;
+    return `<a class="resource-link" href="${esc(safeURL(resource.url))}" target="_blank" rel="noopener noreferrer"><div><h3>${esc(resource.title)}</h3>${resource.description ? `<p>${esc(resource.description)}</p>` : ''}${resource.statusNote ? `<p class="resource-status">${esc(resource.statusNote)}</p>` : ''}${paragraphs.map(paragraph => `<p>${esc(paragraph)}</p>`).join('')}${resource.created ? `<p class="small-note">נוצר: ${esc(fullDate(resource.created))}</p>` : ''}${resource.linkLabel ? `<span class="resource-cta">${esc(resource.linkLabel)} <span aria-hidden="true">↗</span></span>` : ''}</div><span class="resource-arrow" aria-hidden="true">↗</span></a>`;
   }
   function resourceSection(resources, title = 'חומרי למידה', caption = 'מצגות, תרגול וסיכומים') {
     return `<section><div class="section-title"><h2>${esc(title)}</h2><p>${esc(caption)}</p></div>${resources.length ? `<div class="resources">${resources.map(resourceCard).join('')}</div>` : empty('חומרי הלמידה יתווספו כאן', 'המודולה מוכנה למצגות, לסיכומים ולתרגול. אפשר לשמור את הקישור הישיר ולחזור אליו בכל שיעור.')}</section>`;
