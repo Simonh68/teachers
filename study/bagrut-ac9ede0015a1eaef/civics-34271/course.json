@@ -3,7 +3,15 @@
   "assessmentShare": 70,
   "clusterQuestion": false,
   "created": "2026-11-29",
-  "scopeStatus": "BROAD_CORE_LATEST_2027_FOCUS_UNVERIFIED",
+  "scopeStatus": "JULY_2026_FOCUS_FACSIMILE_READ_ANSWER_RULES_UNVERIFIED",
+  "focusSource": {
+    "title": "מיקוד משרד החינוך לתשפ״ז — מתווה ישן, 34271, יולי 2026",
+    "url": "https://sites.google.com/view/ezrahutarnon/בית",
+    "documentDate": "2026-07",
+    "checkedOn": "2026-11-29",
+    "evidence": "נקראו ארבעת עמודי המסמך בעותק מצולם באתר המורה ארנון בן־דור. ה־PDF באתר משרד החינוך לא היה זמין להשוואה ישירה.",
+    "answerRulesStatus": "LATEST_2027_ANSWER_RULES_UNVERIFIED"
+  },
   "slides": [
     {
       "type": "cover",
@@ -13,7 +21,9 @@
       "tags": [],
       "transition": true,
       "label": null,
-      "number": 1
+      "number": 1,
+      "examScope": "focus",
+      "scopeNote": ""
     },
     {
       "type": "explain",
@@ -25,7 +35,9 @@
       ],
       "transition": false,
       "label": null,
-      "number": 2
+      "number": 2,
+      "examScope": "focus",
+      "scopeNote": ""
     },
     {
       "type": "explain",
@@ -37,7 +49,9 @@
       ],
       "transition": false,
       "label": null,
-      "number": 3
+      "number": 3,
+      "examScope": "focus",
+      "scopeNote": ""
     },
     {
       "type": "explain",
@@ -50,7 +64,9 @@
       ],
       "transition": false,
       "label": null,
-      "number": 4
+      "number": 4,
+      "examScope": "focus",
+      "scopeNote": ""
     },
     {
       "type": "explain",
@@ -62,7 +78,9 @@
       ],
       "transition": false,
       "label": null,
-      "number": 5
+      "number": 5,
+      "examScope": "focus",
+      "scopeNote": ""
     },
     {
       "type": "explain",
@@ -74,7 +92,9 @@
       ],
       "transition": false,
       "label": null,
-      "number": 6
+      "number": 6,
+      "examScope": "focus",
+      "scopeNote": ""
     },
     {
       "type": "challenge",
@@ -88,7 +108,9 @@
       "transition": false,
       "label": "אתגר 01 · ניסיון עצמאי",
       "questionId": 1,
-      "number": 7
+      "number": 7,
+      "examScope": "focus",
+      "scopeNote": ""
     },
     {
       "type": "model-answer",
@@ -102,7 +124,9 @@
       "transition": false,
       "label": "אתגר 01 · תשובת דוגמה",
       "questionId": 1,
-      "number": 8
+      "number": 8,
+      "examScope": "focus",
+      "scopeNote": ""
     },
     {
       "type": "explain",
@@ -114,7 +138,9 @@
       ],
       "transition": true,
       "label": null,
-      "number": 9
+      "number": 9,
+      "examScope": "enrichment",
+      "scopeNote": "התנאים לקיום מדינה הושמטו מהמיקוד."
     },
     {
       "type": "explain",
@@ -127,7 +153,9 @@
       ],
       "transition": false,
       "label": null,
-      "number": 10
+      "number": 10,
+      "examScope": "focus",
+      "scopeNote": ""
     },
     {
       "type": "explain",
@@ -139,7 +167,9 @@
       ],
       "transition": false,
       "label": null,
-      "number": 11
+      "number": 11,
+      "examScope": "focus",
+      "scopeNote": ""
     },
     {
       "type": "explain",
@@ -152,7 +182,9 @@
       ],
       "transition": false,
       "label": null,
-      "number": 12
+      "number": 12,
+      "examScope": "focus",
+      "scopeNote": ""
     },
     {
       "type": "challenge",
@@ -165,7 +197,9 @@
       "transition": false,
       "label": "אתגר 02 · ניסיון עצמאי",
       "questionId": 2,
-      "number": 13
+      "number": 13,
+      "examScope": "focus",
+      "scopeNote": ""
     },
     {
       "type": "model-answer",
@@ -178,7 +212,9 @@
       "transition": false,
       "label": "אתגר 02 · תשובת דוגמה",
       "questionId": 2,
-      "number": 14
+      "number": 14,
+      "examScope": "focus",
+      "scopeNote": ""
     },
     {
       "type": "explain",
@@ -190,7 +226,9 @@
       ],
       "transition": false,
       "label": null,
-      "number": 15
+      "number": 15,
+      "examScope": "focus",
+      "scopeNote": ""
     },
     {
       "type": "explain",
@@ -202,7 +240,9 @@
       ],
       "transition": false,
       "label": null,
-      "number": 16
+      "number": 16,
+      "examScope": "focus",
+      "scopeNote": ""
     },
     {
       "type": "challenge",
@@ -215,7 +255,9 @@
       "transition": false,
       "label": "אתגר 03 · ניסיון עצמאי",
       "questionId": 3,
-      "number": 17
+      "number": 17,
+      "examScope": "focus",
+      "scopeNote": ""
     },
     {
       "type": "model-answer",
@@ -228,7 +270,9 @@
       "transition": false,
       "label": "אתגר 03 · תשובת דוגמה",
       "questionId": 3,
-      "number": 18
+      "number": 18,
+      "examScope": "focus",
+      "scopeNote": ""
     },
     {
       "type": "explain",
@@ -240,7 +284,9 @@
       ],
       "transition": false,
       "label": null,
-      "number": 19
+      "number": 19,
+      "examScope": "enrichment",
+      "scopeNote": "מעמדה המשפטי של הכרזת העצמאות הושמט. תוכן ההכרזה, חלקיה וההצדקות המופיעות בה נכללים במיקוד."
     },
     {
       "type": "challenge",
@@ -253,7 +299,9 @@
       "transition": false,
       "label": "אתגר 04 · ניסיון עצמאי",
       "questionId": 4,
-      "number": 20
+      "number": 20,
+      "examScope": "focus",
+      "scopeNote": ""
     },
     {
       "type": "model-answer",
@@ -266,7 +314,9 @@
       "transition": false,
       "label": "אתגר 04 · תשובת דוגמה",
       "questionId": 4,
-      "number": 21
+      "number": 21,
+      "examScope": "focus",
+      "scopeNote": ""
     },
     {
       "type": "explain",
@@ -279,7 +329,9 @@
       ],
       "transition": true,
       "label": null,
-      "number": 22
+      "number": 22,
+      "examScope": "focus",
+      "scopeNote": ""
     },
     {
       "type": "explain",
@@ -291,7 +343,9 @@
       ],
       "transition": false,
       "label": null,
-      "number": 23
+      "number": 23,
+      "examScope": "focus",
+      "scopeNote": ""
     },
     {
       "type": "challenge",
@@ -304,7 +358,9 @@
       "transition": false,
       "label": "אתגר 05 · ניסיון עצמאי",
       "questionId": 5,
-      "number": 24
+      "number": 24,
+      "examScope": "focus",
+      "scopeNote": ""
     },
     {
       "type": "model-answer",
@@ -317,7 +373,9 @@
       "transition": false,
       "label": "אתגר 05 · תשובת דוגמה",
       "questionId": 5,
-      "number": 25
+      "number": 25,
+      "examScope": "focus",
+      "scopeNote": ""
     },
     {
       "type": "explain",
@@ -329,7 +387,9 @@
       ],
       "transition": false,
       "label": null,
-      "number": 26
+      "number": 26,
+      "examScope": "enrichment",
+      "scopeNote": "סוגי מדינות לאום הושמטו. סוגי לאומיות והעמדות על הזהות הלאומית הרצויה של ישראל נכללים במיקוד."
     },
     {
       "type": "explain",
@@ -341,7 +401,9 @@
       ],
       "transition": false,
       "label": null,
-      "number": 27
+      "number": 27,
+      "examScope": "enrichment",
+      "scopeNote": "ההצדקות הכלליות למדינת הלאום הושמטו. ההצדקות המופיעות בהכרזת העצמאות נכללות במיקוד."
     },
     {
       "type": "explain",
@@ -353,7 +415,9 @@
       ],
       "transition": false,
       "label": null,
-      "number": 28
+      "number": 28,
+      "examScope": "focus",
+      "scopeNote": ""
     },
     {
       "type": "challenge",
@@ -366,7 +430,9 @@
       "transition": false,
       "label": "אתגר 06 · ניסיון עצמאי",
       "questionId": 6,
-      "number": 29
+      "number": 29,
+      "examScope": "focus",
+      "scopeNote": ""
     },
     {
       "type": "model-answer",
@@ -379,7 +445,9 @@
       "transition": false,
       "label": "אתגר 06 · תשובת דוגמה",
       "questionId": 6,
-      "number": 30
+      "number": 30,
+      "examScope": "focus",
+      "scopeNote": ""
     },
     {
       "type": "explain",
@@ -393,7 +461,9 @@
       ],
       "transition": false,
       "label": null,
-      "number": 31
+      "number": 31,
+      "examScope": "focus",
+      "scopeNote": ""
     },
     {
       "type": "explain",
@@ -407,7 +477,9 @@
       ],
       "transition": false,
       "label": null,
-      "number": 32
+      "number": 32,
+      "examScope": "mixed",
+      "scopeNote": "חוק האזרחות הוא העשרה. חוק השבות וחוק שעות עבודה ומנוחה נכללים במיקוד."
     },
     {
       "type": "challenge",
@@ -421,7 +493,9 @@
       "transition": false,
       "label": "אתגר 07 · ניסיון עצמאי",
       "questionId": 7,
-      "number": 33
+      "number": 33,
+      "examScope": "enrichment",
+      "scopeNote": "התרגיל דורש גם ידע בחוק האזרחות, שהושמט. חוק השבות עצמו נכלל במיקוד."
     },
     {
       "type": "model-answer",
@@ -435,7 +509,9 @@
       "transition": false,
       "label": "אתגר 07 · תשובת דוגמה",
       "questionId": 7,
-      "number": 34
+      "number": 34,
+      "examScope": "enrichment",
+      "scopeNote": "התרגיל דורש גם ידע בחוק האזרחות, שהושמט. חוק השבות עצמו נכלל במיקוד."
     },
     {
       "type": "explain",
@@ -447,7 +523,9 @@
       ],
       "transition": false,
       "label": null,
-      "number": 35
+      "number": 35,
+      "examScope": "focus",
+      "scopeNote": ""
     },
     {
       "type": "explain",
@@ -459,7 +537,9 @@
       ],
       "transition": false,
       "label": null,
-      "number": 36
+      "number": 36,
+      "examScope": "focus",
+      "scopeNote": ""
     },
     {
       "type": "challenge",
@@ -473,7 +553,9 @@
       "transition": false,
       "label": "אתגר 08 · ניסיון עצמאי",
       "questionId": 8,
-      "number": 37
+      "number": 37,
+      "examScope": "focus",
+      "scopeNote": ""
     },
     {
       "type": "model-answer",
@@ -487,7 +569,9 @@
       "transition": false,
       "label": "אתגר 08 · תשובת דוגמה",
       "questionId": 8,
-      "number": 38
+      "number": 38,
+      "examScope": "focus",
+      "scopeNote": ""
     },
     {
       "type": "explain",
@@ -500,7 +584,9 @@
       ],
       "transition": false,
       "label": null,
-      "number": 39
+      "number": 39,
+      "examScope": "focus",
+      "scopeNote": ""
     },
     {
       "type": "challenge",
@@ -515,7 +601,9 @@
       "transition": false,
       "label": "אתגר 09 · ניסיון עצמאי",
       "questionId": 9,
-      "number": 40
+      "number": 40,
+      "examScope": "focus",
+      "scopeNote": ""
     },
     {
       "type": "model-answer",
@@ -530,7 +618,9 @@
       "transition": false,
       "label": "אתגר 09 · תשובת דוגמה",
       "questionId": 9,
-      "number": 41
+      "number": 41,
+      "examScope": "focus",
+      "scopeNote": ""
     },
     {
       "type": "explain",
@@ -542,7 +632,9 @@
       ],
       "transition": true,
       "label": null,
-      "number": 42
+      "number": 42,
+      "examScope": "focus",
+      "scopeNote": ""
     },
     {
       "type": "challenge",
@@ -555,7 +647,9 @@
       "transition": false,
       "label": "אתגר 10 · ניסיון עצמאי",
       "questionId": 10,
-      "number": 43
+      "number": 43,
+      "examScope": "focus",
+      "scopeNote": ""
     },
     {
       "type": "model-answer",
@@ -568,7 +662,9 @@
       "transition": false,
       "label": "אתגר 10 · תשובת דוגמה",
       "questionId": 10,
-      "number": 44
+      "number": 44,
+      "examScope": "focus",
+      "scopeNote": ""
     },
     {
       "type": "explain",
@@ -580,7 +676,9 @@
       ],
       "transition": false,
       "label": null,
-      "number": 45
+      "number": 45,
+      "examScope": "focus",
+      "scopeNote": ""
     },
     {
       "type": "explain",
@@ -593,7 +691,9 @@
       ],
       "transition": false,
       "label": null,
-      "number": 46
+      "number": 46,
+      "examScope": "focus",
+      "scopeNote": ""
     },
     {
       "type": "explain",
@@ -606,7 +706,9 @@
       ],
       "transition": false,
       "label": null,
-      "number": 47
+      "number": 47,
+      "examScope": "focus",
+      "scopeNote": ""
     },
     {
       "type": "challenge",
@@ -619,7 +721,9 @@
       "transition": false,
       "label": "אתגר 11 · ניסיון עצמאי",
       "questionId": 11,
-      "number": 48
+      "number": 48,
+      "examScope": "focus",
+      "scopeNote": ""
     },
     {
       "type": "model-answer",
@@ -632,12 +736,14 @@
       "transition": false,
       "label": "אתגר 11 · תשובת דוגמה",
       "questionId": 11,
-      "number": 49
+      "number": 49,
+      "examScope": "focus",
+      "scopeNote": ""
     },
     {
       "type": "explain",
       "title": "השסע הלאומי ודרכי התמודדות",
-      "body": "<p><strong>שסע</strong> הוא קו מחלוקת עמוק בין קבוצות, הכולל מתח ויחסי חשד או ניכור. השסע הלאומי בישראל נוגע בעיקר ליחסים בין הרוב היהודי למיעוט הערבי ולשאלות זהות, שייכות ומעמד.</p>\n<p>גורמים וביטויים עשויים לכלול זיכרונות היסטוריים שונים, הסכסוך הלאומי, פערים והפליה, מחלוקות על סמלים וייצוג, והפרדה חברתית.</p>\n<p><strong>התמודדות:</strong> אכיפת שוויון, צמצום פערים, ייצוג, שיח, מפגש ופשרות. כל הצעה דורשת הסבר כיצד היא מטפלת בגורם מסוים לשסע.</p>",
+      "body": "<p><strong>שסע</strong> הוא קו מחלוקת עמוק בין קבוצות, הכולל מתח ויחסי חשד או ניכור. השסע הלאומי בישראל נוגע בעיקר ליחסים בין הרוב היהודי למיעוט הערבי ולשאלות זהות, שייכות ומעמד.</p>\n<p>גורמים וביטויים עשויים לכלול זיכרונות היסטוריים שונים, הסכסוך הלאומי, פערים והפליה, מחלוקות על סמלים וייצוג, והפרדה חברתית.</p>\n<p><strong>התמודדות:</strong> אכיפת שוויון, צמצום פערים, ייצוג, שיח, מפגש ופשרות. בכל הצעה מסבירים כיצד היא מצמצמת מתח ומקדמת חיים משותפים.</p>",
       "chapter": "04 · תפוצות, מיעוטים וחיים משותפים",
       "tags": [
         "שסע לאומי",
@@ -645,7 +751,9 @@
       ],
       "transition": false,
       "label": null,
-      "number": 50
+      "number": 50,
+      "examScope": "mixed",
+      "scopeNote": "גורמים וביטויים של השסע הם העשרה. השסע, הקבוצות ודרכי ההתמודדות נכללים במיקוד."
     },
     {
       "type": "challenge",
@@ -659,7 +767,9 @@
       "transition": false,
       "label": "אתגר 12 · ניסיון עצמאי",
       "questionId": 12,
-      "number": 51
+      "number": 51,
+      "examScope": "focus",
+      "scopeNote": ""
     },
     {
       "type": "model-answer",
@@ -673,7 +783,9 @@
       "transition": false,
       "label": "אתגר 12 · תשובת דוגמה",
       "questionId": 12,
-      "number": 52
+      "number": 52,
+      "examScope": "focus",
+      "scopeNote": ""
     },
     {
       "type": "explain",
@@ -687,7 +799,9 @@
       ],
       "transition": true,
       "label": null,
-      "number": 53
+      "number": 53,
+      "examScope": "mixed",
+      "scopeNote": "דמוקרטיה ישירה, ייצוגית ומשאל עם הם העשרה. עקרון שלטון העם והבחירות נכללים במיקוד."
     },
     {
       "type": "explain",
@@ -699,7 +813,9 @@
       ],
       "transition": false,
       "label": null,
-      "number": 54
+      "number": 54,
+      "examScope": "focus",
+      "scopeNote": ""
     },
     {
       "type": "challenge",
@@ -712,7 +828,9 @@
       "transition": false,
       "label": "אתגר 13 · ניסיון עצמאי",
       "questionId": 13,
-      "number": 55
+      "number": 55,
+      "examScope": "focus",
+      "scopeNote": ""
     },
     {
       "type": "model-answer",
@@ -725,7 +843,9 @@
       "transition": false,
       "label": "אתגר 13 · תשובת דוגמה",
       "questionId": 13,
-      "number": 56
+      "number": 56,
+      "examScope": "focus",
+      "scopeNote": ""
     },
     {
       "type": "explain",
@@ -737,7 +857,9 @@
       ],
       "transition": false,
       "label": null,
-      "number": 57
+      "number": 57,
+      "examScope": "focus",
+      "scopeNote": ""
     },
     {
       "type": "explain",
@@ -751,7 +873,9 @@
       ],
       "transition": false,
       "label": null,
-      "number": 58
+      "number": 58,
+      "examScope": "focus",
+      "scopeNote": ""
     },
     {
       "type": "challenge",
@@ -766,7 +890,9 @@
       "transition": false,
       "label": "אתגר 14 · ניסיון עצמאי",
       "questionId": 14,
-      "number": 59
+      "number": 59,
+      "examScope": "focus",
+      "scopeNote": ""
     },
     {
       "type": "model-answer",
@@ -781,7 +907,9 @@
       "transition": false,
       "label": "אתגר 14 · תשובת דוגמה",
       "questionId": 14,
-      "number": 60
+      "number": 60,
+      "examScope": "focus",
+      "scopeNote": ""
     },
     {
       "type": "explain",
@@ -795,7 +923,9 @@
       ],
       "transition": false,
       "label": null,
-      "number": 61
+      "number": 61,
+      "examScope": "focus",
+      "scopeNote": ""
     },
     {
       "type": "challenge",
@@ -808,7 +938,9 @@
       "transition": false,
       "label": "אתגר 15 · ניסיון עצמאי",
       "questionId": 15,
-      "number": 62
+      "number": 62,
+      "examScope": "focus",
+      "scopeNote": ""
     },
     {
       "type": "model-answer",
@@ -821,7 +953,9 @@
       "transition": false,
       "label": "אתגר 15 · תשובת דוגמה",
       "questionId": 15,
-      "number": 63
+      "number": 63,
+      "examScope": "focus",
+      "scopeNote": ""
     },
     {
       "type": "explain",
@@ -833,7 +967,9 @@
       ],
       "transition": false,
       "label": null,
-      "number": 64
+      "number": 64,
+      "examScope": "focus",
+      "scopeNote": ""
     },
     {
       "type": "challenge",
@@ -847,7 +983,9 @@
       "transition": false,
       "label": "אתגר 16 · ניסיון עצמאי",
       "questionId": 16,
-      "number": 65
+      "number": 65,
+      "examScope": "focus",
+      "scopeNote": ""
     },
     {
       "type": "model-answer",
@@ -861,7 +999,9 @@
       "transition": false,
       "label": "אתגר 16 · תשובת דוגמה",
       "questionId": 16,
-      "number": 66
+      "number": 66,
+      "examScope": "focus",
+      "scopeNote": ""
     },
     {
       "type": "explain",
@@ -874,7 +1014,9 @@
       ],
       "transition": true,
       "label": null,
-      "number": 67
+      "number": 67,
+      "examScope": "focus",
+      "scopeNote": ""
     },
     {
       "type": "explain",
@@ -886,7 +1028,9 @@
       ],
       "transition": false,
       "label": null,
-      "number": 68
+      "number": 68,
+      "examScope": "focus",
+      "scopeNote": ""
     },
     {
       "type": "explain",
@@ -899,7 +1043,9 @@
       ],
       "transition": false,
       "label": null,
-      "number": 69
+      "number": 69,
+      "examScope": "focus",
+      "scopeNote": ""
     },
     {
       "type": "explain",
@@ -912,7 +1058,9 @@
       ],
       "transition": false,
       "label": null,
-      "number": 70
+      "number": 70,
+      "examScope": "focus",
+      "scopeNote": ""
     },
     {
       "type": "challenge",
@@ -925,7 +1073,9 @@
       "transition": false,
       "label": "אתגר 17 · ניסיון עצמאי",
       "questionId": 17,
-      "number": 71
+      "number": 71,
+      "examScope": "focus",
+      "scopeNote": ""
     },
     {
       "type": "model-answer",
@@ -938,7 +1088,9 @@
       "transition": false,
       "label": "אתגר 17 · תשובת דוגמה",
       "questionId": 17,
-      "number": 72
+      "number": 72,
+      "examScope": "focus",
+      "scopeNote": ""
     },
     {
       "type": "explain",
@@ -951,7 +1103,9 @@
       ],
       "transition": false,
       "label": null,
-      "number": 73
+      "number": 73,
+      "examScope": "focus",
+      "scopeNote": ""
     },
     {
       "type": "challenge",
@@ -964,7 +1118,9 @@
       "transition": false,
       "label": "אתגר 18 · ניסיון עצמאי",
       "questionId": 18,
-      "number": 74
+      "number": 74,
+      "examScope": "focus",
+      "scopeNote": ""
     },
     {
       "type": "model-answer",
@@ -977,7 +1133,9 @@
       "transition": false,
       "label": "אתגר 18 · תשובת דוגמה",
       "questionId": 18,
-      "number": 75
+      "number": 75,
+      "examScope": "focus",
+      "scopeNote": ""
     },
     {
       "type": "explain",
@@ -990,7 +1148,9 @@
       ],
       "transition": false,
       "label": null,
-      "number": 76
+      "number": 76,
+      "examScope": "focus",
+      "scopeNote": ""
     },
     {
       "type": "explain",
@@ -1004,7 +1164,9 @@
       ],
       "transition": false,
       "label": null,
-      "number": 77
+      "number": 77,
+      "examScope": "focus",
+      "scopeNote": ""
     },
     {
       "type": "challenge",
@@ -1018,7 +1180,9 @@
       "transition": false,
       "label": "אתגר 19 · ניסיון עצמאי",
       "questionId": 19,
-      "number": 78
+      "number": 78,
+      "examScope": "focus",
+      "scopeNote": ""
     },
     {
       "type": "model-answer",
@@ -1032,7 +1196,9 @@
       "transition": false,
       "label": "אתגר 19 · תשובת דוגמה",
       "questionId": 19,
-      "number": 79
+      "number": 79,
+      "examScope": "focus",
+      "scopeNote": ""
     },
     {
       "type": "explain",
@@ -1045,7 +1211,9 @@
       ],
       "transition": false,
       "label": null,
-      "number": 80
+      "number": 80,
+      "examScope": "focus",
+      "scopeNote": ""
     },
     {
       "type": "challenge",
@@ -1058,7 +1226,9 @@
       "transition": false,
       "label": "אתגר 20 · ניסיון עצמאי",
       "questionId": 20,
-      "number": 81
+      "number": 81,
+      "examScope": "focus",
+      "scopeNote": ""
     },
     {
       "type": "model-answer",
@@ -1071,7 +1241,9 @@
       "transition": false,
       "label": "אתגר 20 · תשובת דוגמה",
       "questionId": 20,
-      "number": 82
+      "number": 82,
+      "examScope": "focus",
+      "scopeNote": ""
     },
     {
       "type": "explain",
@@ -1084,7 +1256,9 @@
       ],
       "transition": false,
       "label": null,
-      "number": 83
+      "number": 83,
+      "examScope": "focus",
+      "scopeNote": ""
     },
     {
       "type": "challenge",
@@ -1098,7 +1272,9 @@
       "transition": false,
       "label": "אתגר 21 · ניסיון עצמאי",
       "questionId": 21,
-      "number": 84
+      "number": 84,
+      "examScope": "focus",
+      "scopeNote": ""
     },
     {
       "type": "model-answer",
@@ -1112,7 +1288,9 @@
       "transition": false,
       "label": "אתגר 21 · תשובת דוגמה",
       "questionId": 21,
-      "number": 85
+      "number": 85,
+      "examScope": "focus",
+      "scopeNote": ""
     },
     {
       "type": "explain",
@@ -1125,7 +1303,9 @@
       ],
       "transition": true,
       "label": null,
-      "number": 86
+      "number": 86,
+      "examScope": "focus",
+      "scopeNote": ""
     },
     {
       "type": "explain",
@@ -1138,7 +1318,9 @@
       ],
       "transition": false,
       "label": null,
-      "number": 87
+      "number": 87,
+      "examScope": "focus",
+      "scopeNote": ""
     },
     {
       "type": "challenge",
@@ -1153,7 +1335,9 @@
       "transition": false,
       "label": "אתגר 22 · ניסיון עצמאי",
       "questionId": 22,
-      "number": 88
+      "number": 88,
+      "examScope": "focus",
+      "scopeNote": ""
     },
     {
       "type": "model-answer",
@@ -1168,7 +1352,9 @@
       "transition": false,
       "label": "אתגר 22 · תשובת דוגמה",
       "questionId": 22,
-      "number": 89
+      "number": 89,
+      "examScope": "focus",
+      "scopeNote": ""
     },
     {
       "type": "explain",
@@ -1180,7 +1366,9 @@
       ],
       "transition": false,
       "label": null,
-      "number": 90
+      "number": 90,
+      "examScope": "focus",
+      "scopeNote": ""
     },
     {
       "type": "explain",
@@ -1192,7 +1380,9 @@
       ],
       "transition": false,
       "label": null,
-      "number": 91
+      "number": 91,
+      "examScope": "focus",
+      "scopeNote": ""
     },
     {
       "type": "challenge",
@@ -1205,7 +1395,9 @@
       "transition": false,
       "label": "אתגר 23 · ניסיון עצמאי",
       "questionId": 23,
-      "number": 92
+      "number": 92,
+      "examScope": "focus",
+      "scopeNote": ""
     },
     {
       "type": "model-answer",
@@ -1218,7 +1410,9 @@
       "transition": false,
       "label": "אתגר 23 · תשובת דוגמה",
       "questionId": 23,
-      "number": 93
+      "number": 93,
+      "examScope": "focus",
+      "scopeNote": ""
     },
     {
       "type": "challenge",
@@ -1232,7 +1426,9 @@
       "transition": false,
       "label": "אתגר 24 · ניסיון עצמאי",
       "questionId": 24,
-      "number": 94
+      "number": 94,
+      "examScope": "focus",
+      "scopeNote": ""
     },
     {
       "type": "model-answer",
@@ -1246,7 +1442,9 @@
       "transition": false,
       "label": "אתגר 24 · תשובת דוגמה",
       "questionId": 24,
-      "number": 95
+      "number": 95,
+      "examScope": "focus",
+      "scopeNote": ""
     },
     {
       "type": "explain",
@@ -1258,7 +1456,9 @@
       ],
       "transition": true,
       "label": null,
-      "number": 96
+      "number": 96,
+      "examScope": "focus",
+      "scopeNote": ""
     },
     {
       "type": "explain",
@@ -1271,7 +1471,9 @@
       ],
       "transition": false,
       "label": null,
-      "number": 97
+      "number": 97,
+      "examScope": "focus",
+      "scopeNote": ""
     },
     {
       "type": "explain",
@@ -1283,7 +1485,9 @@
       ],
       "transition": false,
       "label": null,
-      "number": 98
+      "number": 98,
+      "examScope": "focus",
+      "scopeNote": ""
     },
     {
       "type": "challenge",
@@ -1297,7 +1501,9 @@
       "transition": false,
       "label": "אתגר 25 · ניסיון עצמאי",
       "questionId": 25,
-      "number": 99
+      "number": 99,
+      "examScope": "focus",
+      "scopeNote": ""
     },
     {
       "type": "model-answer",
@@ -1311,7 +1517,9 @@
       "transition": false,
       "label": "אתגר 25 · תשובת דוגמה",
       "questionId": 25,
-      "number": 100
+      "number": 100,
+      "examScope": "focus",
+      "scopeNote": ""
     },
     {
       "type": "explain",
@@ -1323,7 +1531,9 @@
       ],
       "transition": false,
       "label": null,
-      "number": 101
+      "number": 101,
+      "examScope": "focus",
+      "scopeNote": ""
     },
     {
       "type": "challenge",
@@ -1336,7 +1546,9 @@
       "transition": false,
       "label": "אתגר 26 · ניסיון עצמאי",
       "questionId": 26,
-      "number": 102
+      "number": 102,
+      "examScope": "focus",
+      "scopeNote": ""
     },
     {
       "type": "model-answer",
@@ -1349,7 +1561,9 @@
       "transition": false,
       "label": "אתגר 26 · תשובת דוגמה",
       "questionId": 26,
-      "number": 103
+      "number": 103,
+      "examScope": "focus",
+      "scopeNote": ""
     },
     {
       "type": "explain",
@@ -1362,7 +1576,9 @@
       ],
       "transition": false,
       "label": null,
-      "number": 104
+      "number": 104,
+      "examScope": "focus",
+      "scopeNote": ""
     },
     {
       "type": "explain",
@@ -1376,7 +1592,9 @@
       ],
       "transition": false,
       "label": null,
-      "number": 105
+      "number": 105,
+      "examScope": "mixed",
+      "scopeNote": "עבריינות אידיאולוגית־פוליטית היא העשרה. עבריינות רגילה ושלטונית נכללות במיקוד."
     },
     {
       "type": "challenge",
@@ -1390,7 +1608,9 @@
       "transition": false,
       "label": "אתגר 27 · ניסיון עצמאי",
       "questionId": 27,
-      "number": 106
+      "number": 106,
+      "examScope": "focus",
+      "scopeNote": ""
     },
     {
       "type": "model-answer",
@@ -1404,7 +1624,9 @@
       "transition": false,
       "label": "אתגר 27 · תשובת דוגמה",
       "questionId": 27,
-      "number": 107
+      "number": 107,
+      "examScope": "focus",
+      "scopeNote": ""
     },
     {
       "type": "explain",
@@ -1416,7 +1638,9 @@
       ],
       "transition": false,
       "label": null,
-      "number": 108
+      "number": 108,
+      "examScope": "focus",
+      "scopeNote": ""
     },
     {
       "type": "challenge",
@@ -1429,7 +1653,9 @@
       "transition": false,
       "label": "אתגר 28 · ניסיון עצמאי",
       "questionId": 28,
-      "number": 109
+      "number": 109,
+      "examScope": "focus",
+      "scopeNote": ""
     },
     {
       "type": "model-answer",
@@ -1442,7 +1668,9 @@
       "transition": false,
       "label": "אתגר 28 · תשובת דוגמה",
       "questionId": 28,
-      "number": 110
+      "number": 110,
+      "examScope": "focus",
+      "scopeNote": ""
     },
     {
       "type": "explain",
@@ -1454,7 +1682,9 @@
       ],
       "transition": false,
       "label": null,
-      "number": 111
+      "number": 111,
+      "examScope": "enrichment",
+      "scopeNote": "סירוב מטעמי מצפון או אידיאולוגיה הושמט. חופש המצפון ופקודה בלתי חוקית בעליל נכללים במיקוד."
     },
     {
       "type": "explain",
@@ -1467,7 +1697,9 @@
       ],
       "transition": true,
       "label": null,
-      "number": 112
+      "number": 112,
+      "examScope": "focus",
+      "scopeNote": ""
     },
     {
       "type": "challenge",
@@ -1481,7 +1713,9 @@
       "transition": false,
       "label": "אתגר 29 · ניסיון עצמאי",
       "questionId": 29,
-      "number": 113
+      "number": 113,
+      "examScope": "focus",
+      "scopeNote": ""
     },
     {
       "type": "model-answer",
@@ -1495,7 +1729,9 @@
       "transition": false,
       "label": "אתגר 29 · תשובת דוגמה",
       "questionId": 29,
-      "number": 114
+      "number": 114,
+      "examScope": "focus",
+      "scopeNote": ""
     },
     {
       "type": "explain",
@@ -1507,7 +1743,9 @@
       ],
       "transition": false,
       "label": null,
-      "number": 115
+      "number": 115,
+      "examScope": "focus",
+      "scopeNote": ""
     },
     {
       "type": "explain",
@@ -1520,7 +1758,9 @@
       ],
       "transition": false,
       "label": null,
-      "number": 116
+      "number": 116,
+      "examScope": "focus",
+      "scopeNote": ""
     },
     {
       "type": "explain",
@@ -1532,7 +1772,9 @@
       ],
       "transition": false,
       "label": null,
-      "number": 117
+      "number": 117,
+      "examScope": "focus",
+      "scopeNote": ""
     },
     {
       "type": "challenge",
@@ -1546,7 +1788,9 @@
       "transition": false,
       "label": "אתגר 30 · ניסיון עצמאי",
       "questionId": 30,
-      "number": 118
+      "number": 118,
+      "examScope": "focus",
+      "scopeNote": ""
     },
     {
       "type": "model-answer",
@@ -1560,7 +1804,9 @@
       "transition": false,
       "label": "אתגר 30 · תשובת דוגמה",
       "questionId": 30,
-      "number": 119
+      "number": 119,
+      "examScope": "focus",
+      "scopeNote": ""
     },
     {
       "type": "explain",
@@ -1572,7 +1818,9 @@
       ],
       "transition": true,
       "label": null,
-      "number": 120
+      "number": 120,
+      "examScope": "enrichment",
+      "scopeNote": "תת־הנושא חוקה הושמט. חוקי יסוד, חוק יסוד כבוד האדם וחירותו והמהפכה החוקתית נכללים במיקוד."
     },
     {
       "type": "explain",
@@ -1584,7 +1832,9 @@
       ],
       "transition": false,
       "label": null,
-      "number": 121
+      "number": 121,
+      "examScope": "focus",
+      "scopeNote": ""
     },
     {
       "type": "explain",
@@ -1597,7 +1847,9 @@
       ],
       "transition": false,
       "label": null,
-      "number": 122
+      "number": 122,
+      "examScope": "focus",
+      "scopeNote": ""
     },
     {
       "type": "challenge",
@@ -1611,7 +1863,9 @@
       "transition": false,
       "label": "אתגר 31 · ניסיון עצמאי",
       "questionId": 31,
-      "number": 123
+      "number": 123,
+      "examScope": "focus",
+      "scopeNote": ""
     },
     {
       "type": "model-answer",
@@ -1625,7 +1879,9 @@
       "transition": false,
       "label": "אתגר 31 · תשובת דוגמה",
       "questionId": 31,
-      "number": 124
+      "number": 124,
+      "examScope": "focus",
+      "scopeNote": ""
     },
     {
       "type": "explain",
@@ -1637,7 +1893,9 @@
       ],
       "transition": false,
       "label": null,
-      "number": 125
+      "number": 125,
+      "examScope": "enrichment",
+      "scopeNote": "חוק היסוד המסוים הושמט. חופש העיסוק כזכות במסגרת החירות נכלל במיקוד."
     },
     {
       "type": "explain",
@@ -1649,7 +1907,9 @@
       ],
       "transition": false,
       "label": null,
-      "number": 126
+      "number": 126,
+      "examScope": "focus",
+      "scopeNote": ""
     },
     {
       "type": "explain",
@@ -1661,7 +1921,9 @@
       ],
       "transition": false,
       "label": null,
-      "number": 127
+      "number": 127,
+      "examScope": "focus",
+      "scopeNote": ""
     },
     {
       "type": "explain",
@@ -1674,7 +1936,9 @@
       ],
       "transition": false,
       "label": null,
-      "number": 128
+      "number": 128,
+      "examScope": "focus",
+      "scopeNote": ""
     },
     {
       "type": "challenge",
@@ -1688,7 +1952,9 @@
       "transition": false,
       "label": "אתגר 32 · ניסיון עצמאי",
       "questionId": 32,
-      "number": 129
+      "number": 129,
+      "examScope": "focus",
+      "scopeNote": ""
     },
     {
       "type": "model-answer",
@@ -1702,7 +1968,9 @@
       "transition": false,
       "label": "אתגר 32 · תשובת דוגמה",
       "questionId": 32,
-      "number": 130
+      "number": 130,
+      "examScope": "focus",
+      "scopeNote": ""
     },
     {
       "type": "explain",
@@ -1715,7 +1983,9 @@
       ],
       "transition": false,
       "label": null,
-      "number": 131
+      "number": 131,
+      "examScope": "enrichment",
+      "scopeNote": "שלבי תהליך החקיקה הושמטו. תפקידי הכנסת, מליאה, ועדות וחקיקת משנה נכללים במיקוד."
     },
     {
       "type": "explain",
@@ -1728,7 +1998,9 @@
       ],
       "transition": false,
       "label": null,
-      "number": 132
+      "number": 132,
+      "examScope": "focus",
+      "scopeNote": ""
     },
     {
       "type": "explain",
@@ -1740,7 +2012,9 @@
       ],
       "transition": false,
       "label": null,
-      "number": 133
+      "number": 133,
+      "examScope": "focus",
+      "scopeNote": ""
     },
     {
       "type": "challenge",
@@ -1753,7 +2027,9 @@
       "transition": false,
       "label": "אתגר 33 · ניסיון עצמאי",
       "questionId": 33,
-      "number": 134
+      "number": 134,
+      "examScope": "focus",
+      "scopeNote": ""
     },
     {
       "type": "model-answer",
@@ -1766,7 +2042,9 @@
       "transition": false,
       "label": "אתגר 33 · תשובת דוגמה",
       "questionId": 33,
-      "number": 135
+      "number": 135,
+      "examScope": "focus",
+      "scopeNote": ""
     },
     {
       "type": "explain",
@@ -1779,7 +2057,9 @@
       ],
       "transition": false,
       "label": null,
-      "number": 136
+      "number": 136,
+      "examScope": "focus",
+      "scopeNote": ""
     },
     {
       "type": "explain",
@@ -1791,7 +2071,9 @@
       ],
       "transition": false,
       "label": null,
-      "number": 137
+      "number": 137,
+      "examScope": "focus",
+      "scopeNote": ""
     },
     {
       "type": "challenge",
@@ -1804,7 +2086,9 @@
       "transition": false,
       "label": "אתגר 34 · ניסיון עצמאי",
       "questionId": 34,
-      "number": 138
+      "number": 138,
+      "examScope": "focus",
+      "scopeNote": ""
     },
     {
       "type": "model-answer",
@@ -1817,7 +2101,9 @@
       "transition": false,
       "label": "אתגר 34 · תשובת דוגמה",
       "questionId": 34,
-      "number": 139
+      "number": 139,
+      "examScope": "focus",
+      "scopeNote": ""
     },
     {
       "type": "explain",
@@ -1829,7 +2115,9 @@
       ],
       "transition": false,
       "label": null,
-      "number": 140
+      "number": 140,
+      "examScope": "enrichment",
+      "scopeNote": "ההבחנה בין סוגי המשפט הושמטה. הליך הוגן, עצמאות השפיטה וביקורת שיפוטית נכללים במיקוד."
     },
     {
       "type": "explain",
@@ -1842,7 +2130,9 @@
       ],
       "transition": false,
       "label": null,
-      "number": 141
+      "number": 141,
+      "examScope": "focus",
+      "scopeNote": ""
     },
     {
       "type": "explain",
@@ -1855,19 +2145,23 @@
       ],
       "transition": false,
       "label": null,
-      "number": 142
+      "number": 142,
+      "examScope": "focus",
+      "scopeNote": ""
     },
     {
       "type": "explain",
       "title": "מה כלול כאן ומה עדיין טעון אימות?",
-      "body": "<p><strong>החומר מכסה את תוכנית הליבה הרחבה של אזרחות, ללא אשכולות</strong>, ולא רק רשימת כותרות. הוא כולל גם נושאים שהוחרגו בחלק ממיקודי העבר.</p>\n<p>בבדיקה נמצא פער בין מסמכי תשפ״ו לבין תכנון רשמי מוקדם לתשפ״ז. <strong>העדכון האחרון של מיקוד תשפ״ז ושל כללי הבחירה והניקוד עדיין לא אומת.</strong></p>\n<p>לכן אין לראות בכל נושא כאן חובת בחינה מאושרת לשנה זו, ואין להסיק שנושא הושמט. עד לקבלת ההנחיה העדכנית, אפשר ללמוד את הליבה ולסמן עם המורה את ההשלמות הנדרשות.</p>\n<p><a href=\"./coverage.html\">מפת הנושאים, המקורות ומצב האימות</a></p>",
+      "body": "<p><strong>מיקוד תשפ״ז נבדק לפי ארבעת עמודי מסמך משרד החינוך מיולי 2026</strong>, בעותק מצולם באתר המורה ארנון בן־דור. ה־PDF המקורי לא היה זמין להשוואה ישירה.</p>\n<p>כל 172 השקפים נשמרו. נושאים שהושמטו מסומנים <strong>״העשרה · מחוץ למיקוד תשפ״ז״</strong>; בשקפים משולבים מסומנות הפסקאות שהושמטו. אפשר לדלג על העשרה באמצעות הקישור בשקף.</p>\n<p><strong>כללי הבחירה והניקוד הסופיים לתשפ״ז עדיין טעונים אימות.</strong> התרגול מפתח מיומנויות תשובה ואינו סימולציה בעלת חלוקת נקודות רשמית. יש לפעול לפי ההוראות בשאלון שיימסר.</p>\n<p><a href=\"./coverage.html\">מפת הנושאים, המקורות ומצב האימות</a></p>",
       "chapter": "11 · השלמות לעומק ולהיקף התוכנית",
       "tags": [
         "מצב אימות היקף"
       ],
       "transition": true,
       "label": null,
-      "number": 143
+      "number": 143,
+      "examScope": "focus",
+      "scopeNote": ""
     },
     {
       "type": "explain",
@@ -1879,7 +2173,9 @@
       ],
       "transition": false,
       "label": null,
-      "number": 144
+      "number": 144,
+      "examScope": "enrichment",
+      "scopeNote": "ההצדקות הכלליות למדינת הלאום הושמטו; אין להחיל השמטה זו על ההצדקות שבהכרזת העצמאות."
     },
     {
       "type": "explain",
@@ -1891,7 +2187,9 @@
       ],
       "transition": false,
       "label": null,
-      "number": 145
+      "number": 145,
+      "examScope": "focus",
+      "scopeNote": ""
     },
     {
       "type": "explain",
@@ -1903,7 +2201,9 @@
       ],
       "transition": false,
       "label": null,
-      "number": 146
+      "number": 146,
+      "examScope": "focus",
+      "scopeNote": ""
     },
     {
       "type": "explain",
@@ -1917,7 +2217,9 @@
       ],
       "transition": false,
       "label": null,
-      "number": 147
+      "number": 147,
+      "examScope": "focus",
+      "scopeNote": ""
     },
     {
       "type": "explain",
@@ -1932,7 +2234,9 @@
       ],
       "transition": false,
       "label": null,
-      "number": 148
+      "number": 148,
+      "examScope": "mixed",
+      "scopeNote": "חוק יום הזיכרון, חוק חינוך ממלכתי וחוק השידור הציבורי הם העשרה. החוק לעשיית דין בנאצים ובעוזריהם נכלל במיקוד."
     },
     {
       "type": "explain",
@@ -1946,19 +2250,23 @@
       ],
       "transition": false,
       "label": null,
-      "number": 149
+      "number": 149,
+      "examScope": "mixed",
+      "scopeNote": "חוק יסוד מקרקעי ישראל וחוק איסור גידול חזיר הם העשרה. מוסדות המיעוטים נכללים במיקוד."
     },
     {
       "type": "explain",
       "title": "חוק השבות: יהודי וזכאי שבות",
-      "body": "<p>לצורך החוק, הגדרת יהודי משלבת לידה לאם יהודייה או גיור, והיעדר השתייכות לדת אחרת. הזכאות לשבות רחבה מהגדרה זו: החוק מרחיב זכויות גם לילד ולנכד של יהודי ולבני הזוג שנקבעו בו.</p>\n<p>לכן <strong>לא כל זכאי שבות הוא בהכרח יהודי לפי הגדרת החוק</strong>. תכלית ההרחבה כוללת את הקשר המשפחתי לעם היהודי.</p>\n<p>החוק כולל תנאים וחריגים; אין להסיק שכל בקשה מתקבלת אוטומטית. בשאלת ידע יש להבחין בין הגדרת יהודי, מעגל הזכאים וזכות האזרחות הנלווית לפי חוק אחר.</p>",
+      "body": "<p>לצורך החוק, הגדרת יהודי משלבת לידה לאם יהודייה או גיור, והיעדר השתייכות לדת אחרת. הזכאות לשבות רחבה מהגדרה זו: החוק מרחיב זכויות גם לילד ולנכד של יהודי ולבני הזוג שנקבעו בו.</p>\n<p>לכן <strong>לא כל זכאי שבות הוא בהכרח יהודי לפי הגדרת החוק</strong>. תכלית ההרחבה כוללת את הקשר המשפחתי לעם היהודי.</p>\n<p>החוק כולל תנאים וחריגים; אין להסיק שכל בקשה מתקבלת אוטומטית. בשאלת ידע יש להבחין בין הגדרת יהודי לבין מעגל זכאי השבות.</p>\n<p>זכות האזרחות הנלווית מוסדרת בחוק אחר; היא אינה זהה לזכות העלייה שבחוק השבות.</p>",
       "chapter": "11 · השלמות לעומק ולהיקף התוכנית",
       "tags": [
         "חוק השבות"
       ],
       "transition": false,
       "label": null,
-      "number": 150
+      "number": 150,
+      "examScope": "mixed",
+      "scopeNote": "האזכור הנפרד של קבלת אזרחות הוא העשרה. הגדרת יהודי ומעגל זכאי השבות נכללים במיקוד."
     },
     {
       "type": "explain",
@@ -1970,7 +2278,9 @@
       ],
       "transition": false,
       "label": null,
-      "number": 151
+      "number": 151,
+      "examScope": "enrichment",
+      "scopeNote": "חוק האזרחות הושמט. זכויות פוליטיות וחובות אזרח נכללות במיקוד."
     },
     {
       "type": "explain",
@@ -1983,7 +2293,9 @@
       ],
       "transition": false,
       "label": null,
-      "number": 152
+      "number": 152,
+      "examScope": "enrichment",
+      "scopeNote": "פרק התפיסות הדמוקרטיות הליברליות הושמט במלואו. הגישות הכלכליות־חברתיות נכללות במיקוד."
     },
     {
       "type": "explain",
@@ -1995,7 +2307,9 @@
       ],
       "transition": false,
       "label": null,
-      "number": 153
+      "number": 153,
+      "examScope": "enrichment",
+      "scopeNote": "פרק התפיסות הדמוקרטיות הליברליות, לרבות התפיסה הרב־תרבותית, הושמט."
     },
     {
       "type": "challenge",
@@ -2008,7 +2322,9 @@
       "transition": false,
       "label": "אתגר 35 · ניסיון עצמאי",
       "questionId": 35,
-      "number": 154
+      "number": 154,
+      "examScope": "enrichment",
+      "scopeNote": "זהו תרגול בפרק התפיסות הדמוקרטיות הליברליות שהושמט."
     },
     {
       "type": "model-answer",
@@ -2021,7 +2337,9 @@
       "transition": false,
       "label": "אתגר 35 · תשובת דוגמה",
       "questionId": 35,
-      "number": 155
+      "number": 155,
+      "examScope": "enrichment",
+      "scopeNote": "זהו תרגול בפרק התפיסות הדמוקרטיות הליברליות שהושמט."
     },
     {
       "type": "explain",
@@ -2033,7 +2351,9 @@
       ],
       "transition": false,
       "label": null,
-      "number": 156
+      "number": 156,
+      "examScope": "enrichment",
+      "scopeNote": "פרק הזכויות החברתיות והכלכליות הושמט במלואו. הגישה הסוציאל־דמוקרטית נשארת במיקוד."
     },
     {
       "type": "explain",
@@ -2045,7 +2365,9 @@
       ],
       "transition": false,
       "label": null,
-      "number": 157
+      "number": 157,
+      "examScope": "enrichment",
+      "scopeNote": "פרק הזכויות החברתיות והכלכליות הושמט במלואו."
     },
     {
       "type": "explain",
@@ -2057,7 +2379,9 @@
       ],
       "transition": false,
       "label": null,
-      "number": 158
+      "number": 158,
+      "examScope": "enrichment",
+      "scopeNote": "פרק הגלובליזציה הושמט במלואו."
     },
     {
       "type": "explain",
@@ -2069,7 +2393,9 @@
       ],
       "transition": false,
       "label": null,
-      "number": 159
+      "number": 159,
+      "examScope": "enrichment",
+      "scopeNote": "פרק הגלובליזציה הושמט במלואו."
     },
     {
       "type": "challenge",
@@ -2083,7 +2409,9 @@
       "transition": false,
       "label": "אתגר 36 · ניסיון עצמאי",
       "questionId": 36,
-      "number": 160
+      "number": 160,
+      "examScope": "enrichment",
+      "scopeNote": "זהו תרגול בפרק הגלובליזציה שהושמט."
     },
     {
       "type": "model-answer",
@@ -2097,7 +2425,9 @@
       "transition": false,
       "label": "אתגר 36 · תשובת דוגמה",
       "questionId": 36,
-      "number": 161
+      "number": 161,
+      "examScope": "enrichment",
+      "scopeNote": "זהו תרגול בפרק הגלובליזציה שהושמט."
     },
     {
       "type": "explain",
@@ -2109,7 +2439,9 @@
       ],
       "transition": true,
       "label": null,
-      "number": 162
+      "number": 162,
+      "examScope": "focus",
+      "scopeNote": ""
     },
     {
       "type": "challenge",
@@ -2123,7 +2455,9 @@
       "transition": false,
       "label": "אתגר 37 · ניסיון עצמאי",
       "questionId": 37,
-      "number": 163
+      "number": 163,
+      "examScope": "focus",
+      "scopeNote": ""
     },
     {
       "type": "model-answer",
@@ -2137,7 +2471,9 @@
       "transition": false,
       "label": "אתגר 37 · תשובת דוגמה",
       "questionId": 37,
-      "number": 164
+      "number": 164,
+      "examScope": "focus",
+      "scopeNote": ""
     },
     {
       "type": "challenge",
@@ -2151,7 +2487,9 @@
       "transition": false,
       "label": "אתגר 38 · ניסיון עצמאי",
       "questionId": 38,
-      "number": 165
+      "number": 165,
+      "examScope": "focus",
+      "scopeNote": ""
     },
     {
       "type": "model-answer",
@@ -2165,7 +2503,9 @@
       "transition": false,
       "label": "אתגר 38 · תשובת דוגמה",
       "questionId": 38,
-      "number": 166
+      "number": 166,
+      "examScope": "focus",
+      "scopeNote": ""
     },
     {
       "type": "challenge",
@@ -2179,7 +2519,9 @@
       "transition": false,
       "label": "אתגר 39 · ניסיון עצמאי",
       "questionId": 39,
-      "number": 167
+      "number": 167,
+      "examScope": "focus",
+      "scopeNote": ""
     },
     {
       "type": "model-answer",
@@ -2193,7 +2535,9 @@
       "transition": false,
       "label": "אתגר 39 · תשובת דוגמה",
       "questionId": 39,
-      "number": 168
+      "number": 168,
+      "examScope": "focus",
+      "scopeNote": ""
     },
     {
       "type": "challenge",
@@ -2208,7 +2552,9 @@
       "transition": false,
       "label": "אתגר 40 · ניסיון עצמאי",
       "questionId": 40,
-      "number": 169
+      "number": 169,
+      "examScope": "focus",
+      "scopeNote": ""
     },
     {
       "type": "model-answer",
@@ -2223,7 +2569,9 @@
       "transition": false,
       "label": "אתגר 40 · תשובת דוגמה",
       "questionId": 40,
-      "number": 170
+      "number": 170,
+      "examScope": "focus",
+      "scopeNote": ""
     },
     {
       "type": "explain",
@@ -2235,19 +2583,23 @@
       ],
       "transition": false,
       "label": null,
-      "number": 171
+      "number": 171,
+      "examScope": "focus",
+      "scopeNote": ""
     },
     {
       "type": "explain",
       "title": "מקורות ובקרת היקף",
-      "body": "<p>ההסברים והתרגילים כאן נכתבו מחדש לצורך למידה. רשימת הנושאים הושוותה למסמכי תוכנית רשמיים; התרגילים אינם העתק של בחינת עבר.</p>\n<p><strong>מצב האימות:</strong> 34271, רכיב חיצוני של 70%, ללא שאלת אשכול. הרשימה המצומצמת וכללי הבחירה הסופיים לתשפ״ז עדיין דורשים אימות של העדכון האחרון.</p>\n<p><a href=\"./coverage.html\">פתחו מפת כיסוי ומקורות לפי נושא</a> · <a href=\"./study-notes.txt\" download>הורידו את סיכום הלימוד</a> · <a href=\"./ai-coach.html\">העתיקו את מאמן התרגול</a></p>\n<p class=\"civics-note\">חומר זה אינו קובע זכאות אישית לבגרות, רישום לבחינה או השלמת מטלת הביצוע. הוא עוסק בהכנה לבחינה החיצונית.</p>",
+      "body": "<p>ההסברים והתרגילים כאן נכתבו מחדש לצורך למידה. רשימת הנושאים הושוותה למסמכי תוכנית רשמיים; התרגילים אינם העתק של בחינת עבר.</p>\n<p><strong>מצב האימות:</strong> 34271, רכיב חיצוני של 70%, ללא שאלת אשכול. מיקוד יולי 2026 לתשפ״ז נקרא בעותק מצולם מלא; נושאי העשרה סומנו בהתאם. כללי הבחירה והניקוד הסופיים עדיין טעונים אימות.</p>\n<p><a href=\"./coverage.html\">פתחו מפת כיסוי ומקורות לפי נושא</a> · <a href=\"./study-notes.txt\" download>הורידו את סיכום הלימוד</a> · <a href=\"./ai-coach.html\">העתיקו את מאמן התרגול</a></p>\n<p class=\"civics-note\">חומר זה אינו קובע זכאות אישית לבגרות, רישום לבחינה או השלמת מטלת הביצוע. הוא עוסק בהכנה לבחינה החיצונית.</p>",
       "chapter": "13 · מקורות ומפת כיסוי",
       "tags": [
         "מקורות"
       ],
       "transition": true,
       "label": null,
-      "number": 172
+      "number": 172,
+      "examScope": "focus",
+      "scopeNote": ""
     }
   ]
 }

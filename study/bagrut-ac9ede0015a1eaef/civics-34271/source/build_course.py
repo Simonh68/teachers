@@ -7,6 +7,7 @@ from pathlib import Path
 from html import escape, unescape
 import json
 import re
+from focus_2027 import FOCUS_SOURCE, SCOPE_STATUS, ENRICHMENT, MIXED, classify, paragraph_content, scope_banner
 
 ROOT = Path(__file__).resolve().parents[1]
 SLIDES = []
@@ -277,7 +278,7 @@ practice('למי שייכת הזכות המתוארת?', '''
 lesson('השסע הלאומי ודרכי התמודדות', '''
 <p><strong>שסע</strong> הוא קו מחלוקת עמוק בין קבוצות, הכולל מתח ויחסי חשד או ניכור. השסע הלאומי בישראל נוגע בעיקר ליחסים בין הרוב היהודי למיעוט הערבי ולשאלות זהות, שייכות ומעמד.</p>
 <p>גורמים וביטויים עשויים לכלול זיכרונות היסטוריים שונים, הסכסוך הלאומי, פערים והפליה, מחלוקות על סמלים וייצוג, והפרדה חברתית.</p>
-<p><strong>התמודדות:</strong> אכיפת שוויון, צמצום פערים, ייצוג, שיח, מפגש ופשרות. כל הצעה דורשת הסבר כיצד היא מטפלת בגורם מסוים לשסע.</p>
+<p><strong>התמודדות:</strong> אכיפת שוויון, צמצום פערים, ייצוג, שיח, מפגש ופשרות. בכל הצעה מסבירים כיצד היא מצמצמת מתח ומקדמת חיים משותפים.</p>
 ''', 'שסע לאומי', 'התמודדות שסע')
 practice('לא רק לומר ״לחיות יחד״', '''
 <blockquote>בעיר דמיונית מצאו שקבוצת מיעוט כמעט אינה משתתפת בוועדה המחליטה על שירותים. הוצע לשלב נציגים מן הקבוצה ולקיים דיונים בשפות הנגישות למשתתפים.</blockquote>
@@ -710,9 +711,9 @@ lesson('אקטיביזם שיפוטי והוויכוח על סמכויות', '''
 
 chapter('11 · השלמות לעומק ולהיקף התוכנית')
 lesson('מה כלול כאן ומה עדיין טעון אימות?', '''
-<p><strong>החומר מכסה את תוכנית הליבה הרחבה של אזרחות, ללא אשכולות</strong>, ולא רק רשימת כותרות. הוא כולל גם נושאים שהוחרגו בחלק ממיקודי העבר.</p>
-<p>בבדיקה נמצא פער בין מסמכי תשפ״ו לבין תכנון רשמי מוקדם לתשפ״ז. <strong>העדכון האחרון של מיקוד תשפ״ז ושל כללי הבחירה והניקוד עדיין לא אומת.</strong></p>
-<p>לכן אין לראות בכל נושא כאן חובת בחינה מאושרת לשנה זו, ואין להסיק שנושא הושמט. עד לקבלת ההנחיה העדכנית, אפשר ללמוד את הליבה ולסמן עם המורה את ההשלמות הנדרשות.</p>
+<p><strong>מיקוד תשפ״ז נבדק לפי ארבעת עמודי מסמך משרד החינוך מיולי 2026</strong>, בעותק מצולם באתר המורה ארנון בן־דור. ה־PDF המקורי לא היה זמין להשוואה ישירה.</p>
+<p>כל 172 השקפים נשמרו. נושאים שהושמטו מסומנים <strong>״העשרה · מחוץ למיקוד תשפ״ז״</strong>; בשקפים משולבים מסומנות הפסקאות שהושמטו. אפשר לדלג על העשרה באמצעות הקישור בשקף.</p>
+<p><strong>כללי הבחירה והניקוד הסופיים לתשפ״ז עדיין טעונים אימות.</strong> התרגול מפתח מיומנויות תשובה ואינו סימולציה בעלת חלוקת נקודות רשמית. יש לפעול לפי ההוראות בשאלון שיימסר.</p>
 <p><a href="./coverage.html">מפת הנושאים, המקורות ומצב האימות</a></p>
 ''', 'מצב אימות היקף')
 lesson('הצדקות למדינת לאום: שלושה נימוקים', '''
@@ -747,7 +748,8 @@ lesson('חוקים נוספים ומוסדות מיעוט', '''
 lesson('חוק השבות: יהודי וזכאי שבות', '''
 <p>לצורך החוק, הגדרת יהודי משלבת לידה לאם יהודייה או גיור, והיעדר השתייכות לדת אחרת. הזכאות לשבות רחבה מהגדרה זו: החוק מרחיב זכויות גם לילד ולנכד של יהודי ולבני הזוג שנקבעו בו.</p>
 <p>לכן <strong>לא כל זכאי שבות הוא בהכרח יהודי לפי הגדרת החוק</strong>. תכלית ההרחבה כוללת את הקשר המשפחתי לעם היהודי.</p>
-<p>החוק כולל תנאים וחריגים; אין להסיק שכל בקשה מתקבלת אוטומטית. בשאלת ידע יש להבחין בין הגדרת יהודי, מעגל הזכאים וזכות האזרחות הנלווית לפי חוק אחר.</p>
+<p>החוק כולל תנאים וחריגים; אין להסיק שכל בקשה מתקבלת אוטומטית. בשאלת ידע יש להבחין בין הגדרת יהודי לבין מעגל זכאי השבות.</p>
+<p>זכות האזרחות הנלווית מוסדרת בחוק אחר; היא אינה זהה לזכות העלייה שבחוק השבות.</p>
 ''', 'חוק השבות')
 lesson('חוק האזרחות: דרכי הקניה', '''
 <ul><li><strong>שבות:</strong> זיקה לעלייה לפי חוק השבות.</li><li><strong>ישיבה בישראל:</strong> הסדרים היסטוריים לתושבים שעמדו בתנאים שנקבעו.</li><li><strong>לידה:</strong> זיקה להורה אזרח, לפי תנאי החוק.</li><li><strong>לידה וישיבה:</strong> מסלול מותנה למי שנולד בישראל וחסר אזרחות.</li><li><strong>אימוץ:</strong> במקרים ובתנאים המוגדרים בחוק.</li><li><strong>התאזרחות:</strong> הליך בקשה והתקיימות תנאים כגון זיקה וישיבה, לפי ההסדר החל.</li><li><strong>הענקה:</strong> מתן אזרחות לפי סמכות ובמקרים מיוחדים שנקבעו.</li></ul>
@@ -845,7 +847,7 @@ lesson('בדיקה לפני שמגישים תשובה', '''
 chapter('13 · מקורות ומפת כיסוי')
 lesson('מקורות ובקרת היקף', '''
 <p>ההסברים והתרגילים כאן נכתבו מחדש לצורך למידה. רשימת הנושאים הושוותה למסמכי תוכנית רשמיים; התרגילים אינם העתק של בחינת עבר.</p>
-<p><strong>מצב האימות:</strong> 34271, רכיב חיצוני של 70%, ללא שאלת אשכול. הרשימה המצומצמת וכללי הבחירה הסופיים לתשפ״ז עדיין דורשים אימות של העדכון האחרון.</p>
+<p><strong>מצב האימות:</strong> 34271, רכיב חיצוני של 70%, ללא שאלת אשכול. מיקוד יולי 2026 לתשפ״ז נקרא בעותק מצולם מלא; נושאי העשרה סומנו בהתאם. כללי הבחירה והניקוד הסופיים עדיין טעונים אימות.</p>
 <p><a href="./coverage.html">פתחו מפת כיסוי ומקורות לפי נושא</a> · <a href="./study-notes.txt" download>הורידו את סיכום הלימוד</a> · <a href="./ai-coach.html">העתיקו את מאמן התרגול</a></p>
 <p class="civics-note">חומר זה אינו קובע זכאות אישית לבגרות, רישום לבחינה או השלמת מטלת הביצוע. הוא עוסק בהכנה לבחינה החיצונית.</p>
 ''', 'מקורות')
@@ -858,25 +860,32 @@ def plain(html):
 
 def build():
     ROOT.mkdir(parents=True, exist_ok=True)
-    rows, notes = [], ['אזרחות — שאלון 34271\nסיכום לימוד מקורי ללא פתרונות התרגול\nנוצר: יום ראשון, י״ט בכסלו תשפ״ז (29.11.2026)\n\nמצב היקף: תוכנית ליבה רחבה ללא אשכולות; לא רשימת מיקוד תשפ״ז סופית. העדכון האחרון של ההשמטות וכללי הבחירה והניקוד טרם אומת.\n']
+    missing = (set(ENRICHMENT) | set(MIXED)) - {s['title'] for s in SLIDES}
+    if missing:
+        raise ValueError(('Scope titles missing', sorted(missing)))
+    for index, s in enumerate(SLIDES, 1):
+        s['number'] = index
+        s['examScope'], s['scopeNote'] = classify(s)
+    rows, notes = [], ['אזרחות — שאלון 34271\nסיכום לימוד לפי מיקוד תשפ״ז, ללא שאלות ופתרונות התרגול\nעודכן: יום ראשון, י״ט בכסלו תשפ״ז (29.11.2026)\n\nבסיס ההיקף: ארבעת עמודי מיקוד משרד החינוך מיולי 2026, שנקראו בעותק מצולם באתר ארנון בן־דור. ה־PDF המקורי לא היה זמין להשוואה ישירה.\nמקור: ' + FOCUS_SOURCE['url'] + '\n\nהסיכום כולל את חלקי ההסבר שבמיקוד. שקפי העשרה ופסקאות שהושמטו לא נכללים בסיכום זה; במצגת המלאה הם נשמרו וסומנו. אין שאלת אשכול.\nכללי הבחירה והניקוד הסופיים לתשפ״ז עדיין טעונים אימות. אין להמציא מספר שאלות לבחירה, נקודות או מחוון רשמי.\n']
     prev = None
     for index, s in enumerate(SLIDES, 1):
         classes = 'slide ' + s['type'] + (' transition' if s['transition'] else '')
         label = s['label'] or ('לימוד' if s['type']=='explain' else 'אזרחות · לומדים ומתרגלים')
         sources = '' if s['type']=='challenge' else '<p class="civics-source"><a href="./coverage.html">מקורות ומפת כיסוי</a> · ניסוח לימודי מקורי</p>'
-        body = s['body']
+        body = paragraph_content(s)
+        next_focus = next((other['number'] for other in SLIDES[index:] if other['examScope'] != 'enrichment'), None)
+        banner = scope_banner(s, next_focus)
         if index == 1:
-            body += '<p class="civics-note"><strong>לפני הלמידה:</strong> זו תוכנית ליבה רחבה. העדכון האחרון של מיקוד תשפ״ז טרם אומת. <a href="./coverage.html">פירוט מצב האימות</a>.</p>'
-        rows.append(f'<section class="{classes}" data-section="{escape(s["chapter"])}"><div class="frame"><div class="slide-meta"><p class="eyebrow">{escape(label)}</p></div><h2 class="civics-title">{escape(s["title"])}</h2><div class="civics-body">{body}</div>{sources}</div></section>')
-        if s['type'] in ('explain','cover'):
+            body += '<p class="civics-note"><strong>מיקוד תשפ״ז:</strong> נבדק לפי עותק מצולם של מסמך יולי 2026. העשרה מסומנת בנפרד. כללי הבחירה והניקוד הסופיים עדיין טעונים אימות. <a href="./coverage.html">מפת המיקוד והמקור</a>.</p>'
+        rows.append(f'<section class="{classes}" data-section="{escape(s["chapter"])}" data-exam-scope="{s["examScope"]}"><div class="frame"><div class="slide-meta"><p class="eyebrow">{escape(label)}</p></div><h2 class="civics-title">{escape(s["title"])}</h2>{banner}<div class="civics-body">{body}</div>{sources}</div></section>')
+        if s['type'] in ('explain','cover') and s['examScope'] != 'enrichment':
             if s['chapter'] != prev:
                 notes.append('\n\n' + s['chapter'] + '\n' + '—'*24)
                 prev = s['chapter']
-            notes.append('\n' + s['title'] + '\n' + plain(s['body']))
-        s['number'] = index
+            notes.append('\n' + s['title'] + '\n' + plain(paragraph_content(s, for_notes=True)))
     (ROOT/'slides.html').write_text('<meta name="robots" content="noindex,nofollow,noarchive">\n\n'+'\n\n'.join(rows)+'\n', encoding='utf-8')
     (ROOT/'study-notes.txt').write_text('\n'.join(notes)+'\n', encoding='utf-8')
-    (ROOT/'course.json').write_text(json.dumps({'questionnaire':'34271','assessmentShare':70,'clusterQuestion':False,'created':'2026-11-29','scopeStatus':'BROAD_CORE_LATEST_2027_FOCUS_UNVERIFIED','slides':SLIDES},ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+    (ROOT/'course.json').write_text(json.dumps({'questionnaire':'34271','assessmentShare':70,'clusterQuestion':False,'created':'2026-11-29','scopeStatus':SCOPE_STATUS,'focusSource':FOCUS_SOURCE,'slides':SLIDES},ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
     from collections import Counter
     print(json.dumps({'slides':len(SLIDES),'types':dict(Counter(s['type'] for s in SLIDES)),'questions':Q,'chapters':len(set(s['chapter'] for s in SLIDES))},ensure_ascii=False))
 
