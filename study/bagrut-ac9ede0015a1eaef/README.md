@@ -6,7 +6,9 @@ The hub is deliberately absent from the public class catalogues and navigation. 
 
 ## Content
 
-`data.json` is the content source. `subjects` contains the subject menus and their `modules`; each module has a `resources` array for future lessons. Add a learning resource as `{ "title": "…", "url": "…", "description": "…", "created": "YYYY-MM-DD" }`. `created` is optional and must be an evidenced creation date. Relative resource URLs are resolved from this directory. Keep stable subject and module IDs so existing direct links continue to work.
+`data.json` is the content source. `subjects` contains the subject menus and their `modules`. Both a subject and a module may have a `resources` array. Subject resources appear before the module list on the subject page and are also included in every module of that subject. Subject resources appear first on a module page; resources with the same resolved URL appear only once, retaining the first entry.
+
+Add a learning resource as `{ "title": "…", "url": "…", "description": "…", "paragraphs": ["…", "…"], "created": "YYYY-MM-DD" }`. `description` remains the short description; optional `paragraphs` are rendered as separate escaped paragraphs for longer messages. `created` is optional and must be an evidenced creation date. `dateAdded` may be retained as metadata but is not displayed as a creation date. Relative resource URLs are resolved from this directory. Keep stable subject and module IDs so existing direct links continue to work.
 
 Deep links use `#subject/<id>` and `#module/<subject-id>/<module-id>`. Calendar routes are `#calendar/winter`, `#calendar/summer`, and `#calendar/school`.
 
@@ -33,3 +35,7 @@ The external civics questionnaire is confirmed as `34271`, 70%, without a cluste
 The course covers the broad core curriculum. The latest 2027 focus and answer-selection rules have **not** been verified: an early official 2027 document conflicts with the 2026 paper and purported later updates could not be read. Preserve the visible scope notice until a later official document is actually verified. Do not relabel 2026 exclusions or point allocations as final 2027 instructions. `coverage.html` records the distinction and sources.
 
 To rebuild content after an edit, run `python3 civics-34271/source/build_course.py` and then `python3 civics-34271/source/build_coverage.py`. The generated `course.json` is generic learning content, not student data. `ai-coach.txt` instructs an external AI conversation; this site does not send any student answers to an AI service.
+
+## Bagrut Bekaf Hayad resources
+
+On 2026-11-29 the user supplied an updated Emunah Ugeulah announcement and requested equivalent portal links for Bible and Oral Torah. These are subject resources, shown first on the subject and module material lists. Questionnaire symbols in the thought announcement describe the provider's announcement; they do not create additional personal exam requirements. The Bible portal has a verified subject URL and offers 3-unit, 5-unit and immigrant routes. The Torah link uses the user-supplied general portal; coverage of a specific Gemara questionnaire or tractate has not been established. Existing material links and calendar records remain intact.
