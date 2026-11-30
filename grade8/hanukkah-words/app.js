@@ -126,7 +126,7 @@
   function loadRemote(){
     if(window.teachersPhoneRemote){document.querySelector('#teachers-qr-remote-host')?.shadowRoot?.querySelector('#launch')?.click();return}
     const script=document.createElement('script');script.src='../../shared/phone-remote/remote.js?v=20261102-qrfix3';
-    script.onload=()=>document.querySelector('#teachers-qr-remote-host')?.shadowRoot?.querySelector('#launch')?.click();
+    script.onload=()=>{if(!new URLSearchParams(location.search).has('teacherRemote'))document.querySelector('#teachers-qr-remote-host')?.shadowRoot?.querySelector('#launch')?.click()};
     script.onerror=()=>{$('launchRemote')&&($('launchRemote').textContent='השלט אינו זמין כרגע');};document.body.appendChild(script);
   }
   $('next').addEventListener('click',next);$('prev').addEventListener('click',previous);
