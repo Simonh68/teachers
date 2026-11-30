@@ -266,6 +266,36 @@ jobs:
                       raise
                   time.sleep(4)
           PY
+      - name: Verify Grade 8 Hanukkah lesson and recorded audio are live
+        if: success()
+        timeout-minutes: 2
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import hashlib, os, time, urllib.request
+          from pathlib import Path
+          prefix = 'grade8/hanukkah-words/'
+          files = ['index.html', 'app.js', 'style.css', 'audio/manifest.json', 'audio/01.mp3', 'audio/03.mp3', 'audio/13-answer.mp3']
+          for attempt in range(1, 5):
+              try:
+                  for name in files:
+                      path = prefix + name
+                      url = 'https://simonh68.github.io/teachers/' + path + '?hanukkah-check=' + os.environ['GITHUB_RUN_ID'] + '-' + str(attempt)
+                      req = urllib.request.Request(url, headers={'Cache-Control':'no-cache'})
+                      with urllib.request.urlopen(req, timeout=10) as response:
+                          actual = response.read()
+                      expected = Path('public', path).read_bytes()
+                      assert hashlib.sha256(actual).digest() == hashlib.sha256(expected).digest(), 'Stale published file: ' + path
+                      print('Hanukkah verified live:', path, len(actual), hashlib.sha256(actual).hexdigest())
+                  print('HANUKKAH_LIVE_OK: lesson, player, styles, 46-clip manifest and sample recordings match the published source.')
+                  break
+              except Exception as error:
+                  print('Hanukkah propagation attempt', attempt, str(error))
+                  if attempt == 4:
+                      raise
+                  time.sleep(6)
+          PY
+
       - name: Verify withdrawn Grade 8 pages and downloads are unavailable
         shell: bash
         run: |
