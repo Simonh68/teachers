@@ -1,0 +1,328 @@
+{
+  "id": "torah",
+  "title": "תורה שבעל פה",
+  "steps": 53,
+  "questions": 12,
+  "units": 12,
+  "sources": 14,
+  "stepMap": [
+    {
+      "number": 1,
+      "id": "welcome",
+      "unit": "start",
+      "kind": "intro"
+    },
+    {
+      "number": 2,
+      "id": "oral-torah-layers",
+      "unit": "start",
+      "kind": "lesson"
+    },
+    {
+      "number": 3,
+      "id": "layers-example",
+      "unit": "start",
+      "kind": "example"
+    },
+    {
+      "number": 4,
+      "id": "q-layers",
+      "unit": "start",
+      "kind": "question"
+    },
+    {
+      "number": 5,
+      "id": "a-layers",
+      "unit": "start",
+      "kind": "answer"
+    },
+    {
+      "number": 6,
+      "id": "mishnah-source",
+      "unit": "mishnah",
+      "kind": "lesson"
+    },
+    {
+      "number": 7,
+      "id": "mishnah-example",
+      "unit": "mishnah",
+      "kind": "example"
+    },
+    {
+      "number": 8,
+      "id": "q-mishnah",
+      "unit": "mishnah",
+      "kind": "question"
+    },
+    {
+      "number": 9,
+      "id": "a-mishnah",
+      "unit": "mishnah",
+      "kind": "answer"
+    },
+    {
+      "number": 10,
+      "id": "gemara-language",
+      "unit": "gemara",
+      "kind": "lesson"
+    },
+    {
+      "number": 11,
+      "id": "gemara-example",
+      "unit": "gemara",
+      "kind": "example"
+    },
+    {
+      "number": 12,
+      "id": "q-gemara",
+      "unit": "gemara",
+      "kind": "question"
+    },
+    {
+      "number": 13,
+      "id": "a-gemara",
+      "unit": "gemara",
+      "kind": "answer"
+    },
+    {
+      "number": 14,
+      "id": "partnership-source",
+      "unit": "partnership",
+      "kind": "lesson"
+    },
+    {
+      "number": 15,
+      "id": "partnership-example",
+      "unit": "partnership",
+      "kind": "example"
+    },
+    {
+      "number": 16,
+      "id": "q-partnership",
+      "unit": "partnership",
+      "kind": "question"
+    },
+    {
+      "number": 17,
+      "id": "a-partnership",
+      "unit": "partnership",
+      "kind": "answer"
+    },
+    {
+      "number": 18,
+      "id": "choice-source",
+      "unit": "choice",
+      "kind": "lesson"
+    },
+    {
+      "number": 19,
+      "id": "choice-example",
+      "unit": "choice",
+      "kind": "example"
+    },
+    {
+      "number": 20,
+      "id": "q-choice",
+      "unit": "choice",
+      "kind": "question"
+    },
+    {
+      "number": 21,
+      "id": "a-choice",
+      "unit": "choice",
+      "kind": "answer"
+    },
+    {
+      "number": 22,
+      "id": "stages-map",
+      "unit": "stages",
+      "kind": "lesson"
+    },
+    {
+      "number": 23,
+      "id": "stages-names",
+      "unit": "stages",
+      "kind": "lesson"
+    },
+    {
+      "number": 24,
+      "id": "stages-example",
+      "unit": "stages",
+      "kind": "example"
+    },
+    {
+      "number": 25,
+      "id": "q-stages",
+      "unit": "stages",
+      "kind": "question"
+    },
+    {
+      "number": 26,
+      "id": "a-stages",
+      "unit": "stages",
+      "kind": "answer"
+    },
+    {
+      "number": 27,
+      "id": "consent-source",
+      "unit": "consent",
+      "kind": "lesson"
+    },
+    {
+      "number": 28,
+      "id": "consent-example",
+      "unit": "consent",
+      "kind": "example"
+    },
+    {
+      "number": 29,
+      "id": "q-consent",
+      "unit": "consent",
+      "kind": "question"
+    },
+    {
+      "number": 30,
+      "id": "a-consent",
+      "unit": "consent",
+      "kind": "answer"
+    },
+    {
+      "number": 31,
+      "id": "ketubah-purpose",
+      "unit": "ketubah",
+      "kind": "lesson"
+    },
+    {
+      "number": 32,
+      "id": "ketubah-duty",
+      "unit": "ketubah",
+      "kind": "lesson"
+    },
+    {
+      "number": 33,
+      "id": "ketubah-example",
+      "unit": "ketubah",
+      "kind": "example"
+    },
+    {
+      "number": 34,
+      "id": "q-ketubah",
+      "unit": "ketubah",
+      "kind": "question"
+    },
+    {
+      "number": 35,
+      "id": "a-ketubah",
+      "unit": "ketubah",
+      "kind": "answer"
+    },
+    {
+      "number": 36,
+      "id": "care-source",
+      "unit": "care",
+      "kind": "lesson"
+    },
+    {
+      "number": 37,
+      "id": "care-example",
+      "unit": "care",
+      "kind": "example"
+    },
+    {
+      "number": 38,
+      "id": "q-care",
+      "unit": "care",
+      "kind": "question"
+    },
+    {
+      "number": 39,
+      "id": "a-care",
+      "unit": "care",
+      "kind": "answer"
+    },
+    {
+      "number": 40,
+      "id": "respect-source",
+      "unit": "respect",
+      "kind": "lesson"
+    },
+    {
+      "number": 41,
+      "id": "respect-example",
+      "unit": "respect",
+      "kind": "example"
+    },
+    {
+      "number": 42,
+      "id": "q-respect",
+      "unit": "respect",
+      "kind": "question"
+    },
+    {
+      "number": 43,
+      "id": "a-respect",
+      "unit": "respect",
+      "kind": "answer"
+    },
+    {
+      "number": 44,
+      "id": "peace-source",
+      "unit": "peace",
+      "kind": "lesson"
+    },
+    {
+      "number": 45,
+      "id": "peace-example",
+      "unit": "peace",
+      "kind": "example"
+    },
+    {
+      "number": 46,
+      "id": "q-peace",
+      "unit": "peace",
+      "kind": "question"
+    },
+    {
+      "number": 47,
+      "id": "a-peace",
+      "unit": "peace",
+      "kind": "answer"
+    },
+    {
+      "number": 48,
+      "id": "answer-example",
+      "unit": "finish",
+      "kind": "example"
+    },
+    {
+      "number": 49,
+      "id": "q-review",
+      "unit": "finish",
+      "kind": "question"
+    },
+    {
+      "number": 50,
+      "id": "a-review",
+      "unit": "finish",
+      "kind": "answer"
+    },
+    {
+      "number": 51,
+      "id": "learning-summary",
+      "unit": "finish",
+      "kind": "summary"
+    },
+    {
+      "number": 52,
+      "id": "next-scope",
+      "unit": "finish",
+      "kind": "summary"
+    },
+    {
+      "number": 53,
+      "id": "course-finish",
+      "unit": "finish",
+      "kind": "finish"
+    }
+  ]
+}

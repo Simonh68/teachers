@@ -210,10 +210,15 @@
   }
   function resourceCard(resource) {
     const paragraphs = Array.isArray(resource.paragraphs) ? resource.paragraphs.filter(paragraph => typeof paragraph === 'string' && paragraph.trim()) : [];
-    return `<a class="resource-link" href="${esc(safeURL(resource.url))}" target="_blank" rel="noopener noreferrer"><div><h3>${esc(resource.title)}</h3>${resource.description ? `<p>${esc(resource.description)}</p>` : ''}${resource.statusNote ? `<p class="resource-status">${esc(resource.statusNote)}</p>` : ''}${paragraphs.map(paragraph => `<p>${esc(paragraph)}</p>`).join('')}${resource.created ? `<p class="small-note">נוצר: ${esc(fullDate(resource.created))}</p>` : ''}${resource.linkLabel ? `<span class="resource-cta">${esc(resource.linkLabel)} <span aria-hidden="true">↗</span></span>` : ''}</div><span class="resource-arrow" aria-hidden="true">↗</span></a>`;
+    const local = resource.local === true;
+    return `<a class="resource-link${local ? ' resource-local' : ''}" href="${esc(safeURL(resource.url))}"${local ? '' : ' target="_blank" rel="noopener noreferrer"'}><div>${local && resource.role !== 'supplementary' ? '<span class="resource-local-label">לומדים כאן באתר</span>' : ''}<h3>${esc(resource.title)}</h3>${resource.description ? `<p>${esc(resource.description)}</p>` : ''}${resource.statusNote ? `<p class="resource-status">${esc(resource.statusNote)}</p>` : ''}${paragraphs.map(paragraph => `<p>${esc(paragraph)}</p>`).join('')}${resource.created ? `<p class="small-note">נוצר: ${esc(fullDate(resource.created))}</p>` : ''}${resource.linkLabel ? `<span class="resource-cta">${esc(resource.linkLabel)}${local ? '' : ' <span aria-hidden="true">↗</span>'}</span>` : ''}</div>${local ? '' : '<span class="resource-arrow" aria-hidden="true">↗</span>'}</a>`;
   }
   function resourceSection(resources, title = 'חומרי למידה', caption = 'מצגות, תרגול וסיכומים') {
-    return `<section><div class="section-title"><h2>${esc(title)}</h2><p>${esc(caption)}</p></div>${resources.length ? `<div class="resources">${resources.map(resourceCard).join('')}</div>` : empty('חומרי הלמידה יתווספו כאן', 'המודולה מוכנה למצגות, לסיכומים ולתרגול. אפשר לשמור את הקישור הישיר ולחזור אליו בכל שיעור.')}</section>`;
+    const primary = resources.filter(resource => resource.role !== 'supplementary');
+    const supplementary = resources.filter(resource => resource.role === 'supplementary');
+    const local = primary.some(resource => resource.local === true);
+    const heading = local ? 'מקורות, הסברים ותרגול בתוך האתר — מתחילים וממשיכים ברצף' : caption;
+    return `<section><div class="section-title"><h2>${esc(title)}</h2><p>${esc(heading)}</p></div>${primary.length ? `<div class="resources">${primary.map(resourceCard).join('')}</div>` : resources.length ? '' : empty('חומרי הלמידה יתווספו כאן', 'המודולה מוכנה למצגות, לסיכומים ולתרגול. אפשר לשמור את הקישור הישיר ולחזור אליו בכל שיעור.')}${supplementary.length ? `<details class="resource-extras"><summary>לעיון נוסף וקישורים חיצוניים (${supplementary.length})</summary><p class="small-note">חומר הלימוד שבמסלול מופיע כאן באתר. הקישורים לאתרים אחרים הם תוספת; חלקם עשויים לדרוש הרשאה או לא להיות זמינים.</p><div class="resources">${supplementary.map(resourceCard).join('')}</div></details>` : ''}</section>`;
   }
   function renderSubject(subject) {
     const primary = subject.modules.filter(module => module.route !== 'alternative');
@@ -342,3 +347,4 @@
     document.querySelector('#reload-page').addEventListener('click', () => location.reload());
   });
 })();
+

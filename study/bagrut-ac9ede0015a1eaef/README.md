@@ -61,3 +61,14 @@ The dedicated Oral Torah URL was verified by following the Bible portal's Oral T
 The three subject pages and all 13 associated module routes were checked in the live browser; each announcement appeared once with its target link. The previous missing-card state did not recur; its cause was not established. The HTML now versions the local JS and CSS together for this UI update; `data.json` continues to revalidate with `cache: no-cache`.
 
 Remaining validation: provider content availability and syllabus fit; physical phone touch/long-slide scrolling; and final official 5787 answer-selection/scoring rules for Civics 34271. The July 2026 focus was subsequently read in the facsimile described above. Earlier QR tests timed out before computer approval and did not establish a network cause. They are historical findings only: the user has since requested removal of the remote, and it is disabled in both players.
+
+
+## Local learning in Thought, Bible and Oral Torah — 2026-11-30
+
+The user selected chapters 2, 6 and 7 of *Emunah Ugeulah* and requested that learning take place inside this hub. `learning/content/` is the source for three original Hebrew courses. `learning/source/build_courses.py` validates source references and adjacent question/answer pairs, then builds each course's `index.html`, accessible `notes.html`, and `map.json`. The notes contain all lesson text and separate expandable model answers without requiring JavaScript or a provider login.
+
+`learning/reader.js` manages labels and a browser-local bookmark only. It loads the central `/teachers/shared/deck/standard.js`; it does not fork navigation, scrolling or gestures. The new readers reuse the bounded civics layout fixed on 2026-11-30, set `data-phone-remote-disabled`, and do not load a remote. They store only the last stable step ID, with a separate key for each subject. An explicit valid slide link takes priority over the bookmark. No names, answers, grades, history or cross-device synchronization are stored.
+
+Resource metadata supports `local: true` for same-tab local learning and `role: "supplementary"` for optional references. Each of the three subjects leads with one local course. Previous provider announcements, Drive links and other references remain in a collapsed supplementary section on both subject and module routes. Preserve their provenance; do not present a provider link as the required learning path.
+
+The Thought course is tied to the selected chapters and the read 5787 focus. Bible and Oral Torah learning packages contain selected, sourced foundational lessons; they do not establish the school's exact chosen Bible chapters, Gemara tractate/pages, annual exclusions, internal assignments or exam registration. Preserve the explicit scope note with each package. Existing questionnaire IDs, calendar records and personal-status boundaries remain unchanged.

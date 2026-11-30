@@ -1,0 +1,526 @@
+{
+  "id": "thought",
+  "title": "מחשבת ישראל",
+  "steps": 86,
+  "questions": 13,
+  "units": 3,
+  "sources": 31,
+  "stepMap": [
+    {
+      "number": 1,
+      "id": "start",
+      "unit": "chapter-2",
+      "kind": "intro"
+    },
+    {
+      "number": 2,
+      "id": "read-and-answer",
+      "unit": "chapter-2",
+      "kind": "lesson"
+    },
+    {
+      "number": 3,
+      "id": "kuzari-inquiry",
+      "unit": "chapter-2",
+      "kind": "lesson"
+    },
+    {
+      "number": 4,
+      "id": "nachman-simplicity",
+      "unit": "chapter-2",
+      "kind": "lesson"
+    },
+    {
+      "number": 5,
+      "id": "inquiry-compare-q",
+      "unit": "chapter-2",
+      "kind": "question"
+    },
+    {
+      "number": 6,
+      "id": "inquiry-compare-a",
+      "unit": "chapter-2",
+      "kind": "answer"
+    },
+    {
+      "number": 7,
+      "id": "mesilat-familiar",
+      "unit": "chapter-2",
+      "kind": "lesson"
+    },
+    {
+      "number": 8,
+      "id": "heart-duties",
+      "unit": "chapter-2",
+      "kind": "lesson"
+    },
+    {
+      "number": 9,
+      "id": "hador-depth",
+      "unit": "chapter-2",
+      "kind": "lesson"
+    },
+    {
+      "number": 10,
+      "id": "abraham-trust",
+      "unit": "chapter-2",
+      "kind": "lesson"
+    },
+    {
+      "number": 11,
+      "id": "rashab-creation",
+      "unit": "chapter-2",
+      "kind": "lesson"
+    },
+    {
+      "number": 12,
+      "id": "principles-god",
+      "unit": "chapter-2",
+      "kind": "lesson"
+    },
+    {
+      "number": 13,
+      "id": "principles-torah-destiny",
+      "unit": "chapter-2",
+      "kind": "lesson"
+    },
+    {
+      "number": 14,
+      "id": "principles-check-q",
+      "unit": "chapter-2",
+      "kind": "question"
+    },
+    {
+      "number": 15,
+      "id": "principles-check-a",
+      "unit": "chapter-2",
+      "kind": "answer"
+    },
+    {
+      "number": 16,
+      "id": "hazon-trust",
+      "unit": "chapter-2",
+      "kind": "lesson"
+    },
+    {
+      "number": 17,
+      "id": "trust-example",
+      "unit": "chapter-2",
+      "kind": "example"
+    },
+    {
+      "number": 18,
+      "id": "trust-check-q",
+      "unit": "chapter-2",
+      "kind": "question"
+    },
+    {
+      "number": 19,
+      "id": "trust-check-a",
+      "unit": "chapter-2",
+      "kind": "answer"
+    },
+    {
+      "number": 20,
+      "id": "niddah-potential",
+      "unit": "chapter-2",
+      "kind": "lesson"
+    },
+    {
+      "number": 21,
+      "id": "abraham-search",
+      "unit": "chapter-2",
+      "kind": "lesson"
+    },
+    {
+      "number": 22,
+      "id": "dessler-paths",
+      "unit": "chapter-2",
+      "kind": "lesson"
+    },
+    {
+      "number": 23,
+      "id": "learning-potential-q",
+      "unit": "chapter-2",
+      "kind": "question"
+    },
+    {
+      "number": 24,
+      "id": "learning-potential-a",
+      "unit": "chapter-2",
+      "kind": "answer"
+    },
+    {
+      "number": 25,
+      "id": "self-identity",
+      "unit": "chapter-2",
+      "kind": "lesson"
+    },
+    {
+      "number": 26,
+      "id": "learning-personality",
+      "unit": "chapter-2",
+      "kind": "lesson"
+    },
+    {
+      "number": 27,
+      "id": "shkop-expanded-self",
+      "unit": "chapter-2",
+      "kind": "lesson"
+    },
+    {
+      "number": 28,
+      "id": "communal-prayer",
+      "unit": "chapter-2",
+      "kind": "lesson"
+    },
+    {
+      "number": 29,
+      "id": "self-community-q",
+      "unit": "chapter-2",
+      "kind": "question"
+    },
+    {
+      "number": 30,
+      "id": "self-community-a",
+      "unit": "chapter-2",
+      "kind": "answer"
+    },
+    {
+      "number": 31,
+      "id": "historical-faith",
+      "unit": "chapter-2",
+      "kind": "lesson"
+    },
+    {
+      "number": 32,
+      "id": "sinai-transmission",
+      "unit": "chapter-2",
+      "kind": "lesson"
+    },
+    {
+      "number": 33,
+      "id": "ben-ish-chai",
+      "unit": "chapter-2",
+      "kind": "lesson"
+    },
+    {
+      "number": 34,
+      "id": "nation-ideal",
+      "unit": "chapter-2",
+      "kind": "lesson"
+    },
+    {
+      "number": 35,
+      "id": "segulah-choice",
+      "unit": "chapter-2",
+      "kind": "lesson"
+    },
+    {
+      "number": 36,
+      "id": "segulah-check-q",
+      "unit": "chapter-2",
+      "kind": "question"
+    },
+    {
+      "number": 37,
+      "id": "segulah-check-a",
+      "unit": "chapter-2",
+      "kind": "answer"
+    },
+    {
+      "number": 38,
+      "id": "chapter2-map",
+      "unit": "chapter-2",
+      "kind": "summary"
+    },
+    {
+      "number": 39,
+      "id": "redemption-start",
+      "unit": "chapter-6",
+      "kind": "intro"
+    },
+    {
+      "number": 40,
+      "id": "rambam-messianic",
+      "unit": "chapter-6",
+      "kind": "lesson"
+    },
+    {
+      "number": 41,
+      "id": "ramban-heart",
+      "unit": "chapter-6",
+      "kind": "lesson"
+    },
+    {
+      "number": 42,
+      "id": "messianic-compare-q",
+      "unit": "chapter-6",
+      "kind": "question"
+    },
+    {
+      "number": 43,
+      "id": "messianic-compare-a",
+      "unit": "chapter-6",
+      "kind": "answer"
+    },
+    {
+      "number": 44,
+      "id": "maharal-exile",
+      "unit": "chapter-6",
+      "kind": "lesson"
+    },
+    {
+      "number": 45,
+      "id": "charlap-expectation",
+      "unit": "chapter-6",
+      "kind": "lesson"
+    },
+    {
+      "number": 46,
+      "id": "kuzari-action",
+      "unit": "chapter-6",
+      "kind": "lesson"
+    },
+    {
+      "number": 47,
+      "id": "slonim-completion",
+      "unit": "chapter-6",
+      "kind": "lesson"
+    },
+    {
+      "number": 48,
+      "id": "waiting-check-q",
+      "unit": "chapter-6",
+      "kind": "question"
+    },
+    {
+      "number": 49,
+      "id": "waiting-check-a",
+      "unit": "chapter-6",
+      "kind": "answer"
+    },
+    {
+      "number": 50,
+      "id": "signs-reading",
+      "unit": "chapter-6",
+      "kind": "lesson"
+    },
+    {
+      "number": 51,
+      "id": "kalischer-natural",
+      "unit": "chapter-6",
+      "kind": "lesson"
+    },
+    {
+      "number": 52,
+      "id": "chalfon-initiative",
+      "unit": "chapter-6",
+      "kind": "lesson"
+    },
+    {
+      "number": 53,
+      "id": "chafetz-opposites",
+      "unit": "chapter-6",
+      "kind": "lesson"
+    },
+    {
+      "number": 54,
+      "id": "initiative-check-q",
+      "unit": "chapter-6",
+      "kind": "question"
+    },
+    {
+      "number": 55,
+      "id": "initiative-check-a",
+      "unit": "chapter-6",
+      "kind": "answer"
+    },
+    {
+      "number": 56,
+      "id": "oaths",
+      "unit": "chapter-6",
+      "kind": "lesson"
+    },
+    {
+      "number": 57,
+      "id": "satmar",
+      "unit": "chapter-6",
+      "kind": "lesson"
+    },
+    {
+      "number": 58,
+      "id": "rav-shach",
+      "unit": "chapter-6",
+      "kind": "lesson"
+    },
+    {
+      "number": 59,
+      "id": "rescue-redemption",
+      "unit": "chapter-6",
+      "kind": "lesson"
+    },
+    {
+      "number": 60,
+      "id": "kook-national-renewal",
+      "unit": "chapter-6",
+      "kind": "lesson"
+    },
+    {
+      "number": 61,
+      "id": "uziel-national-purpose",
+      "unit": "chapter-6",
+      "kind": "lesson"
+    },
+    {
+      "number": 62,
+      "id": "tzvi-yehuda-gradual",
+      "unit": "chapter-6",
+      "kind": "lesson"
+    },
+    {
+      "number": 63,
+      "id": "soloveitchik-knocks-a",
+      "unit": "chapter-6",
+      "kind": "lesson"
+    },
+    {
+      "number": 64,
+      "id": "soloveitchik-knocks-b",
+      "unit": "chapter-6",
+      "kind": "lesson"
+    },
+    {
+      "number": 65,
+      "id": "state-compare-q",
+      "unit": "chapter-6",
+      "kind": "question"
+    },
+    {
+      "number": 66,
+      "id": "state-compare-a",
+      "unit": "chapter-6",
+      "kind": "answer"
+    },
+    {
+      "number": 67,
+      "id": "chapter6-map",
+      "unit": "chapter-6",
+      "kind": "summary"
+    },
+    {
+      "number": 68,
+      "id": "life-death-start",
+      "unit": "chapter-7",
+      "kind": "intro"
+    },
+    {
+      "number": 69,
+      "id": "kuzari-present-closeness",
+      "unit": "chapter-7",
+      "kind": "lesson"
+    },
+    {
+      "number": 70,
+      "id": "india-parable",
+      "unit": "chapter-7",
+      "kind": "lesson"
+    },
+    {
+      "number": 71,
+      "id": "india-check-q",
+      "unit": "chapter-7",
+      "kind": "question"
+    },
+    {
+      "number": 72,
+      "id": "india-check-a",
+      "unit": "chapter-7",
+      "kind": "answer"
+    },
+    {
+      "number": 73,
+      "id": "ramchal-choice-body",
+      "unit": "chapter-7",
+      "kind": "lesson"
+    },
+    {
+      "number": 74,
+      "id": "ramchal-death-resurrection",
+      "unit": "chapter-7",
+      "kind": "lesson"
+    },
+    {
+      "number": 75,
+      "id": "ramchal-souls",
+      "unit": "chapter-7",
+      "kind": "lesson"
+    },
+    {
+      "number": 76,
+      "id": "rambam-world-to-come",
+      "unit": "chapter-7",
+      "kind": "lesson"
+    },
+    {
+      "number": 77,
+      "id": "rambam-metaphors",
+      "unit": "chapter-7",
+      "kind": "lesson"
+    },
+    {
+      "number": 78,
+      "id": "world-compare-q",
+      "unit": "chapter-7",
+      "kind": "question"
+    },
+    {
+      "number": 79,
+      "id": "world-compare-a",
+      "unit": "chapter-7",
+      "kind": "answer"
+    },
+    {
+      "number": 80,
+      "id": "kook-love-of-life",
+      "unit": "chapter-7",
+      "kind": "lesson"
+    },
+    {
+      "number": 81,
+      "id": "life-values-example",
+      "unit": "chapter-7",
+      "kind": "example"
+    },
+    {
+      "number": 82,
+      "id": "life-application-q",
+      "unit": "chapter-7",
+      "kind": "question"
+    },
+    {
+      "number": 83,
+      "id": "life-application-a",
+      "unit": "chapter-7",
+      "kind": "answer"
+    },
+    {
+      "number": 84,
+      "id": "chapter7-map",
+      "unit": "chapter-7",
+      "kind": "summary"
+    },
+    {
+      "number": 85,
+      "id": "finish",
+      "unit": "chapter-7",
+      "kind": "summary"
+    },
+    {
+      "number": 86,
+      "id": "course-finish",
+      "unit": "chapter-7",
+      "kind": "finish"
+    }
+  ]
+}
