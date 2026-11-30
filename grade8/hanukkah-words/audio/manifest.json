@@ -1,0 +1,2663 @@
+{
+  "schemaVersion": 1,
+  "engine": "Kokoro-82M v1.0",
+  "enginePackageVersion": "0.9.4",
+  "modelRepo": "hexgrad/Kokoro-82M",
+  "modelRevision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+  "voice": "af_heart",
+  "language": "en-US",
+  "synthesisSpeed": 1.0,
+  "recommendedPlaybackRate": 0.7,
+  "format": "mp3",
+  "sampleRate": 24000,
+  "slideCount": 40,
+  "clipCount": 46,
+  "browserSpeechSynthesis": false,
+  "clips": {
+    "01": {
+      "file": "01.mp3",
+      "src": "audio/01.mp3",
+      "slide": 1,
+      "role": "lesson",
+      "text": "Hanukkah. We celebrate Hanukkah with our family.",
+      "displayText": "Hanukkah. We celebrate Hanukkah with our family.",
+      "sha256Text": "3228f3f99a51b701fbd1f680cf0c9290645f50cba91840bcad8f18230653a8e0",
+      "sha256Audio": "6bcb851fbffcd4bf376e6cb5f70435d0ec84f24d173d88252e515d6717f7100c",
+      "seconds": 3.36,
+      "bytes": 40653,
+      "words": [
+        {
+          "word": "Hanukkah",
+          "start": 0.275,
+          "end": 0.85
+        },
+        {
+          "word": "We",
+          "start": 0.95,
+          "end": 1.1125
+        },
+        {
+          "word": "celebrate",
+          "start": 1.1125,
+          "end": 1.6
+        },
+        {
+          "word": "Hanukkah",
+          "start": 1.6,
+          "end": 2.05
+        },
+        {
+          "word": "with",
+          "start": 2.05,
+          "end": 2.1625
+        },
+        {
+          "word": "our",
+          "start": 2.1625,
+          "end": 2.3
+        },
+        {
+          "word": "family",
+          "start": 2.3,
+          "end": 3.05
+        }
+      ],
+      "wordTimingSource": "kokoro-token-durations"
+    },
+    "02": {
+      "file": "02.mp3",
+      "src": "audio/02.mp3",
+      "slide": 2,
+      "role": "lesson",
+      "text": "eight days. We celebrate Hanukkah for eight days.",
+      "displayText": "eight days. We celebrate Hanukkah for eight days.",
+      "sha256Text": "33521ce5e8bde60b58da4d45d5f6645e5c351a7a0f1d427ba9e3e416f9b98624",
+      "sha256Audio": "db00bd8b41a9435b9fa8623349272b609996176aa6a2a9cd79132ccebbc7eab9",
+      "seconds": 3.432,
+      "bytes": 41517,
+      "words": [
+        {
+          "word": "eight",
+          "start": 0.275,
+          "end": 0.5
+        },
+        {
+          "word": "days",
+          "start": 0.5,
+          "end": 1.0
+        },
+        {
+          "word": "We",
+          "start": 1.1,
+          "end": 1.2625
+        },
+        {
+          "word": "celebrate",
+          "start": 1.2625,
+          "end": 1.75
+        },
+        {
+          "word": "Hanukkah",
+          "start": 1.75,
+          "end": 2.15
+        },
+        {
+          "word": "for",
+          "start": 2.15,
+          "end": 2.275
+        },
+        {
+          "word": "eight",
+          "start": 2.275,
+          "end": 2.475
+        },
+        {
+          "word": "days",
+          "start": 2.475,
+          "end": 3.125
+        }
+      ],
+      "wordTimingSource": "kokoro-token-durations"
+    },
+    "03": {
+      "file": "03.mp3",
+      "src": "audio/03.mp3",
+      "slide": 3,
+      "role": "lesson",
+      "text": "a chanukiah. We put our chanukiah near the window.",
+      "displayText": "a chanukiah. We put our chanukiah near the window.",
+      "sha256Text": "48c5fa8b156d65ce78c15d1de6fceced3006367e3a4b1cac15dd6647ec2d5422",
+      "sha256Audio": "e756c3acb6739cc580eb32fc31248150c83ad4368c55c66064e7e03dd29dbc8a",
+      "seconds": 3.624,
+      "bytes": 43821,
+      "words": [
+        {
+          "word": "a",
+          "start": 0.275,
+          "end": 0.3625
+        },
+        {
+          "word": "chanukiah",
+          "start": 0.3625,
+          "end": 1.25
+        },
+        {
+          "word": "We",
+          "start": 1.35,
+          "end": 1.475
+        },
+        {
+          "word": "put",
+          "start": 1.475,
+          "end": 1.6125
+        },
+        {
+          "word": "our",
+          "start": 1.6125,
+          "end": 1.75
+        },
+        {
+          "word": "chanukiah",
+          "start": 1.75,
+          "end": 2.35
+        },
+        {
+          "word": "near",
+          "start": 2.35,
+          "end": 2.5125
+        },
+        {
+          "word": "the",
+          "start": 2.5125,
+          "end": 2.6
+        },
+        {
+          "word": "window",
+          "start": 2.6,
+          "end": 3.3
+        }
+      ],
+      "wordTimingSource": "kokoro-token-durations"
+    },
+    "04": {
+      "file": "04.mp3",
+      "src": "audio/04.mp3",
+      "slide": 4,
+      "role": "lesson",
+      "text": "candles. The candles are in the chanukiah.",
+      "displayText": "candles. The candles are in the chanukiah.",
+      "sha256Text": "0adb4633d50214bbf29d368d12f994aee8c92f181b3d19046a88f4978ea3ebbe",
+      "sha256Audio": "d6aceca7bb911b4b64748323b23badbee04b84040af0e5960af2819b0f849666",
+      "seconds": 3.144,
+      "bytes": 38061,
+      "words": [
+        {
+          "word": "candles",
+          "start": 0.275,
+          "end": 0.875
+        },
+        {
+          "word": "The",
+          "start": 0.95,
+          "end": 1.05
+        },
+        {
+          "word": "candles",
+          "start": 1.05,
+          "end": 1.575
+        },
+        {
+          "word": "are",
+          "start": 1.575,
+          "end": 1.6875
+        },
+        {
+          "word": "in",
+          "start": 1.6875,
+          "end": 1.7625
+        },
+        {
+          "word": "the",
+          "start": 1.7625,
+          "end": 1.85
+        },
+        {
+          "word": "chanukiah",
+          "start": 1.85,
+          "end": 2.8
+        }
+      ],
+      "wordTimingSource": "kokoro-token-durations"
+    },
+    "05": {
+      "file": "05.mp3",
+      "src": "audio/05.mp3",
+      "slide": 5,
+      "role": "lesson",
+      "text": "the shamash. We use the shamash to light the other candles.",
+      "displayText": "the shamash. We use the shamash to light the other candles.",
+      "sha256Text": "3719e475a12335616a522ffdab4f1bd55180c505202405072f66d0235f349f2c",
+      "sha256Audio": "963960510b90d2d46abee8aef70137732a530285bd358e727daece0ed6bdd9d2",
+      "seconds": 3.72,
+      "bytes": 44973,
+      "words": [
+        {
+          "word": "the",
+          "start": 0.25,
+          "end": 0.3625
+        },
+        {
+          "word": "shamash",
+          "start": 0.3625,
+          "end": 1.025
+        },
+        {
+          "word": "We",
+          "start": 1.125,
+          "end": 1.25
+        },
+        {
+          "word": "use",
+          "start": 1.25,
+          "end": 1.4625
+        },
+        {
+          "word": "the",
+          "start": 1.4625,
+          "end": 1.5625
+        },
+        {
+          "word": "shamash",
+          "start": 1.5625,
+          "end": 2.0
+        },
+        {
+          "word": "to",
+          "start": 2.0,
+          "end": 2.125
+        },
+        {
+          "word": "light",
+          "start": 2.125,
+          "end": 2.3125
+        },
+        {
+          "word": "the",
+          "start": 2.3125,
+          "end": 2.4
+        },
+        {
+          "word": "other",
+          "start": 2.4,
+          "end": 2.625
+        },
+        {
+          "word": "candles",
+          "start": 2.625,
+          "end": 3.4
+        }
+      ],
+      "wordTimingSource": "kokoro-token-durations"
+    },
+    "06": {
+      "file": "06.mp3",
+      "src": "audio/06.mp3",
+      "slide": 6,
+      "role": "lesson",
+      "text": "oil. Some families use oil in their chanukiah.",
+      "displayText": "oil. Some families use oil in their chanukiah.",
+      "sha256Text": "d31b8a4f2d2171f9c4a98137c12bb44df9f366d667f1a0d42ad2884a82704e3f",
+      "sha256Audio": "60791acbcc7c0e62f6adea903ca5ca5fccba1ef4dcf36ea6178b406742b36f38",
+      "seconds": 3.432,
+      "bytes": 41517,
+      "words": [
+        {
+          "word": "oil",
+          "start": 0.3,
+          "end": 0.75
+        },
+        {
+          "word": "Some",
+          "start": 0.8625,
+          "end": 1.075
+        },
+        {
+          "word": "families",
+          "start": 1.075,
+          "end": 1.5
+        },
+        {
+          "word": "use",
+          "start": 1.5,
+          "end": 1.7375
+        },
+        {
+          "word": "oil",
+          "start": 1.7375,
+          "end": 1.9875
+        },
+        {
+          "word": "in",
+          "start": 1.9875,
+          "end": 2.0625
+        },
+        {
+          "word": "their",
+          "start": 2.0625,
+          "end": 2.175
+        },
+        {
+          "word": "chanukiah",
+          "start": 2.175,
+          "end": 3.1
+        }
+      ],
+      "wordTimingSource": "kokoro-token-durations"
+    },
+    "07": {
+      "file": "07.mp3",
+      "src": "audio/07.mp3",
+      "slide": 7,
+      "role": "lesson",
+      "text": "a wick. The wick is in the oil.",
+      "displayText": "a wick. The wick is in the oil.",
+      "sha256Text": "7fb5d041184911d8beb1807a32526291b07dab5ad9ec8d7f8e1e84a258059466",
+      "sha256Audio": "533028d3a0d24558e6d4cc67f00884b7c341df3944f6021ea57de9e27c11d608",
+      "seconds": 2.352,
+      "bytes": 28557,
+      "words": [
+        {
+          "word": "a",
+          "start": 0.275,
+          "end": 0.3625
+        },
+        {
+          "word": "wick",
+          "start": 0.3625,
+          "end": 0.725
+        },
+        {
+          "word": "The",
+          "start": 0.8,
+          "end": 0.925
+        },
+        {
+          "word": "wick",
+          "start": 0.925,
+          "end": 1.1375
+        },
+        {
+          "word": "is",
+          "start": 1.1375,
+          "end": 1.2375
+        },
+        {
+          "word": "in",
+          "start": 1.2375,
+          "end": 1.3125
+        },
+        {
+          "word": "the",
+          "start": 1.3125,
+          "end": 1.4625
+        },
+        {
+          "word": "oil",
+          "start": 1.4625,
+          "end": 2.05
+        }
+      ],
+      "wordTimingSource": "kokoro-token-durations"
+    },
+    "08": {
+      "file": "08.mp3",
+      "src": "audio/08.mp3",
+      "slide": 8,
+      "role": "lesson",
+      "text": "matches. Dad uses a match to light the shamash.",
+      "displayText": "matches. Dad uses a match to light the shamash.",
+      "sha256Text": "d8deaf373cf46accb29599a8c900b7c8898dce1a15b77e982e51d44bfac0476a",
+      "sha256Audio": "5ac18b873f1d6a414e3c1fecda14444c14045339c5600d024070ed5b761578ba",
+      "seconds": 3.384,
+      "bytes": 40941,
+      "words": [
+        {
+          "word": "matches",
+          "start": 0.3,
+          "end": 0.925
+        },
+        {
+          "word": "Dad",
+          "start": 1.0375,
+          "end": 1.325
+        },
+        {
+          "word": "uses",
+          "start": 1.325,
+          "end": 1.5875
+        },
+        {
+          "word": "a",
+          "start": 1.5875,
+          "end": 1.65
+        },
+        {
+          "word": "match",
+          "start": 1.65,
+          "end": 1.975
+        },
+        {
+          "word": "to",
+          "start": 1.975,
+          "end": 2.075
+        },
+        {
+          "word": "light",
+          "start": 2.075,
+          "end": 2.2625
+        },
+        {
+          "word": "the",
+          "start": 2.2625,
+          "end": 2.3625
+        },
+        {
+          "word": "shamash",
+          "start": 2.3625,
+          "end": 3.075
+        }
+      ],
+      "wordTimingSource": "kokoro-token-durations"
+    },
+    "09": {
+      "file": "09.mp3",
+      "src": "audio/09.mp3",
+      "slide": 9,
+      "role": "lesson",
+      "text": "a flame. I can see a small flame.",
+      "displayText": "a flame. I can see a small flame.",
+      "sha256Text": "e9ffa03bcaacabc5f3d41f35d55cf27f663b4fd4aa9c8b78ceddd9298e6a531e",
+      "sha256Audio": "e41bfd53282eb9aa2614b1f2e0838dc7f68470c15a485f0c2ef824e7f2753aad",
+      "seconds": 2.64,
+      "bytes": 32013,
+      "words": [
+        {
+          "word": "a",
+          "start": 0.275,
+          "end": 0.3625
+        },
+        {
+          "word": "flame",
+          "start": 0.3625,
+          "end": 0.85
+        },
+        {
+          "word": "I",
+          "start": 0.925,
+          "end": 1.0375
+        },
+        {
+          "word": "can",
+          "start": 1.0375,
+          "end": 1.15
+        },
+        {
+          "word": "see",
+          "start": 1.15,
+          "end": 1.2875
+        },
+        {
+          "word": "a",
+          "start": 1.2875,
+          "end": 1.35
+        },
+        {
+          "word": "small",
+          "start": 1.35,
+          "end": 1.6625
+        },
+        {
+          "word": "flame",
+          "start": 1.6625,
+          "end": 2.325
+        }
+      ],
+      "wordTimingSource": "kokoro-token-durations"
+    },
+    "10": {
+      "file": "10.mp3",
+      "src": "audio/10.mp3",
+      "slide": 10,
+      "role": "lesson",
+      "text": "light. We light the candles in the evening.",
+      "displayText": "light. We light the candles in the evening.",
+      "sha256Text": "082f83aa9d257bf6009f3cbf84ecbf79c7197f14a30526d6bd357807139ded03",
+      "sha256Audio": "2bf2170ca4d06e754ab636927034886d22aee5e1ed432311f89e175cf8c314bb",
+      "seconds": 2.784,
+      "bytes": 33741,
+      "words": [
+        {
+          "word": "light",
+          "start": 0.325,
+          "end": 0.7
+        },
+        {
+          "word": "We",
+          "start": 0.775,
+          "end": 0.9
+        },
+        {
+          "word": "light",
+          "start": 0.9,
+          "end": 1.0875
+        },
+        {
+          "word": "the",
+          "start": 1.0875,
+          "end": 1.175
+        },
+        {
+          "word": "candles",
+          "start": 1.175,
+          "end": 1.6125
+        },
+        {
+          "word": "in",
+          "start": 1.6125,
+          "end": 1.6875
+        },
+        {
+          "word": "the",
+          "start": 1.6875,
+          "end": 1.775
+        },
+        {
+          "word": "evening",
+          "start": 1.775,
+          "end": 2.475
+        }
+      ],
+      "wordTimingSource": "kokoro-token-durations"
+    },
+    "11": {
+      "file": "11.mp3",
+      "src": "audio/11.mp3",
+      "slide": 11,
+      "role": "lesson",
+      "text": "say the blessings. We say the blessings before we light the candles.",
+      "displayText": "say the blessings. We say the blessings before we light the candles.",
+      "sha256Text": "4b814d496d1b77deebb77dc1aa90b4a6a3a9b6d97fb44888bbc025dd10fcd1c5",
+      "sha256Audio": "0700103a4216b58371264fbe26630c8c684d90c9ef37f535fea87808e08e3af7",
+      "seconds": 4.248,
+      "bytes": 51309,
+      "words": [
+        {
+          "word": "say",
+          "start": 0.3,
+          "end": 0.4625
+        },
+        {
+          "word": "the",
+          "start": 0.4625,
+          "end": 0.55
+        },
+        {
+          "word": "blessings",
+          "start": 0.55,
+          "end": 1.375
+        },
+        {
+          "word": "We",
+          "start": 1.475,
+          "end": 1.625
+        },
+        {
+          "word": "say",
+          "start": 1.625,
+          "end": 1.8125
+        },
+        {
+          "word": "the",
+          "start": 1.8125,
+          "end": 1.9
+        },
+        {
+          "word": "blessings",
+          "start": 1.9,
+          "end": 2.45
+        },
+        {
+          "word": "before",
+          "start": 2.45,
+          "end": 2.7875
+        },
+        {
+          "word": "we",
+          "start": 2.7875,
+          "end": 2.9
+        },
+        {
+          "word": "light",
+          "start": 2.9,
+          "end": 3.0875
+        },
+        {
+          "word": "the",
+          "start": 3.0875,
+          "end": 3.175
+        },
+        {
+          "word": "candles",
+          "start": 3.175,
+          "end": 3.95
+        }
+      ],
+      "wordTimingSource": "kokoro-token-durations"
+    },
+    "12": {
+      "file": "12.mp3",
+      "src": "audio/12.mp3",
+      "slide": 12,
+      "role": "lesson",
+      "text": "sing. We sing Hanukkah songs together.",
+      "displayText": "sing. We sing Hanukkah songs together.",
+      "sha256Text": "c5f0efcf07a36789941b1c322643189b67872dcebbd8916cafe3d683983abb0d",
+      "sha256Audio": "4ea972c27de3b40fce3ceed298fd23be17730b16a7524b662e799fa29f88076f",
+      "seconds": 2.832,
+      "bytes": 34317,
+      "words": [
+        {
+          "word": "sing",
+          "start": 0.325,
+          "end": 0.675
+        },
+        {
+          "word": "We",
+          "start": 0.75,
+          "end": 0.9125
+        },
+        {
+          "word": "sing",
+          "start": 0.9125,
+          "end": 1.15
+        },
+        {
+          "word": "Hanukkah",
+          "start": 1.15,
+          "end": 1.5
+        },
+        {
+          "word": "songs",
+          "start": 1.5,
+          "end": 1.825
+        },
+        {
+          "word": "together",
+          "start": 1.825,
+          "end": 2.5
+        }
+      ],
+      "wordTimingSource": "kokoro-token-durations"
+    },
+    "13": {
+      "file": "13.mp3",
+      "src": "audio/13.mp3",
+      "slide": 13,
+      "role": "prompt",
+      "text": "We blank the candles. Choose: light or eat",
+      "displayText": "We ___ the candles. Choose: light / eat",
+      "sha256Text": "bfc183f5d2c8e616635acf48eb9caf67405e456279ea95dbdb9068f902a91200",
+      "sha256Audio": "543a97cb46b18a4d61c003036863c3e13937bc02bd02c5350c03120f712234da",
+      "seconds": 3.288,
+      "bytes": 39789,
+      "words": [
+        {
+          "word": "We",
+          "start": 0.25,
+          "end": 0.375
+        },
+        {
+          "word": "blank",
+          "start": 0.375,
+          "end": 0.6375
+        },
+        {
+          "word": "the",
+          "start": 0.6375,
+          "end": 0.725
+        },
+        {
+          "word": "candles",
+          "start": 0.725,
+          "end": 1.325
+        },
+        {
+          "word": "Choose",
+          "start": 1.4125,
+          "end": 1.925
+        },
+        {
+          "word": "light",
+          "start": 2.0375,
+          "end": 2.35
+        },
+        {
+          "word": "or",
+          "start": 2.35,
+          "end": 2.475
+        },
+        {
+          "word": "eat",
+          "start": 2.475,
+          "end": 3.0
+        }
+      ],
+      "wordTimingSource": "kokoro-token-durations"
+    },
+    "13-answer": {
+      "file": "13-answer.mp3",
+      "src": "audio/13-answer.mp3",
+      "slide": 13,
+      "role": "answer",
+      "text": "We light the candles.",
+      "displayText": "We light the candles.",
+      "sha256Text": "0b3ef67559de90170c8c5130ecadcc40dbab82c66b2d2b7bd007c833eceebd6d",
+      "sha256Audio": "eadf9d5a686b7f445eb13046cbfa5b27f4d03c73b03f01c20f081abb1c5e3d37",
+      "seconds": 1.824,
+      "bytes": 22221,
+      "words": [
+        {
+          "word": "We",
+          "start": 0.3,
+          "end": 0.425
+        },
+        {
+          "word": "light",
+          "start": 0.425,
+          "end": 0.6375
+        },
+        {
+          "word": "the",
+          "start": 0.6375,
+          "end": 0.725
+        },
+        {
+          "word": "candles",
+          "start": 0.725,
+          "end": 1.5
+        }
+      ],
+      "wordTimingSource": "kokoro-token-durations"
+    },
+    "14": {
+      "file": "14.mp3",
+      "src": "audio/14.mp3",
+      "slide": 14,
+      "role": "lesson",
+      "text": "a dreidel. My brother has a blue dreidel.",
+      "displayText": "a dreidel. My brother has a blue dreidel.",
+      "sha256Text": "58646be41bf4cba0d0735289a7697eab34fef63c4217add1672dc0d59b9b8c39",
+      "sha256Audio": "6563b081d01ce37a9c9d8b3d565cdcc374cfbd93c91e6c5f0ce30b2473e57bfd",
+      "seconds": 3.048,
+      "bytes": 36909,
+      "words": [
+        {
+          "word": "a",
+          "start": 0.275,
+          "end": 0.3625
+        },
+        {
+          "word": "dreidel",
+          "start": 0.3625,
+          "end": 0.95
+        },
+        {
+          "word": "My",
+          "start": 1.05,
+          "end": 1.225
+        },
+        {
+          "word": "brother",
+          "start": 1.225,
+          "end": 1.55
+        },
+        {
+          "word": "has",
+          "start": 1.55,
+          "end": 1.7125
+        },
+        {
+          "word": "a",
+          "start": 1.7125,
+          "end": 1.775
+        },
+        {
+          "word": "blue",
+          "start": 1.775,
+          "end": 2.05
+        },
+        {
+          "word": "dreidel",
+          "start": 2.05,
+          "end": 2.75
+        }
+      ],
+      "wordTimingSource": "kokoro-token-durations"
+    },
+    "15": {
+      "file": "15.mp3",
+      "src": "audio/15.mp3",
+      "slide": 15,
+      "role": "lesson",
+      "text": "spin. I spin a dreidel on the table.",
+      "displayText": "spin. I spin a dreidel on the table.",
+      "sha256Text": "6e1b8b48a4e546162d90c6feae44136b2bd23b5a610dd95a8a2f695a6980c86f",
+      "sha256Audio": "09e763bb81a3d14647a8e2f266d1e24c2bb8fe9fe211c807cd45d6a6bed21b1f",
+      "seconds": 2.736,
+      "bytes": 33165,
+      "words": [
+        {
+          "word": "spin",
+          "start": 0.275,
+          "end": 0.7
+        },
+        {
+          "word": "I",
+          "start": 0.775,
+          "end": 0.925
+        },
+        {
+          "word": "spin",
+          "start": 0.925,
+          "end": 1.1125
+        },
+        {
+          "word": "a",
+          "start": 1.1125,
+          "end": 1.175
+        },
+        {
+          "word": "dreidel",
+          "start": 1.175,
+          "end": 1.5625
+        },
+        {
+          "word": "on",
+          "start": 1.5625,
+          "end": 1.6625
+        },
+        {
+          "word": "the",
+          "start": 1.6625,
+          "end": 1.75
+        },
+        {
+          "word": "table",
+          "start": 1.75,
+          "end": 2.425
+        }
+      ],
+      "wordTimingSource": "kokoro-token-durations"
+    },
+    "16": {
+      "file": "16.mp3",
+      "src": "audio/16.mp3",
+      "slide": 16,
+      "role": "lesson",
+      "text": "play. We play a game with our cousins.",
+      "displayText": "play. We play a game with our cousins.",
+      "sha256Text": "cfef48d915a63116ac70d76e5b0ceefaaddba9a55b689b2693a45b5662fa5f50",
+      "sha256Audio": "e9d4574e416dfbb9818ff8f8f90c03625c66271dae0dbbe44e117d05cb001e1d",
+      "seconds": 2.712,
+      "bytes": 32877,
+      "words": [
+        {
+          "word": "play",
+          "start": 0.275,
+          "end": 0.675
+        },
+        {
+          "word": "We",
+          "start": 0.75,
+          "end": 0.875
+        },
+        {
+          "word": "play",
+          "start": 0.875,
+          "end": 1.0875
+        },
+        {
+          "word": "a",
+          "start": 1.0875,
+          "end": 1.15
+        },
+        {
+          "word": "game",
+          "start": 1.15,
+          "end": 1.4125
+        },
+        {
+          "word": "with",
+          "start": 1.4125,
+          "end": 1.5125
+        },
+        {
+          "word": "our",
+          "start": 1.5125,
+          "end": 1.65
+        },
+        {
+          "word": "cousins",
+          "start": 1.65,
+          "end": 2.4
+        }
+      ],
+      "wordTimingSource": "kokoro-token-durations"
+    },
+    "17": {
+      "file": "17.mp3",
+      "src": "audio/17.mp3",
+      "slide": 17,
+      "role": "lesson",
+      "text": "chocolate coins. We put chocolate coins on the table.",
+      "displayText": "chocolate coins. We put chocolate coins on the table.",
+      "sha256Text": "244caf664efd1c881b5d787ef9723acd314f2ee69f62ffdcb8c9725ff5a8b6f2",
+      "sha256Audio": "702cca9263b0f43dc68a7f4198584c254a72613506f852f637826dc9686c7c8d",
+      "seconds": 3.696,
+      "bytes": 44685,
+      "words": [
+        {
+          "word": "chocolate",
+          "start": 0.275,
+          "end": 0.675
+        },
+        {
+          "word": "coins",
+          "start": 0.675,
+          "end": 1.35
+        },
+        {
+          "word": "We",
+          "start": 1.45,
+          "end": 1.575
+        },
+        {
+          "word": "put",
+          "start": 1.575,
+          "end": 1.7375
+        },
+        {
+          "word": "chocolate",
+          "start": 1.7375,
+          "end": 2.175
+        },
+        {
+          "word": "coins",
+          "start": 2.175,
+          "end": 2.5125
+        },
+        {
+          "word": "on",
+          "start": 2.5125,
+          "end": 2.6125
+        },
+        {
+          "word": "the",
+          "start": 2.6125,
+          "end": 2.7
+        },
+        {
+          "word": "table",
+          "start": 2.7,
+          "end": 3.375
+        }
+      ],
+      "wordTimingSource": "kokoro-token-durations"
+    },
+    "18": {
+      "file": "18.mp3",
+      "src": "audio/18.mp3",
+      "slide": 18,
+      "role": "lesson",
+      "text": "a jelly doughnut. I eat a jelly doughnut at Hanukkah.",
+      "displayText": "a jelly doughnut. I eat a jelly doughnut at Hanukkah.",
+      "sha256Text": "e9cc041aec7ee76b0c7794c4dd856ef6ad364d8ae9739afff2f35c2915c9c4c7",
+      "sha256Audio": "c2a292beef17294acd3cabff92782cd6b44547d51392190fc16a3f9b8afe7ae1",
+      "seconds": 3.72,
+      "bytes": 44973,
+      "words": [
+        {
+          "word": "a",
+          "start": 0.275,
+          "end": 0.3625
+        },
+        {
+          "word": "jelly",
+          "start": 0.3625,
+          "end": 0.725
+        },
+        {
+          "word": "doughnut",
+          "start": 0.725,
+          "end": 1.35
+        },
+        {
+          "word": "I",
+          "start": 1.45,
+          "end": 1.6
+        },
+        {
+          "word": "eat",
+          "start": 1.6,
+          "end": 1.7625
+        },
+        {
+          "word": "a",
+          "start": 1.7625,
+          "end": 1.8625
+        },
+        {
+          "word": "jelly",
+          "start": 1.8625,
+          "end": 2.2
+        },
+        {
+          "word": "doughnut",
+          "start": 2.2,
+          "end": 2.55
+        },
+        {
+          "word": "at",
+          "start": 2.55,
+          "end": 2.65
+        },
+        {
+          "word": "Hanukkah",
+          "start": 2.65,
+          "end": 3.375
+        }
+      ],
+      "wordTimingSource": "kokoro-token-durations"
+    },
+    "19": {
+      "file": "19.mp3",
+      "src": "audio/19.mp3",
+      "slide": 19,
+      "role": "lesson",
+      "text": "jam and sugar. There is jam inside and sugar on top.",
+      "displayText": "jam and sugar. There is jam inside and sugar on top.",
+      "sha256Text": "344329d7d3a22cddd4a4bd2bba8d04e50390ecb946f7d8ea2093d431f79e2421",
+      "sha256Audio": "3c55aa7dad9dc603d3f0613de7a87078b07f2b7300d3efe936452674e186e78a",
+      "seconds": 4.104,
+      "bytes": 49581,
+      "words": [
+        {
+          "word": "jam",
+          "start": 0.325,
+          "end": 0.5875
+        },
+        {
+          "word": "and",
+          "start": 0.5875,
+          "end": 0.7125
+        },
+        {
+          "word": "sugar",
+          "start": 0.7125,
+          "end": 1.3
+        },
+        {
+          "word": "There",
+          "start": 1.425,
+          "end": 1.575
+        },
+        {
+          "word": "is",
+          "start": 1.575,
+          "end": 1.7375
+        },
+        {
+          "word": "jam",
+          "start": 1.7375,
+          "end": 2.025
+        },
+        {
+          "word": "inside",
+          "start": 2.025,
+          "end": 2.575
+        },
+        {
+          "word": "and",
+          "start": 2.575,
+          "end": 2.7125
+        },
+        {
+          "word": "sugar",
+          "start": 2.7125,
+          "end": 3.0375
+        },
+        {
+          "word": "on",
+          "start": 3.0375,
+          "end": 3.2
+        },
+        {
+          "word": "top",
+          "start": 3.2,
+          "end": 3.8
+        }
+      ],
+      "wordTimingSource": "kokoro-token-durations"
+    },
+    "20": {
+      "file": "20.mp3",
+      "src": "audio/20.mp3",
+      "slide": 20,
+      "role": "lesson",
+      "text": "potato pancakes. My grandma makes potato pancakes.",
+      "displayText": "potato pancakes. My grandma makes potato pancakes.",
+      "sha256Text": "de7be0bd54b0cb9a0ee8de93737c6c5395432ae508e21c813d77e7ee8c2d31e6",
+      "sha256Audio": "4221a1c69ddb7d9053134a5afb043d136b6dfc38756ac76a3862aa14de76751d",
+      "seconds": 4.152,
+      "bytes": 50157,
+      "words": [
+        {
+          "word": "potato",
+          "start": 0.25,
+          "end": 0.7
+        },
+        {
+          "word": "pancakes",
+          "start": 0.7,
+          "end": 1.575
+        },
+        {
+          "word": "My",
+          "start": 1.675,
+          "end": 1.85
+        },
+        {
+          "word": "grandma",
+          "start": 1.85,
+          "end": 2.3125
+        },
+        {
+          "word": "makes",
+          "start": 2.3125,
+          "end": 2.55
+        },
+        {
+          "word": "potato",
+          "start": 2.55,
+          "end": 2.975
+        },
+        {
+          "word": "pancakes",
+          "start": 2.975,
+          "end": 3.85
+        }
+      ],
+      "wordTimingSource": "kokoro-token-durations"
+    },
+    "21": {
+      "file": "21.mp3",
+      "src": "audio/21.mp3",
+      "slide": 21,
+      "role": "lesson",
+      "text": "a frying pan. The potato pancakes are in the frying pan.",
+      "displayText": "a frying pan. The potato pancakes are in the frying pan.",
+      "sha256Text": "e625552ea1eb30d6cdd2c2d17e9cd6c8c4403018a53e3e2cdaf7dd0b22562e29",
+      "sha256Audio": "3ebabcbc4fb923c71ac272ab7e57a192276177c8c15880103c7eac12c3bac0d7",
+      "seconds": 4.176,
+      "bytes": 50445,
+      "words": [
+        {
+          "word": "a",
+          "start": 0.275,
+          "end": 0.3625
+        },
+        {
+          "word": "frying",
+          "start": 0.3625,
+          "end": 0.775
+        },
+        {
+          "word": "pan",
+          "start": 0.775,
+          "end": 1.325
+        },
+        {
+          "word": "The",
+          "start": 1.45,
+          "end": 1.55
+        },
+        {
+          "word": "potato",
+          "start": 1.55,
+          "end": 2.025
+        },
+        {
+          "word": "pancakes",
+          "start": 2.025,
+          "end": 2.6
+        },
+        {
+          "word": "are",
+          "start": 2.6,
+          "end": 2.6875
+        },
+        {
+          "word": "in",
+          "start": 2.6875,
+          "end": 2.7625
+        },
+        {
+          "word": "the",
+          "start": 2.7625,
+          "end": 2.8625
+        },
+        {
+          "word": "frying",
+          "start": 2.8625,
+          "end": 3.275
+        },
+        {
+          "word": "pan",
+          "start": 3.275,
+          "end": 3.85
+        }
+      ],
+      "wordTimingSource": "kokoro-token-durations"
+    },
+    "22": {
+      "file": "22.mp3",
+      "src": "audio/22.mp3",
+      "slide": 22,
+      "role": "lesson",
+      "text": "fry. We fry potato pancakes in oil.",
+      "displayText": "fry. We fry potato pancakes in oil.",
+      "sha256Text": "23a823c03cbc5fb54b54e016dd891e817abc3d03fc81da3c0b945e20621c4bb5",
+      "sha256Audio": "abf1e8816f112608d2b27cf2c62ff650cdd2ee66aa5880bea9246fc9dde958fd",
+      "seconds": 3.0,
+      "bytes": 36333,
+      "words": [
+        {
+          "word": "fry",
+          "start": 0.3,
+          "end": 0.675
+        },
+        {
+          "word": "We",
+          "start": 0.75,
+          "end": 0.875
+        },
+        {
+          "word": "fry",
+          "start": 0.875,
+          "end": 1.1
+        },
+        {
+          "word": "potato",
+          "start": 1.1,
+          "end": 1.5
+        },
+        {
+          "word": "pancakes",
+          "start": 1.5,
+          "end": 2.05
+        },
+        {
+          "word": "in",
+          "start": 2.05,
+          "end": 2.15
+        },
+        {
+          "word": "oil",
+          "start": 2.15,
+          "end": 2.7
+        }
+      ],
+      "wordTimingSource": "kokoro-token-durations"
+    },
+    "23": {
+      "file": "23.mp3",
+      "src": "audio/23.mp3",
+      "slide": 23,
+      "role": "lesson",
+      "text": "a plate. There are two doughnuts on my plate.",
+      "displayText": "a plate. There are two doughnuts on my plate.",
+      "sha256Text": "8dacd95c3ccc62882637ffb61b0bb2d66adbbe057ffa5c18827cb0c68c6ee893",
+      "sha256Audio": "43be024e783ff6cda17668097f0459d209e7b05209dd0b1d26fd79309051fe3b",
+      "seconds": 2.88,
+      "bytes": 34893,
+      "words": [
+        {
+          "word": "a",
+          "start": 0.275,
+          "end": 0.35
+        },
+        {
+          "word": "plate",
+          "start": 0.35,
+          "end": 0.8
+        },
+        {
+          "word": "There",
+          "start": 0.875,
+          "end": 1.0125
+        },
+        {
+          "word": "are",
+          "start": 1.0125,
+          "end": 1.1375
+        },
+        {
+          "word": "two",
+          "start": 1.1375,
+          "end": 1.35
+        },
+        {
+          "word": "doughnuts",
+          "start": 1.35,
+          "end": 1.7125
+        },
+        {
+          "word": "on",
+          "start": 1.7125,
+          "end": 1.8125
+        },
+        {
+          "word": "my",
+          "start": 1.8125,
+          "end": 1.95
+        },
+        {
+          "word": "plate",
+          "start": 1.95,
+          "end": 2.575
+        }
+      ],
+      "wordTimingSource": "kokoro-token-durations"
+    },
+    "24": {
+      "file": "24.mp3",
+      "src": "audio/24.mp3",
+      "slide": 24,
+      "role": "lesson",
+      "text": "eat. We eat potato pancakes together.",
+      "displayText": "eat. We eat potato pancakes together.",
+      "sha256Text": "ed75863fe80965b28134d57bfeb09159749d5609e24d36c218d88909af2b079c",
+      "sha256Audio": "1c863ccedc66e97cff6bc2f307ad892caacb29a88aa939374feffd28ebaa0c7d",
+      "seconds": 3.0,
+      "bytes": 36333,
+      "words": [
+        {
+          "word": "eat",
+          "start": 0.3,
+          "end": 0.6
+        },
+        {
+          "word": "We",
+          "start": 0.675,
+          "end": 0.825
+        },
+        {
+          "word": "eat",
+          "start": 0.825,
+          "end": 1.0
+        },
+        {
+          "word": "potato",
+          "start": 1.0,
+          "end": 1.425
+        },
+        {
+          "word": "pancakes",
+          "start": 1.425,
+          "end": 1.975
+        },
+        {
+          "word": "together",
+          "start": 1.975,
+          "end": 2.675
+        }
+      ],
+      "wordTimingSource": "kokoro-token-durations"
+    },
+    "25": {
+      "file": "25.mp3",
+      "src": "audio/25.mp3",
+      "slide": 25,
+      "role": "lesson",
+      "text": "share. I share my chocolate coins with a friend.",
+      "displayText": "share. I share my chocolate coins with a friend.",
+      "sha256Text": "2d2281b6282cecc723dba69495a65b3c0b035b8b223bf8794ef73abcffa2caa0",
+      "sha256Audio": "f6f1322bf4aef777732427197c78fdab9331be8389b255d53a962feb14292450",
+      "seconds": 3.12,
+      "bytes": 37773,
+      "words": [
+        {
+          "word": "share",
+          "start": 0.325,
+          "end": 0.65
+        },
+        {
+          "word": "I",
+          "start": 0.725,
+          "end": 0.8875
+        },
+        {
+          "word": "share",
+          "start": 0.8875,
+          "end": 1.0875
+        },
+        {
+          "word": "my",
+          "start": 1.0875,
+          "end": 1.2375
+        },
+        {
+          "word": "chocolate",
+          "start": 1.2375,
+          "end": 1.675
+        },
+        {
+          "word": "coins",
+          "start": 1.675,
+          "end": 2.0125
+        },
+        {
+          "word": "with",
+          "start": 2.0125,
+          "end": 2.1125
+        },
+        {
+          "word": "a",
+          "start": 2.1125,
+          "end": 2.175
+        },
+        {
+          "word": "friend",
+          "start": 2.175,
+          "end": 2.8
+        }
+      ],
+      "wordTimingSource": "kokoro-token-durations"
+    },
+    "26": {
+      "file": "26.mp3",
+      "src": "audio/26.mp3",
+      "slide": 26,
+      "role": "prompt",
+      "text": "I eat a blank. Choose: dreidel or jelly doughnut",
+      "displayText": "I eat a ___. Choose: dreidel / jelly doughnut",
+      "sha256Text": "c3876777ea668f5394f78c241c79862bacea5b5e46c413c952e56f0f238e72d9",
+      "sha256Audio": "f6a62493f8baf92c811e10fcb3f985804698902d249c3172e1ea3453e2951afd",
+      "seconds": 3.768,
+      "bytes": 45549,
+      "words": [
+        {
+          "word": "I",
+          "start": 0.275,
+          "end": 0.425
+        },
+        {
+          "word": "eat",
+          "start": 0.425,
+          "end": 0.5875
+        },
+        {
+          "word": "a",
+          "start": 0.5875,
+          "end": 0.65
+        },
+        {
+          "word": "blank",
+          "start": 0.65,
+          "end": 1.125
+        },
+        {
+          "word": "Choose",
+          "start": 1.2375,
+          "end": 1.775
+        },
+        {
+          "word": "dreidel",
+          "start": 1.8875,
+          "end": 2.325
+        },
+        {
+          "word": "or",
+          "start": 2.325,
+          "end": 2.4875
+        },
+        {
+          "word": "jelly",
+          "start": 2.4875,
+          "end": 2.825
+        },
+        {
+          "word": "doughnut",
+          "start": 2.825,
+          "end": 3.475
+        }
+      ],
+      "wordTimingSource": "kokoro-token-durations"
+    },
+    "26-answer": {
+      "file": "26-answer.mp3",
+      "src": "audio/26-answer.mp3",
+      "slide": 26,
+      "role": "answer",
+      "text": "I eat a jelly doughnut.",
+      "displayText": "I eat a jelly doughnut.",
+      "sha256Text": "4a1aac0a58977f2d7a4ee780453a9784d25088bda9abea1edb46c5686c323a97",
+      "sha256Audio": "4b4a8b11c2bf370d51cb6028e5329c3351ce98a58de478f5004e7fd1815beae4",
+      "seconds": 2.016,
+      "bytes": 24525,
+      "words": [
+        {
+          "word": "I",
+          "start": 0.275,
+          "end": 0.425
+        },
+        {
+          "word": "eat",
+          "start": 0.425,
+          "end": 0.5875
+        },
+        {
+          "word": "a",
+          "start": 0.5875,
+          "end": 0.6875
+        },
+        {
+          "word": "jelly",
+          "start": 0.6875,
+          "end": 1.025
+        },
+        {
+          "word": "doughnut",
+          "start": 1.025,
+          "end": 1.7
+        }
+      ],
+      "wordTimingSource": "kokoro-token-durations"
+    },
+    "27": {
+      "file": "27.mp3",
+      "src": "audio/27.mp3",
+      "slide": 27,
+      "role": "lesson",
+      "text": "the school holiday. During the school holiday, I spend time with my family.",
+      "displayText": "the school holiday. During the school holiday, I spend time with my family.",
+      "sha256Text": "979d62c1436b82fa863bd32c2252ffb403fdf257e0f2e48a566b6a869c90dfbf",
+      "sha256Audio": "cee3f0cff6522d500f2ad1d0299a2de77311a6f1eefc3233f5c9173664e0ae6d",
+      "seconds": 4.752,
+      "bytes": 57357,
+      "words": [
+        {
+          "word": "the",
+          "start": 0.25,
+          "end": 0.35
+        },
+        {
+          "word": "school",
+          "start": 0.35,
+          "end": 0.675
+        },
+        {
+          "word": "holiday",
+          "start": 0.675,
+          "end": 1.375
+        },
+        {
+          "word": "During",
+          "start": 1.5375,
+          "end": 1.7625
+        },
+        {
+          "word": "the",
+          "start": 1.7625,
+          "end": 1.85
+        },
+        {
+          "word": "school",
+          "start": 1.85,
+          "end": 2.125
+        },
+        {
+          "word": "holiday",
+          "start": 2.125,
+          "end": 2.675
+        },
+        {
+          "word": "I",
+          "start": 2.75,
+          "end": 2.9
+        },
+        {
+          "word": "spend",
+          "start": 2.9,
+          "end": 3.15
+        },
+        {
+          "word": "time",
+          "start": 3.15,
+          "end": 3.4375
+        },
+        {
+          "word": "with",
+          "start": 3.4375,
+          "end": 3.5375
+        },
+        {
+          "word": "my",
+          "start": 3.5375,
+          "end": 3.7
+        },
+        {
+          "word": "family",
+          "start": 3.7,
+          "end": 4.45
+        }
+      ],
+      "wordTimingSource": "kokoro-token-durations"
+    },
+    "28": {
+      "file": "28.mp3",
+      "src": "audio/28.mp3",
+      "slide": 28,
+      "role": "lesson",
+      "text": "a day off. Today is a day off. School is closed.",
+      "displayText": "a day off. Today is a day off. School is closed.",
+      "sha256Text": "1a4f94d2559cf1b763209607dda7968c51faca7632cc55b4d885d95512c7ca6e",
+      "sha256Audio": "99e03b7452befc9885ddeb50cc73bf6f06387e341bd201bc5bcada86027c9438",
+      "seconds": 3.576,
+      "bytes": 43245,
+      "words": [
+        {
+          "word": "a",
+          "start": 0.275,
+          "end": 0.35
+        },
+        {
+          "word": "day",
+          "start": 0.35,
+          "end": 0.575
+        },
+        {
+          "word": "off",
+          "start": 0.575,
+          "end": 0.85
+        },
+        {
+          "word": "Today",
+          "start": 0.9,
+          "end": 1.1875
+        },
+        {
+          "word": "is",
+          "start": 1.1875,
+          "end": 1.2875
+        },
+        {
+          "word": "a",
+          "start": 1.2875,
+          "end": 1.35
+        },
+        {
+          "word": "day",
+          "start": 1.35,
+          "end": 1.575
+        },
+        {
+          "word": "off",
+          "start": 1.575,
+          "end": 1.975
+        },
+        {
+          "word": "School",
+          "start": 2.0875,
+          "end": 2.4125
+        },
+        {
+          "word": "is",
+          "start": 2.4125,
+          "end": 2.55
+        },
+        {
+          "word": "closed",
+          "start": 2.55,
+          "end": 3.275
+        }
+      ],
+      "wordTimingSource": "kokoro-token-durations"
+    },
+    "29": {
+      "file": "29.mp3",
+      "src": "audio/29.mp3",
+      "slide": 29,
+      "role": "lesson",
+      "text": "rest. On a day off, I rest at home.",
+      "displayText": "rest. On a day off, I rest at home.",
+      "sha256Text": "229560e164360ddae7e23f260eb23f046deb0de96b135bcfbe34703a8f1e4d65",
+      "sha256Audio": "8bb354b73dff0a7a20b5aedba46b20e7777ef4f76006e94d861d8690c36d7550",
+      "seconds": 2.808,
+      "bytes": 34029,
+      "words": [
+        {
+          "word": "rest",
+          "start": 0.3,
+          "end": 0.7
+        },
+        {
+          "word": "On",
+          "start": 0.775,
+          "end": 0.9125
+        },
+        {
+          "word": "a",
+          "start": 0.9125,
+          "end": 0.975
+        },
+        {
+          "word": "day",
+          "start": 0.975,
+          "end": 1.2
+        },
+        {
+          "word": "off",
+          "start": 1.2,
+          "end": 1.375
+        },
+        {
+          "word": "I",
+          "start": 1.4125,
+          "end": 1.525
+        },
+        {
+          "word": "rest",
+          "start": 1.525,
+          "end": 1.7875
+        },
+        {
+          "word": "at",
+          "start": 1.7875,
+          "end": 1.875
+        },
+        {
+          "word": "home",
+          "start": 1.875,
+          "end": 2.5
+        }
+      ],
+      "wordTimingSource": "kokoro-token-durations"
+    },
+    "30": {
+      "file": "30.mp3",
+      "src": "audio/30.mp3",
+      "slide": 30,
+      "role": "lesson",
+      "text": "visit. We visit our grandparents during the holiday.",
+      "displayText": "visit. We visit our grandparents during the holiday.",
+      "sha256Text": "0614c04a1194ef874cd6b555af9383a6eed38f78633fd60679b43ca9a7591106",
+      "sha256Audio": "0940aa743ab1396f4e16b822e5f3aa118da6e71ab1a056daefbbc5492e33f5eb",
+      "seconds": 3.456,
+      "bytes": 41805,
+      "words": [
+        {
+          "word": "visit",
+          "start": 0.3,
+          "end": 0.775
+        },
+        {
+          "word": "We",
+          "start": 0.85,
+          "end": 1.0
+        },
+        {
+          "word": "visit",
+          "start": 1.0,
+          "end": 1.2625
+        },
+        {
+          "word": "our",
+          "start": 1.2625,
+          "end": 1.4
+        },
+        {
+          "word": "grandparents",
+          "start": 1.4,
+          "end": 2.075
+        },
+        {
+          "word": "during",
+          "start": 2.075,
+          "end": 2.2875
+        },
+        {
+          "word": "the",
+          "start": 2.2875,
+          "end": 2.375
+        },
+        {
+          "word": "holiday",
+          "start": 2.375,
+          "end": 3.125
+        }
+      ],
+      "wordTimingSource": "kokoro-token-durations"
+    },
+    "31": {
+      "file": "31.mp3",
+      "src": "audio/31.mp3",
+      "slide": 31,
+      "role": "lesson",
+      "text": "a family party. We have a family party at Hanukkah.",
+      "displayText": "a family party. We have a family party at Hanukkah.",
+      "sha256Text": "03cbf1be0210157d584b0bd0dc24627047bd73d698a936bdba249ca76d62e1de",
+      "sha256Audio": "76ad17325b7e60a9f79e781c4a51968d9f9676435fa6b4b3aeaf9aef101b9ad2",
+      "seconds": 3.744,
+      "bytes": 45261,
+      "words": [
+        {
+          "word": "a",
+          "start": 0.275,
+          "end": 0.3625
+        },
+        {
+          "word": "family",
+          "start": 0.3625,
+          "end": 0.8
+        },
+        {
+          "word": "party",
+          "start": 0.8,
+          "end": 1.375
+        },
+        {
+          "word": "We",
+          "start": 1.5,
+          "end": 1.625
+        },
+        {
+          "word": "have",
+          "start": 1.625,
+          "end": 1.7875
+        },
+        {
+          "word": "a",
+          "start": 1.7875,
+          "end": 1.85
+        },
+        {
+          "word": "family",
+          "start": 1.85,
+          "end": 2.225
+        },
+        {
+          "word": "party",
+          "start": 2.225,
+          "end": 2.575
+        },
+        {
+          "word": "at",
+          "start": 2.575,
+          "end": 2.675
+        },
+        {
+          "word": "Hanukkah",
+          "start": 2.675,
+          "end": 3.4
+        }
+      ],
+      "wordTimingSource": "kokoro-token-durations"
+    },
+    "32": {
+      "file": "32.mp3",
+      "src": "audio/32.mp3",
+      "slide": 32,
+      "role": "lesson",
+      "text": "a show. We go to a Hanukkah show.",
+      "displayText": "a show. We go to a Hanukkah show.",
+      "sha256Text": "b50265e0a2b070d60162cd8eb16dd3ed58f64146726c16f4da85efc16b309baf",
+      "sha256Audio": "da710acb1d93c0ba78085f5ddfd7a2d355b9f85183ecc9fe3dc910b44eb4c051",
+      "seconds": 2.616,
+      "bytes": 31725,
+      "words": [
+        {
+          "word": "a",
+          "start": 0.275,
+          "end": 0.375
+        },
+        {
+          "word": "show",
+          "start": 0.375,
+          "end": 0.8
+        },
+        {
+          "word": "We",
+          "start": 0.9,
+          "end": 1.0125
+        },
+        {
+          "word": "go",
+          "start": 1.0125,
+          "end": 1.175
+        },
+        {
+          "word": "to",
+          "start": 1.175,
+          "end": 1.2625
+        },
+        {
+          "word": "a",
+          "start": 1.2625,
+          "end": 1.325
+        },
+        {
+          "word": "Hanukkah",
+          "start": 1.325,
+          "end": 1.7125
+        },
+        {
+          "word": "show",
+          "start": 1.7125,
+          "end": 2.275
+        }
+      ],
+      "wordTimingSource": "kokoro-token-durations"
+    },
+    "33": {
+      "file": "33.mp3",
+      "src": "audio/33.mp3",
+      "slide": 33,
+      "role": "lesson",
+      "text": "help. I help my family clean the table.",
+      "displayText": "help. I help my family clean the table.",
+      "sha256Text": "178c26f145f5b497e217142fefa2495724766067364088558851d5dd3a9e3f4e",
+      "sha256Audio": "48d29d73633263849fb7ec0921692a2768c95a5a988fa91dc720630dc2af9aa3",
+      "seconds": 2.784,
+      "bytes": 33741,
+      "words": [
+        {
+          "word": "help",
+          "start": 0.275,
+          "end": 0.6
+        },
+        {
+          "word": "I",
+          "start": 0.675,
+          "end": 0.8
+        },
+        {
+          "word": "help",
+          "start": 0.8,
+          "end": 0.9625
+        },
+        {
+          "word": "my",
+          "start": 0.9625,
+          "end": 1.1
+        },
+        {
+          "word": "family",
+          "start": 1.1,
+          "end": 1.475
+        },
+        {
+          "word": "clean",
+          "start": 1.475,
+          "end": 1.7125
+        },
+        {
+          "word": "the",
+          "start": 1.7125,
+          "end": 1.8
+        },
+        {
+          "word": "table",
+          "start": 1.8,
+          "end": 2.475
+        }
+      ],
+      "wordTimingSource": "kokoro-token-durations"
+    },
+    "34": {
+      "file": "34.mp3",
+      "src": "audio/34.mp3",
+      "slide": 34,
+      "role": "lesson",
+      "text": "enjoy. I enjoy the holiday with my family.",
+      "displayText": "enjoy. I enjoy the holiday with my family.",
+      "sha256Text": "884d39b367c04572a42e14fd3e1217ad7bce7db0d9ab902e5ed5cc04e7deb8c5",
+      "sha256Audio": "baf885895d2826ca822154ceea2f01fc3e250d7c885dd9f3dd26a78efc77d4d7",
+      "seconds": 3.24,
+      "bytes": 39213,
+      "words": [
+        {
+          "word": "enjoy",
+          "start": 0.3,
+          "end": 0.85
+        },
+        {
+          "word": "I",
+          "start": 0.95,
+          "end": 1.0625
+        },
+        {
+          "word": "enjoy",
+          "start": 1.0625,
+          "end": 1.3875
+        },
+        {
+          "word": "the",
+          "start": 1.3875,
+          "end": 1.475
+        },
+        {
+          "word": "holiday",
+          "start": 1.475,
+          "end": 1.8875
+        },
+        {
+          "word": "with",
+          "start": 1.8875,
+          "end": 2.0125
+        },
+        {
+          "word": "my",
+          "start": 2.0125,
+          "end": 2.175
+        },
+        {
+          "word": "family",
+          "start": 2.175,
+          "end": 2.925
+        }
+      ],
+      "wordTimingSource": "kokoro-token-durations"
+    },
+    "35": {
+      "file": "35.mp3",
+      "src": "audio/35.mp3",
+      "slide": 35,
+      "role": "lesson",
+      "text": "back to school. After the holiday, I go back to school.",
+      "displayText": "back to school. After the holiday, I go back to school.",
+      "sha256Text": "2a20f811219338005ea6049954c3694974292ce5ae38f36f42e756303fbdef71",
+      "sha256Audio": "9bfde65cf47c76914ecb12c1c58bda5fbc6f7d9d3c69f7b754b6d609ace66a61",
+      "seconds": 3.888,
+      "bytes": 46989,
+      "words": [
+        {
+          "word": "back",
+          "start": 0.275,
+          "end": 0.525
+        },
+        {
+          "word": "to",
+          "start": 0.525,
+          "end": 0.65
+        },
+        {
+          "word": "school",
+          "start": 0.65,
+          "end": 1.225
+        },
+        {
+          "word": "After",
+          "start": 1.3875,
+          "end": 1.6875
+        },
+        {
+          "word": "the",
+          "start": 1.6875,
+          "end": 1.775
+        },
+        {
+          "word": "holiday",
+          "start": 1.775,
+          "end": 2.225
+        },
+        {
+          "word": "I",
+          "start": 2.275,
+          "end": 2.3875
+        },
+        {
+          "word": "go",
+          "start": 2.3875,
+          "end": 2.55
+        },
+        {
+          "word": "back",
+          "start": 2.55,
+          "end": 2.825
+        },
+        {
+          "word": "to",
+          "start": 2.825,
+          "end": 2.95
+        },
+        {
+          "word": "school",
+          "start": 2.95,
+          "end": 3.575
+        }
+      ],
+      "wordTimingSource": "kokoro-token-durations"
+    },
+    "36": {
+      "file": "36.mp3",
+      "src": "audio/36.mp3",
+      "slide": 36,
+      "role": "prompt",
+      "text": "We blank a dreidel. Choose: sing or spin",
+      "displayText": "We ___ a dreidel. Choose: sing / spin",
+      "sha256Text": "7f2f9a94daf55860033ec851a31997422b4dcf30b3080728bed3746fc0903776",
+      "sha256Audio": "62fe196720ce71ba34d83a6aecb1a837c6bde86350c823481d4b75b451d0af4e",
+      "seconds": 3.456,
+      "bytes": 41805,
+      "words": [
+        {
+          "word": "We",
+          "start": 0.275,
+          "end": 0.375
+        },
+        {
+          "word": "blank",
+          "start": 0.375,
+          "end": 0.6375
+        },
+        {
+          "word": "a",
+          "start": 0.6375,
+          "end": 0.7
+        },
+        {
+          "word": "dreidel",
+          "start": 0.7,
+          "end": 1.325
+        },
+        {
+          "word": "Choose",
+          "start": 1.4375,
+          "end": 1.925
+        },
+        {
+          "word": "sing",
+          "start": 2.05,
+          "end": 2.325
+        },
+        {
+          "word": "or",
+          "start": 2.325,
+          "end": 2.4875
+        },
+        {
+          "word": "spin",
+          "start": 2.4875,
+          "end": 3.125
+        }
+      ],
+      "wordTimingSource": "kokoro-token-durations"
+    },
+    "36-answer": {
+      "file": "36-answer.mp3",
+      "src": "audio/36-answer.mp3",
+      "slide": 36,
+      "role": "answer",
+      "text": "We spin a dreidel.",
+      "displayText": "We spin a dreidel.",
+      "sha256Text": "48c3299189956f4098588ac94c6df491dc13ebbe09ef9cc5b4ce167598af3d6c",
+      "sha256Audio": "42c72edf62e890a2899bf0660f7394a7581e619459ae12698bc724a4fb2319b9",
+      "seconds": 1.776,
+      "bytes": 21645,
+      "words": [
+        {
+          "word": "We",
+          "start": 0.3,
+          "end": 0.4375
+        },
+        {
+          "word": "spin",
+          "start": 0.4375,
+          "end": 0.7125
+        },
+        {
+          "word": "a",
+          "start": 0.7125,
+          "end": 0.775
+        },
+        {
+          "word": "dreidel",
+          "start": 0.775,
+          "end": 1.45
+        }
+      ],
+      "wordTimingSource": "kokoro-token-durations"
+    },
+    "37": {
+      "file": "37.mp3",
+      "src": "audio/37.mp3",
+      "slide": 37,
+      "role": "prompt",
+      "text": "our grandparents. We. visit. Start with We.",
+      "displayText": "our grandparents / We / visit. Start with We.",
+      "sha256Text": "cfbff74e867303bbc5eb2c10992827a6f51d5d19619d07cee7049f4d28ccf62b",
+      "sha256Audio": "e8ceaded3a8fdf3d5216568ce4aa0b28ff03d3af5fc45806ae6686d97ca08f6e",
+      "seconds": 3.408,
+      "bytes": 41229,
+      "words": [
+        {
+          "word": "our",
+          "start": 0.25,
+          "end": 0.375
+        },
+        {
+          "word": "grandparents",
+          "start": 0.375,
+          "end": 1.125
+        },
+        {
+          "word": "We",
+          "start": 1.2125,
+          "end": 1.525
+        },
+        {
+          "word": "visit",
+          "start": 1.6375,
+          "end": 2.075
+        },
+        {
+          "word": "Start",
+          "start": 2.1625,
+          "end": 2.4625
+        },
+        {
+          "word": "with",
+          "start": 2.4625,
+          "end": 2.625
+        },
+        {
+          "word": "We",
+          "start": 2.625,
+          "end": 3.1
+        }
+      ],
+      "wordTimingSource": "kokoro-token-durations"
+    },
+    "37-answer": {
+      "file": "37-answer.mp3",
+      "src": "audio/37-answer.mp3",
+      "slide": 37,
+      "role": "answer",
+      "text": "We visit our grandparents.",
+      "displayText": "We visit our grandparents.",
+      "sha256Text": "bbde9d94327f8a18e6d6e8084e6e68d61a8ecc6b8bca564769ed56846e55bd77",
+      "sha256Audio": "6010761804ec73305d1c9ace421c7a1e3ead9f8f7f2ebb153d831f048bd0ca6b",
+      "seconds": 2.184,
+      "bytes": 26541,
+      "words": [
+        {
+          "word": "We",
+          "start": 0.275,
+          "end": 0.4125
+        },
+        {
+          "word": "visit",
+          "start": 0.4125,
+          "end": 0.7375
+        },
+        {
+          "word": "our",
+          "start": 0.7375,
+          "end": 0.875
+        },
+        {
+          "word": "grandparents",
+          "start": 0.875,
+          "end": 1.875
+        }
+      ],
+      "wordTimingSource": "kokoro-token-durations"
+    },
+    "38": {
+      "file": "38.mp3",
+      "src": "audio/38.mp3",
+      "slide": 38,
+      "role": "prompt",
+      "text": "At Hanukkah, I eat blank. Choose a food and say your sentence.",
+      "displayText": "At Hanukkah, I eat ___. Choose a food and say your sentence.",
+      "sha256Text": "fa60ea5387ddd34cde8123a7a3061fb7bd44d65ea9f2a6e68a867c6a25707639",
+      "sha256Audio": "24ad2d373e9b4320a4250b35eed76d1a8f6168b9ee8bbca5972a9744984a5018",
+      "seconds": 4.32,
+      "bytes": 52173,
+      "words": [
+        {
+          "word": "At",
+          "start": 0.25,
+          "end": 0.375
+        },
+        {
+          "word": "Hanukkah",
+          "start": 0.375,
+          "end": 0.875
+        },
+        {
+          "word": "I",
+          "start": 0.95,
+          "end": 1.1
+        },
+        {
+          "word": "eat",
+          "start": 1.1,
+          "end": 1.275
+        },
+        {
+          "word": "blank",
+          "start": 1.275,
+          "end": 1.875
+        },
+        {
+          "word": "Choose",
+          "start": 2.0125,
+          "end": 2.2625
+        },
+        {
+          "word": "a",
+          "start": 2.2625,
+          "end": 2.3625
+        },
+        {
+          "word": "food",
+          "start": 2.3625,
+          "end": 2.75
+        },
+        {
+          "word": "and",
+          "start": 2.75,
+          "end": 2.8875
+        },
+        {
+          "word": "say",
+          "start": 2.8875,
+          "end": 3.1125
+        },
+        {
+          "word": "your",
+          "start": 3.1125,
+          "end": 3.225
+        },
+        {
+          "word": "sentence",
+          "start": 3.225,
+          "end": 4.0
+        }
+      ],
+      "wordTimingSource": "kokoro-token-durations"
+    },
+    "38-answer": {
+      "file": "38-answer.mp3",
+      "src": "audio/38-answer.mp3",
+      "slide": 38,
+      "role": "answer",
+      "text": "At Hanukkah, I eat potato pancakes.",
+      "displayText": "At Hanukkah, I eat potato pancakes.",
+      "sha256Text": "81083d5b8517bf09d527950868ae7bbb48023d7624d84c7043634b90d806c157",
+      "sha256Audio": "c26b696d4b775da7466364d718f7afa56859014a1490f19ee4c7d13a69f0c1c7",
+      "seconds": 2.976,
+      "bytes": 36045,
+      "words": [
+        {
+          "word": "At",
+          "start": 0.25,
+          "end": 0.375
+        },
+        {
+          "word": "Hanukkah",
+          "start": 0.375,
+          "end": 0.925
+        },
+        {
+          "word": "I",
+          "start": 1.025,
+          "end": 1.175
+        },
+        {
+          "word": "eat",
+          "start": 1.175,
+          "end": 1.35
+        },
+        {
+          "word": "potato",
+          "start": 1.35,
+          "end": 1.775
+        },
+        {
+          "word": "pancakes",
+          "start": 1.775,
+          "end": 2.675
+        }
+      ],
+      "wordTimingSource": "kokoro-token-durations"
+    },
+    "39": {
+      "file": "39.mp3",
+      "src": "audio/39.mp3",
+      "slide": 39,
+      "role": "prompt",
+      "text": "On a day off, I blank. Choose an activity and say your sentence.",
+      "displayText": "On a day off, I ___. Choose an activity and say your sentence.",
+      "sha256Text": "2f3563c15896de84c16c1f1abffc3522e3afefa893ba175e541adb4c5c42678b",
+      "sha256Audio": "55daee49097ce132e863e7b263a421fc3758a1a93ca373824ba9f1006a0e6639",
+      "seconds": 4.32,
+      "bytes": 52173,
+      "words": [
+        {
+          "word": "On",
+          "start": 0.275,
+          "end": 0.3875
+        },
+        {
+          "word": "a",
+          "start": 0.3875,
+          "end": 0.45
+        },
+        {
+          "word": "day",
+          "start": 0.45,
+          "end": 0.675
+        },
+        {
+          "word": "off",
+          "start": 0.675,
+          "end": 0.95
+        },
+        {
+          "word": "I",
+          "start": 0.9875,
+          "end": 1.125
+        },
+        {
+          "word": "blank",
+          "start": 1.125,
+          "end": 1.7
+        },
+        {
+          "word": "Choose",
+          "start": 1.8375,
+          "end": 2.0875
+        },
+        {
+          "word": "an",
+          "start": 2.0875,
+          "end": 2.175
+        },
+        {
+          "word": "activity",
+          "start": 2.175,
+          "end": 2.725
+        },
+        {
+          "word": "and",
+          "start": 2.725,
+          "end": 2.8625
+        },
+        {
+          "word": "say",
+          "start": 2.8625,
+          "end": 3.075
+        },
+        {
+          "word": "your",
+          "start": 3.075,
+          "end": 3.225
+        },
+        {
+          "word": "sentence",
+          "start": 3.225,
+          "end": 4.0
+        }
+      ],
+      "wordTimingSource": "kokoro-token-durations"
+    },
+    "39-answer": {
+      "file": "39-answer.mp3",
+      "src": "audio/39-answer.mp3",
+      "slide": 39,
+      "role": "answer",
+      "text": "On a day off, I visit my grandparents.",
+      "displayText": "On a day off, I visit my grandparents.",
+      "sha256Text": "6183c71b0c33e525609de453b18434b3424398effb75cd005f8758a5e4552661",
+      "sha256Audio": "b16ad3a0a49d7bb3e9bfa3f59613d3a124cef154bc14b9821b308ad52c132b0a",
+      "seconds": 2.952,
+      "bytes": 35757,
+      "words": [
+        {
+          "word": "On",
+          "start": 0.275,
+          "end": 0.3875
+        },
+        {
+          "word": "a",
+          "start": 0.3875,
+          "end": 0.45
+        },
+        {
+          "word": "day",
+          "start": 0.45,
+          "end": 0.675
+        },
+        {
+          "word": "off",
+          "start": 0.675,
+          "end": 1.0
+        },
+        {
+          "word": "I",
+          "start": 1.075,
+          "end": 1.225
+        },
+        {
+          "word": "visit",
+          "start": 1.225,
+          "end": 1.5125
+        },
+        {
+          "word": "my",
+          "start": 1.5125,
+          "end": 1.65
+        },
+        {
+          "word": "grandparents",
+          "start": 1.65,
+          "end": 2.65
+        }
+      ],
+      "wordTimingSource": "kokoro-token-durations"
+    },
+    "40": {
+      "file": "40.mp3",
+      "src": "audio/40.mp3",
+      "slide": 40,
+      "role": "lesson",
+      "text": "Read and write. During the school holiday, I spend time with my family.",
+      "displayText": "Read and write. During the school holiday, I spend time with my family.",
+      "sha256Text": "577288e5c126dc72ed0a698fb026270d97aa3fd5d74bc618509cf3f6d663bf03",
+      "sha256Audio": "38bdaacc5c9622d00e1b2ed23cc31555f8870491d06fb50ac2f25b020d91dd8b",
+      "seconds": 4.8,
+      "bytes": 57933,
+      "words": [
+        {
+          "word": "Read",
+          "start": 0.325,
+          "end": 0.675
+        },
+        {
+          "word": "and",
+          "start": 0.675,
+          "end": 0.8
+        },
+        {
+          "word": "write",
+          "start": 0.8,
+          "end": 1.425
+        },
+        {
+          "word": "During",
+          "start": 1.5625,
+          "end": 1.8125
+        },
+        {
+          "word": "the",
+          "start": 1.8125,
+          "end": 1.9
+        },
+        {
+          "word": "school",
+          "start": 1.9,
+          "end": 2.2
+        },
+        {
+          "word": "holiday",
+          "start": 2.2,
+          "end": 2.75
+        },
+        {
+          "word": "I",
+          "start": 2.825,
+          "end": 2.975
+        },
+        {
+          "word": "spend",
+          "start": 2.975,
+          "end": 3.225
+        },
+        {
+          "word": "time",
+          "start": 3.225,
+          "end": 3.4875
+        },
+        {
+          "word": "with",
+          "start": 3.4875,
+          "end": 3.5875
+        },
+        {
+          "word": "my",
+          "start": 3.5875,
+          "end": 3.75
+        },
+        {
+          "word": "family",
+          "start": 3.75,
+          "end": 4.5
+        }
+      ],
+      "wordTimingSource": "kokoro-token-durations"
+    }
+  }
+}
