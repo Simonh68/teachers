@@ -61,3 +61,49 @@
   .learning-nav button{min-height:42px;font-size:14px;padding:7px 10px}
 }
 @media print{.learning-header,.learning-nav{display:none!important}.linear-learning,.linear-learning.is-first-step{--top-height:0;--nav-height:0}}
+
+/* Reserve real rows for the controls: padding on a full-screen slide does not
+   prevent scrolling text from painting underneath fixed headers or buttons.
+   Keep each slide as the scroll container used by the shared deck engine. */
+@media screen{
+  body.linear-learning{
+    display:grid;
+    grid-template-rows:auto minmax(0,1fr) auto;
+    height:100vh;
+    height:100dvh;
+    min-height:0;
+    overflow:hidden;
+  }
+  .linear-learning .learning-header{
+    grid-row:1;
+    position:relative;
+    inset:auto;
+  }
+  .linear-learning .stage{
+    grid-row:2;
+    height:auto;
+    min-height:0;
+    min-width:0;
+    overflow:hidden;
+  }
+  .linear-learning .stage>.slide{
+    inset:0;
+    height:100%;
+    min-height:0;
+    max-height:100%;
+    padding-block:16px 24px;
+    overflow:auto;
+  }
+  .linear-learning .learning-nav{
+    grid-row:3;
+    position:relative;
+    inset:auto;
+    width:min(1000px,calc(100% - 20px));
+    margin:8px auto max(15px,env(safe-area-inset-bottom));
+  }
+  .linear-learning .stage>.civics-loading{
+    max-height:100%;
+    padding:24px;
+    overflow:auto;
+  }
+}
