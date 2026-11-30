@@ -11,7 +11,7 @@
   const hashIndex=()=>{const m=location.hash.match(/^#slide-(\d+)$/);return m?Math.min(slides.length-1,Math.max(0,Number(m[1])-1)):null};
   let index=hashIndex()??Math.min(slides.length-1,Math.max(0,Number(stored.index)||0));
   let showHe=Boolean(stored.showHe),rate=[.5,.6,.7,.85,1,1.25].includes(Number(stored.rate))?Number(stored.rate):.7;
-  let autoAudio=stored.autoAudio!==false,revealed=false,unlocked=false,timer=null,audio=null,speech=null,epoch=0,playing=false,audioManifest=null,countdown=null;
+  let autoAudio=stored.autoAudio!==false,revealed=false,unlocked=false,timer=null,audio=null,speech=null,epoch=0,playing=false,audioManifest=null,countdown=null,manifestReady=Promise.resolve(null);
   const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({index,showHe,rate,autoAudio}))}catch{}};
   const status=text=>{$('audioStatus').textContent=text};
   const clearHighlight=()=>document.querySelectorAll('.reading').forEach(e=>e.classList.remove('reading'));
@@ -61,6 +61,7 @@
   }
   async function speak(answer=revealed&&practice(slides[index])){
     unlocked=true;stopAudio();const token=epoch;
+    if(!audioManifest){status('טוען הקראה מוקלטת…');await Promise.race([manifestReady,new Promise(resolve=>setTimeout(resolve,6000))]);if(token!==epoch)return}
     const key=String(index+1).padStart(2,'0')+(answer?'-answer':'');
     const meta=audioManifest?.clips?.[key];
     if(!meta){browserVoice(answer,token);return}
@@ -157,7 +158,7 @@
   window.addEventListener('hashchange',()=>{const n=hashIndex();if(n!==null&&n!==index)go(n)});
   document.addEventListener('visibilitychange',()=>{if(document.hidden)stopAudio('לחצו השמע להמשך')});
   window.addEventListener('pagehide',()=>{save();stopAudio()});
-  fetch('audio/manifest.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(m=>{audioManifest=m}).catch(()=>{});
+  manifestReady=fetch('audio/manifest.json?v=20261130b',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(m=>{audioManifest=m}).catch(()=>{});
   render();
   if(new URLSearchParams(location.search).has('teacherRemote'))loadRemote();
 })();
