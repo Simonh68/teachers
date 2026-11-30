@@ -1,0 +1,99 @@
+name: Build Grade 8 Hanukkah audio
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/build-hanukkah-audio.yml'
+      - 'tools/hanukkah-audio/build_audio.py'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: grade8-hanukkah-audio
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - name: Read the builder from current main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          path: builder
+          persist-credentials: false
+      - name: Read Grade 8 content and its existing audio
+        uses: actions/checkout@v4
+        with:
+          ref: classroom/grade8
+          path: classroom
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Validate the 40-slide input before installing speech tools
+        working-directory: classroom
+        run: |
+          python ../builder/tools/hanukkah-audio/build_audio.py \
+            --content grade8/hanukkah-words/content.json --plan-only > /tmp/hanukkah-audio-plan.json
+      - name: Install the repository's proven neural speech dependencies
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq espeak-ng ffmpeg libsndfile1
+          python -m pip install --quiet torch==2.6.0 --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install --quiet 'kokoro==0.9.4' 'soundfile==0.13.1' 'numpy<3' 'transformers<5' 'huggingface-hub<1'
+      - name: Generate and verify recorded lesson and answer clips
+        working-directory: classroom
+        env:
+          HF_HUB_DISABLE_XET: '1'
+          TOKENIZERS_PARALLELISM: 'false'
+        run: |
+          python ../builder/tools/hanukkah-audio/build_audio.py \
+            --content grade8/hanukkah-words/content.json
+      - name: Save only the lesson audio on its classroom branch
+        working-directory: classroom
+        env:
+          HF_HUB_DISABLE_XET: '1'
+          TOKENIZERS_PARALLELISM: 'false'
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name 'Teachers Lesson Builder'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          commit_audio() {
+            git add -- grade8/hanukkah-words/audio
+            if ! git diff --cached --quiet; then
+              git commit -m 'Generate recorded English audio for Grade 8 Hanukkah lesson'
+            fi
+          }
+          commit_audio
+          for attempt in 1 2 3; do
+            git fetch origin classroom/grade8
+            if ! git rebase origin/classroom/grade8; then
+              git rebase --abort || true
+              echo '::error::Concurrent edits conflict with the audio update. No forced push was attempted.'
+              exit 1
+            fi
+            # A concurrent content edit may rebase cleanly. Rebuild from that
+            # current content before pushing, preserving every non-audio file.
+            python ../builder/tools/hanukkah-audio/build_audio.py \
+              --content grade8/hanukkah-words/content.json
+            commit_audio
+            python ../builder/tools/hanukkah-audio/build_audio.py \
+              --content grade8/hanukkah-words/content.json --validate-only
+            if git push origin HEAD:classroom/grade8; then
+              exit 0
+            fi
+            sleep 3
+          done
+          echo '::error::The classroom branch kept changing. Audio was not force-pushed.'
+          exit 1
+      - name: Publish the verified classroom branch through the existing publisher
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run publish-classrooms.yml --ref main --repo "$GITHUB_REPOSITORY"
