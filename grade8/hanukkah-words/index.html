@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#06111d">
+  <meta name="description" content="40 שקפים לכיתה ח׳: חנוכה באנגלית פשוטה, חפצים, מאכלים, פעלים וחופשה. הקראה ודף עבודה בן שני עמודים.">
+  <meta property="og:title" content="Hanukkah · Words & Actions · Grade 8">
+  <meta property="og:description" content="40 שקפים באנגלית פשוטה, הקראה איטית ודף עבודה עם טקסט של 130 מילים.">
+  <meta property="og:image" content="https://simonh68.github.io/teachers/grade8/hanukkah-words/assets/hero.webp">
+  <title>Hanukkah · Words & Actions · Grade 8</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="content.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="back" href="../">חומרי כיתה ח׳</a>
+    <div class="brand" lang="en" dir="ltr">ENGLISH <span>/</span> GRADE 8</div>
+    <div class="tools">
+      <button id="translate" type="button" aria-pressed="false" title="הצגה או הסתרה של עברית · H">עברית</button>
+      <a class="worksheet-link" href="worksheet.pdf" target="_blank" rel="noopener">דף עבודה</a>
+      <button id="settingsBtn" type="button" aria-label="אפשרויות מצגת" aria-haspopup="dialog">אפשרויות</button>
+    </div>
+  </header>
+  <main id="stage" tabindex="-1" aria-label="מצגת חנוכה">
+    <article class="slide active" id="slide" aria-label="שקף 1 מתוך 40"></article>
+  </main>
+  <footer class="controls">
+    <div class="navigation" dir="rtl">
+      <button id="prev" data-step="-1" type="button">הקודם</button>
+      <span id="counter" class="counter" dir="ltr" aria-live="polite">1 / 40</span>
+      <button id="next" data-step="1" class="primary" type="button">מתחילים</button>
+    </div>
+    <div class="audio-controls">
+      <button id="audioBtn" type="button" aria-label="הקראה באנגלית" title="הקראה באנגלית · R">השמע</button>
+      <span id="audioStatus" role="status">הקראה אחרי 4 שניות</span>
+    </div>
+    <div class="keyboard-hint">חץ למטה להתקדמות <kbd>↓</kbd></div>
+  </footer>
+  <div class="progress" role="progressbar" aria-label="התקדמות במצגת" aria-valuemin="1" aria-valuemax="40" aria-valuenow="1"><div id="progressFill"></div></div>
+  <dialog id="settings" aria-labelledby="settingsTitle">
+    <div class="dialog-top"><h2 id="settingsTitle">אפשרויות מצגת</h2><button id="closeSettings" type="button" aria-label="סגירה">סגירה</button></div>
+    <label class="setting-row"><span>הקראה אוטומטית אחרי 4 שניות</span><input id="autoAudio" type="checkbox" checked></label>
+    <label class="setting-row"><span>מהירות הקראה</span><select id="rate"><option value="0.5">0.5</option><option value="0.6">0.6</option><option value="0.7" selected>0.7</option><option value="0.85">0.85</option><option value="1">1.0</option><option value="1.25">1.25</option></select></label>
+    <div class="settings-actions"><button id="copyLink" type="button">העתקת קישור</button><button id="fullscreen" type="button">מסך מלא</button><button id="restart" type="button">מההתחלה</button></div>
+    <p class="saving-note">המקום במצגת והעדפת השפה נשמרים במכשיר הזה.</p>
+    <label class="jump-label" for="jump">מעבר לשקף</label><select id="jump"></select>
+    <div class="downloads"><a href="worksheet.pdf" target="_blank" rel="noopener">דף עבודה לתלמיד · PDF</a><a href="teacher-key.pdf" target="_blank" rel="noopener">מפתח תשובות למורה · PDF</a></div>
+    <p id="settingsStatus" role="status"></p>
+  </dialog>
+  <noscript><p class="no-script">להפעלת המצגת יש לאפשר JavaScript. <a href="worksheet.pdf">פתיחת דף העבודה</a></p></noscript>
+</body>
+</html>

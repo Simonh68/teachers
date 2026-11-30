@@ -3,6 +3,23 @@
   "grade": 8,
   "materials": [
     {
+      "id": "hanukkah-words-40",
+      "title": "Hanukkah · Words & Actions",
+      "description": "40 שקפים ברמת A2 נמוכה על חפצים, מאכלים, פעלים, חופשה ואירועי חנוכה. הקראה באנגלית, תמיכה בעברית ותרגול בחץ למטה.",
+      "url": "grade8/hanukkah-words/",
+      "worksheet": "grade8/hanukkah-words/worksheet.pdf",
+      "unit": "Hanukkah",
+      "date": "2026-11-30"
+    },
+    {
+      "id": "hanukkah-words-worksheet",
+      "title": "חנוכה · דף עבודה PDF לכיתה ח׳",
+      "description": "שני עמודים: טקסט בן 130 מילים, 7 שאלות הבנה, 10 השלמות, 5 סידורי מילים ו־5 משפטים אישיים מודרכים.",
+      "url": "grade8/hanukkah-words/worksheet.pdf",
+      "unit": "Hanukkah",
+      "date": "2026-11-30"
+    },
+    {
       "id": "grade8-hanukkah-courage",
       "title": "The Courage to Be Different · רנה לונדון",
       "url": "grade7/hanukkah-courage/",

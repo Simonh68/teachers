@@ -1,0 +1,859 @@
+{
+  "metadata": {
+    "title": "Hanukkah: Words, Actions and Holiday Days",
+    "titleHe": "חנוכה: מילים, פעלים וימי חופשה",
+    "grade": 8,
+    "cefrTarget": "low A2",
+    "slideCount": 40,
+    "readingWordCount": 130,
+    "wordCountMethod": "Whitespace-separated words; title and glossary excluded. No hyphenated words or contractions appear in the passage.",
+    "designNotes": [
+      "English first, with Hebrew support available.",
+      "Vocabulary slides pair a concrete term with one simple model sentence.",
+      "Use 4-second thinking time before English narration at 0.7 speed.",
+      "For review slides show prompt before revealing model answer.",
+      "No score or grade; feedback can say Try again or Good choice.",
+      "Do not imply that the school vacation necessarily equals all eight festival days."
+    ],
+    "studentWorksheetPages": 2
+  },
+  "slides": [
+    {
+      "id": 1,
+      "titleEn": "Hanukkah together",
+      "titleHe": "חנוכה ביחד",
+      "termEn": "Hanukkah",
+      "termHe": "חנוכה",
+      "exampleEn": "We celebrate Hanukkah with our family.",
+      "exampleHe": "אנחנו חוגגים את חנוכה עם המשפחה שלנו.",
+      "section": "Welcome",
+      "kind": "intro",
+      "promptEn": "What can you see at Hanukkah?",
+      "promptHe": "אילו דברים רואים בחנוכה?",
+      "art": "hanukkah-table"
+    },
+    {
+      "id": 2,
+      "titleEn": "Eight days",
+      "titleHe": "שמונה ימים",
+      "termEn": "eight days",
+      "termHe": "שמונה ימים",
+      "exampleEn": "We celebrate Hanukkah for eight days.",
+      "exampleHe": "אנחנו חוגגים את חנוכה במשך שמונה ימים.",
+      "section": "Candles and light",
+      "kind": "vocabulary",
+      "noteEn": "The school holiday may have different dates.",
+      "noteHe": "מועדי חופשת בית הספר אינם בהכרח זהים לכל שמונת ימי החג.",
+      "teacherOnlyNote": true,
+      "art": "eight-lights"
+    },
+    {
+      "id": 3,
+      "titleEn": "A chanukiah",
+      "titleHe": "חנוכייה",
+      "termEn": "a chanukiah",
+      "termHe": "חנוכייה",
+      "exampleEn": "We put our chanukiah near the window.",
+      "exampleHe": "אנחנו מניחים את החנוכייה שלנו ליד החלון.",
+      "section": "Candles and light",
+      "kind": "vocabulary",
+      "alternateEn": "a Hanukkah menorah",
+      "noteEn": "Eight places for the Hanukkah lights, plus one for the shamash.",
+      "noteHe": "שמונה מקומות לנרות החנוכה, ועוד מקום לשמש.",
+      "art": "chanukiah"
+    },
+    {
+      "id": 4,
+      "titleEn": "Candles",
+      "titleHe": "נרות",
+      "termEn": "candles",
+      "termHe": "נרות",
+      "exampleEn": "The candles are in the chanukiah.",
+      "exampleHe": "הנרות נמצאים בחנוכייה.",
+      "section": "Candles and light",
+      "kind": "vocabulary",
+      "art": "candles"
+    },
+    {
+      "id": 5,
+      "titleEn": "The shamash",
+      "titleHe": "השמש",
+      "termEn": "the shamash",
+      "termHe": "השמש",
+      "exampleEn": "We use the shamash to light the other candles.",
+      "exampleHe": "אנחנו משתמשים בשמש כדי להדליק את הנרות האחרים.",
+      "section": "Candles and light",
+      "kind": "vocabulary",
+      "alternateEn": "the helper candle",
+      "art": "shamash"
+    },
+    {
+      "id": 6,
+      "titleEn": "Oil",
+      "titleHe": "שמן",
+      "termEn": "oil",
+      "termHe": "שמן",
+      "exampleEn": "Some families use oil in their chanukiah.",
+      "exampleHe": "יש משפחות שמשתמשות בשמן בחנוכייה שלהן.",
+      "section": "Candles and light",
+      "kind": "vocabulary",
+      "art": "oil"
+    },
+    {
+      "id": 7,
+      "titleEn": "A wick",
+      "titleHe": "פתילה",
+      "termEn": "a wick",
+      "termHe": "פתילה",
+      "exampleEn": "The wick is in the oil.",
+      "exampleHe": "הפתילה נמצאת בשמן.",
+      "section": "Candles and light",
+      "kind": "vocabulary",
+      "art": "wick"
+    },
+    {
+      "id": 8,
+      "titleEn": "Matches",
+      "titleHe": "גפרורים",
+      "termEn": "matches",
+      "termHe": "גפרורים",
+      "exampleEn": "Dad uses a match to light the shamash.",
+      "exampleHe": "אבא משתמש בגפרור כדי להדליק את השמש.",
+      "section": "Candles and light",
+      "kind": "vocabulary",
+      "art": "matches"
+    },
+    {
+      "id": 9,
+      "titleEn": "A flame",
+      "titleHe": "להבה",
+      "termEn": "a flame",
+      "termHe": "להבה",
+      "exampleEn": "I can see a small flame.",
+      "exampleHe": "אני יכול לראות להבה קטנה.",
+      "section": "Candles and light",
+      "kind": "vocabulary",
+      "art": "flame"
+    },
+    {
+      "id": 10,
+      "titleEn": "Light the candles",
+      "titleHe": "להדליק את הנרות",
+      "termEn": "light",
+      "termHe": "להדליק",
+      "exampleEn": "We light the candles in the evening.",
+      "exampleHe": "אנחנו מדליקים את הנרות בערב.",
+      "section": "Candles and light",
+      "kind": "verb",
+      "art": "light-candles"
+    },
+    {
+      "id": 11,
+      "titleEn": "Say the blessings",
+      "titleHe": "לומר את הברכות",
+      "termEn": "say the blessings",
+      "termHe": "לומר את הברכות",
+      "exampleEn": "We say the blessings before we light the candles.",
+      "exampleHe": "אנחנו אומרים את הברכות לפני שאנחנו מדליקים את הנרות.",
+      "section": "Candles and light",
+      "kind": "verb",
+      "art": "blessings"
+    },
+    {
+      "id": 12,
+      "titleEn": "Sing together",
+      "titleHe": "לשיר יחד",
+      "termEn": "sing",
+      "termHe": "לשיר",
+      "exampleEn": "We sing Hanukkah songs together.",
+      "exampleHe": "אנחנו שרים יחד שירי חנוכה.",
+      "section": "Candles and light",
+      "kind": "verb",
+      "art": "sing"
+    },
+    {
+      "id": 13,
+      "titleEn": "A missing word",
+      "titleHe": "המילה החסרה",
+      "termEn": "We ___ the candles.",
+      "termHe": "אנחנו ___ את הנרות.",
+      "exampleEn": "We light the candles.",
+      "exampleHe": "אנחנו מדליקים את הנרות.",
+      "section": "Candles and light",
+      "kind": "review",
+      "promptEn": "Choose: light / eat",
+      "promptHe": "בחרו את הפועל המתאים.",
+      "answer": "light",
+      "options": [
+        "light",
+        "eat"
+      ],
+      "art": "candles"
+    },
+    {
+      "id": 14,
+      "titleEn": "A dreidel",
+      "titleHe": "סביבון",
+      "termEn": "a dreidel",
+      "termHe": "סביבון",
+      "exampleEn": "My brother has a blue dreidel.",
+      "exampleHe": "לאח שלי יש סביבון כחול.",
+      "section": "Games and food",
+      "kind": "vocabulary",
+      "art": "dreidel"
+    },
+    {
+      "id": 15,
+      "titleEn": "Spin a dreidel",
+      "titleHe": "לסובב סביבון",
+      "termEn": "spin",
+      "termHe": "לסובב",
+      "exampleEn": "I spin a dreidel on the table.",
+      "exampleHe": "אני מסובב סביבון על השולחן.",
+      "section": "Games and food",
+      "kind": "verb",
+      "art": "spin"
+    },
+    {
+      "id": 16,
+      "titleEn": "Play a game",
+      "titleHe": "לשחק משחק",
+      "termEn": "play",
+      "termHe": "לשחק",
+      "exampleEn": "We play a game with our cousins.",
+      "exampleHe": "אנחנו משחקים משחק עם בני הדודים שלנו.",
+      "section": "Games and food",
+      "kind": "verb",
+      "art": "game"
+    },
+    {
+      "id": 17,
+      "titleEn": "Chocolate coins",
+      "titleHe": "מטבעות שוקולד",
+      "termEn": "chocolate coins",
+      "termHe": "מטבעות שוקולד",
+      "exampleEn": "We put chocolate coins on the table.",
+      "exampleHe": "אנחנו מניחים מטבעות שוקולד על השולחן.",
+      "section": "Games and food",
+      "kind": "vocabulary",
+      "alternateEn": "Hanukkah gelt",
+      "art": "coins"
+    },
+    {
+      "id": 18,
+      "titleEn": "A jelly doughnut",
+      "titleHe": "סופגנייה עם ריבה",
+      "termEn": "a jelly doughnut",
+      "termHe": "סופגנייה עם ריבה",
+      "exampleEn": "I eat a jelly doughnut at Hanukkah.",
+      "exampleHe": "אני אוכל סופגנייה עם ריבה בחנוכה.",
+      "section": "Games and food",
+      "kind": "vocabulary",
+      "alternateEn": "a sufganiyah",
+      "art": "doughnut"
+    },
+    {
+      "id": 19,
+      "titleEn": "Jam and sugar",
+      "titleHe": "ריבה וסוכר",
+      "termEn": "jam and sugar",
+      "termHe": "ריבה וסוכר",
+      "exampleEn": "There is jam inside and sugar on top.",
+      "exampleHe": "יש ריבה בפנים וסוכר מעל.",
+      "section": "Games and food",
+      "kind": "vocabulary",
+      "teacherNote": "In American English, jelly doughnut is the usual name. Jam is a useful familiar word for the filling; this is not a lesson in preserve types.",
+      "art": "jam-sugar"
+    },
+    {
+      "id": 20,
+      "titleEn": "Potato pancakes",
+      "titleHe": "לביבות תפוחי אדמה",
+      "termEn": "potato pancakes",
+      "termHe": "לביבות תפוחי אדמה",
+      "exampleEn": "My grandma makes potato pancakes.",
+      "exampleHe": "סבתא שלי מכינה לביבות תפוחי אדמה.",
+      "section": "Games and food",
+      "kind": "vocabulary",
+      "alternateEn": "latkes",
+      "art": "latkes"
+    },
+    {
+      "id": 21,
+      "titleEn": "A frying pan",
+      "titleHe": "מחבת",
+      "termEn": "a frying pan",
+      "termHe": "מחבת",
+      "exampleEn": "The potato pancakes are in the frying pan.",
+      "exampleHe": "לביבות תפוחי האדמה נמצאות במחבת.",
+      "section": "Games and food",
+      "kind": "vocabulary",
+      "art": "frying-pan"
+    },
+    {
+      "id": 22,
+      "titleEn": "Fry in oil",
+      "titleHe": "לטגן בשמן",
+      "termEn": "fry",
+      "termHe": "לטגן",
+      "exampleEn": "We fry potato pancakes in oil.",
+      "exampleHe": "אנחנו מטגנים לביבות תפוחי אדמה בשמן.",
+      "section": "Games and food",
+      "kind": "verb",
+      "art": "fry"
+    },
+    {
+      "id": 23,
+      "titleEn": "A plate",
+      "titleHe": "צלחת",
+      "termEn": "a plate",
+      "termHe": "צלחת",
+      "exampleEn": "There are two doughnuts on my plate.",
+      "exampleHe": "יש שתי סופגניות על הצלחת שלי.",
+      "section": "Games and food",
+      "kind": "vocabulary",
+      "art": "plate"
+    },
+    {
+      "id": 24,
+      "titleEn": "Eat together",
+      "titleHe": "לאכול יחד",
+      "termEn": "eat",
+      "termHe": "לאכול",
+      "exampleEn": "We eat potato pancakes together.",
+      "exampleHe": "אנחנו אוכלים יחד לביבות תפוחי אדמה.",
+      "section": "Games and food",
+      "kind": "verb",
+      "art": "eat"
+    },
+    {
+      "id": 25,
+      "titleEn": "Share with friends",
+      "titleHe": "לחלוק עם חברים",
+      "termEn": "share",
+      "termHe": "לחלוק",
+      "exampleEn": "I share my chocolate coins with a friend.",
+      "exampleHe": "אני חולק את מטבעות השוקולד שלי עם חבר.",
+      "section": "Games and food",
+      "kind": "verb",
+      "art": "share"
+    },
+    {
+      "id": 26,
+      "titleEn": "Food or game?",
+      "titleHe": "מאכל או משחק?",
+      "termEn": "I eat a ___.",
+      "termHe": "אני אוכל ___.",
+      "exampleEn": "I eat a jelly doughnut.",
+      "exampleHe": "אני אוכל סופגנייה עם ריבה.",
+      "section": "Games and food",
+      "kind": "review",
+      "promptEn": "Choose: dreidel / jelly doughnut",
+      "promptHe": "בחרו את המילים המתאימות.",
+      "answer": "jelly doughnut",
+      "options": [
+        "dreidel",
+        "jelly doughnut"
+      ],
+      "art": "food-game"
+    },
+    {
+      "id": 27,
+      "titleEn": "The school holiday",
+      "titleHe": "חופשת הלימודים",
+      "termEn": "the school holiday",
+      "termHe": "חופשת הלימודים",
+      "exampleEn": "During the school holiday, I spend time with my family.",
+      "exampleHe": "בחופשת הלימודים אני מבלה עם המשפחה שלי.",
+      "section": "Holiday days and events",
+      "kind": "vocabulary",
+      "alternateEn": "school vacation",
+      "art": "holiday"
+    },
+    {
+      "id": 28,
+      "titleEn": "A day off",
+      "titleHe": "יום חופשי",
+      "termEn": "a day off",
+      "termHe": "יום חופשי",
+      "exampleEn": "Today is a day off. School is closed.",
+      "exampleHe": "היום הוא יום חופשי. בית הספר סגור.",
+      "section": "Holiday days and events",
+      "kind": "vocabulary",
+      "art": "day-off"
+    },
+    {
+      "id": 29,
+      "titleEn": "Rest at home",
+      "titleHe": "לנוח בבית",
+      "termEn": "rest",
+      "termHe": "לנוח",
+      "exampleEn": "On a day off, I rest at home.",
+      "exampleHe": "ביום חופשי אני נח בבית.",
+      "section": "Holiday days and events",
+      "kind": "verb",
+      "art": "rest"
+    },
+    {
+      "id": 30,
+      "titleEn": "Visit grandparents",
+      "titleHe": "לבקר את סבא וסבתא",
+      "termEn": "visit",
+      "termHe": "לבקר",
+      "exampleEn": "We visit our grandparents during the holiday.",
+      "exampleHe": "אנחנו מבקרים את סבא וסבתא שלנו בחופשה.",
+      "section": "Holiday days and events",
+      "kind": "verb",
+      "art": "visit"
+    },
+    {
+      "id": 31,
+      "titleEn": "A family party",
+      "titleHe": "מסיבה משפחתית",
+      "termEn": "a family party",
+      "termHe": "מסיבה משפחתית",
+      "exampleEn": "We have a family party at Hanukkah.",
+      "exampleHe": "אנחנו עורכים מסיבה משפחתית בחנוכה.",
+      "section": "Holiday days and events",
+      "kind": "vocabulary",
+      "art": "family-party"
+    },
+    {
+      "id": 32,
+      "titleEn": "A Hanukkah show",
+      "titleHe": "מופע לחנוכה",
+      "termEn": "a show",
+      "termHe": "מופע",
+      "exampleEn": "We go to a Hanukkah show.",
+      "exampleHe": "אנחנו הולכים למופע לחנוכה.",
+      "section": "Holiday days and events",
+      "kind": "vocabulary",
+      "art": "show"
+    },
+    {
+      "id": 33,
+      "titleEn": "Help at home",
+      "titleHe": "לעזור בבית",
+      "termEn": "help",
+      "termHe": "לעזור",
+      "exampleEn": "I help my family clean the table.",
+      "exampleHe": "אני עוזר למשפחה שלי לנקות את השולחן.",
+      "section": "Holiday days and events",
+      "kind": "verb",
+      "art": "help"
+    },
+    {
+      "id": 34,
+      "titleEn": "Enjoy the holiday",
+      "titleHe": "ליהנות מהחופשה",
+      "termEn": "enjoy",
+      "termHe": "ליהנות",
+      "exampleEn": "I enjoy the holiday with my family.",
+      "exampleHe": "אני נהנה מהחופשה עם המשפחה שלי.",
+      "section": "Holiday days and events",
+      "kind": "verb",
+      "art": "enjoy"
+    },
+    {
+      "id": 35,
+      "titleEn": "Back to school",
+      "titleHe": "חזרה לבית הספר",
+      "termEn": "back to school",
+      "termHe": "חזרה לבית הספר",
+      "exampleEn": "After the holiday, I go back to school.",
+      "exampleHe": "אחרי החופשה אני חוזר לבית הספר.",
+      "section": "Holiday days and events",
+      "kind": "vocabulary",
+      "art": "back-to-school"
+    },
+    {
+      "id": 36,
+      "titleEn": "Choose the verb",
+      "titleHe": "בחרו את הפועל",
+      "termEn": "We ___ a dreidel.",
+      "termHe": "אנחנו ___ סביבון.",
+      "exampleEn": "We spin a dreidel.",
+      "exampleHe": "אנחנו מסובבים סביבון.",
+      "section": "Your turn",
+      "kind": "review",
+      "promptEn": "Choose: sing / spin",
+      "promptHe": "איזה פועל מתאים?",
+      "answer": "spin",
+      "options": [
+        "sing",
+        "spin"
+      ],
+      "art": "dreidel"
+    },
+    {
+      "id": 37,
+      "titleEn": "Build a sentence",
+      "titleHe": "בנו משפט",
+      "termEn": "our grandparents / We / visit",
+      "termHe": "סדרו את המילים למשפט.",
+      "exampleEn": "We visit our grandparents.",
+      "exampleHe": "אנחנו מבקרים את סבא וסבתא שלנו.",
+      "section": "Your turn",
+      "kind": "word-order",
+      "promptEn": "Start with We.",
+      "promptHe": "התחילו במילה We.",
+      "answer": "We visit our grandparents.",
+      "art": "visit"
+    },
+    {
+      "id": 38,
+      "titleEn": "My Hanukkah",
+      "titleHe": "החנוכה שלי",
+      "termEn": "At Hanukkah, I eat ___.",
+      "termHe": "בחנוכה אני אוכל ___.",
+      "exampleEn": "At Hanukkah, I eat potato pancakes.",
+      "exampleHe": "בחנוכה אני אוכל לביבות תפוחי אדמה.",
+      "section": "Your turn",
+      "kind": "speaking",
+      "promptEn": "Choose a food and say your sentence.",
+      "promptHe": "בחרו מאכל ואמרו משפט משלכם.",
+      "choices": [
+        "potato pancakes",
+        "jelly doughnuts",
+        "chocolate coins"
+      ],
+      "art": "food-choice"
+    },
+    {
+      "id": 39,
+      "titleEn": "My day off",
+      "titleHe": "היום החופשי שלי",
+      "termEn": "On a day off, I ___.",
+      "termHe": "ביום חופשי אני ___.",
+      "exampleEn": "On a day off, I visit my grandparents.",
+      "exampleHe": "ביום חופשי אני מבקר את סבא וסבתא שלי.",
+      "section": "Your turn",
+      "kind": "speaking",
+      "promptEn": "Choose an activity and say your sentence.",
+      "promptHe": "בחרו פעילות ואמרו משפט משלכם.",
+      "choices": [
+        "rest at home",
+        "visit my grandparents",
+        "play a game"
+      ],
+      "art": "day-off"
+    },
+    {
+      "id": 40,
+      "titleEn": "Eitan’s Hanukkah",
+      "titleHe": "החנוכה של איתן",
+      "termEn": "Read and write",
+      "termHe": "קוראים וכותבים",
+      "exampleEn": "During the school holiday, I spend time with my family.",
+      "exampleHe": "בחופשת הלימודים אני מבלה עם המשפחה שלי.",
+      "section": "Your turn",
+      "kind": "worksheet",
+      "promptEn": "Read Eitan’s story on the worksheet. Then answer the questions.",
+      "promptHe": "קראו בדף העבודה את הסיפור של איתן. אחר כך ענו על השאלות.",
+      "art": "worksheet"
+    }
+  ],
+  "worksheet": {
+    "title": "Eitan’s Hanukkah",
+    "level": "Grade 8 · Low A2",
+    "nameFields": [
+      "Name",
+      "Class",
+      "Date"
+    ],
+    "reading": "My name is Eitan, and I love Hanukkah. During the school holiday, I spend time with my family. We put our chanukiah near the window. Each evening, we say the blessings. Dad lights the candles. We sing together. My sister counts the candles.\n\nOn Monday, we visit our grandparents. Grandma makes potato pancakes in a frying pan. Grandpa puts jelly doughnuts on a big plate. We eat and help clean the table.\n\nLater, my cousins and I spin a dreidel and play with chocolate coins. We share the chocolate with our friends. On another day, we go to a Hanukkah show.\n\nWe also rest at home and read books. Before school starts again, I pack my bag. I am happy to see my friends and tell them about my holiday.",
+    "readingParagraphs": [
+      "My name is Eitan, and I love Hanukkah. During the school holiday, I spend time with my family. We put our chanukiah near the window. Each evening, we say the blessings. Dad lights the candles. We sing together. My sister counts the candles.",
+      "On Monday, we visit our grandparents. Grandma makes potato pancakes in a frying pan. Grandpa puts jelly doughnuts on a big plate. We eat and help clean the table.",
+      "Later, my cousins and I spin a dreidel and play with chocolate coins. We share the chocolate with our friends. On another day, we go to a Hanukkah show.",
+      "We also rest at home and read books. Before school starts again, I pack my bag. I am happy to see my friends and tell them about my holiday."
+    ],
+    "wordCount": 130,
+    "glossary": [
+      {
+        "en": "during",
+        "he": "במהלך"
+      },
+      {
+        "en": "blessings",
+        "he": "ברכות"
+      },
+      {
+        "en": "cousins",
+        "he": "בני דודים"
+      },
+      {
+        "en": "share",
+        "he": "לחלוק"
+      }
+    ],
+    "readingInstructions": {
+      "en": "Read the text.",
+      "he": "קראו את הטקסט."
+    },
+    "comprehensionInstructions": {
+      "en": "Answer in a few words.",
+      "he": "ענו בכמה מילים."
+    },
+    "comprehension": [
+      {
+        "id": 1,
+        "question": "Where does the family put the chanukiah?",
+        "answer": "Near the window.",
+        "fullAnswer": "The family puts the chanukiah near the window."
+      },
+      {
+        "id": 2,
+        "question": "Who lights the candles?",
+        "answer": "Dad.",
+        "fullAnswer": "Dad lights the candles."
+      },
+      {
+        "id": 3,
+        "question": "When does the family visit the grandparents?",
+        "answer": "On Monday.",
+        "fullAnswer": "The family visits the grandparents on Monday."
+      },
+      {
+        "id": 4,
+        "question": "What does Grandma make?",
+        "answer": "Potato pancakes.",
+        "fullAnswer": "Grandma makes potato pancakes."
+      },
+      {
+        "id": 5,
+        "question": "What do Eitan and his cousins spin?",
+        "answer": "A dreidel.",
+        "fullAnswer": "They spin a dreidel."
+      },
+      {
+        "id": 6,
+        "question": "Where does the family go on another day?",
+        "answer": "To a Hanukkah show.",
+        "fullAnswer": "The family goes to a Hanukkah show."
+      },
+      {
+        "id": 7,
+        "question": "What does Eitan pack before school starts again?",
+        "answer": "His bag.",
+        "fullAnswer": "He packs his bag."
+      }
+    ],
+    "fillInstructions": {
+      "en": "Complete the sentences. Use each word once.",
+      "he": "השלימו את המשפטים. השתמשו בכל מילה פעם אחת."
+    },
+    "wordBank": [
+      "rest",
+      "plate",
+      "sing",
+      "chanukiah",
+      "show",
+      "oil",
+      "visit",
+      "candles",
+      "holiday",
+      "spin"
+    ],
+    "fillInTheBlank": [
+      {
+        "id": 1,
+        "sentence": "We put the candles in the ___.",
+        "answer": "chanukiah"
+      },
+      {
+        "id": 2,
+        "sentence": "The ___ are bright when Dad lights them.",
+        "answer": "candles"
+      },
+      {
+        "id": 3,
+        "sentence": "I ___ a dreidel on the table.",
+        "answer": "spin"
+      },
+      {
+        "id": 4,
+        "sentence": "Grandma fries potato pancakes in ___.",
+        "answer": "oil"
+      },
+      {
+        "id": 5,
+        "sentence": "There are two doughnuts on my ___.",
+        "answer": "plate"
+      },
+      {
+        "id": 6,
+        "sentence": "We ___ Hanukkah songs together.",
+        "answer": "sing"
+      },
+      {
+        "id": 7,
+        "sentence": "We ___ our grandparents on Monday.",
+        "answer": "visit"
+      },
+      {
+        "id": 8,
+        "sentence": "I am tired, so I ___ at home.",
+        "answer": "rest"
+      },
+      {
+        "id": 9,
+        "sentence": "We buy tickets and go to a Hanukkah ___.",
+        "answer": "show"
+      },
+      {
+        "id": 10,
+        "sentence": "School is closed during the school ___.",
+        "answer": "holiday"
+      }
+    ],
+    "wordOrderInstructions": {
+      "en": "Put the words in order. Add a full stop.",
+      "he": "סדרו את המילים למשפט והוסיפו נקודה."
+    },
+    "wordOrder": [
+      {
+        "id": 1,
+        "chunks": [
+          "the candles",
+          "We",
+          "light"
+        ],
+        "answer": "We light the candles."
+      },
+      {
+        "id": 2,
+        "chunks": [
+          "a dreidel",
+          "I",
+          "spin"
+        ],
+        "answer": "I spin a dreidel."
+      },
+      {
+        "id": 3,
+        "chunks": [
+          "our grandparents",
+          "We",
+          "visit"
+        ],
+        "answer": "We visit our grandparents."
+      },
+      {
+        "id": 4,
+        "chunks": [
+          "potato pancakes",
+          "Grandma",
+          "makes"
+        ],
+        "answer": "Grandma makes potato pancakes."
+      },
+      {
+        "id": 5,
+        "chunks": [
+          "at home",
+          "I",
+          "rest"
+        ],
+        "answer": "I rest at home."
+      }
+    ],
+    "writingInstructions": {
+      "en": "Finish the sentences about you. Use your own ideas.",
+      "he": "השלימו את המשפטים על עצמכם. הוסיפו רעיונות משלכם."
+    },
+    "writingExample": {
+      "sentence": "I enjoy the holiday with my family.",
+      "he": "אני נהנה מהחופשה עם המשפחה שלי."
+    },
+    "guidedWriting": [
+      {
+        "id": 1,
+        "starter": "At Hanukkah, I eat",
+        "hintHe": "מאכל",
+        "sampleAnswer": "At Hanukkah, I eat jelly doughnuts."
+      },
+      {
+        "id": 2,
+        "starter": "During the holiday, I visit",
+        "hintHe": "את מי?",
+        "sampleAnswer": "During the holiday, I visit my grandparents."
+      },
+      {
+        "id": 3,
+        "starter": "I play a game with",
+        "hintHe": "עם מי?",
+        "sampleAnswer": "I play a game with my cousins."
+      },
+      {
+        "id": 4,
+        "starter": "On a day off, I",
+        "hintHe": "פעילות",
+        "sampleAnswer": "On a day off, I rest at home."
+      },
+      {
+        "id": 5,
+        "starter": "At home, I help",
+        "hintHe": "למי או במה?",
+        "sampleAnswer": "At home, I help my family clean the table."
+      }
+    ],
+    "pagePlan": {
+      "page1": [
+        "Name fields",
+        "130-word text",
+        "4-item glossary",
+        "7 comprehension questions"
+      ],
+      "page2": [
+        "10 sentence gaps and word bank",
+        "5 word-order items",
+        "5 guided personal sentences"
+      ]
+    }
+  },
+  "teacherKey": {
+    "comprehension": {
+      "1": "Near the window.",
+      "2": "Dad.",
+      "3": "On Monday.",
+      "4": "Potato pancakes.",
+      "5": "A dreidel.",
+      "6": "To a Hanukkah show.",
+      "7": "His bag."
+    },
+    "fillInTheBlank": {
+      "1": "chanukiah",
+      "2": "candles",
+      "3": "spin",
+      "4": "oil",
+      "5": "plate",
+      "6": "sing",
+      "7": "visit",
+      "8": "rest",
+      "9": "show",
+      "10": "holiday"
+    },
+    "wordOrder": {
+      "1": "We light the candles.",
+      "2": "I spin a dreidel.",
+      "3": "We visit our grandparents.",
+      "4": "Grandma makes potato pancakes.",
+      "5": "I rest at home."
+    },
+    "guidedWritingExamples": {
+      "1": "At Hanukkah, I eat jelly doughnuts.",
+      "2": "During the holiday, I visit my grandparents.",
+      "3": "I play a game with my cousins.",
+      "4": "On a day off, I rest at home.",
+      "5": "At home, I help my family clean the table."
+    },
+    "guidance": [
+      "Accept short accurate answers in the comprehension section.",
+      "Accept any sensible personal answer in guided writing.",
+      "For lower A2, focus on a clear subject and verb, a sensible meaning, capital I, and a full stop.",
+      "Treat the writing examples as models, not the only correct answers.",
+      "No marks or grading required."
+    ]
+  }
+}
