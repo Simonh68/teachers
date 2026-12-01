@@ -65,7 +65,7 @@
     stage.replaceChildren(message);
   }
 
-  if (!/^(thought|bible|torah)$/.test(course || '') || !slides.length) { loadError(); return; }
+  if (!/^(thought|bible|torah|literature)$/.test(course || '') || !slides.length) { loadError(); return; }
   const number = initialSlide();
   try { history.replaceState(history.state, '', '#slide-' + number); }
   catch (_) { location.hash = '#slide-' + number; }

@@ -1,0 +1,348 @@
+{
+  "id": "literature",
+  "steps": 57,
+  "stepMap": [
+    {
+      "number": 1,
+      "id": "lit-1",
+      "kind": "intro",
+      "unit": "פתיחה"
+    },
+    {
+      "number": 2,
+      "id": "lit-2",
+      "kind": "lesson",
+      "unit": "יסודות"
+    },
+    {
+      "number": 3,
+      "id": "lit-3",
+      "kind": "lesson",
+      "unit": "פרק א׳ — מעשה חכמים וסיפור קצר"
+    },
+    {
+      "number": 4,
+      "id": "lit-4",
+      "kind": "lesson",
+      "unit": "פרק א׳ — מעשה חכמים וסיפור קצר"
+    },
+    {
+      "number": 5,
+      "id": "lit-5",
+      "kind": "question",
+      "unit": "פרק א׳ — מעשה חכמים וסיפור קצר"
+    },
+    {
+      "number": 6,
+      "id": "lit-6",
+      "kind": "answer",
+      "unit": "פרק א׳ — מעשה חכמים וסיפור קצר"
+    },
+    {
+      "number": 7,
+      "id": "lit-7",
+      "kind": "lesson",
+      "unit": "פרק א׳ — מעשה חכמים וסיפור קצר"
+    },
+    {
+      "number": 8,
+      "id": "lit-8",
+      "kind": "lesson",
+      "unit": "פרק א׳ — מעשה חכמים וסיפור קצר"
+    },
+    {
+      "number": 9,
+      "id": "lit-9",
+      "kind": "question",
+      "unit": "פרק א׳ — מעשה חכמים וסיפור קצר"
+    },
+    {
+      "number": 10,
+      "id": "lit-10",
+      "kind": "answer",
+      "unit": "פרק א׳ — מעשה חכמים וסיפור קצר"
+    },
+    {
+      "number": 11,
+      "id": "lit-11",
+      "kind": "lesson",
+      "unit": "פרק ב׳ — עגנון ודרמה"
+    },
+    {
+      "number": 12,
+      "id": "lit-12",
+      "kind": "lesson",
+      "unit": "פרק ב׳ — עגנון ודרמה"
+    },
+    {
+      "number": 13,
+      "id": "lit-13",
+      "kind": "question",
+      "unit": "פרק ב׳ — עגנון ודרמה"
+    },
+    {
+      "number": 14,
+      "id": "lit-14",
+      "kind": "answer",
+      "unit": "פרק ב׳ — עגנון ודרמה"
+    },
+    {
+      "number": 15,
+      "id": "lit-15",
+      "kind": "lesson",
+      "unit": "פרק ב׳ — עגנון ודרמה"
+    },
+    {
+      "number": 16,
+      "id": "lit-16",
+      "kind": "lesson",
+      "unit": "פרק ב׳ — עגנון ודרמה"
+    },
+    {
+      "number": 17,
+      "id": "lit-17",
+      "kind": "question",
+      "unit": "פרק ב׳ — עגנון ודרמה"
+    },
+    {
+      "number": 18,
+      "id": "lit-18",
+      "kind": "answer",
+      "unit": "פרק ב׳ — עגנון ודרמה"
+    },
+    {
+      "number": 19,
+      "id": "lit-19",
+      "kind": "lesson",
+      "unit": "פרק ב׳ — עגנון ודרמה"
+    },
+    {
+      "number": 20,
+      "id": "lit-20",
+      "kind": "lesson",
+      "unit": "פרק ב׳ — עגנון ודרמה"
+    },
+    {
+      "number": 21,
+      "id": "lit-21",
+      "kind": "question",
+      "unit": "פרק ב׳ — עגנון ודרמה"
+    },
+    {
+      "number": 22,
+      "id": "lit-22",
+      "kind": "answer",
+      "unit": "פרק ב׳ — עגנון ודרמה"
+    },
+    {
+      "number": 23,
+      "id": "lit-23",
+      "kind": "lesson",
+      "unit": "פרק ב׳ — עגנון ודרמה"
+    },
+    {
+      "number": 24,
+      "id": "lit-24",
+      "kind": "lesson",
+      "unit": "פרק ב׳ — עגנון ודרמה"
+    },
+    {
+      "number": 25,
+      "id": "lit-25",
+      "kind": "question",
+      "unit": "פרק ב׳ — עגנון ודרמה"
+    },
+    {
+      "number": 26,
+      "id": "lit-26",
+      "kind": "answer",
+      "unit": "פרק ב׳ — עגנון ודרמה"
+    },
+    {
+      "number": 27,
+      "id": "lit-27",
+      "kind": "lesson",
+      "unit": "פרק ב׳ — עגנון ודרמה"
+    },
+    {
+      "number": 28,
+      "id": "lit-28",
+      "kind": "lesson",
+      "unit": "פרק ב׳ — עגנון ודרמה"
+    },
+    {
+      "number": 29,
+      "id": "lit-29",
+      "kind": "question",
+      "unit": "פרק ב׳ — עגנון ודרמה"
+    },
+    {
+      "number": 30,
+      "id": "lit-30",
+      "kind": "answer",
+      "unit": "פרק ב׳ — עגנון ודרמה"
+    },
+    {
+      "number": 31,
+      "id": "lit-31",
+      "kind": "lesson",
+      "unit": "פרק ב׳ — עגנון ודרמה"
+    },
+    {
+      "number": 32,
+      "id": "lit-32",
+      "kind": "lesson",
+      "unit": "פרק ב׳ — עגנון ודרמה"
+    },
+    {
+      "number": 33,
+      "id": "lit-33",
+      "kind": "question",
+      "unit": "פרק ב׳ — עגנון ודרמה"
+    },
+    {
+      "number": 34,
+      "id": "lit-34",
+      "kind": "answer",
+      "unit": "פרק ב׳ — עגנון ודרמה"
+    },
+    {
+      "number": 35,
+      "id": "lit-35",
+      "kind": "lesson",
+      "unit": "פרק ב׳ — עגנון ודרמה"
+    },
+    {
+      "number": 36,
+      "id": "lit-36",
+      "kind": "lesson",
+      "unit": "פרק ב׳ — עגנון ודרמה"
+    },
+    {
+      "number": 37,
+      "id": "lit-37",
+      "kind": "question",
+      "unit": "פרק ב׳ — עגנון ודרמה"
+    },
+    {
+      "number": 38,
+      "id": "lit-38",
+      "kind": "answer",
+      "unit": "פרק ב׳ — עגנון ודרמה"
+    },
+    {
+      "number": 39,
+      "id": "lit-39",
+      "kind": "lesson",
+      "unit": "פרק ג׳ — שירת ימי הביניים וביאליק"
+    },
+    {
+      "number": 40,
+      "id": "lit-40",
+      "kind": "lesson",
+      "unit": "פרק ג׳ — שירת ימי הביניים וביאליק"
+    },
+    {
+      "number": 41,
+      "id": "lit-41",
+      "kind": "question",
+      "unit": "פרק ג׳ — שירת ימי הביניים וביאליק"
+    },
+    {
+      "number": 42,
+      "id": "lit-42",
+      "kind": "answer",
+      "unit": "פרק ג׳ — שירת ימי הביניים וביאליק"
+    },
+    {
+      "number": 43,
+      "id": "lit-43",
+      "kind": "lesson",
+      "unit": "פרק ג׳ — שירת ימי הביניים וביאליק"
+    },
+    {
+      "number": 44,
+      "id": "lit-44",
+      "kind": "lesson",
+      "unit": "פרק ג׳ — שירת ימי הביניים וביאליק"
+    },
+    {
+      "number": 45,
+      "id": "lit-45",
+      "kind": "question",
+      "unit": "פרק ג׳ — שירת ימי הביניים וביאליק"
+    },
+    {
+      "number": 46,
+      "id": "lit-46",
+      "kind": "answer",
+      "unit": "פרק ג׳ — שירת ימי הביניים וביאליק"
+    },
+    {
+      "number": 47,
+      "id": "lit-47",
+      "kind": "lesson",
+      "unit": "פרק ג׳ — שירת ימי הביניים וביאליק"
+    },
+    {
+      "number": 48,
+      "id": "lit-48",
+      "kind": "lesson",
+      "unit": "פרק ג׳ — שירת ימי הביניים וביאליק"
+    },
+    {
+      "number": 49,
+      "id": "lit-49",
+      "kind": "question",
+      "unit": "פרק ג׳ — שירת ימי הביניים וביאליק"
+    },
+    {
+      "number": 50,
+      "id": "lit-50",
+      "kind": "answer",
+      "unit": "פרק ג׳ — שירת ימי הביניים וביאליק"
+    },
+    {
+      "number": 51,
+      "id": "lit-51",
+      "kind": "lesson",
+      "unit": "פרק ג׳ — שירה מודרנית"
+    },
+    {
+      "number": 52,
+      "id": "lit-52",
+      "kind": "lesson",
+      "unit": "פרק ג׳ — שירה מודרנית"
+    },
+    {
+      "number": 53,
+      "id": "lit-53",
+      "kind": "question",
+      "unit": "פרק ג׳ — שירה מודרנית"
+    },
+    {
+      "number": 54,
+      "id": "lit-54",
+      "kind": "answer",
+      "unit": "פרק ג׳ — שירה מודרנית"
+    },
+    {
+      "number": 55,
+      "id": "lit-55",
+      "kind": "question",
+      "unit": "חזרה"
+    },
+    {
+      "number": 56,
+      "id": "lit-56",
+      "kind": "answer",
+      "unit": "חזרה"
+    },
+    {
+      "number": 57,
+      "id": "lit-57",
+      "kind": "finish",
+      "unit": "סיום"
+    }
+  ]
+}
