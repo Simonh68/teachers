@@ -329,7 +329,7 @@
     if (window.matchMedia('(max-width: 780px)').matches) document.querySelector('.subject-nav-wrap').open = false;
     window.scrollTo({ top: 0, behavior: 'instant' });
   });
-  fetch('./data.json', { cache: 'no-cache' }).then(response => {
+  fetch('./data.json?v=20261201-literature-89', { cache: 'no-store' }).then(response => {
     if (!response.ok) throw new Error('Cannot load catalogue');
     return response.json();
   }).then(data => {
