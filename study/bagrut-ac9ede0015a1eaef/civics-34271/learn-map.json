@@ -1,0 +1,1468 @@
+{
+  "questionnaire": "34271",
+  "courseKey": "linear-v1",
+  "steps": 158,
+  "beginnerLessons": 8,
+  "focusSourceSlides": 149,
+  "practices": 37,
+  "fullCourseSlides": 172,
+  "answerRulesVerified": false,
+  "focusSource": {
+    "title": "מיקוד משרד החינוך לתשפ״ז — מתווה ישן, 34271, יולי 2026",
+    "url": "https://sites.google.com/view/ezrahutarnon/בית",
+    "documentDate": "2026-07",
+    "checkedOn": "2026-11-29",
+    "evidence": "נקראו ארבעת עמודי המסמך בעותק מצולם באתר המורה ארנון בן־דור. ה־PDF באתר משרד החינוך לא היה זמין להשוואה ישירה.",
+    "answerRulesStatus": "LATEST_2027_ANSWER_RULES_UNVERIFIED"
+  },
+  "map": [
+    {
+      "step": 1,
+      "kind": "beginner",
+      "title": "מה לומדים באזרחות?",
+      "topic": "מתחילים מהבסיס",
+      "label": "לימוד מהבסיס · יחידה 1 מתוך 8",
+      "sourceSlides": [
+        67,
+        77,
+        97
+      ]
+    },
+    {
+      "step": 2,
+      "kind": "beginner",
+      "title": "זכויות אדם: מה הזכות מגינה עליו?",
+      "topic": "מתחילים מהבסיס",
+      "label": "לימוד מהבסיס · יחידה 2 מתוך 8",
+      "sourceSlides": [
+        67,
+        70,
+        77,
+        112
+      ]
+    },
+    {
+      "step": 3,
+      "kind": "beginner",
+      "title": "שוויון: מתי יחס שונה מוצדק?",
+      "topic": "מתחילים מהבסיס",
+      "label": "לימוד מהבסיס · יחידה 3 מתוך 8",
+      "sourceSlides": [
+        86,
+        87
+      ]
+    },
+    {
+      "step": 4,
+      "kind": "beginner",
+      "title": "דמוקרטיה: בחירה וזכות למחלוקת",
+      "topic": "מתחילים מהבסיס",
+      "label": "לימוד מהבסיס · יחידה 4 מתוך 8",
+      "sourceSlides": [
+        53,
+        54,
+        58,
+        61
+      ]
+    },
+    {
+      "step": 5,
+      "kind": "beginner",
+      "title": "ישראל: זהות יהודית ומחויבות דמוקרטית",
+      "topic": "מתחילים מהבסיס",
+      "label": "לימוד מהבסיס · יחידה 5 מתוך 8",
+      "sourceSlides": [
+        11,
+        15,
+        31,
+        39,
+        46
+      ]
+    },
+    {
+      "step": 6,
+      "kind": "beginner",
+      "title": "מי עושה מה בשלטון?",
+      "topic": "מתחילים מהבסיס",
+      "label": "לימוד מהבסיס · יחידה 6 מתוך 8",
+      "sourceSlides": [
+        97,
+        98,
+        104,
+        127,
+        132,
+        137,
+        141
+      ]
+    },
+    {
+      "step": 7,
+      "kind": "beginner",
+      "title": "גישות כלכליות: מה כל הצעה מדגישה?",
+      "topic": "מתחילים מהבסיס",
+      "label": "לימוד מהבסיס · יחידה 7 מתוך 8",
+      "sourceSlides": [
+        90,
+        91
+      ]
+    },
+    {
+      "step": 8,
+      "kind": "beginner",
+      "title": "דוגמה פתורה: איך בונים תשובה?",
+      "topic": "מתחילים מהבסיס",
+      "label": "לימוד מהבסיס · יחידה 8 מתוך 8",
+      "sourceSlides": [
+        3,
+        70
+      ]
+    },
+    {
+      "step": 9,
+      "kind": "lesson",
+      "title": "מכאן לומדים ומתרגלים ברצף",
+      "topic": "מתחילים וכותבים תשובה",
+      "label": "לומדים ומבינים",
+      "sourceSlide": 1
+    },
+    {
+      "step": 10,
+      "kind": "lesson",
+      "title": "איך לומדים כדי שאפשר יהיה לענות לבד?",
+      "topic": "מתחילים וכותבים תשובה",
+      "label": "לומדים ומבינים",
+      "sourceSlide": 2
+    },
+    {
+      "step": 11,
+      "kind": "lesson",
+      "title": "ארבע פעולות בשאלת אירוע",
+      "topic": "מתחילים וכותבים תשובה",
+      "label": "לומדים ומבינים",
+      "sourceSlide": 3
+    },
+    {
+      "step": 12,
+      "kind": "lesson",
+      "title": "ידע והשוואה: עונים בדיוק למה שנשאל",
+      "topic": "מתחילים וכותבים תשובה",
+      "label": "לומדים ומבינים",
+      "sourceSlide": 4
+    },
+    {
+      "step": 13,
+      "kind": "lesson",
+      "title": "קטע חדש: מפרידים בין ידע לראיה",
+      "topic": "מתחילים וכותבים תשובה",
+      "label": "לומדים ומבינים",
+      "sourceSlide": 5
+    },
+    {
+      "step": 14,
+      "kind": "lesson",
+      "title": "שאלת עמדה: טענה ושני נימוקים",
+      "topic": "מתחילים וכותבים תשובה",
+      "label": "לומדים ומבינים",
+      "sourceSlide": 6
+    },
+    {
+      "step": 15,
+      "kind": "question",
+      "title": "מה חסר בתשובה הזאת?",
+      "topic": "מתחילים וכותבים תשובה",
+      "label": "תרגול 1 מתוך 37 · נסו בעצמכם",
+      "sourceSlide": 7,
+      "questionId": 1,
+      "practiceNumber": 1
+    },
+    {
+      "step": 16,
+      "kind": "answer",
+      "title": "מה חסר בתשובה הזאת?",
+      "topic": "מתחילים וכותבים תשובה",
+      "label": "תרגול 1 מתוך 37 · תשובה לדוגמה",
+      "sourceSlide": 8,
+      "questionId": 1,
+      "practiceNumber": 1
+    },
+    {
+      "step": 17,
+      "kind": "lesson",
+      "title": "הרקע: מן ההכרה הלאומית להקמה",
+      "topic": "הקמת המדינה והכרזת העצמאות",
+      "label": "לומדים ומבינים",
+      "sourceSlide": 10
+    },
+    {
+      "step": 18,
+      "kind": "lesson",
+      "title": "שלושת חלקי ההכרזה",
+      "topic": "הקמת המדינה והכרזת העצמאות",
+      "label": "לומדים ומבינים",
+      "sourceSlide": 11
+    },
+    {
+      "step": 19,
+      "kind": "lesson",
+      "title": "הצדקות להקמת מדינה יהודית",
+      "topic": "הקמת המדינה והכרזת העצמאות",
+      "label": "לומדים ומבינים",
+      "sourceSlide": 12
+    },
+    {
+      "step": 20,
+      "kind": "question",
+      "title": "איזו הצדקה?",
+      "topic": "הקמת המדינה והכרזת העצמאות",
+      "label": "תרגול 2 מתוך 37 · נסו בעצמכם",
+      "sourceSlide": 13,
+      "questionId": 2,
+      "practiceNumber": 2
+    },
+    {
+      "step": 21,
+      "kind": "answer",
+      "title": "איזו הצדקה?",
+      "topic": "הקמת המדינה והכרזת העצמאות",
+      "label": "תרגול 2 מתוך 37 · תשובה לדוגמה",
+      "sourceSlide": 14,
+      "questionId": 2,
+      "practiceNumber": 2
+    },
+    {
+      "step": 22,
+      "kind": "lesson",
+      "title": "יהודית ודמוקרטית בהכרזה",
+      "topic": "הקמת המדינה והכרזת העצמאות",
+      "label": "לומדים ומבינים",
+      "sourceSlide": 15
+    },
+    {
+      "step": 23,
+      "kind": "lesson",
+      "title": "ארבע פניות: אל מי ומה מבקשים?",
+      "topic": "הקמת המדינה והכרזת העצמאות",
+      "label": "לומדים ומבינים",
+      "sourceSlide": 16
+    },
+    {
+      "step": 24,
+      "kind": "question",
+      "title": "שוויון לצד קשר לאומי",
+      "topic": "הקמת המדינה והכרזת העצמאות",
+      "label": "תרגול 3 מתוך 37 · נסו בעצמכם",
+      "sourceSlide": 17,
+      "questionId": 3,
+      "practiceNumber": 3
+    },
+    {
+      "step": 25,
+      "kind": "answer",
+      "title": "שוויון לצד קשר לאומי",
+      "topic": "הקמת המדינה והכרזת העצמאות",
+      "label": "תרגול 3 מתוך 37 · תשובה לדוגמה",
+      "sourceSlide": 18,
+      "questionId": 3,
+      "practiceNumber": 3
+    },
+    {
+      "step": 26,
+      "kind": "question",
+      "title": "מה עושה כל משפט?",
+      "topic": "הקמת המדינה והכרזת העצמאות",
+      "label": "תרגול 4 מתוך 37 · נסו בעצמכם",
+      "sourceSlide": 20,
+      "questionId": 4,
+      "practiceNumber": 4
+    },
+    {
+      "step": 27,
+      "kind": "answer",
+      "title": "מה עושה כל משפט?",
+      "topic": "הקמת המדינה והכרזת העצמאות",
+      "label": "תרגול 4 מתוך 37 · תשובה לדוגמה",
+      "sourceSlide": 21,
+      "questionId": 4,
+      "practiceNumber": 4
+    },
+    {
+      "step": 28,
+      "kind": "lesson",
+      "title": "קבוצה אתנית ולאום",
+      "topic": "לאומיות ואופייה היהודי של המדינה",
+      "label": "לומדים ומבינים",
+      "sourceSlide": 22
+    },
+    {
+      "step": 29,
+      "kind": "lesson",
+      "title": "שני בסיסים ללאומיות",
+      "topic": "לאומיות ואופייה היהודי של המדינה",
+      "label": "לומדים ומבינים",
+      "sourceSlide": 23
+    },
+    {
+      "step": 30,
+      "kind": "question",
+      "title": "על מה מבוססת השייכות?",
+      "topic": "לאומיות ואופייה היהודי של המדינה",
+      "label": "תרגול 5 מתוך 37 · נסו בעצמכם",
+      "sourceSlide": 24,
+      "questionId": 5,
+      "practiceNumber": 5
+    },
+    {
+      "step": 31,
+      "kind": "answer",
+      "title": "על מה מבוססת השייכות?",
+      "topic": "לאומיות ואופייה היהודי של המדינה",
+      "label": "תרגול 5 מתוך 37 · תשובה לדוגמה",
+      "sourceSlide": 25,
+      "questionId": 5,
+      "practiceNumber": 5
+    },
+    {
+      "step": 32,
+      "kind": "lesson",
+      "title": "דת ותרבות: עמדות על אופי המדינה",
+      "topic": "לאומיות ואופייה היהודי של המדינה",
+      "label": "לומדים ומבינים",
+      "sourceSlide": 28
+    },
+    {
+      "step": 33,
+      "kind": "question",
+      "title": "מורשת או חיוב דתי?",
+      "topic": "לאומיות ואופייה היהודי של המדינה",
+      "label": "תרגול 6 מתוך 37 · נסו בעצמכם",
+      "sourceSlide": 29,
+      "questionId": 6,
+      "practiceNumber": 6
+    },
+    {
+      "step": 34,
+      "kind": "answer",
+      "title": "מורשת או חיוב דתי?",
+      "topic": "לאומיות ואופייה היהודי של המדינה",
+      "label": "תרגול 6 מתוך 37 · תשובה לדוגמה",
+      "sourceSlide": 30,
+      "questionId": 6,
+      "practiceNumber": 6
+    },
+    {
+      "step": 35,
+      "kind": "lesson",
+      "title": "מאפיינים יהודיים במרחב הציבורי",
+      "topic": "לאומיות ואופייה היהודי של המדינה",
+      "label": "לומדים ומבינים",
+      "sourceSlide": 31
+    },
+    {
+      "step": 36,
+      "kind": "lesson",
+      "title": "חוקים בעלי ביטוי יהודי",
+      "topic": "לאומיות ואופייה היהודי של המדינה",
+      "label": "לומדים ומבינים",
+      "sourceSlide": 32
+    },
+    {
+      "step": 37,
+      "kind": "lesson",
+      "title": "חוק יסוד: ישראל — מדינת הלאום",
+      "topic": "לאומיות ואופייה היהודי של המדינה",
+      "label": "לומדים ומבינים",
+      "sourceSlide": 35
+    },
+    {
+      "step": 38,
+      "kind": "lesson",
+      "title": "הסדר הסטטוס קוו",
+      "topic": "לאומיות ואופייה היהודי של המדינה",
+      "label": "לומדים ומבינים",
+      "sourceSlide": 36
+    },
+    {
+      "step": 39,
+      "kind": "question",
+      "title": "פשרה בתחום רגיש",
+      "topic": "לאומיות ואופייה היהודי של המדינה",
+      "label": "תרגול 7 מתוך 37 · נסו בעצמכם",
+      "sourceSlide": 37,
+      "questionId": 8,
+      "practiceNumber": 7
+    },
+    {
+      "step": 40,
+      "kind": "answer",
+      "title": "פשרה בתחום רגיש",
+      "topic": "לאומיות ואופייה היהודי של המדינה",
+      "label": "תרגול 7 מתוך 37 · תשובה לדוגמה",
+      "sourceSlide": 38,
+      "questionId": 8,
+      "practiceNumber": 7
+    },
+    {
+      "step": 41,
+      "kind": "lesson",
+      "title": "זהות לאומית וזכויות אזרח",
+      "topic": "לאומיות ואופייה היהודי של המדינה",
+      "label": "לומדים ומבינים",
+      "sourceSlide": 39
+    },
+    {
+      "step": 42,
+      "kind": "question",
+      "title": "סמל ציבורי ושירות לאזרח",
+      "topic": "לאומיות ואופייה היהודי של המדינה",
+      "label": "תרגול 8 מתוך 37 · נסו בעצמכם",
+      "sourceSlide": 40,
+      "questionId": 9,
+      "practiceNumber": 8
+    },
+    {
+      "step": 43,
+      "kind": "answer",
+      "title": "סמל ציבורי ושירות לאזרח",
+      "topic": "לאומיות ואופייה היהודי של המדינה",
+      "label": "תרגול 8 מתוך 37 · תשובה לדוגמה",
+      "sourceSlide": 41,
+      "questionId": 9,
+      "practiceNumber": 8
+    },
+    {
+      "step": 44,
+      "kind": "lesson",
+      "title": "ישראל ויהודי התפוצות: מחויבות הדדית",
+      "topic": "תפוצות, מיעוטים וחיים משותפים",
+      "label": "לומדים ומבינים",
+      "sourceSlide": 42
+    },
+    {
+      "step": 45,
+      "kind": "question",
+      "title": "קשר לעם מעבר לאזרחות",
+      "topic": "תפוצות, מיעוטים וחיים משותפים",
+      "label": "תרגול 9 מתוך 37 · נסו בעצמכם",
+      "sourceSlide": 43,
+      "questionId": 10,
+      "practiceNumber": 9
+    },
+    {
+      "step": 46,
+      "kind": "answer",
+      "title": "קשר לעם מעבר לאזרחות",
+      "topic": "תפוצות, מיעוטים וחיים משותפים",
+      "label": "תרגול 9 מתוך 37 · תשובה לדוגמה",
+      "sourceSlide": 44,
+      "questionId": 10,
+      "practiceNumber": 9
+    },
+    {
+      "step": 47,
+      "kind": "lesson",
+      "title": "מכירים מיעוט בלי להכליל",
+      "topic": "תפוצות, מיעוטים וחיים משותפים",
+      "label": "לומדים ומבינים",
+      "sourceSlide": 45
+    },
+    {
+      "step": 48,
+      "kind": "lesson",
+      "title": "זכויות המיעוט: אדם, אזרח וקבוצה",
+      "topic": "תפוצות, מיעוטים וחיים משותפים",
+      "label": "לומדים ומבינים",
+      "sourceSlide": 46
+    },
+    {
+      "step": 49,
+      "kind": "lesson",
+      "title": "איך זהות קבוצתית מופיעה בציבור?",
+      "topic": "תפוצות, מיעוטים וחיים משותפים",
+      "label": "לומדים ומבינים",
+      "sourceSlide": 47
+    },
+    {
+      "step": 50,
+      "kind": "question",
+      "title": "למי שייכת הזכות המתוארת?",
+      "topic": "תפוצות, מיעוטים וחיים משותפים",
+      "label": "תרגול 10 מתוך 37 · נסו בעצמכם",
+      "sourceSlide": 48,
+      "questionId": 11,
+      "practiceNumber": 10
+    },
+    {
+      "step": 51,
+      "kind": "answer",
+      "title": "למי שייכת הזכות המתוארת?",
+      "topic": "תפוצות, מיעוטים וחיים משותפים",
+      "label": "תרגול 10 מתוך 37 · תשובה לדוגמה",
+      "sourceSlide": 49,
+      "questionId": 11,
+      "practiceNumber": 10
+    },
+    {
+      "step": 52,
+      "kind": "lesson",
+      "title": "השסע הלאומי ודרכי התמודדות",
+      "topic": "תפוצות, מיעוטים וחיים משותפים",
+      "label": "לומדים ומבינים",
+      "sourceSlide": 50
+    },
+    {
+      "step": 53,
+      "kind": "question",
+      "title": "לא רק לומר ״לחיות יחד״",
+      "topic": "תפוצות, מיעוטים וחיים משותפים",
+      "label": "תרגול 11 מתוך 37 · נסו בעצמכם",
+      "sourceSlide": 51,
+      "questionId": 12,
+      "practiceNumber": 11
+    },
+    {
+      "step": 54,
+      "kind": "answer",
+      "title": "לא רק לומר ״לחיות יחד״",
+      "topic": "תפוצות, מיעוטים וחיים משותפים",
+      "label": "תרגול 11 מתוך 37 · תשובה לדוגמה",
+      "sourceSlide": 52,
+      "questionId": 12,
+      "practiceNumber": 11
+    },
+    {
+      "step": 55,
+      "kind": "lesson",
+      "title": "שלטון העם",
+      "topic": "עקרונות הדמוקרטיה",
+      "label": "לומדים ומבינים",
+      "sourceSlide": 53
+    },
+    {
+      "step": 56,
+      "kind": "lesson",
+      "title": "התנאים לבחירות דמוקרטיות",
+      "topic": "עקרונות הדמוקרטיה",
+      "label": "לומדים ומבינים",
+      "sourceSlide": 54
+    },
+    {
+      "step": 57,
+      "kind": "question",
+      "title": "מצלמה ליד הקלפי",
+      "topic": "עקרונות הדמוקרטיה",
+      "label": "תרגול 12 מתוך 37 · נסו בעצמכם",
+      "sourceSlide": 55,
+      "questionId": 13,
+      "practiceNumber": 12
+    },
+    {
+      "step": 58,
+      "kind": "answer",
+      "title": "מצלמה ליד הקלפי",
+      "topic": "עקרונות הדמוקרטיה",
+      "label": "תרגול 12 מתוך 37 · תשובה לדוגמה",
+      "sourceSlide": 56,
+      "questionId": 13,
+      "practiceNumber": 12
+    },
+    {
+      "step": 59,
+      "kind": "lesson",
+      "title": "שיטת הבחירות לכנסת",
+      "topic": "עקרונות הדמוקרטיה",
+      "label": "לומדים ומבינים",
+      "sourceSlide": 57
+    },
+    {
+      "step": 60,
+      "kind": "lesson",
+      "title": "פלורליזם, סובלנות והסכמיות",
+      "topic": "עקרונות הדמוקרטיה",
+      "label": "לומדים ומבינים",
+      "sourceSlide": 58
+    },
+    {
+      "step": 61,
+      "kind": "question",
+      "title": "שלושה עקרונות, שלושה משפטים",
+      "topic": "עקרונות הדמוקרטיה",
+      "label": "תרגול 13 מתוך 37 · נסו בעצמכם",
+      "sourceSlide": 59,
+      "questionId": 14,
+      "practiceNumber": 13
+    },
+    {
+      "step": 62,
+      "kind": "answer",
+      "title": "שלושה עקרונות, שלושה משפטים",
+      "topic": "עקרונות הדמוקרטיה",
+      "label": "תרגול 13 מתוך 37 · תשובה לדוגמה",
+      "sourceSlide": 60,
+      "questionId": 14,
+      "practiceNumber": 13
+    },
+    {
+      "step": 63,
+      "kind": "lesson",
+      "title": "הכרעת הרוב וגבולותיה",
+      "topic": "עקרונות הדמוקרטיה",
+      "label": "לומדים ומבינים",
+      "sourceSlide": 61
+    },
+    {
+      "step": 64,
+      "kind": "question",
+      "title": "ההחלטה על הבחירות הבאות",
+      "topic": "עקרונות הדמוקרטיה",
+      "label": "תרגול 14 מתוך 37 · נסו בעצמכם",
+      "sourceSlide": 62,
+      "questionId": 15,
+      "practiceNumber": 14
+    },
+    {
+      "step": 65,
+      "kind": "answer",
+      "title": "ההחלטה על הבחירות הבאות",
+      "topic": "עקרונות הדמוקרטיה",
+      "label": "תרגול 14 מתוך 37 · תשובה לדוגמה",
+      "sourceSlide": 63,
+      "questionId": 15,
+      "practiceNumber": 14
+    },
+    {
+      "step": 66,
+      "kind": "lesson",
+      "title": "תרבות פוליטית דמוקרטית",
+      "topic": "עקרונות הדמוקרטיה",
+      "label": "לומדים ומבינים",
+      "sourceSlide": 64
+    },
+    {
+      "step": 67,
+      "kind": "question",
+      "title": "מפסידים בבחירות וממשיכים לפעול",
+      "topic": "עקרונות הדמוקרטיה",
+      "label": "תרגול 15 מתוך 37 · נסו בעצמכם",
+      "sourceSlide": 65,
+      "questionId": 16,
+      "practiceNumber": 15
+    },
+    {
+      "step": 68,
+      "kind": "answer",
+      "title": "מפסידים בבחירות וממשיכים לפעול",
+      "topic": "עקרונות הדמוקרטיה",
+      "label": "תרגול 15 מתוך 37 · תשובה לדוגמה",
+      "sourceSlide": 66,
+      "questionId": 16,
+      "practiceNumber": 15
+    },
+    {
+      "step": 69,
+      "kind": "lesson",
+      "title": "זכויות טבעיות: נקודת המוצא",
+      "topic": "זכויות האדם והאזרח",
+      "label": "לומדים ומבינים",
+      "sourceSlide": 67
+    },
+    {
+      "step": 70,
+      "kind": "lesson",
+      "title": "חיים וביטחון",
+      "topic": "זכויות האדם והאזרח",
+      "label": "לומדים ומבינים",
+      "sourceSlide": 68
+    },
+    {
+      "step": 71,
+      "kind": "lesson",
+      "title": "חירות, מחשבה ומצפון",
+      "topic": "זכויות האדם והאזרח",
+      "label": "לומדים ומבינים",
+      "sourceSlide": 69
+    },
+    {
+      "step": 72,
+      "kind": "lesson",
+      "title": "חופש הביטוי וזכות הציבור לדעת",
+      "topic": "זכויות האדם והאזרח",
+      "label": "לומדים ומבינים",
+      "sourceSlide": 70
+    },
+    {
+      "step": 73,
+      "kind": "question",
+      "title": "מאמר ביקורת ברשת",
+      "topic": "זכויות האדם והאזרח",
+      "label": "תרגול 16 מתוך 37 · נסו בעצמכם",
+      "sourceSlide": 71,
+      "questionId": 17,
+      "practiceNumber": 16
+    },
+    {
+      "step": 74,
+      "kind": "answer",
+      "title": "מאמר ביקורת ברשת",
+      "topic": "זכויות האדם והאזרח",
+      "label": "תרגול 16 מתוך 37 · תשובה לדוגמה",
+      "sourceSlide": 72,
+      "questionId": 17,
+      "practiceNumber": 16
+    },
+    {
+      "step": 75,
+      "kind": "lesson",
+      "title": "חופש דת וחופש מדת",
+      "topic": "זכויות האדם והאזרח",
+      "label": "לומדים ומבינים",
+      "sourceSlide": 73
+    },
+    {
+      "step": 76,
+      "kind": "question",
+      "title": "טקס חובה",
+      "topic": "זכויות האדם והאזרח",
+      "label": "תרגול 17 מתוך 37 · נסו בעצמכם",
+      "sourceSlide": 74,
+      "questionId": 18,
+      "practiceNumber": 17
+    },
+    {
+      "step": 77,
+      "kind": "answer",
+      "title": "טקס חובה",
+      "topic": "זכויות האדם והאזרח",
+      "label": "תרגול 17 מתוך 37 · תשובה לדוגמה",
+      "sourceSlide": 75,
+      "questionId": 18,
+      "practiceNumber": 17
+    },
+    {
+      "step": 78,
+      "kind": "lesson",
+      "title": "תנועה ועיסוק",
+      "topic": "זכויות האדם והאזרח",
+      "label": "לומדים ומבינים",
+      "sourceSlide": 76
+    },
+    {
+      "step": 79,
+      "kind": "lesson",
+      "title": "כבוד, פרטיות ושם טוב",
+      "topic": "זכויות האדם והאזרח",
+      "label": "לומדים ומבינים",
+      "sourceSlide": 77
+    },
+    {
+      "step": 80,
+      "kind": "question",
+      "title": "שני פרסומים, שתי פגיעות",
+      "topic": "זכויות האדם והאזרח",
+      "label": "תרגול 18 מתוך 37 · נסו בעצמכם",
+      "sourceSlide": 78,
+      "questionId": 19,
+      "practiceNumber": 18
+    },
+    {
+      "step": 81,
+      "kind": "answer",
+      "title": "שני פרסומים, שתי פגיעות",
+      "topic": "זכויות האדם והאזרח",
+      "label": "תרגול 18 מתוך 37 · תשובה לדוגמה",
+      "sourceSlide": 79,
+      "questionId": 19,
+      "practiceNumber": 18
+    },
+    {
+      "step": 82,
+      "kind": "lesson",
+      "title": "קניין והליך הוגן",
+      "topic": "זכויות האדם והאזרח",
+      "label": "לומדים ומבינים",
+      "sourceSlide": 80
+    },
+    {
+      "step": 83,
+      "kind": "question",
+      "title": "לפני שקובעים אשמה",
+      "topic": "זכויות האדם והאזרח",
+      "label": "תרגול 19 מתוך 37 · נסו בעצמכם",
+      "sourceSlide": 81,
+      "questionId": 20,
+      "practiceNumber": 19
+    },
+    {
+      "step": 84,
+      "kind": "answer",
+      "title": "לפני שקובעים אשמה",
+      "topic": "זכויות האדם והאזרח",
+      "label": "תרגול 19 מתוך 37 · תשובה לדוגמה",
+      "sourceSlide": 82,
+      "questionId": 20,
+      "practiceNumber": 19
+    },
+    {
+      "step": 85,
+      "kind": "lesson",
+      "title": "זכויות פוליטיות וחובות",
+      "topic": "זכויות האדם והאזרח",
+      "label": "לומדים ומבינים",
+      "sourceSlide": 83
+    },
+    {
+      "step": 86,
+      "kind": "question",
+      "title": "טענה לבדיקה",
+      "topic": "זכויות האדם והאזרח",
+      "label": "תרגול 20 מתוך 37 · נסו בעצמכם",
+      "sourceSlide": 84,
+      "questionId": 21,
+      "practiceNumber": 20
+    },
+    {
+      "step": 87,
+      "kind": "answer",
+      "title": "טענה לבדיקה",
+      "topic": "זכויות האדם והאזרח",
+      "label": "תרגול 20 מתוך 37 · תשובה לדוגמה",
+      "sourceSlide": 85,
+      "questionId": 21,
+      "practiceNumber": 20
+    },
+    {
+      "step": 88,
+      "kind": "lesson",
+      "title": "שוויון ואפליה פסולה",
+      "topic": "שוויון ומדיניות כלכלית",
+      "label": "לומדים ומבינים",
+      "sourceSlide": 86
+    },
+    {
+      "step": 89,
+      "kind": "lesson",
+      "title": "הבחנה והעדפה מתקנת",
+      "topic": "שוויון ומדיניות כלכלית",
+      "label": "לומדים ומבינים",
+      "sourceSlide": 87
+    },
+    {
+      "step": 90,
+      "kind": "question",
+      "title": "שלוש החלטות קבלה",
+      "topic": "שוויון ומדיניות כלכלית",
+      "label": "תרגול 21 מתוך 37 · נסו בעצמכם",
+      "sourceSlide": 88,
+      "questionId": 22,
+      "practiceNumber": 21
+    },
+    {
+      "step": 91,
+      "kind": "answer",
+      "title": "שלוש החלטות קבלה",
+      "topic": "שוויון ומדיניות כלכלית",
+      "label": "תרגול 21 מתוך 37 · תשובה לדוגמה",
+      "sourceSlide": 89,
+      "questionId": 22,
+      "practiceNumber": 21
+    },
+    {
+      "step": 92,
+      "kind": "lesson",
+      "title": "הגישה הליברלית בכלכלה",
+      "topic": "שוויון ומדיניות כלכלית",
+      "label": "לומדים ומבינים",
+      "sourceSlide": 90
+    },
+    {
+      "step": 93,
+      "kind": "lesson",
+      "title": "הגישה הסוציאל־דמוקרטית",
+      "topic": "שוויון ומדיניות כלכלית",
+      "label": "לומדים ומבינים",
+      "sourceSlide": 91
+    },
+    {
+      "step": 94,
+      "kind": "question",
+      "title": "שירות ציבורי רחב יותר",
+      "topic": "שוויון ומדיניות כלכלית",
+      "label": "תרגול 22 מתוך 37 · נסו בעצמכם",
+      "sourceSlide": 92,
+      "questionId": 23,
+      "practiceNumber": 22
+    },
+    {
+      "step": 95,
+      "kind": "answer",
+      "title": "שירות ציבורי רחב יותר",
+      "topic": "שוויון ומדיניות כלכלית",
+      "label": "תרגול 22 מתוך 37 · תשובה לדוגמה",
+      "sourceSlide": 93,
+      "questionId": 23,
+      "practiceNumber": 22
+    },
+    {
+      "step": 96,
+      "kind": "question",
+      "title": "נימוק בעד ונימוק נגד",
+      "topic": "שוויון ומדיניות כלכלית",
+      "label": "תרגול 23 מתוך 37 · נסו בעצמכם",
+      "sourceSlide": 94,
+      "questionId": 24,
+      "practiceNumber": 23
+    },
+    {
+      "step": 97,
+      "kind": "answer",
+      "title": "נימוק בעד ונימוק נגד",
+      "topic": "שוויון ומדיניות כלכלית",
+      "label": "תרגול 23 מתוך 37 · תשובה לדוגמה",
+      "sourceSlide": 95,
+      "questionId": 24,
+      "practiceNumber": 23
+    },
+    {
+      "step": 98,
+      "kind": "lesson",
+      "title": "למה מגבילים שלטון נבחר?",
+      "topic": "הגבלת השלטון ושלטון החוק",
+      "label": "לומדים ומבינים",
+      "sourceSlide": 96
+    },
+    {
+      "step": 99,
+      "kind": "lesson",
+      "title": "הפרדת רשויות ואיזונים",
+      "topic": "הגבלת השלטון ושלטון החוק",
+      "label": "לומדים ומבינים",
+      "sourceSlide": 97
+    },
+    {
+      "step": 100,
+      "kind": "lesson",
+      "title": "מנגנוני פיקוח מוסדיים",
+      "topic": "הגבלת השלטון ושלטון החוק",
+      "label": "לומדים ומבינים",
+      "sourceSlide": 98
+    },
+    {
+      "step": 101,
+      "kind": "question",
+      "title": "ועדה מזמינה שר",
+      "topic": "הגבלת השלטון ושלטון החוק",
+      "label": "תרגול 24 מתוך 37 · נסו בעצמכם",
+      "sourceSlide": 99,
+      "questionId": 25,
+      "practiceNumber": 24
+    },
+    {
+      "step": 102,
+      "kind": "answer",
+      "title": "ועדה מזמינה שר",
+      "topic": "הגבלת השלטון ושלטון החוק",
+      "label": "תרגול 24 מתוך 37 · תשובה לדוגמה",
+      "sourceSlide": 100,
+      "questionId": 25,
+      "practiceNumber": 24
+    },
+    {
+      "step": 103,
+      "kind": "lesson",
+      "title": "מנגנוני פיקוח שאינם מוסדיים",
+      "topic": "הגבלת השלטון ושלטון החוק",
+      "label": "לומדים ומבינים",
+      "sourceSlide": 101
+    },
+    {
+      "step": 104,
+      "kind": "question",
+      "title": "דוח של ארגון אזרחי",
+      "topic": "הגבלת השלטון ושלטון החוק",
+      "label": "תרגול 25 מתוך 37 · נסו בעצמכם",
+      "sourceSlide": 102,
+      "questionId": 26,
+      "practiceNumber": 25
+    },
+    {
+      "step": 105,
+      "kind": "answer",
+      "title": "דוח של ארגון אזרחי",
+      "topic": "הגבלת השלטון ושלטון החוק",
+      "label": "תרגול 25 מתוך 37 · תשובה לדוגמה",
+      "sourceSlide": 103,
+      "questionId": 26,
+      "practiceNumber": 25
+    },
+    {
+      "step": 106,
+      "kind": "lesson",
+      "title": "שלטון החוק: גם השלטון כפוף",
+      "topic": "הגבלת השלטון ושלטון החוק",
+      "label": "לומדים ומבינים",
+      "sourceSlide": 104
+    },
+    {
+      "step": 107,
+      "kind": "lesson",
+      "title": "סוגי עבריינות: מי פועל ולשם מה?",
+      "topic": "הגבלת השלטון ושלטון החוק",
+      "label": "לומדים ומבינים",
+      "sourceSlide": 105
+    },
+    {
+      "step": 108,
+      "kind": "question",
+      "title": "השימוש בכספי התקציב",
+      "topic": "הגבלת השלטון ושלטון החוק",
+      "label": "תרגול 26 מתוך 37 · נסו בעצמכם",
+      "sourceSlide": 106,
+      "questionId": 27,
+      "practiceNumber": 26
+    },
+    {
+      "step": 109,
+      "kind": "answer",
+      "title": "השימוש בכספי התקציב",
+      "topic": "הגבלת השלטון ושלטון החוק",
+      "label": "תרגול 26 מתוך 37 · תשובה לדוגמה",
+      "sourceSlide": 107,
+      "questionId": 27,
+      "practiceNumber": 26
+    },
+    {
+      "step": 110,
+      "kind": "lesson",
+      "title": "פקודה בלתי חוקית ובעליל",
+      "topic": "הגבלת השלטון ושלטון החוק",
+      "label": "לומדים ומבינים",
+      "sourceSlide": 108
+    },
+    {
+      "step": 111,
+      "kind": "question",
+      "title": "פקודה לפגוע באדם חסר הגנה",
+      "topic": "הגבלת השלטון ושלטון החוק",
+      "label": "תרגול 27 מתוך 37 · נסו בעצמכם",
+      "sourceSlide": 109,
+      "questionId": 28,
+      "practiceNumber": 27
+    },
+    {
+      "step": 112,
+      "kind": "answer",
+      "title": "פקודה לפגוע באדם חסר הגנה",
+      "topic": "הגבלת השלטון ושלטון החוק",
+      "label": "תרגול 27 מתוך 37 · תשובה לדוגמה",
+      "sourceSlide": 110,
+      "questionId": 28,
+      "practiceNumber": 27
+    },
+    {
+      "step": 113,
+      "kind": "lesson",
+      "title": "זכויות מתנגשות: מחפשים איזון",
+      "topic": "ביטחון, איזון ודמוקרטיה מתגוננת",
+      "label": "לומדים ומבינים",
+      "sourceSlide": 112
+    },
+    {
+      "step": 114,
+      "kind": "question",
+      "title": "הפגנה ליד בית חולים",
+      "topic": "ביטחון, איזון ודמוקרטיה מתגוננת",
+      "label": "תרגול 28 מתוך 37 · נסו בעצמכם",
+      "sourceSlide": 113,
+      "questionId": 29,
+      "practiceNumber": 28
+    },
+    {
+      "step": 115,
+      "kind": "answer",
+      "title": "הפגנה ליד בית חולים",
+      "topic": "ביטחון, איזון ודמוקרטיה מתגוננת",
+      "label": "תרגול 28 מתוך 37 · תשובה לדוגמה",
+      "sourceSlide": 114,
+      "questionId": 29,
+      "practiceNumber": 28
+    },
+    {
+      "step": 116,
+      "kind": "lesson",
+      "title": "דמוקרטיה מתגוננת",
+      "topic": "ביטחון, איזון ודמוקרטיה מתגוננת",
+      "label": "לומדים ומבינים",
+      "sourceSlide": 115
+    },
+    {
+      "step": 117,
+      "kind": "lesson",
+      "title": "ביטחון ותקנות לשעת חירום",
+      "topic": "ביטחון, איזון ודמוקרטיה מתגוננת",
+      "label": "לומדים ומבינים",
+      "sourceSlide": 116
+    },
+    {
+      "step": 118,
+      "kind": "lesson",
+      "title": "מעצר מנהלי",
+      "topic": "ביטחון, איזון ודמוקרטיה מתגוננת",
+      "label": "לומדים ומבינים",
+      "sourceSlide": 117
+    },
+    {
+      "step": 119,
+      "kind": "question",
+      "title": "מניעה או ענישה?",
+      "topic": "ביטחון, איזון ודמוקרטיה מתגוננת",
+      "label": "תרגול 29 מתוך 37 · נסו בעצמכם",
+      "sourceSlide": 118,
+      "questionId": 30,
+      "practiceNumber": 29
+    },
+    {
+      "step": 120,
+      "kind": "answer",
+      "title": "מניעה או ענישה?",
+      "topic": "ביטחון, איזון ודמוקרטיה מתגוננת",
+      "label": "תרגול 29 מתוך 37 · תשובה לדוגמה",
+      "sourceSlide": 119,
+      "questionId": 30,
+      "practiceNumber": 29
+    },
+    {
+      "step": 121,
+      "kind": "lesson",
+      "title": "חוק יסוד וחוק רגיל",
+      "topic": "יסודות חוקתיים ושלוש הרשויות",
+      "label": "לומדים ומבינים",
+      "sourceSlide": 121
+    },
+    {
+      "step": 122,
+      "kind": "lesson",
+      "title": "חוק יסוד: כבוד האדם וחירותו",
+      "topic": "יסודות חוקתיים ושלוש הרשויות",
+      "label": "לומדים ומבינים",
+      "sourceSlide": 122
+    },
+    {
+      "step": 123,
+      "kind": "question",
+      "title": "שתי דרכים להשגת המטרה",
+      "topic": "יסודות חוקתיים ושלוש הרשויות",
+      "label": "תרגול 30 מתוך 37 · נסו בעצמכם",
+      "sourceSlide": 123,
+      "questionId": 31,
+      "practiceNumber": 30
+    },
+    {
+      "step": 124,
+      "kind": "answer",
+      "title": "שתי דרכים להשגת המטרה",
+      "topic": "יסודות חוקתיים ושלוש הרשויות",
+      "label": "תרגול 30 מתוך 37 · תשובה לדוגמה",
+      "sourceSlide": 124,
+      "questionId": 31,
+      "practiceNumber": 30
+    },
+    {
+      "step": 125,
+      "kind": "lesson",
+      "title": "המהפכה החוקתית",
+      "topic": "יסודות חוקתיים ושלוש הרשויות",
+      "label": "לומדים ומבינים",
+      "sourceSlide": 126
+    },
+    {
+      "step": 126,
+      "kind": "lesson",
+      "title": "הכנסת: יותר מחקיקה",
+      "topic": "יסודות חוקתיים ושלוש הרשויות",
+      "label": "לומדים ומבינים",
+      "sourceSlide": 127
+    },
+    {
+      "step": 127,
+      "kind": "lesson",
+      "title": "מליאה, ועדות, קואליציה ואופוזיציה",
+      "topic": "יסודות חוקתיים ושלוש הרשויות",
+      "label": "לומדים ומבינים",
+      "sourceSlide": 128
+    },
+    {
+      "step": 128,
+      "kind": "question",
+      "title": "ישיבה בוועדה, הצבעה במליאה",
+      "topic": "יסודות חוקתיים ושלוש הרשויות",
+      "label": "תרגול 31 מתוך 37 · נסו בעצמכם",
+      "sourceSlide": 129,
+      "questionId": 32,
+      "practiceNumber": 31
+    },
+    {
+      "step": 129,
+      "kind": "answer",
+      "title": "ישיבה בוועדה, הצבעה במליאה",
+      "topic": "יסודות חוקתיים ושלוש הרשויות",
+      "label": "תרגול 31 מתוך 37 · תשובה לדוגמה",
+      "sourceSlide": 130,
+      "questionId": 32,
+      "practiceNumber": 31
+    },
+    {
+      "step": 130,
+      "kind": "lesson",
+      "title": "הממשלה: מדיניות וביצוע",
+      "topic": "יסודות חוקתיים ושלוש הרשויות",
+      "label": "לומדים ומבינים",
+      "sourceSlide": 132
+    },
+    {
+      "step": 131,
+      "kind": "lesson",
+      "title": "חקיקת משנה ותקנות",
+      "topic": "יסודות חוקתיים ושלוש הרשויות",
+      "label": "לומדים ומבינים",
+      "sourceSlide": 133
+    },
+    {
+      "step": 132,
+      "kind": "question",
+      "title": "החוק קובע מסגרת, השר מפרט",
+      "topic": "יסודות חוקתיים ושלוש הרשויות",
+      "label": "תרגול 32 מתוך 37 · נסו בעצמכם",
+      "sourceSlide": 134,
+      "questionId": 33,
+      "practiceNumber": 32
+    },
+    {
+      "step": 133,
+      "kind": "answer",
+      "title": "החוק קובע מסגרת, השר מפרט",
+      "topic": "יסודות חוקתיים ושלוש הרשויות",
+      "label": "תרגול 32 מתוך 37 · תשובה לדוגמה",
+      "sourceSlide": 135,
+      "questionId": 33,
+      "practiceNumber": 32
+    },
+    {
+      "step": 134,
+      "kind": "lesson",
+      "title": "אחריות ממשלתית ומיניסטריאלית",
+      "topic": "יסודות חוקתיים ושלוש הרשויות",
+      "label": "לומדים ומבינים",
+      "sourceSlide": 136
+    },
+    {
+      "step": 135,
+      "kind": "lesson",
+      "title": "עצמאות הרשות השופטת",
+      "topic": "יסודות חוקתיים ושלוש הרשויות",
+      "label": "לומדים ומבינים",
+      "sourceSlide": 137
+    },
+    {
+      "step": 136,
+      "kind": "question",
+      "title": "איום על שופט",
+      "topic": "יסודות חוקתיים ושלוש הרשויות",
+      "label": "תרגול 33 מתוך 37 · נסו בעצמכם",
+      "sourceSlide": 138,
+      "questionId": 34,
+      "practiceNumber": 33
+    },
+    {
+      "step": 137,
+      "kind": "answer",
+      "title": "איום על שופט",
+      "topic": "יסודות חוקתיים ושלוש הרשויות",
+      "label": "תרגול 33 מתוך 37 · תשובה לדוגמה",
+      "sourceSlide": 139,
+      "questionId": 34,
+      "practiceNumber": 33
+    },
+    {
+      "step": 138,
+      "kind": "lesson",
+      "title": "בג״ץ וביקורת שיפוטית",
+      "topic": "יסודות חוקתיים ושלוש הרשויות",
+      "label": "לומדים ומבינים",
+      "sourceSlide": 141
+    },
+    {
+      "step": 139,
+      "kind": "lesson",
+      "title": "אקטיביזם שיפוטי והוויכוח על סמכויות",
+      "topic": "יסודות חוקתיים ושלוש הרשויות",
+      "label": "לומדים ומבינים",
+      "sourceSlide": 142
+    },
+    {
+      "step": 140,
+      "kind": "lesson",
+      "title": "היקף הלימוד והנחיות הבחינה",
+      "topic": "השלמות לעומק ולהיקף התוכנית",
+      "label": "לומדים ומבינים",
+      "sourceSlide": 143
+    },
+    {
+      "step": 141,
+      "kind": "lesson",
+      "title": "עמדות על הזהות הלאומית הרצויה",
+      "topic": "השלמות לעומק ולהיקף התוכנית",
+      "label": "לומדים ומבינים",
+      "sourceSlide": 145
+    },
+    {
+      "step": 142,
+      "kind": "lesson",
+      "title": "ארבעת תחומי הסטטוס קוו",
+      "topic": "השלמות לעומק ולהיקף התוכנית",
+      "label": "לומדים ומבינים",
+      "sourceSlide": 146
+    },
+    {
+      "step": 143,
+      "kind": "lesson",
+      "title": "חוקים: מורשת, אישות וחגים",
+      "topic": "השלמות לעומק ולהיקף התוכנית",
+      "label": "לומדים ומבינים",
+      "sourceSlide": 147
+    },
+    {
+      "step": 144,
+      "kind": "lesson",
+      "title": "חוקים: זיכרון, חינוך ותרבות",
+      "topic": "השלמות לעומק ולהיקף התוכנית",
+      "label": "לומדים ומבינים",
+      "sourceSlide": 148
+    },
+    {
+      "step": 145,
+      "kind": "lesson",
+      "title": "חוקים נוספים ומוסדות מיעוט",
+      "topic": "השלמות לעומק ולהיקף התוכנית",
+      "label": "לומדים ומבינים",
+      "sourceSlide": 149
+    },
+    {
+      "step": 146,
+      "kind": "lesson",
+      "title": "חוק השבות: יהודי וזכאי שבות",
+      "topic": "השלמות לעומק ולהיקף התוכנית",
+      "label": "לומדים ומבינים",
+      "sourceSlide": 150
+    },
+    {
+      "step": 147,
+      "kind": "lesson",
+      "title": "תרגול משולב בלי כותרת של מושג",
+      "topic": "תרגול משולב ובדיקה עצמית",
+      "label": "לומדים ומבינים",
+      "sourceSlide": 162
+    },
+    {
+      "step": 148,
+      "kind": "question",
+      "title": "רישיון לפי קשר אישי",
+      "topic": "תרגול משולב ובדיקה עצמית",
+      "label": "תרגול 34 מתוך 37 · נסו בעצמכם",
+      "sourceSlide": 163,
+      "questionId": 37,
+      "practiceNumber": 34
+    },
+    {
+      "step": 149,
+      "kind": "answer",
+      "title": "רישיון לפי קשר אישי",
+      "topic": "תרגול משולב ובדיקה עצמית",
+      "label": "תרגול 34 מתוך 37 · תשובה לדוגמה",
+      "sourceSlide": 164,
+      "questionId": 37,
+      "practiceNumber": 34
+    },
+    {
+      "step": 150,
+      "kind": "question",
+      "title": "קטע חדש: מי בודק את ההחלטה?",
+      "topic": "תרגול משולב ובדיקה עצמית",
+      "label": "תרגול 35 מתוך 37 · נסו בעצמכם",
+      "sourceSlide": 165,
+      "questionId": 38,
+      "practiceNumber": 35
+    },
+    {
+      "step": 151,
+      "kind": "answer",
+      "title": "קטע חדש: מי בודק את ההחלטה?",
+      "topic": "תרגול משולב ובדיקה עצמית",
+      "label": "תרגול 35 מתוך 37 · תשובה לדוגמה",
+      "sourceSlide": 166,
+      "questionId": 38,
+      "practiceNumber": 35
+    },
+    {
+      "step": 152,
+      "kind": "question",
+      "title": "קטע חדש: מידע אישי ומידע ציבורי",
+      "topic": "תרגול משולב ובדיקה עצמית",
+      "label": "תרגול 36 מתוך 37 · נסו בעצמכם",
+      "sourceSlide": 167,
+      "questionId": 39,
+      "practiceNumber": 36
+    },
+    {
+      "step": 153,
+      "kind": "answer",
+      "title": "קטע חדש: מידע אישי ומידע ציבורי",
+      "topic": "תרגול משולב ובדיקה עצמית",
+      "label": "תרגול 36 מתוך 37 · תשובה לדוגמה",
+      "sourceSlide": 168,
+      "questionId": 39,
+      "practiceNumber": 36
+    },
+    {
+      "step": 154,
+      "kind": "question",
+      "title": "עמדה: מצלמות במרכז קהילתי",
+      "topic": "תרגול משולב ובדיקה עצמית",
+      "label": "תרגול 37 מתוך 37 · נסו בעצמכם",
+      "sourceSlide": 169,
+      "questionId": 40,
+      "practiceNumber": 37
+    },
+    {
+      "step": 155,
+      "kind": "answer",
+      "title": "עמדה: מצלמות במרכז קהילתי",
+      "topic": "תרגול משולב ובדיקה עצמית",
+      "label": "תרגול 37 מתוך 37 · תשובה לדוגמה",
+      "sourceSlide": 170,
+      "questionId": 40,
+      "practiceNumber": 37
+    },
+    {
+      "step": 156,
+      "kind": "lesson",
+      "title": "בדיקה לפני שמגישים תשובה",
+      "topic": "תרגול משולב ובדיקה עצמית",
+      "label": "לומדים ומבינים",
+      "sourceSlide": 171
+    },
+    {
+      "step": 157,
+      "kind": "lesson",
+      "title": "המקורות שמאחורי הלימוד",
+      "topic": "מקורות ומפת כיסוי",
+      "label": "לומדים ומבינים",
+      "sourceSlide": 172
+    },
+    {
+      "step": 158,
+      "kind": "finish",
+      "title": "הגעתם לסוף מסלול הלמידה",
+      "topic": "סיום המסלול",
+      "label": "סיום · 158 צעדים במסלול"
+    }
+  ]
+}

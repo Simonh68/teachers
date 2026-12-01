@@ -1,0 +1,334 @@
+{
+  "id": "bible",
+  "title": "תנ״ך",
+  "steps": 54,
+  "questions": 12,
+  "units": 13,
+  "sources": 19,
+  "stepMap": [
+    {
+      "number": 1,
+      "id": "start-welcome",
+      "unit": "start",
+      "kind": "intro"
+    },
+    {
+      "number": 2,
+      "id": "start-read",
+      "unit": "start",
+      "kind": "lesson"
+    },
+    {
+      "number": 3,
+      "id": "genesis12-text",
+      "unit": "genesis12",
+      "kind": "lesson"
+    },
+    {
+      "number": 4,
+      "id": "genesis12-commentary",
+      "unit": "genesis12",
+      "kind": "lesson"
+    },
+    {
+      "number": 5,
+      "id": "genesis12-question",
+      "unit": "genesis12",
+      "kind": "question"
+    },
+    {
+      "number": 6,
+      "id": "genesis12-answer",
+      "unit": "genesis12",
+      "kind": "answer"
+    },
+    {
+      "number": 7,
+      "id": "genesis15-text",
+      "unit": "genesis15",
+      "kind": "lesson"
+    },
+    {
+      "number": 8,
+      "id": "genesis15-covenant",
+      "unit": "genesis15",
+      "kind": "lesson"
+    },
+    {
+      "number": 9,
+      "id": "genesis15-question",
+      "unit": "genesis15",
+      "kind": "question"
+    },
+    {
+      "number": 10,
+      "id": "genesis15-answer",
+      "unit": "genesis15",
+      "kind": "answer"
+    },
+    {
+      "number": 11,
+      "id": "genesis18-hospitality",
+      "unit": "genesis18",
+      "kind": "lesson"
+    },
+    {
+      "number": 12,
+      "id": "genesis18-justice",
+      "unit": "genesis18",
+      "kind": "lesson"
+    },
+    {
+      "number": 13,
+      "id": "genesis18-question",
+      "unit": "genesis18",
+      "kind": "question"
+    },
+    {
+      "number": 14,
+      "id": "genesis18-answer",
+      "unit": "genesis18",
+      "kind": "answer"
+    },
+    {
+      "number": 15,
+      "id": "deuteronomy6-text",
+      "unit": "deuteronomy6",
+      "kind": "lesson"
+    },
+    {
+      "number": 16,
+      "id": "deuteronomy6-daily-life",
+      "unit": "deuteronomy6",
+      "kind": "lesson"
+    },
+    {
+      "number": 17,
+      "id": "deuteronomy6-question",
+      "unit": "deuteronomy6",
+      "kind": "question"
+    },
+    {
+      "number": 18,
+      "id": "deuteronomy6-answer",
+      "unit": "deuteronomy6",
+      "kind": "answer"
+    },
+    {
+      "number": 19,
+      "id": "deuteronomy8-abundance",
+      "unit": "deuteronomy8",
+      "kind": "lesson"
+    },
+    {
+      "number": 20,
+      "id": "deuteronomy8-remember",
+      "unit": "deuteronomy8",
+      "kind": "lesson"
+    },
+    {
+      "number": 21,
+      "id": "deuteronomy8-question",
+      "unit": "deuteronomy8",
+      "kind": "question"
+    },
+    {
+      "number": 22,
+      "id": "deuteronomy8-answer",
+      "unit": "deuteronomy8",
+      "kind": "answer"
+    },
+    {
+      "number": 23,
+      "id": "deuteronomy15-open-hand",
+      "unit": "deuteronomy15",
+      "kind": "lesson"
+    },
+    {
+      "number": 24,
+      "id": "deuteronomy15-barrier",
+      "unit": "deuteronomy15",
+      "kind": "lesson"
+    },
+    {
+      "number": 25,
+      "id": "deuteronomy15-question",
+      "unit": "deuteronomy15",
+      "kind": "question"
+    },
+    {
+      "number": 26,
+      "id": "deuteronomy15-answer",
+      "unit": "deuteronomy15",
+      "kind": "answer"
+    },
+    {
+      "number": 27,
+      "id": "kings12-request",
+      "unit": "kings12",
+      "kind": "lesson"
+    },
+    {
+      "number": 28,
+      "id": "kings12-consequences",
+      "unit": "kings12",
+      "kind": "lesson"
+    },
+    {
+      "number": 29,
+      "id": "kings12-question",
+      "unit": "kings12",
+      "kind": "question"
+    },
+    {
+      "number": 30,
+      "id": "kings12-answer",
+      "unit": "kings12",
+      "kind": "answer"
+    },
+    {
+      "number": 31,
+      "id": "isaiah-ethics",
+      "unit": "isaiah",
+      "kind": "lesson"
+    },
+    {
+      "number": 32,
+      "id": "isaiah-parable",
+      "unit": "isaiah",
+      "kind": "lesson"
+    },
+    {
+      "number": 33,
+      "id": "isaiah-comparison",
+      "unit": "isaiah",
+      "kind": "example"
+    },
+    {
+      "number": 34,
+      "id": "isaiah-question",
+      "unit": "isaiah",
+      "kind": "question"
+    },
+    {
+      "number": 35,
+      "id": "isaiah-answer",
+      "unit": "isaiah",
+      "kind": "answer"
+    },
+    {
+      "number": 36,
+      "id": "jeremiah-calling",
+      "unit": "jeremiah",
+      "kind": "lesson"
+    },
+    {
+      "number": 37,
+      "id": "jeremiah-mission",
+      "unit": "jeremiah",
+      "kind": "lesson"
+    },
+    {
+      "number": 38,
+      "id": "jeremiah-temple",
+      "unit": "jeremiah",
+      "kind": "lesson"
+    },
+    {
+      "number": 39,
+      "id": "jeremiah-question",
+      "unit": "jeremiah",
+      "kind": "question"
+    },
+    {
+      "number": 40,
+      "id": "jeremiah-answer",
+      "unit": "jeremiah",
+      "kind": "answer"
+    },
+    {
+      "number": 41,
+      "id": "jonah-repentance",
+      "unit": "jonah",
+      "kind": "lesson"
+    },
+    {
+      "number": 42,
+      "id": "jonah-compassion",
+      "unit": "jonah",
+      "kind": "lesson"
+    },
+    {
+      "number": 43,
+      "id": "jonah-question",
+      "unit": "jonah",
+      "kind": "question"
+    },
+    {
+      "number": 44,
+      "id": "jonah-answer",
+      "unit": "jonah",
+      "kind": "answer"
+    },
+    {
+      "number": 45,
+      "id": "ruth-loyalty",
+      "unit": "ruth",
+      "kind": "lesson"
+    },
+    {
+      "number": 46,
+      "id": "ruth-kindness",
+      "unit": "ruth",
+      "kind": "lesson"
+    },
+    {
+      "number": 47,
+      "id": "ruth-question",
+      "unit": "ruth",
+      "kind": "question"
+    },
+    {
+      "number": 48,
+      "id": "ruth-answer",
+      "unit": "ruth",
+      "kind": "answer"
+    },
+    {
+      "number": 49,
+      "id": "psalm23-images",
+      "unit": "psalm23",
+      "kind": "lesson"
+    },
+    {
+      "number": 50,
+      "id": "psalm23-difficulty",
+      "unit": "psalm23",
+      "kind": "lesson"
+    },
+    {
+      "number": 51,
+      "id": "psalm23-question",
+      "unit": "psalm23",
+      "kind": "question"
+    },
+    {
+      "number": 52,
+      "id": "psalm23-answer",
+      "unit": "psalm23",
+      "kind": "answer"
+    },
+    {
+      "number": 53,
+      "id": "start-finish",
+      "unit": "start",
+      "kind": "summary"
+    },
+    {
+      "number": 54,
+      "id": "course-finish",
+      "unit": "start",
+      "kind": "finish"
+    }
+  ]
+}

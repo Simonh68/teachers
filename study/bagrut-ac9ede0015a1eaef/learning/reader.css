@@ -1,0 +1,12 @@
+/* Reuse the established, bounded civics player; only source typography differs. */
+.study-reader .learning-home{font-size:14px}
+.study-reader .learning-restart{font-size:14px}
+.study-reader .learning-kind{font-size:12px}
+.study-reader .study-source{font-size:14px;line-height:1.65;color:#bacbdb;margin-top:24px}
+.study-reader .study-source a{color:#9edce7;text-underline-offset:4px}
+.study-reader .source-ref{display:block;font-size:.7em;margin-bottom:8px;font-weight:800;color:var(--cyan)}
+.study-reader .source-text{white-space:pre-line}
+.study-reader .study-note{font-size:.8em;padding:14px 18px;border-inline-start:3px solid #ffcf72;background:#362d2155;border-radius:8px;margin-top:20px}
+.study-reader .study-note p{margin:0}
+.study-reader .study-reading-link{font-size:.8em}
+@media(max-width:760px){.study-reader .learning-home,.study-reader .learning-restart{font-size:12px}.study-reader .study-source{font-size:14px}}

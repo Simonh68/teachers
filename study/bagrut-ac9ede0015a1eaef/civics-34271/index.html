@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="he" dir="rtl" data-deck-layout="natural" data-phone-remote-disabled data-civics-course="full">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#07111f">
+  <title>אזרחות 34271 — המצגת המלאה לעיון · תשפ״ז</title>
+  <script>
+  (() => {
+    const fullView = new URLSearchParams(location.search).get('view') === 'full';
+    const directSlide = /^#slide-[1-9]\d*$/.test(location.hash);
+    if (!fullView && !directSlide) {
+      document.documentElement.dataset.learningRedirect = 'true';
+      location.replace(new URL('./learn.html', location.href).href);
+    }
+  })();
+  </script>
+  <link rel="stylesheet" href="/teachers/shared/deck/standard.css?v=20261129">
+  <link rel="stylesheet" href="./civics.css?v=20261129-linear">
+</head>
+<body>
+  <a class="home" href="../#module/civics/external-confirmation" title="חזרה למודולת אזרחות" aria-label="חזרה למודולת אזרחות">⌂</a>
+  <details class="civics-menu" id="chapter-menu">
+    <summary>☰ פרקים</summary>
+    <div class="civics-menu-panel">
+      <div class="civics-menu-intro"><strong>אזרחות · שאלון 34271</strong><span id="deck-overview">טוען את הפרקים…</span></div>
+      <a class="civics-coach" href="./learn.html">מסלול למידה מהבסיס<small>הסברים, דוגמאות ותרגול ברצף · ממשיכים מהמקום שנשמר</small></a>
+      <a class="civics-coach" href="./ai-coach.html">אימון אישי עם AI ↗<small>בחירת נושא והעתקת פרומפט חדש לתרגול</small></a>
+      <a class="civics-coach" href="./coverage.html">מפת מיקוד תשפ״ז ↗<small>מה נכלל, מה מסומן כהעשרה ומה עדיין טעון אימות</small></a>
+      <nav class="section-nav" aria-label="פרקי המצגת"></nav>
+      <p class="civics-created">נוצר: יום ראשון, י״ט בכסלו תשפ״ז (<time datetime="2026-11-29">29.11.2026</time>)</p>
+    </div>
+  </details>
+  <main class="stage" aria-label="שקפי אזרחות" aria-busy="true">
+    <div class="civics-loading" role="status"><strong>טוען את סיכום האזרחות…</strong><p>הסברים, אתגרים ותשובות לדוגמה</p></div>
+  </main>
+  <nav class="nav" aria-label="דפדוף בשקפים">
+    <div class="nav-group"><button type="button" data-step="-1" aria-label="השקף הקודם" title="השקף הקודם">←</button><button type="button" data-step="1" aria-label="השקף הבא" title="השקף הבא">→</button></div>
+    <span class="progress" id="counter" aria-live="polite">…</span>
+    <button type="button" class="civics-copy" id="copy-slide">קישור לשקף</button>
+  </nav>
+  <div class="progress-track" aria-hidden="true"><div class="progress-fill"></div></div>
+  <div class="civics-toast" id="copy-status" role="status" aria-live="polite" hidden></div>
+  <dialog class="civics-copy-dialog" id="copy-dialog" aria-labelledby="copy-dialog-title">
+    <form method="dialog"><h2 id="copy-dialog-title">קישור ישיר לשקף</h2><p>אפשר לבחור את הקישור ולהעתיק אותו ידנית.</p><label for="copy-field">כתובת השקף</label><input id="copy-field" readonly dir="ltr"><button type="submit">סגירה</button></form>
+  </dialog>
+  <noscript><p class="civics-loading">יש להפעיל JavaScript כדי לדפדף במצגת. <a href="./slides.html">פתיחת תוכן השקפים</a></p></noscript>
+  <script src="./resume.js?v=20261129-linear"></script>
+  <script>
+  /* Local content bootstrap only. Navigation, gestures and layout use the
+     central deck. Phone remote disabled by the user's explicit instruction. */
+  (() => {
+    'use strict';
+    if (document.documentElement.dataset.learningRedirect === 'true') return;
+    const stage = document.querySelector('.stage');
+    const menu = document.querySelector('#chapter-menu');
+    const sectionNav = document.querySelector('.section-nav');
+    const loadScript = src => new Promise((resolve, reject) => {
+      const script = document.createElement('script');
+      script.src = src; script.onload = resolve; script.onerror = () => reject(new Error('Shared script unavailable'));
+      document.body.append(script);
+    });
+    menu.addEventListener('click', event => {
+      if (event.target.closest('[data-jump]')) menu.open = false;
+    });
+    document.addEventListener('keydown', event => { if (event.key === 'Escape') menu.open = false; });
+    document.addEventListener('click', event => { if (menu.open && !menu.contains(event.target)) menu.open = false; });
+    let toastTimer;
+    document.querySelector('#copy-slide').addEventListener('click', async () => {
+      try {
+        if (!navigator.clipboard?.writeText) throw new Error('Clipboard unavailable');
+        await navigator.clipboard.writeText(location.href);
+        const status = document.querySelector('#copy-status');
+        status.textContent = 'הקישור לשקף הועתק'; status.hidden = false;
+        clearTimeout(toastTimer); toastTimer = setTimeout(() => { status.hidden = true; }, 3000);
+      } catch (_) {
+        const dialog = document.querySelector('#copy-dialog'), field = document.querySelector('#copy-field');
+        field.value = location.href;
+        if (typeof dialog.showModal === 'function') dialog.showModal(); else dialog.setAttribute('open', '');
+        field.focus(); field.select();
+      }
+    });
+    fetch('./slides.html?v=20261129-linear', { cache: 'no-cache' }).then(response => {
+      if (!response.ok) throw new Error('Slide content unavailable');
+      return response.text();
+    }).then(async source => {
+      const content = document.createElement('template'); content.innerHTML = source;
+      const slides = [...content.content.querySelectorAll('section.slide')];
+      if (!slides.length || content.content.querySelector('script,iframe') || slides.some(slide => !slide.querySelector('.frame'))) throw new Error('Invalid slide content');
+      const chapters = new Set();
+      slides.forEach((slide, index) => {
+        slide.id = 'slide-' + (index + 1); slide.hidden = true;
+        const name = slide.dataset.section;
+        if (slide.classList.contains('transition') && name && !chapters.has(name)) {
+          chapters.add(name);
+          const button = document.createElement('button'); button.type = 'button'; button.dataset.jump = name;
+          button.textContent = name; sectionNav.append(button);
+        }
+      });
+      stage.replaceChildren(content.content);
+      document.querySelector('#deck-overview').textContent = `${slides.length} שקפים · ${chapters.size} פרקים`;
+      if (window.CivicsResume) {
+        window.CivicsResume.prepare(slides.length);
+        window.CivicsResume.observe(stage);
+      }
+      await loadScript('/teachers/shared/deck/standard.js?v=20261129');
+      stage.setAttribute('aria-busy', 'false');
+    }).catch(() => {
+      stage.setAttribute('aria-busy', 'false');
+      if (stage.querySelector('.slide.active')) return;
+      stage.replaceChildren();
+      const message = document.createElement('div'); message.className = 'civics-loading';
+      const title = document.createElement('h1'); title.textContent = 'לא ניתן לטעון את המצגת כרגע';
+      const text = document.createElement('p'); text.textContent = 'אפשר לרענן את העמוד או לחזור למרחב הלמידה.';
+      const back = document.createElement('a'); back.href = '../#module/civics/external-confirmation'; back.textContent = 'חזרה לאזרחות';
+      message.append(title, text, back); stage.append(message);
+    });
+  })();
+  </script>
+</body>
+</html>

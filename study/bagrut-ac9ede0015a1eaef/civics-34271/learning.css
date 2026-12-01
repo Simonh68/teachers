@@ -1,0 +1,109 @@
+/* Keep the civics typography and shared natural slide layout. */
+.linear-learning{--top-height:112px;--nav-height:120px}
+.linear-learning.is-first-step{--top-height:158px}
+.learning-header{position:fixed;inset:0 0 auto;z-index:20;padding:12px max(20px,env(safe-area-inset-left)) 12px max(20px,env(safe-area-inset-right));padding-top:max(12px,env(safe-area-inset-top));background:#07111ff5;border-bottom:1px solid #ffffff18;box-shadow:0 8px 24px #07111f70}
+.learning-topline{display:flex;align-items:center;justify-content:space-between;gap:16px;max-width:1180px;margin:auto;min-height:32px}
+.learning-home,.learning-restart{font-size:13px;line-height:1.4;text-underline-offset:4px}
+.learning-home{color:var(--muted);text-decoration:none;font-weight:700}
+.learning-home:hover{color:var(--cyan)}
+.learning-restart{color:#c5d8e9;white-space:nowrap;padding:7px 0}
+.learning-topic{max-width:1180px;margin:5px auto 0;color:var(--cyan);font-size:clamp(17px,2vw,22px);font-weight:800;line-height:1.35;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.learning-save-note{max-width:1180px;margin:8px auto 0;color:#c3d2ac;font-size:13px;line-height:1.5}
+.learning-save-note[hidden]{display:none}
+.learning-nav{display:grid;grid-template-columns:minmax(70px,.6fr) auto minmax(170px,1.4fr);direction:rtl;gap:20px;max-width:1000px;margin-inline:auto;bottom:max(15px,env(safe-area-inset-bottom));padding:12px 15px;border:1px solid #35516b;border-radius:18px;background:#0a1b2df5;box-shadow:0 5px 28px #0007}
+.learning-nav button{width:100%;height:auto;min-height:52px;font-size:17px;font-weight:800;border-radius:12px;line-height:1.4;padding:10px 14px;backdrop-filter:none}
+.learning-nav .learning-next{display:flex;align-items:center;justify-content:center;gap:12px;background:var(--lime);color:#182313;border-color:#e8ff96}
+.learning-nav .learning-next:hover:not(:disabled){background:#ebff9d;color:#182313}
+.learning-nav .learning-next:disabled{opacity:1;background:#193e37;border-color:#3d7960;color:#c5ead7}
+.learning-next-arrow{font-size:23px;line-height:1}
+.is-finished .learning-next-arrow{display:none}
+.learning-nav .learning-previous{background:transparent;border-color:#ffffff26;color:#c8d9e9;font-size:15px}
+.learning-nav .learning-previous:disabled{opacity:.35}
+.learning-position{text-align:center;min-width:80px;line-height:1.4}
+.learning-count{display:flex;align-items:center;justify-content:center;gap:6px;font-size:12px;color:var(--muted)}
+.learning-nav .progress{padding:0;border:0;border-radius:0;min-width:0;background:transparent;font-size:15px;direction:ltr;color:#f6f9fc}
+.learning-kind{display:block;margin-top:4px;font-size:11px;color:var(--muted)}
+.learning-error{padding-top:calc(var(--top-height) + 30px)}
+.learning-error h1{font-size:clamp(23px,4vw,34px);line-height:1.4}
+.learning-error button{display:block;margin:22px auto 15px;padding:12px 24px;background:var(--lime);color:#182313;border:0;border-radius:12px;font-weight:800;font-size:18px}
+.learning-error>a{display:inline-block;font-size:15px}
+@media(max-width:760px){
+  .linear-learning{--top-height:118px;--nav-height:120px}
+  .linear-learning.is-first-step{--top-height:168px}
+  .learning-header{padding-inline:15px}
+  .learning-topline{gap:10px}
+  .learning-home,.learning-restart{font-size:11px}
+  .learning-nav{left:10px;right:10px;gap:10px;grid-template-columns:60px auto minmax(135px,1fr);padding:10px;border-radius:15px}
+  .learning-nav button{min-height:50px;padding:9px 8px;font-size:14px}
+  .learning-nav .learning-previous{font-size:13px}
+  .learning-nav .learning-next{gap:7px}
+  .learning-position{min-width:72px}
+  .learning-count{gap:4px;font-size:10px}
+  .learning-nav .progress{font-size:13px}
+  .learning-kind{font-size:10px}
+}
+@media(max-width:370px){
+  .learning-nav{gap:7px;grid-template-columns:48px 65px minmax(0,1fr);padding:9px}
+  .learning-position{min-width:0}
+  .learning-count{flex-direction:column;gap:0}
+  .learning-nav .learning-previous{font-size:12px}
+  .learning-nav .learning-next{font-size:13px;gap:5px}
+  .learning-next-arrow{font-size:18px}
+}
+@media(max-height:570px){
+  .linear-learning{--top-height:86px;--nav-height:88px}
+  .linear-learning.is-first-step{--top-height:130px}
+  .learning-header{padding-block:6px 8px}
+  .learning-topline{min-height:25px}
+  .learning-topic{font-size:16px;line-height:1.3;margin-top:1px;-webkit-line-clamp:1}
+  .learning-save-note{font-size:11px;margin-top:5px}
+  .learning-nav{bottom:9px;padding:7px 12px;gap:12px}
+  .learning-nav button{min-height:42px;font-size:14px;padding:7px 10px}
+}
+@media print{.learning-header,.learning-nav{display:none!important}.linear-learning,.linear-learning.is-first-step{--top-height:0;--nav-height:0}}
+
+/* Reserve real rows for the controls: padding on a full-screen slide does not
+   prevent scrolling text from painting underneath fixed headers or buttons.
+   Keep each slide as the scroll container used by the shared deck engine. */
+@media screen{
+  body.linear-learning{
+    display:grid;
+    grid-template-rows:auto minmax(0,1fr) auto;
+    height:100vh;
+    height:100dvh;
+    min-height:0;
+    overflow:hidden;
+  }
+  .linear-learning .learning-header{
+    grid-row:1;
+    position:relative;
+    inset:auto;
+  }
+  .linear-learning .stage{
+    grid-row:2;
+    height:auto;
+    min-height:0;
+    min-width:0;
+    overflow:hidden;
+  }
+  .linear-learning .stage>.slide{
+    inset:0;
+    height:100%;
+    min-height:0;
+    max-height:100%;
+    padding-block:16px 24px;
+    overflow:auto;
+  }
+  .linear-learning .learning-nav{
+    grid-row:3;
+    position:relative;
+    inset:auto;
+    width:min(1000px,calc(100% - 20px));
+    margin:8px auto max(15px,env(safe-area-inset-bottom));
+  }
+  .linear-learning .stage>.civics-loading{
+    max-height:100%;
+    padding:24px;
+    overflow:auto;
+  }
+}
