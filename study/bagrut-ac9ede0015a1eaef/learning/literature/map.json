@@ -1,540 +1,1167 @@
 {
   "id": "literature",
-  "steps": 89,
+  "steps": 182,
+  "optionalSteps": 27,
+  "units": [
+    {
+      "id": "basics",
+      "title": "יסודות המענה בבגרות",
+      "steps": 21,
+      "optional": false
+    },
+    {
+      "id": "ukva",
+      "title": "מר עוקבא",
+      "steps": 24,
+      "optional": false
+    },
+    {
+      "id": "shvaririm",
+      "title": "שברירים",
+      "steps": 25,
+      "optional": false
+    },
+    {
+      "id": "tehila",
+      "title": "תהילה",
+      "steps": 29,
+      "optional": false
+    },
+    {
+      "id": "yefenof",
+      "title": "יפה נוף",
+      "steps": 20,
+      "optional": false
+    },
+    {
+      "id": "nitzol",
+      "title": "ניצול",
+      "steps": 20,
+      "optional": false
+    },
+    {
+      "id": "auschwitz",
+      "title": "בחזרה לאושוויץ",
+      "steps": 22,
+      "optional": false
+    },
+    {
+      "id": "exam",
+      "title": "תרגול מסכם ומתכונת",
+      "steps": 21,
+      "optional": false
+    },
+    {
+      "id": "shabbat",
+      "title": "כי אשמרה שבת",
+      "steps": 9,
+      "optional": true
+    },
+    {
+      "id": "gaava",
+      "title": "גאווה",
+      "steps": 9,
+      "optional": true
+    },
+    {
+      "id": "rak",
+      "title": "רק על עצמי",
+      "steps": 9,
+      "optional": true
+    }
+  ],
   "stepMap": [
     {
-      "number": 1,
+      "id": "stage-new-5",
+      "kind": "intro",
+      "unit": "basics",
+      "number": 1
+    },
+    {
+      "id": "stage-new-6",
+      "kind": "summary",
+      "unit": "basics",
+      "number": 2
+    },
+    {
       "id": "focus-1",
       "kind": "intro",
-      "unit": "פתיחה"
+      "unit": "basics",
+      "number": 3
     },
     {
-      "number": 2,
       "id": "focus-2",
       "kind": "lesson",
-      "unit": "יסודות"
+      "unit": "basics",
+      "number": 4
     },
     {
-      "number": 3,
-      "id": "focus-3",
+      "id": "stage-new-1",
       "kind": "lesson",
-      "unit": "א׳ — מר עוקבא"
+      "unit": "basics",
+      "number": 5
     },
     {
-      "number": 4,
-      "id": "focus-4",
-      "kind": "lesson",
-      "unit": "א׳ — מר עוקבא"
-    },
-    {
-      "number": 5,
-      "id": "focus-5",
-      "kind": "lesson",
-      "unit": "א׳ — מר עוקבא"
-    },
-    {
-      "number": 6,
-      "id": "focus-6",
-      "kind": "lesson",
-      "unit": "א׳ — מר עוקבא"
-    },
-    {
-      "number": 7,
-      "id": "focus-7",
-      "kind": "lesson",
-      "unit": "א׳ — מר עוקבא"
-    },
-    {
-      "number": 8,
-      "id": "focus-8",
-      "kind": "question",
-      "unit": "א׳ — מר עוקבא"
-    },
-    {
-      "number": 9,
-      "id": "focus-9",
-      "kind": "answer",
-      "unit": "א׳ — מר עוקבא"
-    },
-    {
-      "number": 10,
-      "id": "focus-10",
-      "kind": "question",
-      "unit": "א׳ — מר עוקבא"
-    },
-    {
-      "number": 11,
-      "id": "focus-11",
-      "kind": "answer",
-      "unit": "א׳ — מר עוקבא"
-    },
-    {
-      "number": 12,
-      "id": "focus-12",
-      "kind": "question",
-      "unit": "א׳ — מר עוקבא"
-    },
-    {
-      "number": 13,
-      "id": "focus-13",
-      "kind": "answer",
-      "unit": "א׳ — מר עוקבא"
-    },
-    {
-      "number": 14,
-      "id": "focus-14",
-      "kind": "lesson",
-      "unit": "א׳ — שברירים"
-    },
-    {
-      "number": 15,
-      "id": "focus-15",
-      "kind": "lesson",
-      "unit": "א׳ — שברירים"
-    },
-    {
-      "number": 16,
-      "id": "focus-16",
-      "kind": "lesson",
-      "unit": "א׳ — שברירים"
-    },
-    {
-      "number": 17,
-      "id": "focus-17",
-      "kind": "lesson",
-      "unit": "א׳ — שברירים"
-    },
-    {
-      "number": 18,
-      "id": "focus-18",
-      "kind": "lesson",
-      "unit": "א׳ — שברירים"
-    },
-    {
-      "number": 19,
-      "id": "focus-19",
-      "kind": "question",
-      "unit": "א׳ — שברירים"
-    },
-    {
-      "number": 20,
-      "id": "focus-20",
-      "kind": "answer",
-      "unit": "א׳ — שברירים"
-    },
-    {
-      "number": 21,
-      "id": "focus-21",
-      "kind": "question",
-      "unit": "א׳ — שברירים"
-    },
-    {
-      "number": 22,
-      "id": "focus-22",
-      "kind": "answer",
-      "unit": "א׳ — שברירים"
-    },
-    {
-      "number": 23,
-      "id": "focus-23",
-      "kind": "question",
-      "unit": "א׳ — שברירים"
-    },
-    {
-      "number": 24,
-      "id": "focus-24",
-      "kind": "answer",
-      "unit": "א׳ — שברירים"
-    },
-    {
-      "number": 25,
-      "id": "focus-25",
-      "kind": "lesson",
-      "unit": "ב׳ — תהילה"
-    },
-    {
-      "number": 26,
-      "id": "focus-26",
-      "kind": "lesson",
-      "unit": "ב׳ — תהילה"
-    },
-    {
-      "number": 27,
-      "id": "focus-27",
-      "kind": "lesson",
-      "unit": "ב׳ — תהילה"
-    },
-    {
-      "number": 28,
-      "id": "focus-28",
-      "kind": "lesson",
-      "unit": "ב׳ — תהילה"
-    },
-    {
-      "number": 29,
-      "id": "focus-29",
-      "kind": "lesson",
-      "unit": "ב׳ — תהילה"
-    },
-    {
-      "number": 30,
-      "id": "focus-30",
-      "kind": "lesson",
-      "unit": "ב׳ — תהילה"
-    },
-    {
-      "number": 31,
-      "id": "focus-31",
-      "kind": "question",
-      "unit": "ב׳ — תהילה"
-    },
-    {
-      "number": 32,
-      "id": "focus-32",
-      "kind": "answer",
-      "unit": "ב׳ — תהילה"
-    },
-    {
-      "number": 33,
-      "id": "focus-33",
-      "kind": "question",
-      "unit": "ב׳ — תהילה"
-    },
-    {
-      "number": 34,
-      "id": "focus-34",
-      "kind": "answer",
-      "unit": "ב׳ — תהילה"
-    },
-    {
-      "number": 35,
-      "id": "focus-35",
-      "kind": "question",
-      "unit": "ב׳ — תהילה"
-    },
-    {
-      "number": 36,
-      "id": "focus-36",
-      "kind": "answer",
-      "unit": "ב׳ — תהילה"
-    },
-    {
-      "number": 37,
-      "id": "focus-37",
-      "kind": "lesson",
-      "unit": "ג׳ — ימי הביניים"
-    },
-    {
-      "number": 38,
-      "id": "focus-38",
-      "kind": "lesson",
-      "unit": "ג׳ — ימי הביניים"
-    },
-    {
-      "number": 39,
-      "id": "focus-39",
-      "kind": "lesson",
-      "unit": "ג׳ — ימי הביניים"
-    },
-    {
-      "number": 40,
-      "id": "focus-40",
-      "kind": "lesson",
-      "unit": "ג׳ — ימי הביניים"
-    },
-    {
-      "number": 41,
-      "id": "focus-41",
-      "kind": "question",
-      "unit": "ג׳ — ימי הביניים"
-    },
-    {
-      "number": 42,
-      "id": "focus-42",
-      "kind": "answer",
-      "unit": "ג׳ — ימי הביניים"
-    },
-    {
-      "number": 43,
-      "id": "focus-43",
-      "kind": "question",
-      "unit": "ג׳ — ימי הביניים"
-    },
-    {
-      "number": 44,
-      "id": "focus-44",
-      "kind": "answer",
-      "unit": "ג׳ — ימי הביניים"
-    },
-    {
-      "number": 45,
-      "id": "focus-45",
-      "kind": "lesson",
-      "unit": "ג׳ — שירה מודרנית"
-    },
-    {
-      "number": 46,
-      "id": "focus-46",
-      "kind": "lesson",
-      "unit": "ג׳ — שירה מודרנית"
-    },
-    {
-      "number": 47,
-      "id": "focus-47",
-      "kind": "lesson",
-      "unit": "ג׳ — שירה מודרנית"
-    },
-    {
-      "number": 48,
-      "id": "focus-48",
-      "kind": "lesson",
-      "unit": "ג׳ — שירה מודרנית"
-    },
-    {
-      "number": 49,
-      "id": "focus-49",
-      "kind": "question",
-      "unit": "ג׳ — שירה מודרנית"
-    },
-    {
-      "number": 50,
-      "id": "focus-50",
-      "kind": "answer",
-      "unit": "ג׳ — שירה מודרנית"
-    },
-    {
-      "number": 51,
-      "id": "focus-51",
-      "kind": "question",
-      "unit": "ג׳ — שירה מודרנית"
-    },
-    {
-      "number": 52,
-      "id": "focus-52",
-      "kind": "answer",
-      "unit": "ג׳ — שירה מודרנית"
-    },
-    {
-      "number": 53,
-      "id": "focus-53",
-      "kind": "lesson",
-      "unit": "ג׳ — שירה מודרנית"
-    },
-    {
-      "number": 54,
-      "id": "focus-54",
-      "kind": "lesson",
-      "unit": "ג׳ — שירה מודרנית"
-    },
-    {
-      "number": 55,
-      "id": "focus-55",
-      "kind": "lesson",
-      "unit": "ג׳ — שירה מודרנית"
-    },
-    {
-      "number": 56,
-      "id": "focus-56",
-      "kind": "lesson",
-      "unit": "ג׳ — שירה מודרנית"
-    },
-    {
-      "number": 57,
-      "id": "focus-57",
-      "kind": "question",
-      "unit": "ג׳ — שירה מודרנית"
-    },
-    {
-      "number": 58,
-      "id": "focus-58",
-      "kind": "answer",
-      "unit": "ג׳ — שירה מודרנית"
-    },
-    {
-      "number": 59,
-      "id": "focus-59",
-      "kind": "question",
-      "unit": "ג׳ — שירה מודרנית"
-    },
-    {
-      "number": 60,
-      "id": "focus-60",
-      "kind": "answer",
-      "unit": "ג׳ — שירה מודרנית"
+      "id": "stage-new-2",
+      "kind": "example",
+      "unit": "basics",
+      "number": 6
     },
     {
       "id": "answer-skills-1",
       "kind": "lesson",
-      "unit": "מיומנויות מענה לבגרות",
-      "number": 61
+      "unit": "basics",
+      "number": 7
     },
     {
       "id": "answer-skills-2",
       "kind": "lesson",
-      "unit": "מיומנויות מענה לבגרות",
-      "number": 62
-    },
-    {
-      "id": "answer-skills-3",
-      "kind": "question",
-      "unit": "מיומנויות מענה לבגרות",
-      "number": 63
-    },
-    {
-      "id": "answer-skills-4",
-      "kind": "answer",
-      "unit": "מיומנויות מענה לבגרות",
-      "number": 64
+      "unit": "basics",
+      "number": 8
     },
     {
       "id": "answer-skills-5",
       "kind": "lesson",
-      "unit": "מיומנויות מענה לבגרות",
-      "number": 65
+      "unit": "basics",
+      "number": 9
     },
     {
-      "id": "answer-skills-6",
+      "id": "stage-new-117",
       "kind": "lesson",
-      "unit": "מיומנויות מענה לבגרות",
-      "number": 66
+      "unit": "basics",
+      "number": 10
     },
     {
-      "id": "answer-skills-7",
+      "id": "answer-skills-3",
       "kind": "question",
-      "unit": "מיומנויות מענה לבגרות",
-      "number": 67
+      "unit": "basics",
+      "number": 11
     },
     {
-      "id": "answer-skills-8",
+      "id": "answer-skills-4",
       "kind": "answer",
-      "unit": "מיומנויות מענה לבגרות",
-      "number": 68
+      "unit": "basics",
+      "number": 12
     },
     {
-      "id": "answer-skills-9",
+      "id": "stage-new-118",
       "kind": "question",
-      "unit": "מיומנויות מענה לבגרות",
-      "number": 69
+      "unit": "basics",
+      "number": 13
     },
     {
-      "id": "answer-skills-10",
+      "id": "stage-new-119",
       "kind": "answer",
-      "unit": "מיומנויות מענה לבגרות",
-      "number": 70
+      "unit": "basics",
+      "number": 14
     },
     {
-      "id": "answer-skills-11",
-      "kind": "question",
-      "unit": "מיומנויות מענה לבגרות",
-      "number": 71
+      "id": "stage-new-3",
+      "kind": "check",
+      "unit": "basics",
+      "number": 15
     },
     {
-      "id": "answer-skills-12",
-      "kind": "answer",
-      "unit": "מיומנויות מענה לבגרות",
-      "number": 72
-    },
-    {
-      "id": "answer-skills-13",
-      "kind": "lesson",
-      "unit": "מיומנויות מענה לבגרות",
-      "number": 73
-    },
-    {
-      "id": "answer-skills-14",
-      "kind": "question",
-      "unit": "מיומנויות מענה לבגרות",
-      "number": 74
-    },
-    {
-      "id": "answer-skills-15",
-      "kind": "answer",
-      "unit": "מיומנויות מענה לבגרות",
-      "number": 75
-    },
-    {
-      "id": "answer-skills-16",
-      "kind": "question",
-      "unit": "מיומנויות מענה לבגרות",
-      "number": 76
-    },
-    {
-      "id": "answer-skills-17",
-      "kind": "answer",
-      "unit": "מיומנויות מענה לבגרות",
-      "number": 77
-    },
-    {
-      "id": "answer-skills-18",
-      "kind": "question",
-      "unit": "מיומנויות מענה לבגרות",
-      "number": 78
-    },
-    {
-      "id": "answer-skills-19",
-      "kind": "answer",
-      "unit": "מיומנויות מענה לבגרות",
-      "number": 79
-    },
-    {
-      "id": "answer-skills-20",
-      "kind": "lesson",
-      "unit": "מיומנויות מענה לבגרות",
-      "number": 80
+      "id": "stage-new-4",
+      "kind": "summary",
+      "unit": "basics",
+      "number": 16
     },
     {
       "id": "answer-skills-21",
       "kind": "question",
-      "unit": "מיומנויות מענה לבגרות",
-      "number": 81
+      "unit": "basics",
+      "number": 17
     },
     {
       "id": "answer-skills-22",
       "kind": "answer",
-      "unit": "מיומנויות מענה לבגרות",
+      "unit": "basics",
+      "number": 18
+    },
+    {
+      "id": "stage-new-120",
+      "kind": "lesson",
+      "unit": "basics",
+      "number": 19
+    },
+    {
+      "id": "stage-new-121",
+      "kind": "summary",
+      "unit": "basics",
+      "number": 20
+    },
+    {
+      "id": "stage-new-7",
+      "kind": "finish",
+      "unit": "basics",
+      "number": 21
+    },
+    {
+      "id": "stage-new-15",
+      "kind": "intro",
+      "unit": "ukva",
+      "number": 22
+    },
+    {
+      "id": "stage-new-16",
+      "kind": "summary",
+      "unit": "ukva",
+      "number": 23
+    },
+    {
+      "id": "focus-3",
+      "kind": "lesson",
+      "unit": "ukva",
+      "number": 24
+    },
+    {
+      "id": "focus-4",
+      "kind": "lesson",
+      "unit": "ukva",
+      "number": 25
+    },
+    {
+      "id": "focus-5",
+      "kind": "lesson",
+      "unit": "ukva",
+      "number": 26
+    },
+    {
+      "id": "stage-new-8",
+      "kind": "lesson",
+      "unit": "ukva",
+      "number": 27
+    },
+    {
+      "id": "stage-new-9",
+      "kind": "lesson",
+      "unit": "ukva",
+      "number": 28
+    },
+    {
+      "id": "stage-new-10",
+      "kind": "check",
+      "unit": "ukva",
+      "number": 29
+    },
+    {
+      "id": "focus-6",
+      "kind": "lesson",
+      "unit": "ukva",
+      "number": 30
+    },
+    {
+      "id": "focus-7",
+      "kind": "lesson",
+      "unit": "ukva",
+      "number": 31
+    },
+    {
+      "id": "stage-new-11",
+      "kind": "lesson",
+      "unit": "ukva",
+      "number": 32
+    },
+    {
+      "id": "stage-new-12",
+      "kind": "example",
+      "unit": "ukva",
+      "number": 33
+    },
+    {
+      "id": "stage-new-13",
+      "kind": "summary",
+      "unit": "ukva",
+      "number": 34
+    },
+    {
+      "id": "focus-8",
+      "kind": "question",
+      "unit": "ukva",
+      "number": 35
+    },
+    {
+      "id": "focus-9",
+      "kind": "answer",
+      "unit": "ukva",
+      "number": 36
+    },
+    {
+      "id": "focus-10",
+      "kind": "question",
+      "unit": "ukva",
+      "number": 37
+    },
+    {
+      "id": "focus-11",
+      "kind": "answer",
+      "unit": "ukva",
+      "number": 38
+    },
+    {
+      "id": "focus-12",
+      "kind": "question",
+      "unit": "ukva",
+      "number": 39
+    },
+    {
+      "id": "focus-13",
+      "kind": "answer",
+      "unit": "ukva",
+      "number": 40
+    },
+    {
+      "id": "stage-new-117",
+      "kind": "lesson",
+      "unit": "ukva",
+      "number": 41
+    },
+    {
+      "id": "stage-new-118",
+      "kind": "question",
+      "unit": "ukva",
+      "number": 42
+    },
+    {
+      "id": "stage-new-119",
+      "kind": "answer",
+      "unit": "ukva",
+      "number": 43
+    },
+    {
+      "id": "stage-new-14",
+      "kind": "check",
+      "unit": "ukva",
+      "number": 44
+    },
+    {
+      "id": "stage-new-17",
+      "kind": "finish",
+      "unit": "ukva",
+      "number": 45
+    },
+    {
+      "id": "stage-new-27",
+      "kind": "intro",
+      "unit": "shvaririm",
+      "number": 46
+    },
+    {
+      "id": "stage-new-28",
+      "kind": "summary",
+      "unit": "shvaririm",
+      "number": 47
+    },
+    {
+      "id": "focus-14",
+      "kind": "lesson",
+      "unit": "shvaririm",
+      "number": 48
+    },
+    {
+      "id": "focus-15",
+      "kind": "lesson",
+      "unit": "shvaririm",
+      "number": 49
+    },
+    {
+      "id": "focus-16",
+      "kind": "lesson",
+      "unit": "shvaririm",
+      "number": 50
+    },
+    {
+      "id": "stage-new-18",
+      "kind": "lesson",
+      "unit": "shvaririm",
+      "number": 51
+    },
+    {
+      "id": "stage-new-19",
+      "kind": "lesson",
+      "unit": "shvaririm",
+      "number": 52
+    },
+    {
+      "id": "stage-new-20",
+      "kind": "check",
+      "unit": "shvaririm",
+      "number": 53
+    },
+    {
+      "id": "focus-17",
+      "kind": "lesson",
+      "unit": "shvaririm",
+      "number": 54
+    },
+    {
+      "id": "focus-18",
+      "kind": "lesson",
+      "unit": "shvaririm",
+      "number": 55
+    },
+    {
+      "id": "stage-new-21",
+      "kind": "lesson",
+      "unit": "shvaririm",
+      "number": 56
+    },
+    {
+      "id": "stage-new-22",
+      "kind": "example",
+      "unit": "shvaririm",
+      "number": 57
+    },
+    {
+      "id": "stage-new-23",
+      "kind": "summary",
+      "unit": "shvaririm",
+      "number": 58
+    },
+    {
+      "id": "focus-19",
+      "kind": "question",
+      "unit": "shvaririm",
+      "number": 59
+    },
+    {
+      "id": "focus-20",
+      "kind": "answer",
+      "unit": "shvaririm",
+      "number": 60
+    },
+    {
+      "id": "focus-21",
+      "kind": "question",
+      "unit": "shvaririm",
+      "number": 61
+    },
+    {
+      "id": "focus-22",
+      "kind": "answer",
+      "unit": "shvaririm",
+      "number": 62
+    },
+    {
+      "id": "focus-23",
+      "kind": "question",
+      "unit": "shvaririm",
+      "number": 63
+    },
+    {
+      "id": "focus-24",
+      "kind": "answer",
+      "unit": "shvaririm",
+      "number": 64
+    },
+    {
+      "id": "answer-skills-9",
+      "kind": "question",
+      "unit": "shvaririm",
+      "number": 65
+    },
+    {
+      "id": "answer-skills-10",
+      "kind": "answer",
+      "unit": "shvaririm",
+      "number": 66
+    },
+    {
+      "id": "stage-new-24",
+      "kind": "question",
+      "unit": "shvaririm",
+      "number": 67
+    },
+    {
+      "id": "stage-new-25",
+      "kind": "answer",
+      "unit": "shvaririm",
+      "number": 68
+    },
+    {
+      "id": "stage-new-26",
+      "kind": "check",
+      "unit": "shvaririm",
+      "number": 69
+    },
+    {
+      "id": "stage-new-29",
+      "kind": "finish",
+      "unit": "shvaririm",
+      "number": 70
+    },
+    {
+      "id": "stage-new-42",
+      "kind": "intro",
+      "unit": "tehila",
+      "number": 71
+    },
+    {
+      "id": "stage-new-43",
+      "kind": "summary",
+      "unit": "tehila",
+      "number": 72
+    },
+    {
+      "id": "focus-25",
+      "kind": "lesson",
+      "unit": "tehila",
+      "number": 73
+    },
+    {
+      "id": "focus-26",
+      "kind": "lesson",
+      "unit": "tehila",
+      "number": 74
+    },
+    {
+      "id": "stage-new-30",
+      "kind": "lesson",
+      "unit": "tehila",
+      "number": 75
+    },
+    {
+      "id": "stage-new-31",
+      "kind": "lesson",
+      "unit": "tehila",
+      "number": 76
+    },
+    {
+      "id": "focus-27",
+      "kind": "lesson",
+      "unit": "tehila",
+      "number": 77
+    },
+    {
+      "id": "focus-28",
+      "kind": "lesson",
+      "unit": "tehila",
+      "number": 78
+    },
+    {
+      "id": "stage-new-32",
+      "kind": "check",
+      "unit": "tehila",
+      "number": 79
+    },
+    {
+      "id": "stage-new-33",
+      "kind": "lesson",
+      "unit": "tehila",
+      "number": 80
+    },
+    {
+      "id": "stage-new-34",
+      "kind": "lesson",
+      "unit": "tehila",
+      "number": 81
+    },
+    {
+      "id": "focus-29",
+      "kind": "lesson",
+      "unit": "tehila",
       "number": 82
     },
     {
-      "id": "answer-skills-23",
+      "id": "focus-30",
       "kind": "lesson",
-      "unit": "מיומנויות מענה לבגרות",
+      "unit": "tehila",
       "number": 83
     },
     {
-      "id": "answer-skills-24",
-      "kind": "summary",
-      "unit": "מיומנויות מענה לבגרות",
+      "id": "stage-new-35",
+      "kind": "lesson",
+      "unit": "tehila",
       "number": 84
     },
     {
-      "number": 85,
+      "id": "stage-new-36",
+      "kind": "example",
+      "unit": "tehila",
+      "number": 85
+    },
+    {
+      "id": "stage-new-37",
+      "kind": "summary",
+      "unit": "tehila",
+      "number": 86
+    },
+    {
+      "id": "focus-31",
+      "kind": "question",
+      "unit": "tehila",
+      "number": 87
+    },
+    {
+      "id": "focus-32",
+      "kind": "answer",
+      "unit": "tehila",
+      "number": 88
+    },
+    {
+      "id": "focus-33",
+      "kind": "question",
+      "unit": "tehila",
+      "number": 89
+    },
+    {
+      "id": "focus-34",
+      "kind": "answer",
+      "unit": "tehila",
+      "number": 90
+    },
+    {
+      "id": "focus-35",
+      "kind": "question",
+      "unit": "tehila",
+      "number": 91
+    },
+    {
+      "id": "focus-36",
+      "kind": "answer",
+      "unit": "tehila",
+      "number": 92
+    },
+    {
+      "id": "answer-skills-11",
+      "kind": "question",
+      "unit": "tehila",
+      "number": 93
+    },
+    {
+      "id": "answer-skills-12",
+      "kind": "answer",
+      "unit": "tehila",
+      "number": 94
+    },
+    {
+      "id": "stage-new-38",
+      "kind": "lesson",
+      "unit": "tehila",
+      "number": 95
+    },
+    {
+      "id": "stage-new-39",
+      "kind": "question",
+      "unit": "tehila",
+      "number": 96
+    },
+    {
+      "id": "stage-new-40",
+      "kind": "answer",
+      "unit": "tehila",
+      "number": 97
+    },
+    {
+      "id": "stage-new-41",
+      "kind": "check",
+      "unit": "tehila",
+      "number": 98
+    },
+    {
+      "id": "stage-new-44",
+      "kind": "finish",
+      "unit": "tehila",
+      "number": 99
+    },
+    {
+      "id": "stage-new-51",
+      "kind": "intro",
+      "unit": "yefenof",
+      "number": 100
+    },
+    {
+      "id": "stage-new-52",
+      "kind": "summary",
+      "unit": "yefenof",
+      "number": 101
+    },
+    {
+      "id": "focus-37",
+      "kind": "lesson",
+      "unit": "yefenof",
+      "number": 102
+    },
+    {
+      "id": "focus-38",
+      "kind": "lesson",
+      "unit": "yefenof",
+      "number": 103
+    },
+    {
+      "id": "stage-new-45",
+      "kind": "lesson",
+      "unit": "yefenof",
+      "number": 104
+    },
+    {
+      "id": "stage-new-46",
+      "kind": "lesson",
+      "unit": "yefenof",
+      "number": 105
+    },
+    {
+      "id": "stage-new-47",
+      "kind": "check",
+      "unit": "yefenof",
+      "number": 106
+    },
+    {
+      "id": "focus-39",
+      "kind": "lesson",
+      "unit": "yefenof",
+      "number": 107
+    },
+    {
+      "id": "focus-40",
+      "kind": "lesson",
+      "unit": "yefenof",
+      "number": 108
+    },
+    {
+      "id": "answer-skills-13",
+      "kind": "lesson",
+      "unit": "yefenof",
+      "number": 109
+    },
+    {
+      "id": "answer-skills-14",
+      "kind": "question",
+      "unit": "yefenof",
+      "number": 110
+    },
+    {
+      "id": "answer-skills-15",
+      "kind": "answer",
+      "unit": "yefenof",
+      "number": 111
+    },
+    {
+      "id": "stage-new-48",
+      "kind": "example",
+      "unit": "yefenof",
+      "number": 112
+    },
+    {
+      "id": "stage-new-49",
+      "kind": "summary",
+      "unit": "yefenof",
+      "number": 113
+    },
+    {
+      "id": "focus-41",
+      "kind": "question",
+      "unit": "yefenof",
+      "number": 114
+    },
+    {
+      "id": "focus-42",
+      "kind": "answer",
+      "unit": "yefenof",
+      "number": 115
+    },
+    {
+      "id": "focus-43",
+      "kind": "question",
+      "unit": "yefenof",
+      "number": 116
+    },
+    {
+      "id": "focus-44",
+      "kind": "answer",
+      "unit": "yefenof",
+      "number": 117
+    },
+    {
+      "id": "stage-new-50",
+      "kind": "check",
+      "unit": "yefenof",
+      "number": 118
+    },
+    {
+      "id": "stage-new-53",
+      "kind": "finish",
+      "unit": "yefenof",
+      "number": 119
+    },
+    {
+      "id": "stage-new-61",
+      "kind": "intro",
+      "unit": "nitzol",
+      "number": 120
+    },
+    {
+      "id": "stage-new-62",
+      "kind": "summary",
+      "unit": "nitzol",
+      "number": 121
+    },
+    {
+      "id": "focus-45",
+      "kind": "lesson",
+      "unit": "nitzol",
+      "number": 122
+    },
+    {
+      "id": "focus-46",
+      "kind": "lesson",
+      "unit": "nitzol",
+      "number": 123
+    },
+    {
+      "id": "stage-new-54",
+      "kind": "lesson",
+      "unit": "nitzol",
+      "number": 124
+    },
+    {
+      "id": "focus-47",
+      "kind": "lesson",
+      "unit": "nitzol",
+      "number": 125
+    },
+    {
+      "id": "focus-48",
+      "kind": "lesson",
+      "unit": "nitzol",
+      "number": 126
+    },
+    {
+      "id": "stage-new-55",
+      "kind": "check",
+      "unit": "nitzol",
+      "number": 127
+    },
+    {
+      "id": "stage-new-56",
+      "kind": "lesson",
+      "unit": "nitzol",
+      "number": 128
+    },
+    {
+      "id": "stage-new-57",
+      "kind": "lesson",
+      "unit": "nitzol",
+      "number": 129
+    },
+    {
+      "id": "stage-new-58",
+      "kind": "example",
+      "unit": "nitzol",
+      "number": 130
+    },
+    {
+      "id": "stage-new-59",
+      "kind": "summary",
+      "unit": "nitzol",
+      "number": 131
+    },
+    {
+      "id": "focus-49",
+      "kind": "question",
+      "unit": "nitzol",
+      "number": 132
+    },
+    {
+      "id": "focus-50",
+      "kind": "answer",
+      "unit": "nitzol",
+      "number": 133
+    },
+    {
+      "id": "focus-51",
+      "kind": "question",
+      "unit": "nitzol",
+      "number": 134
+    },
+    {
+      "id": "focus-52",
+      "kind": "answer",
+      "unit": "nitzol",
+      "number": 135
+    },
+    {
+      "id": "answer-skills-16",
+      "kind": "question",
+      "unit": "nitzol",
+      "number": 136
+    },
+    {
+      "id": "answer-skills-17",
+      "kind": "answer",
+      "unit": "nitzol",
+      "number": 137
+    },
+    {
+      "id": "stage-new-60",
+      "kind": "check",
+      "unit": "nitzol",
+      "number": 138
+    },
+    {
+      "id": "stage-new-63",
+      "kind": "finish",
+      "unit": "nitzol",
+      "number": 139
+    },
+    {
+      "id": "stage-new-72",
+      "kind": "intro",
+      "unit": "auschwitz",
+      "number": 140
+    },
+    {
+      "id": "stage-new-73",
+      "kind": "summary",
+      "unit": "auschwitz",
+      "number": 141
+    },
+    {
+      "id": "focus-53",
+      "kind": "lesson",
+      "unit": "auschwitz",
+      "number": 142
+    },
+    {
+      "id": "focus-54",
+      "kind": "lesson",
+      "unit": "auschwitz",
+      "number": 143
+    },
+    {
+      "id": "stage-new-64",
+      "kind": "lesson",
+      "unit": "auschwitz",
+      "number": 144
+    },
+    {
+      "id": "stage-new-65",
+      "kind": "lesson",
+      "unit": "auschwitz",
+      "number": 145
+    },
+    {
+      "id": "focus-55",
+      "kind": "lesson",
+      "unit": "auschwitz",
+      "number": 146
+    },
+    {
+      "id": "focus-56",
+      "kind": "lesson",
+      "unit": "auschwitz",
+      "number": 147
+    },
+    {
+      "id": "stage-new-66",
+      "kind": "check",
+      "unit": "auschwitz",
+      "number": 148
+    },
+    {
+      "id": "stage-new-67",
+      "kind": "example",
+      "unit": "auschwitz",
+      "number": 149
+    },
+    {
+      "id": "stage-new-68",
+      "kind": "summary",
+      "unit": "auschwitz",
+      "number": 150
+    },
+    {
+      "id": "focus-57",
+      "kind": "question",
+      "unit": "auschwitz",
+      "number": 151
+    },
+    {
+      "id": "focus-58",
+      "kind": "answer",
+      "unit": "auschwitz",
+      "number": 152
+    },
+    {
+      "id": "focus-59",
+      "kind": "question",
+      "unit": "auschwitz",
+      "number": 153
+    },
+    {
+      "id": "focus-60",
+      "kind": "answer",
+      "unit": "auschwitz",
+      "number": 154
+    },
+    {
+      "id": "answer-skills-18",
+      "kind": "question",
+      "unit": "auschwitz",
+      "number": 155
+    },
+    {
+      "id": "answer-skills-19",
+      "kind": "answer",
+      "unit": "auschwitz",
+      "number": 156
+    },
+    {
+      "id": "answer-skills-20",
+      "kind": "lesson",
+      "unit": "auschwitz",
+      "number": 157
+    },
+    {
+      "id": "stage-new-69",
+      "kind": "question",
+      "unit": "auschwitz",
+      "number": 158
+    },
+    {
+      "id": "stage-new-70",
+      "kind": "answer",
+      "unit": "auschwitz",
+      "number": 159
+    },
+    {
+      "id": "stage-new-71",
+      "kind": "check",
+      "unit": "auschwitz",
+      "number": 160
+    },
+    {
+      "id": "stage-new-74",
+      "kind": "finish",
+      "unit": "auschwitz",
+      "number": 161
+    },
+    {
+      "id": "stage-new-87",
+      "kind": "intro",
+      "unit": "exam",
+      "number": 162
+    },
+    {
+      "id": "stage-new-88",
+      "kind": "summary",
+      "unit": "exam",
+      "number": 163
+    },
+    {
+      "id": "stage-new-120",
+      "kind": "lesson",
+      "unit": "exam",
+      "number": 164
+    },
+    {
+      "id": "stage-new-121",
+      "kind": "summary",
+      "unit": "exam",
+      "number": 165
+    },
+    {
+      "id": "stage-new-75",
+      "kind": "question",
+      "unit": "exam",
+      "number": 166
+    },
+    {
+      "id": "stage-new-76",
+      "kind": "answer",
+      "unit": "exam",
+      "number": 167
+    },
+    {
+      "id": "stage-new-77",
+      "kind": "question",
+      "unit": "exam",
+      "number": 168
+    },
+    {
+      "id": "stage-new-78",
+      "kind": "answer",
+      "unit": "exam",
+      "number": 169
+    },
+    {
+      "id": "stage-new-79",
+      "kind": "question",
+      "unit": "exam",
+      "number": 170
+    },
+    {
+      "id": "stage-new-80",
+      "kind": "answer",
+      "unit": "exam",
+      "number": 171
+    },
+    {
+      "id": "stage-new-81",
+      "kind": "question",
+      "unit": "exam",
+      "number": 172
+    },
+    {
+      "id": "stage-new-82",
+      "kind": "answer",
+      "unit": "exam",
+      "number": 173
+    },
+    {
+      "id": "stage-new-83",
+      "kind": "summary",
+      "unit": "exam",
+      "number": 174
+    },
+    {
       "id": "focus-61",
       "kind": "question",
-      "unit": "מתכונת"
+      "unit": "exam",
+      "number": 175
     },
     {
-      "number": 86,
       "id": "focus-62",
       "kind": "answer",
-      "unit": "מתכונת"
+      "unit": "exam",
+      "number": 176
     },
     {
-      "number": 87,
       "id": "focus-63",
       "kind": "question",
-      "unit": "בגרות"
+      "unit": "exam",
+      "number": 177
     },
     {
-      "number": 88,
       "id": "focus-64",
       "kind": "answer",
-      "unit": "בגרות"
+      "unit": "exam",
+      "number": 178
     },
     {
-      "number": 89,
-      "id": "focus-65",
+      "id": "stage-new-84",
+      "kind": "question",
+      "unit": "exam",
+      "number": 179
+    },
+    {
+      "id": "stage-new-85",
+      "kind": "answer",
+      "unit": "exam",
+      "number": 180
+    },
+    {
+      "id": "stage-new-86",
+      "kind": "check",
+      "unit": "exam",
+      "number": 181
+    },
+    {
+      "id": "stage-new-89",
       "kind": "finish",
-      "unit": "סיום"
+      "unit": "exam",
+      "number": 182
     }
   ]
 }
