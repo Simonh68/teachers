@@ -1,6 +1,6 @@
 {
   "id": "literature",
-  "steps": 65,
+  "steps": 89,
   "stepMap": [
     {
       "number": 1,
@@ -363,31 +363,175 @@
       "unit": "ג׳ — שירה מודרנית"
     },
     {
-      "number": 61,
+      "id": "answer-skills-1",
+      "kind": "lesson",
+      "unit": "מיומנויות מענה לבגרות",
+      "number": 61
+    },
+    {
+      "id": "answer-skills-2",
+      "kind": "lesson",
+      "unit": "מיומנויות מענה לבגרות",
+      "number": 62
+    },
+    {
+      "id": "answer-skills-3",
+      "kind": "question",
+      "unit": "מיומנויות מענה לבגרות",
+      "number": 63
+    },
+    {
+      "id": "answer-skills-4",
+      "kind": "answer",
+      "unit": "מיומנויות מענה לבגרות",
+      "number": 64
+    },
+    {
+      "id": "answer-skills-5",
+      "kind": "lesson",
+      "unit": "מיומנויות מענה לבגרות",
+      "number": 65
+    },
+    {
+      "id": "answer-skills-6",
+      "kind": "lesson",
+      "unit": "מיומנויות מענה לבגרות",
+      "number": 66
+    },
+    {
+      "id": "answer-skills-7",
+      "kind": "question",
+      "unit": "מיומנויות מענה לבגרות",
+      "number": 67
+    },
+    {
+      "id": "answer-skills-8",
+      "kind": "answer",
+      "unit": "מיומנויות מענה לבגרות",
+      "number": 68
+    },
+    {
+      "id": "answer-skills-9",
+      "kind": "question",
+      "unit": "מיומנויות מענה לבגרות",
+      "number": 69
+    },
+    {
+      "id": "answer-skills-10",
+      "kind": "answer",
+      "unit": "מיומנויות מענה לבגרות",
+      "number": 70
+    },
+    {
+      "id": "answer-skills-11",
+      "kind": "question",
+      "unit": "מיומנויות מענה לבגרות",
+      "number": 71
+    },
+    {
+      "id": "answer-skills-12",
+      "kind": "answer",
+      "unit": "מיומנויות מענה לבגרות",
+      "number": 72
+    },
+    {
+      "id": "answer-skills-13",
+      "kind": "lesson",
+      "unit": "מיומנויות מענה לבגרות",
+      "number": 73
+    },
+    {
+      "id": "answer-skills-14",
+      "kind": "question",
+      "unit": "מיומנויות מענה לבגרות",
+      "number": 74
+    },
+    {
+      "id": "answer-skills-15",
+      "kind": "answer",
+      "unit": "מיומנויות מענה לבגרות",
+      "number": 75
+    },
+    {
+      "id": "answer-skills-16",
+      "kind": "question",
+      "unit": "מיומנויות מענה לבגרות",
+      "number": 76
+    },
+    {
+      "id": "answer-skills-17",
+      "kind": "answer",
+      "unit": "מיומנויות מענה לבגרות",
+      "number": 77
+    },
+    {
+      "id": "answer-skills-18",
+      "kind": "question",
+      "unit": "מיומנויות מענה לבגרות",
+      "number": 78
+    },
+    {
+      "id": "answer-skills-19",
+      "kind": "answer",
+      "unit": "מיומנויות מענה לבגרות",
+      "number": 79
+    },
+    {
+      "id": "answer-skills-20",
+      "kind": "lesson",
+      "unit": "מיומנויות מענה לבגרות",
+      "number": 80
+    },
+    {
+      "id": "answer-skills-21",
+      "kind": "question",
+      "unit": "מיומנויות מענה לבגרות",
+      "number": 81
+    },
+    {
+      "id": "answer-skills-22",
+      "kind": "answer",
+      "unit": "מיומנויות מענה לבגרות",
+      "number": 82
+    },
+    {
+      "id": "answer-skills-23",
+      "kind": "lesson",
+      "unit": "מיומנויות מענה לבגרות",
+      "number": 83
+    },
+    {
+      "id": "answer-skills-24",
+      "kind": "summary",
+      "unit": "מיומנויות מענה לבגרות",
+      "number": 84
+    },
+    {
+      "number": 85,
       "id": "focus-61",
       "kind": "question",
       "unit": "מתכונת"
     },
     {
-      "number": 62,
+      "number": 86,
       "id": "focus-62",
       "kind": "answer",
       "unit": "מתכונת"
     },
     {
-      "number": 63,
+      "number": 87,
       "id": "focus-63",
       "kind": "question",
       "unit": "בגרות"
     },
     {
-      "number": 64,
+      "number": 88,
       "id": "focus-64",
       "kind": "answer",
       "unit": "בגרות"
     },
     {
-      "number": 65,
+      "number": 89,
       "id": "focus-65",
       "kind": "finish",
       "unit": "סיום"
