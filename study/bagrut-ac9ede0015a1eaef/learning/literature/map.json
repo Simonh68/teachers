@@ -1,346 +1,394 @@
 {
   "id": "literature",
-  "steps": 57,
+  "steps": 65,
   "stepMap": [
     {
       "number": 1,
-      "id": "lit-1",
+      "id": "focus-1",
       "kind": "intro",
       "unit": "פתיחה"
     },
     {
       "number": 2,
-      "id": "lit-2",
+      "id": "focus-2",
       "kind": "lesson",
       "unit": "יסודות"
     },
     {
       "number": 3,
-      "id": "lit-3",
+      "id": "focus-3",
       "kind": "lesson",
-      "unit": "פרק א׳ — מעשה חכמים וסיפור קצר"
+      "unit": "א׳ — מר עוקבא"
     },
     {
       "number": 4,
-      "id": "lit-4",
+      "id": "focus-4",
       "kind": "lesson",
-      "unit": "פרק א׳ — מעשה חכמים וסיפור קצר"
+      "unit": "א׳ — מר עוקבא"
     },
     {
       "number": 5,
-      "id": "lit-5",
-      "kind": "question",
-      "unit": "פרק א׳ — מעשה חכמים וסיפור קצר"
+      "id": "focus-5",
+      "kind": "lesson",
+      "unit": "א׳ — מר עוקבא"
     },
     {
       "number": 6,
-      "id": "lit-6",
-      "kind": "answer",
-      "unit": "פרק א׳ — מעשה חכמים וסיפור קצר"
+      "id": "focus-6",
+      "kind": "lesson",
+      "unit": "א׳ — מר עוקבא"
     },
     {
       "number": 7,
-      "id": "lit-7",
+      "id": "focus-7",
       "kind": "lesson",
-      "unit": "פרק א׳ — מעשה חכמים וסיפור קצר"
+      "unit": "א׳ — מר עוקבא"
     },
     {
       "number": 8,
-      "id": "lit-8",
-      "kind": "lesson",
-      "unit": "פרק א׳ — מעשה חכמים וסיפור קצר"
+      "id": "focus-8",
+      "kind": "question",
+      "unit": "א׳ — מר עוקבא"
     },
     {
       "number": 9,
-      "id": "lit-9",
-      "kind": "question",
-      "unit": "פרק א׳ — מעשה חכמים וסיפור קצר"
+      "id": "focus-9",
+      "kind": "answer",
+      "unit": "א׳ — מר עוקבא"
     },
     {
       "number": 10,
-      "id": "lit-10",
-      "kind": "answer",
-      "unit": "פרק א׳ — מעשה חכמים וסיפור קצר"
+      "id": "focus-10",
+      "kind": "question",
+      "unit": "א׳ — מר עוקבא"
     },
     {
       "number": 11,
-      "id": "lit-11",
-      "kind": "lesson",
-      "unit": "פרק ב׳ — עגנון ודרמה"
+      "id": "focus-11",
+      "kind": "answer",
+      "unit": "א׳ — מר עוקבא"
     },
     {
       "number": 12,
-      "id": "lit-12",
-      "kind": "lesson",
-      "unit": "פרק ב׳ — עגנון ודרמה"
+      "id": "focus-12",
+      "kind": "question",
+      "unit": "א׳ — מר עוקבא"
     },
     {
       "number": 13,
-      "id": "lit-13",
-      "kind": "question",
-      "unit": "פרק ב׳ — עגנון ודרמה"
+      "id": "focus-13",
+      "kind": "answer",
+      "unit": "א׳ — מר עוקבא"
     },
     {
       "number": 14,
-      "id": "lit-14",
-      "kind": "answer",
-      "unit": "פרק ב׳ — עגנון ודרמה"
+      "id": "focus-14",
+      "kind": "lesson",
+      "unit": "א׳ — שברירים"
     },
     {
       "number": 15,
-      "id": "lit-15",
+      "id": "focus-15",
       "kind": "lesson",
-      "unit": "פרק ב׳ — עגנון ודרמה"
+      "unit": "א׳ — שברירים"
     },
     {
       "number": 16,
-      "id": "lit-16",
+      "id": "focus-16",
       "kind": "lesson",
-      "unit": "פרק ב׳ — עגנון ודרמה"
+      "unit": "א׳ — שברירים"
     },
     {
       "number": 17,
-      "id": "lit-17",
-      "kind": "question",
-      "unit": "פרק ב׳ — עגנון ודרמה"
+      "id": "focus-17",
+      "kind": "lesson",
+      "unit": "א׳ — שברירים"
     },
     {
       "number": 18,
-      "id": "lit-18",
-      "kind": "answer",
-      "unit": "פרק ב׳ — עגנון ודרמה"
+      "id": "focus-18",
+      "kind": "lesson",
+      "unit": "א׳ — שברירים"
     },
     {
       "number": 19,
-      "id": "lit-19",
-      "kind": "lesson",
-      "unit": "פרק ב׳ — עגנון ודרמה"
+      "id": "focus-19",
+      "kind": "question",
+      "unit": "א׳ — שברירים"
     },
     {
       "number": 20,
-      "id": "lit-20",
-      "kind": "lesson",
-      "unit": "פרק ב׳ — עגנון ודרמה"
+      "id": "focus-20",
+      "kind": "answer",
+      "unit": "א׳ — שברירים"
     },
     {
       "number": 21,
-      "id": "lit-21",
+      "id": "focus-21",
       "kind": "question",
-      "unit": "פרק ב׳ — עגנון ודרמה"
+      "unit": "א׳ — שברירים"
     },
     {
       "number": 22,
-      "id": "lit-22",
+      "id": "focus-22",
       "kind": "answer",
-      "unit": "פרק ב׳ — עגנון ודרמה"
+      "unit": "א׳ — שברירים"
     },
     {
       "number": 23,
-      "id": "lit-23",
-      "kind": "lesson",
-      "unit": "פרק ב׳ — עגנון ודרמה"
+      "id": "focus-23",
+      "kind": "question",
+      "unit": "א׳ — שברירים"
     },
     {
       "number": 24,
-      "id": "lit-24",
-      "kind": "lesson",
-      "unit": "פרק ב׳ — עגנון ודרמה"
+      "id": "focus-24",
+      "kind": "answer",
+      "unit": "א׳ — שברירים"
     },
     {
       "number": 25,
-      "id": "lit-25",
-      "kind": "question",
-      "unit": "פרק ב׳ — עגנון ודרמה"
+      "id": "focus-25",
+      "kind": "lesson",
+      "unit": "ב׳ — תהילה"
     },
     {
       "number": 26,
-      "id": "lit-26",
-      "kind": "answer",
-      "unit": "פרק ב׳ — עגנון ודרמה"
+      "id": "focus-26",
+      "kind": "lesson",
+      "unit": "ב׳ — תהילה"
     },
     {
       "number": 27,
-      "id": "lit-27",
+      "id": "focus-27",
       "kind": "lesson",
-      "unit": "פרק ב׳ — עגנון ודרמה"
+      "unit": "ב׳ — תהילה"
     },
     {
       "number": 28,
-      "id": "lit-28",
+      "id": "focus-28",
       "kind": "lesson",
-      "unit": "פרק ב׳ — עגנון ודרמה"
+      "unit": "ב׳ — תהילה"
     },
     {
       "number": 29,
-      "id": "lit-29",
-      "kind": "question",
-      "unit": "פרק ב׳ — עגנון ודרמה"
+      "id": "focus-29",
+      "kind": "lesson",
+      "unit": "ב׳ — תהילה"
     },
     {
       "number": 30,
-      "id": "lit-30",
-      "kind": "answer",
-      "unit": "פרק ב׳ — עגנון ודרמה"
+      "id": "focus-30",
+      "kind": "lesson",
+      "unit": "ב׳ — תהילה"
     },
     {
       "number": 31,
-      "id": "lit-31",
-      "kind": "lesson",
-      "unit": "פרק ב׳ — עגנון ודרמה"
+      "id": "focus-31",
+      "kind": "question",
+      "unit": "ב׳ — תהילה"
     },
     {
       "number": 32,
-      "id": "lit-32",
-      "kind": "lesson",
-      "unit": "פרק ב׳ — עגנון ודרמה"
+      "id": "focus-32",
+      "kind": "answer",
+      "unit": "ב׳ — תהילה"
     },
     {
       "number": 33,
-      "id": "lit-33",
+      "id": "focus-33",
       "kind": "question",
-      "unit": "פרק ב׳ — עגנון ודרמה"
+      "unit": "ב׳ — תהילה"
     },
     {
       "number": 34,
-      "id": "lit-34",
+      "id": "focus-34",
       "kind": "answer",
-      "unit": "פרק ב׳ — עגנון ודרמה"
+      "unit": "ב׳ — תהילה"
     },
     {
       "number": 35,
-      "id": "lit-35",
-      "kind": "lesson",
-      "unit": "פרק ב׳ — עגנון ודרמה"
+      "id": "focus-35",
+      "kind": "question",
+      "unit": "ב׳ — תהילה"
     },
     {
       "number": 36,
-      "id": "lit-36",
-      "kind": "lesson",
-      "unit": "פרק ב׳ — עגנון ודרמה"
+      "id": "focus-36",
+      "kind": "answer",
+      "unit": "ב׳ — תהילה"
     },
     {
       "number": 37,
-      "id": "lit-37",
-      "kind": "question",
-      "unit": "פרק ב׳ — עגנון ודרמה"
+      "id": "focus-37",
+      "kind": "lesson",
+      "unit": "ג׳ — ימי הביניים"
     },
     {
       "number": 38,
-      "id": "lit-38",
-      "kind": "answer",
-      "unit": "פרק ב׳ — עגנון ודרמה"
+      "id": "focus-38",
+      "kind": "lesson",
+      "unit": "ג׳ — ימי הביניים"
     },
     {
       "number": 39,
-      "id": "lit-39",
+      "id": "focus-39",
       "kind": "lesson",
-      "unit": "פרק ג׳ — שירת ימי הביניים וביאליק"
+      "unit": "ג׳ — ימי הביניים"
     },
     {
       "number": 40,
-      "id": "lit-40",
+      "id": "focus-40",
       "kind": "lesson",
-      "unit": "פרק ג׳ — שירת ימי הביניים וביאליק"
+      "unit": "ג׳ — ימי הביניים"
     },
     {
       "number": 41,
-      "id": "lit-41",
+      "id": "focus-41",
       "kind": "question",
-      "unit": "פרק ג׳ — שירת ימי הביניים וביאליק"
+      "unit": "ג׳ — ימי הביניים"
     },
     {
       "number": 42,
-      "id": "lit-42",
+      "id": "focus-42",
       "kind": "answer",
-      "unit": "פרק ג׳ — שירת ימי הביניים וביאליק"
+      "unit": "ג׳ — ימי הביניים"
     },
     {
       "number": 43,
-      "id": "lit-43",
-      "kind": "lesson",
-      "unit": "פרק ג׳ — שירת ימי הביניים וביאליק"
+      "id": "focus-43",
+      "kind": "question",
+      "unit": "ג׳ — ימי הביניים"
     },
     {
       "number": 44,
-      "id": "lit-44",
-      "kind": "lesson",
-      "unit": "פרק ג׳ — שירת ימי הביניים וביאליק"
+      "id": "focus-44",
+      "kind": "answer",
+      "unit": "ג׳ — ימי הביניים"
     },
     {
       "number": 45,
-      "id": "lit-45",
-      "kind": "question",
-      "unit": "פרק ג׳ — שירת ימי הביניים וביאליק"
+      "id": "focus-45",
+      "kind": "lesson",
+      "unit": "ג׳ — שירה מודרנית"
     },
     {
       "number": 46,
-      "id": "lit-46",
-      "kind": "answer",
-      "unit": "פרק ג׳ — שירת ימי הביניים וביאליק"
+      "id": "focus-46",
+      "kind": "lesson",
+      "unit": "ג׳ — שירה מודרנית"
     },
     {
       "number": 47,
-      "id": "lit-47",
+      "id": "focus-47",
       "kind": "lesson",
-      "unit": "פרק ג׳ — שירת ימי הביניים וביאליק"
+      "unit": "ג׳ — שירה מודרנית"
     },
     {
       "number": 48,
-      "id": "lit-48",
+      "id": "focus-48",
       "kind": "lesson",
-      "unit": "פרק ג׳ — שירת ימי הביניים וביאליק"
+      "unit": "ג׳ — שירה מודרנית"
     },
     {
       "number": 49,
-      "id": "lit-49",
+      "id": "focus-49",
       "kind": "question",
-      "unit": "פרק ג׳ — שירת ימי הביניים וביאליק"
+      "unit": "ג׳ — שירה מודרנית"
     },
     {
       "number": 50,
-      "id": "lit-50",
+      "id": "focus-50",
       "kind": "answer",
-      "unit": "פרק ג׳ — שירת ימי הביניים וביאליק"
+      "unit": "ג׳ — שירה מודרנית"
     },
     {
       "number": 51,
-      "id": "lit-51",
-      "kind": "lesson",
-      "unit": "פרק ג׳ — שירה מודרנית"
+      "id": "focus-51",
+      "kind": "question",
+      "unit": "ג׳ — שירה מודרנית"
     },
     {
       "number": 52,
-      "id": "lit-52",
-      "kind": "lesson",
-      "unit": "פרק ג׳ — שירה מודרנית"
+      "id": "focus-52",
+      "kind": "answer",
+      "unit": "ג׳ — שירה מודרנית"
     },
     {
       "number": 53,
-      "id": "lit-53",
-      "kind": "question",
-      "unit": "פרק ג׳ — שירה מודרנית"
+      "id": "focus-53",
+      "kind": "lesson",
+      "unit": "ג׳ — שירה מודרנית"
     },
     {
       "number": 54,
-      "id": "lit-54",
-      "kind": "answer",
-      "unit": "פרק ג׳ — שירה מודרנית"
+      "id": "focus-54",
+      "kind": "lesson",
+      "unit": "ג׳ — שירה מודרנית"
     },
     {
       "number": 55,
-      "id": "lit-55",
-      "kind": "question",
-      "unit": "חזרה"
+      "id": "focus-55",
+      "kind": "lesson",
+      "unit": "ג׳ — שירה מודרנית"
     },
     {
       "number": 56,
-      "id": "lit-56",
-      "kind": "answer",
-      "unit": "חזרה"
+      "id": "focus-56",
+      "kind": "lesson",
+      "unit": "ג׳ — שירה מודרנית"
     },
     {
       "number": 57,
-      "id": "lit-57",
+      "id": "focus-57",
+      "kind": "question",
+      "unit": "ג׳ — שירה מודרנית"
+    },
+    {
+      "number": 58,
+      "id": "focus-58",
+      "kind": "answer",
+      "unit": "ג׳ — שירה מודרנית"
+    },
+    {
+      "number": 59,
+      "id": "focus-59",
+      "kind": "question",
+      "unit": "ג׳ — שירה מודרנית"
+    },
+    {
+      "number": 60,
+      "id": "focus-60",
+      "kind": "answer",
+      "unit": "ג׳ — שירה מודרנית"
+    },
+    {
+      "number": 61,
+      "id": "focus-61",
+      "kind": "question",
+      "unit": "מתכונת"
+    },
+    {
+      "number": 62,
+      "id": "focus-62",
+      "kind": "answer",
+      "unit": "מתכונת"
+    },
+    {
+      "number": 63,
+      "id": "focus-63",
+      "kind": "question",
+      "unit": "בגרות"
+    },
+    {
+      "number": 64,
+      "id": "focus-64",
+      "kind": "answer",
+      "unit": "בגרות"
+    },
+    {
+      "number": 65,
+      "id": "focus-65",
       "kind": "finish",
       "unit": "סיום"
     }
