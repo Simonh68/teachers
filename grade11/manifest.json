@@ -3,6 +3,27 @@
   "grade": 11,
   "materials": [
     {
+      "id": "module-e-skills-1",
+      "title": "Module E · Lesson 1 — Learning How to Think",
+      "url": "grade11/module-e-skills-1/",
+      "unit": "כיתה י״א · שאלון E",
+      "description": "סיבה ותוצאה, הבנת השאלה, השלמת משפטים, שתי תשובות שונות, מחקר, מסיחים ואוצר מילים. 40 שקפים."
+    },
+    {
+      "id": "module-e-skills-2",
+      "title": "Module E · Lesson 2 — Reading Between the Lines",
+      "url": "grade11/module-e-skills-2/",
+      "unit": "כיתה י״א · שאלון E",
+      "description": "תרגול מתקדם: היפוך סיבתיות, הבחנה בין פרטים דומים, התאמה תחבירית ומחקרים. 40 שקפים."
+    },
+    {
+      "id": "module-e-skills-3",
+      "title": "Module E · Lesson 3 — Module E: Exam Challenge",
+      "url": "grade11/module-e-skills-3/",
+      "unit": "כיתה י״א · שאלון E",
+      "description": "אתגרים ברמת E: היסק, גורם שלישי, מסיחים מורכבים והשלמות משפטים. 40 שקפים."
+    },
+    {
       "id": "module-e-translation-challenge",
       "title": "Translation Challenge — Module E · 70 Sentences",
       "url": "grade11/translation-challenge-e/",
