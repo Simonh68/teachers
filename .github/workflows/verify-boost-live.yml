@@ -1,0 +1,50 @@
+name: Verify live BOOST recorded deck
+on:
+  push:
+    branches: [work/verify-boost-nehorai-live]
+    paths: ['.github/workflows/verify-boost-live.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 4075fbd2cbd357e92c2980545b14df23086e755b
+      - name: Verify actual public HTTP files, content and audio decoding
+        run: |
+          python - <<'PY'
+          import concurrent.futures, urllib.request, pathlib, hashlib, json, re, subprocess, os
+          base='https://simonh68.github.io/teachers/'
+          path='grade12/boost-basic-speaking/'
+          def get(p):
+              url=base+p+'?verify='+os.environ['GITHUB_RUN_ID']
+              with urllib.request.urlopen(urllib.request.Request(url,headers={'Cache-Control':'no-cache'}),timeout=25) as r:
+                  assert r.status==200,(p,r.status)
+                  return r.read(),r.headers.get('Content-Type','')
+          page,typ=get(path)
+          assert page==pathlib.Path(path+'index.html').read_bytes(),'Published page differs from source'
+          html=page.decode()
+          pairs=json.loads(re.search(r'const pairs=(\[\[.*?\]\]), topics=',html,re.S).group(1))
+          assert len(pairs)==50 and ' / 100' in html
+          assert 'My name is Nehorai.' in html and 'I live in Bnei Brak.' in html
+          assert not re.search(r'<(?:form|input|dialog)\b|speechSynthesis',html,re.I)
+          print('Live deck: 100 slides, fixed personal details, no form or speechSynthesis')
+          data,_=get('data/grade12.json')
+          assert 'grade12/boost-basic-speaking/' in data.decode(),'Missing materials link'
+          print('Live Grade 12 materials link confirmed')
+          def audio(i):
+              p=path+f'audio/{i:02}.mp3'
+              b,t=get(p)
+              assert b==pathlib.Path(p).read_bytes(),p+' differs from source'
+              assert len(b)>1000 and 'audio' in t,(p,t,len(b))
+              result=subprocess.run(['ffmpeg','-v','error','-f','mp3','-i','pipe:0','-f','null','-'],input=b,capture_output=True)
+              assert result.returncode==0 and not result.stderr,(p,result.stderr)
+              return p,len(b)
+          with concurrent.futures.ThreadPoolExecutor(max_workers=8) as ex:
+              for p,n in ex.map(audio,range(1,51)): print('Verified HTTP 200, exact bytes, decoded MP3:',p,n)
+          print('SUCCESS: all 50 live MP3 files verified')
+          PY
