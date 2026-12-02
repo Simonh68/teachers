@@ -1,0 +1,80 @@
+name: Build recorded BOOST speaking audio
+on:
+  push:
+    branches: [classroom/grade12]
+    paths: ['.github/workflows/build-boost-speaking-audio.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: grade12-boost-speaking-audio
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: classroom/grade12
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install speech tools
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq espeak-ng ffmpeg libsndfile1
+          python -m pip install --quiet torch==2.6.0 --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install --quiet 'kokoro==0.9.4' 'soundfile==0.13.1' 'numpy<3' 'transformers<5' 'huggingface-hub<1'
+      - name: Render 50 MP3 clips with embedded 2.5 second delay
+        env:
+          HF_HUB_DISABLE_XET: '1'
+          TOKENIZERS_PARALLELISM: 'false'
+        run: |
+          python - <<'PY'
+          import json,re,subprocess,tempfile
+          from pathlib import Path
+          import numpy as np
+          import soundfile as sf
+          from kokoro import KPipeline
+          root=Path('grade12/boost-basic-speaking')
+          page=(root/'index.next').read_text(encoding='utf-8')
+          pairs=json.loads(re.search(r'const pairs=(\[.*?\]), topics=',page,re.S).group(1))
+          assert len(pairs)==50 and len(set(x[1] for x in pairs))==50
+          audio=root/'audio'
+          audio.mkdir(exist_ok=True)
+          pipe=KPipeline(lang_code='a')
+          with tempfile.TemporaryDirectory() as tmp:
+              wav=Path(tmp)/'speech.wav'
+              for idx,(_,sentence) in enumerate(pairs,1):
+                  text=sentence.replace('Nehorai','Nehorai').replace('Bnei Brak','Bnei Brak')
+                  chunks=[np.asarray(a) for _,_,a in pipe(text,voice='af_heart',speed=0.7) if a is not None]
+                  assert chunks,idx
+                  samples=np.concatenate(chunks)
+                  assert len(samples)>12000 and np.max(np.abs(samples))>0.01,idx
+                  sf.write(wav,samples,24000)
+                  out=audio/f'{idx:02}.mp3'
+                  subprocess.run(['ffmpeg','-y','-loglevel','error','-i',str(wav),'-af','adelay=2500:all=1','-codec:a','libmp3lame','-b:a','64k',str(out)],check=True)
+                  dur=float(subprocess.check_output(['ffprobe','-v','error','-show_entries','format=duration','-of','default=noprint_wrappers=1:nokey=1',str(out)]))
+                  assert dur>3 and out.stat().st_size>5000,(idx,dur)
+                  print(idx,round(dur,2))
+          assert len(list(audio.glob('*.mp3')))==50
+          (root/'index.html').write_text(page,encoding='utf-8')
+          (root/'index.next').unlink()
+          (audio/'manifest.json').write_text(json.dumps({'count':50,'delaySeconds':2.5,'speechSpeed':0.7,'format':'mp3'},indent=2))
+          PY
+      - name: Commit verified audio and page together
+        run: |
+          git config user.name 'Teachers Lesson Builder'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- grade12/boost-basic-speaking
+          git commit -m 'Publish fixed BOOST deck with 50 recorded MP3 files'
+          git fetch origin classroom/grade12
+          git rebase origin/classroom/grade12
+          git push origin HEAD:classroom/grade12
+      - name: Request central publication
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run publish-classrooms.yml --ref main --repo "$GITHUB_REPOSITORY"
