@@ -8,12 +8,16 @@ permissions:
   contents: read
 jobs:
   verify:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 8
     steps:
       - uses: actions/checkout@v4
         with:
           ref: 4075fbd2cbd357e92c2980545b14df23086e755b
+      - name: Install and confirm MP3 decoder
+        run: |
+          if ! command -v ffmpeg >/dev/null; then sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg; fi
+          ffmpeg -version | head -n 1
       - name: Verify actual public HTTP files, content and audio decoding
         run: |
           python - <<'PY'
