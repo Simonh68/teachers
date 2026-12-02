@@ -3,6 +3,13 @@
   "grade": 12,
   "materials": [
     {
+      "id": "grade12-boost-basic-speaking",
+      "title": "BOOST · דיבור בסיסי באנגלית · 3 יחידות",
+      "url": "grade12/boost-basic-speaking/",
+      "unit": "four-units",
+      "description": "100 שקפים, 50 משפטים בעברית ובאנגלית, הקראה איטית לאחר 2.5 שניות והתאמה אישית במכשיר."
+    },
+    {
       "id": "grade12-module-c-translate-win-20261123",
       "title": "Translation Challenge · 70 אתגרי תרגום · שאלון C",
       "url": "grade12/four-units/translate-and-win/",
