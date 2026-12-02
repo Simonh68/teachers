@@ -88,6 +88,7 @@
     "grade9/connectors/index.html",
     "grade9/exam-review-2026/index.html",
     "grade9/george-special-message/index.html",
+    "grade9/hanukkah-presentation/index.html",
     "grade9/index.html",
     "grade9/message-exam-practice/index.html",
     "grade9/message-reading/part-a/index.html",
@@ -112,7 +113,7 @@
   "pending": [],
   "support_documents_excluded": 82,
   "counts": {
-    "enabled": 101,
+    "enabled": 102,
     "custom_existing": 2,
     "pending": 0
   },
@@ -204,6 +205,7 @@
     "grade9/connectors/index.html",
     "grade9/exam-review-2026/index.html",
     "grade9/george-special-message/index.html",
+    "grade9/hanukkah-presentation/index.html",
     "grade9/index.html",
     "grade9/message-exam-practice/index.html",
     "grade9/message-reading/part-a/index.html",
