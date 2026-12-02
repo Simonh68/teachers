@@ -26,7 +26,13 @@ jobs:
                   assert r.status==200,(p,r.status)
                   return r.read(),r.headers.get('Content-Type','')
           page,typ=get(path)
-          assert page==pathlib.Path(path+'index.html').read_bytes(),'Published page differs from source'
+          source=pathlib.Path(path+'index.html').read_text(encoding='utf-8')
+          index=source.lower().rfind('</body>')
+          assert index>=0
+          tag='<script defer src="https://englishfornoar.co.il/teacher-visits.js" data-material="/teachers/'+path+'"></script>'
+          expected=(source[:index]+tag+source[index:]).encode('utf-8')
+          assert page==expected,('Published page differs from instrumented source',hashlib.sha256(page).hexdigest(),hashlib.sha256(expected).hexdigest())
+          print('Live HTML matches source plus the documented central analytics injection')
           html=page.decode()
           pairs=json.loads(re.search(r'const pairs=(\[\[.*?\]\]), topics=',html,re.S).group(1))
           assert len(pairs)==50 and ' / 100' in html
@@ -34,7 +40,10 @@ jobs:
           assert not re.search(r'<(?:form|input|dialog)\b|speechSynthesis',html,re.I)
           print('Live deck: 100 slides, fixed personal details, no form or speechSynthesis')
           data,_=get('data/grade12.json')
-          assert 'grade12/boost-basic-speaking/' in data.decode(),'Missing materials link'
+          manifest=json.loads(data)
+          assert sum(item['url']==path for item in manifest['materials'])==1,'Missing or duplicate materials link'
+          revisions,_=get('classroom-revisions.csv')
+          assert 'grade12,4075fbd2cbd357e92c2980545b14df23086e755b' in revisions.decode(), 'Published grade12 source revision differs'
           print('Live Grade 12 materials link confirmed')
           def audio(i):
               p=path+f'audio/{i:02}.mp3'
