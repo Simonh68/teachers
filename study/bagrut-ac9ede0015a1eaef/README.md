@@ -26,6 +26,26 @@ Thought-study resources distinguish the current 5787 focus from historical pract
 
 The hub menu and calendar have no analytics, login, or personal record storage. Teaching decks linked from a module use the central presentation engine described below. The civics deck stores only the last slide number locally in the device's browser.
 
+## Mathematics 035372: server progress and targeted practice — 2026-12-10
+
+`learning/math-35372/index.html` is the only published learner entry point. `learning/math-35372/progress/index.html` is the separate teacher report. Keep both inside this unlisted project tree; do not add them to the English homepage, public Teachers navigation, class catalogues, or a sitemap. Both pages use `noindex,nofollow,noarchive` and disable the phone remote. Generic learning content and interface code may be public; passwords, individual answers, visit logs, and progress records must not be copied into the public repository.
+
+The initial learning component came from `Simonh68/english-for-noar-home`, `main`, source commit `6993f1ade3e64ade6732d649df5c6504a3f2febd`. The existing English Site contains newer games and reports than that GitHub snapshot. Preserve its current source and migrations when deploying the mathematics API; do not replace that whole Site with the older snapshot. The UI stays here. Its server endpoint is `https://englishfornoar.co.il/api/math372`, with CORS restricted to this Pages origin and same-origin requests. The server stores progress in the existing Site's D1 database.
+
+The ordinary ten-question course and targeted practice use separate records. Course progress uses optimistic revision checks; an older tab cannot silently overwrite a newer save. A failed or pending save is shown explicitly. Each successful student login has a stable visit identifier for retry deduplication. Teacher access and teacher practice do not create student visits or write student progress. Passwords are entered in the login form, never embedded in a copied link.
+
+### Stable submodule links
+
+The active unit is `cubes`. Each implemented submodule has a stable link in the form `?unit=cubes&skill=<skill-id>`. The same link is available from its row in the teacher report and from the learning map. Login retains the target. The targeted route gives a short explanation, then three generated questions on that skill, then a completion summary. Returning to the full course preserves its previous location and revision.
+
+The registered skill IDs, in course order, are `count-simple`, `hidden-cubes`, `height-grid`, `top-view`, `front-view`, `right-view`, `add-cube`, `remove-column`, `compare-views`, and `change-height`. Keep these IDs stable when changing labels. New units must register their own stable module and skill identifiers, question generator, introduction, and completion rule before receiving a practice link. The other five topic headings are curriculum placeholders and must not advertise working practice links.
+
+`learning_practice_attempts` records a module ID, skill ID, attempt key, server timestamps, answered count, correct count, status, revision, and state. It retains previous attempts. The statuses `opened`, `practicing`, and `completed` are distinct: opening a URL is not completion, and completion is not the same as a perfect result. The report summarizes each skill and shows recent attempts, while retaining the separate ordinary-course report. This is evidence of activity submitted through the learner account, not proof of identity or official examination completion.
+
+For deployment verification only, `?check=1` displays a visible test banner and sends `X-Math372-Verification: 1`. The server isolates verification progress, visits, and practice attempts from ordinary learner records. Omit this query from links sent to the learner. Both teacher practice and verification suppress the external warm-up iframe so checks cannot add visits to the separate cube game.
+
+Deploy the server migrations before publishing this frontend. Verify actual production D1 persistence, separate report login, targeted completion, retry deduplication, and teacher exclusion before reporting success. State the scope of desktop, narrow viewport, and physical-touch verification separately; a desktop mouse check is not a physical-phone check.
+
 ## Civics 34271 learning package
 
 The external civics questionnaire is confirmed as `34271`, 70%, without a cluster question. Keep the stable module ID `external-confirmation` for existing deep links. The internal reporting symbol still requires school confirmation; do not create cumulative obligations from the old/new alternatives.

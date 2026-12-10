@@ -1,14 +1,315 @@
-<!doctype html><html lang="he" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>מתמטיקה 372</title><style>
+<!doctype html><html lang="he" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow,noarchive"><title>מתמטיקה 372</title><style>
 *{box-sizing:border-box}body{margin:0;background:#eef3fa;color:#182942;font:17px system-ui;line-height:1.5}main{max-width:760px;margin:auto;padding:14px}section,details{background:white;border:1px solid #d7e1ef;border-radius:18px;padding:16px;margin:12px 0}h1{font-size:27px}h2{font-size:21px}h3{font-size:18px}button,.btn{font:inherit;border:0;border-radius:12px;background:#245bb5;color:white;padding:12px 16px;cursor:pointer;font-weight:bold}button:disabled{opacity:.7}button.choice{display:block;width:100%;margin:7px 0;background:#edf3fc;color:#182942;text-align:right}button.good{background:#d1f3df;color:#10572c}button.bad{background:#ffe6c4;color:#743c00}progress{width:100%;height:14px;accent-color:#168553}.topic{border-right:6px solid #aab6c7;background:#f5f7fa;padding:10px;border-radius:10px;margin:8px 0}.active{border-color:#2563eb}.done{border-color:#168553;background:#eaf8ef}.review{border-color:#c47711;background:#fff4e2}small{color:#52627a}iframe{width:100%;height:640px;border:0;border-radius:12px}svg{width:100%;max-height:290px}table{border-collapse:collapse;margin:12px auto;direction:ltr}td{border:1px solid #8195ae;padding:7px 15px;text-align:center}summary{cursor:pointer;font-weight:bold}.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.tile{padding:10px;background:#f0f4fa;border-radius:12px;text-align:center}.tile strong{display:block;font-size:25px}.check{display:block;margin:5px 0}.muted{background:#e3eaf4;color:#18365c}a{color:#245bb5}#feedback{min-height:30px}
-</style><main><a href="../../">חזרה למרחב הבגרות</a><h1>מתמטיקה 372 — הדרך לבגרות</h1><small>3 יחידות · 12.1.2027 · נשמר במכשיר</small><section aria-label="מצב התקדמות אישי"><h2>ההתקדמות שלי</h2><div class="tiles"><div class="tile"><strong id="pct">0%</strong>שליטה כוללת</div><div class="tile"><strong id="count">0/6</strong>נושאים הושלמו</div><div class="tile"><strong id="best">0/10</strong>שיא בקוביות</div></div><progress id="overall" max="6"></progress><p id="status"></p><button id="continue">המשך מהמקום שעצרתי</button><h3>מפת הלמידה</h3><div id="topics"></div><small>אפור: טרם פותח · כחול: בלמידה · כתום: לחזרה · ירוק: בשליטה</small></section><section id="lesson"><h2>1. ראייה מרחבית — קוביות</h2><p>כל עמודה מלאה מלמטה עד למעלה. בתרשים מספרים כל מספר מציין את גובה העמודה; אפס מציין מקום ריק. לספירת הקוביות מחברים את הגבהים. במבט צד בודקים את הגובה המרבי בכל קו מבט.</p><details><summary>חימום — המשחק המקורי</summary><p>בחרו Easy והתקדמו. המשחק באנגלית.</p><iframe title="משחק ספירת קוביות" src="https://www.englishfornoar.co.il/cube-count-3d" loading="lazy"></iframe><p><a href="https://www.englishfornoar.co.il/cube-count-3d" target="_blank" rel="noopener">פתיחה נפרדת אם המשחק לא נטען</a></p><label><input type="checkbox" id="warm"> סיימתי חימום</label></details><h3>עשר שאלות אימון</h3><strong id="step"></strong><progress id="qbar" max="10"></progress><h3 id="question"></h3><div id="picture"></div><div id="choices"></div><p id="feedback" role="status" aria-live="polite"></p><button id="next" hidden>לשאלה הבאה</button><p><button class="muted" id="restart">סבב חדש עם שאלות משתנות</button></p></section><section><a href="https://einsofmath.co.il/bagrut/math/35372/2026-summer-b">בגרות קיץ 2026 ופתרונות</a><p>שאלות מקוריות בסגנון ראייה מרחבית, מותאמות לבחירה. יתר היחידות במפה טרם פותחו.</p></section></main><script>
-const $=x=>document.getElementById(x),key='math372-progress-v1',names=['ראייה מרחבית – קוביות','גאומטריה אנליטית','מודל ריבועי','תכנון ליניארי','התפלגות נורמלית','גופים במרחב (גיבוי)'],skills=['ספירה פשוטה','קוביות מוסתרות','תרשים גבהים','מבט מלמעלה','מבט מלפנים','מבט מימין','הוספת קובייה','הסרת עמודה','השוואת מבטים','שינוי גובה'];
-let s;try{s=JSON.parse(localStorage.getItem(key))}catch{};const rand=n=>Math.floor(Math.random()*n),sum=m=>m.flat().reduce((a,b)=>a+b,0),front=m=>m[0].map((_,c)=>Math.max(...m.map(r=>r[c]))),right=m=>m.map(r=>Math.max(...r)).reverse(),fmt=a=>a.join(' · '),shuffle=a=>{for(let i=a.length-1;i>0;i--){let j=rand(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
+body{background:radial-gradient(ellipse at top,#223c69,#101c32 70%);color:#eaf1ff;min-height:100vh}section,details{background:#192b48;color:#f0f5ff;border-color:#354c70;box-shadow:0 12px 34px #0003}small{color:#bacbe5}a{color:#a7d0ff}.tile,.topic{background:#263b5a;color:#fff}.done{background:#164b3c}.review{background:#63471f}button{background:#376be0}button.choice{background:#e5edff;color:#142746}button.good{background:#b7efd0}button.bad{background:#ffdfb5}progress{accent-color:#57dfaa}#gate{max-width:420px;margin:12vh auto;padding:28px}input[type=password]{width:100%;font:inherit;padding:14px;border-radius:12px;margin:10px 0;border:1px solid #8296b7}#sync{color:#a7d0ff}#teacher{max-width:760px;margin:auto;padding:16px}[hidden]{display:none!important}.verification-banner{max-width:760px;margin:16px auto;padding:14px 18px;border:2px solid #f1c46e;border-radius:14px;background:#493a20;color:#fff0cb}.verification-banner strong{display:block}.cube-reference{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:center}.height-grid{min-width:0;overflow-x:auto}.height-grid caption{direction:rtl;font-size:14px;font-weight:bold;padding:8px}.height-grid table{width:max-content;max-width:100%}.height-grid td{padding:7px 12px}.height-grid small{display:block}bdi.math-sequence{direction:ltr;unicode-bidi:isolate;display:inline-block}#question,#practiceQuestion,#practiceTitle{scroll-margin-top:16px}#question:focus-visible,#practiceQuestion:focus-visible,#practiceTitle:focus-visible{outline:2px solid #a7d0ff;outline-offset:5px}a[aria-disabled="true"]{opacity:.6;cursor:not-allowed}.teacher-actions{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}.gate-link{display:block;margin-top:18px}@media(max-width:520px){.cube-reference{grid-template-columns:minmax(0,1fr)}.verification-banner{margin:12px}#gate{margin:8vh 12px;padding:22px}.cube-reference svg{max-height:230px}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.skill-row{padding:12px 0;border-bottom:1px solid #506284}.skill-row:last-child{border-bottom:0}.skill-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.skill-actions button,.report-table button{font-size:14px;padding:9px 11px;min-height:44px}.practice-intro{border-right:4px solid #71baff;padding:0 14px;margin:18px 0}.practice-intro p{margin:10px 0}.practice-actions{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}.practice-result{font-size:22px;font-weight:bold}.report-scroll{overflow-x:auto;max-width:100%;margin:12px 0;border:1px solid #506284;border-radius:10px}.report-table{direction:rtl;width:100%;min-width:700px;margin:0}.report-table th,.report-table td{border:1px solid #506284;padding:10px;text-align:right;vertical-align:top;font-size:15px}.report-table th{background:#263b5a}.report-table small{display:block;margin-top:5px}.copy-box{flex-basis:100%;width:100%;margin:8px 0;overflow-wrap:anywhere}.copy-box input{width:100%;max-width:100%;padding:10px;font:14px system-ui;border:1px solid #8296b7;border-radius:8px}.copy-box p{margin:6px 0;font-size:14px}.practice-status{min-height:28px}.practice-lesson{margin-top:8px}#practiceFeedback{min-height:32px}#practiceView,#invalidPractice{min-width:0}.report-scroll:focus-visible{outline:2px solid #a7d0ff;outline-offset:3px}
+</style><body data-phone-remote-disabled="true"><aside id="verificationBanner" class="verification-banner" role="status" hidden><strong>בדיקת פריסה — נתוני בדיקה נפרדים</strong>הפעילות כאן נשמרת באזור בדיקה, ואינה משנה את ההתקדמות או את ספירת הכניסות של התלמיד.</aside><section id="gate"><h1 id="gateTitle">הדרך שלי לבגרות</h1><p id="gateSubtitle">מתמטיקה 035372 · כניסה אישית</p><form id="login"><label for="password">סיסמה</label><input id="password" type="password" inputmode="numeric" required autocomplete="current-password"><button>כניסה</button></form><p id="loginStatus" role="status"></p><a id="reportLink" class="gate-link" href="progress/">לדוח המורה</a></section><section id="teacher" hidden></section><main hidden id="student"><a href="https://simonh68.github.io/teachers/study/bagrut-ac9ede0015a1eaef/">חזרה למרחב הבגרות</a><p id="sync" role="status"></p><button id="logout" class="muted">יציאה</button><div id="courseView"><h1>מתמטיקה 372 — הדרך לבגרות</h1><small>3 יחידות · 12.1.2027 · נשמר בשרת</small><section aria-label="מצב התקדמות אישי"><h2>ההתקדמות שלי</h2><div class="tiles"><div class="tile"><strong id="pct">0%</strong>שליטה כוללת</div><div class="tile"><strong id="count">0/6</strong>נושאים הושלמו</div><div class="tile"><strong id="best">0/10</strong>שיא בקוביות</div></div><progress id="overall" max="6"></progress><p id="status"></p><button id="continue">המשך מהמקום שעצרתי</button><h3>מפת הלמידה</h3><div id="topics"></div><small>אפור: טרם פותח · כחול: בלמידה · כתום: לחזרה · ירוק: בשליטה</small></section><section id="lesson"><h2>1. ראייה מרחבית — קוביות</h2><p>כל עמודה מלאה מלמטה עד למעלה. בתרשים מספרים כל מספר מציין את גובה העמודה; אפס מציין מקום ריק. לספירת הקוביות מחברים את הגבהים. במבט צד בודקים את הגובה המרבי בכל קו מבט.</p><details><summary>חימום — המשחק המקורי</summary><p id="warmPreview" hidden></p><div id="warmContent"><p>בחרו Easy והתקדמו. המשחק באנגלית.</p><iframe title="משחק ספירת קוביות" data-src="https://www.englishfornoar.co.il/cube-count-3d" loading="lazy"></iframe><p><a href="https://www.englishfornoar.co.il/cube-count-3d" target="_blank" rel="noopener">פתיחה נפרדת אם המשחק לא נטען</a></p><label><input type="checkbox" id="warm"> סיימתי חימום</label></div></details><h3>עשר שאלות אימון</h3><strong id="step"></strong><progress id="qbar" max="10"></progress><h3 id="question" tabindex="-1" aria-describedby="step"></h3><div id="picture"></div><div id="choices"></div><p id="feedback" role="status" aria-live="polite"></p><button id="next" hidden>לשאלה הבאה</button><p><button class="muted" id="restart">סבב חדש עם שאלות משתנות</button></p></section><section><a href="https://einsofmath.co.il/bagrut/math/35372/2026-summer-b">בגרות קיץ 2026 ופתרונות</a><p>שאלות מקוריות בסגנון ראייה מרחבית, מותאמות לבחירה. יתר היחידות במפה טרם פותחו.</p></section></div><section id="practiceView" hidden aria-labelledby="practiceTitle">
+<p><small>תרגול נקודתי · ראייה מרחבית — קוביות</small></p>
+<h1 id="practiceTitle" tabindex="-1"></h1>
+<div id="practiceIntro" class="practice-intro"></div>
+<p id="practiceOpening" class="practice-status" role="status"></p>
+<button id="practiceBegin">מתחילים — שלוש שאלות</button>
+<div id="practiceExercise" hidden>
+<p><strong id="practiceStep"></strong></p><progress id="practiceBar" max="3"></progress>
+<h2 id="practiceQuestion" tabindex="-1" aria-describedby="practiceStep"></h2>
+<div id="practicePicture"></div><div id="practiceChoices"></div>
+<p id="practiceFeedback" role="status" aria-live="polite"></p>
+<button id="practiceNext" hidden>לשאלה הבאה</button>
+</div>
+<div id="practiceSummary" hidden><h2 id="practiceSummaryTitle" tabindex="-1">התרגול הושלם</h2><p id="practiceResult" class="practice-result"></p><p>השלמה פירושה שנענו כל שלוש השאלות. התוצאה מציינת כמה מהתשובות נכונות.</p><p id="practiceSaved" role="status"></p><button id="practiceAgain" class="muted">עוד שלוש שאלות במיומנות הזאת</button></div>
+<div class="practice-actions"><button id="practiceBack" class="muted">חזרה למסלול הלמידה</button><button id="practiceCopy" class="muted">העתקת קישור לתרגול</button></div>
+<small>התרגול הזה נשמר בנפרד מהסבב הכללי. אפשר לחזור למסלול בלי לאבד את המקום בו.</small>
+</section><section id="invalidPractice" hidden><h1>התרגול המבוקש לא נמצא</h1><p>הקישור מפנה ליחידה או למיומנות שאינן קיימות כרגע. לא נפתח ניסיון תרגול.</p><button id="invalidBack">כניסה למסלול הלמידה</button></section></main><script>
+const $=x=>document.getElementById(x),names=['ראייה מרחבית – קוביות','גאומטריה אנליטית','מודל ריבועי','תכנון ליניארי','התפלגות נורמלית','גופים במרחב (גיבוי)'],skills=['ספירה פשוטה','קוביות מוסתרות','תרשים גבהים','מבט מלמעלה','מבט מלפנים','מבט מימין','הוספת קובייה','הסרת עמודה','השוואת מבטים','שינוי גובה'];
+const query=new URLSearchParams(location.search),verification=query.get('check')==='1';
+const report=/\/progress(?:\/index\.html)?\/?$/.test(location.pathname);
+const courseURL=new URL(location.href);
+courseURL.pathname=location.pathname.replace(/\/progress(?:\/index\.html)?\/?$/,'/').replace(/\/index\.html$/,'/').replace(/\/?$/,'/');
+courseURL.search='';courseURL.hash='';
+const apiUrl=location.hostname==='simonh68.github.io'?'https://englishfornoar.co.il/api/math372':'/api/math372';
+function courseHref(path=''){const url=new URL(path,courseURL);if(verification)url.searchParams.set('check','1');return url.href}
+const skillIds=['count-simple','hidden-cubes','height-grid','top-view','front-view','right-view','add-cube','remove-column','compare-views','change-height'];
+const introductions=[
+  ['מבנה קוביות מורכב מעמודות. כל עמודה מלאה מלמטה עד למעלה, בלי חללים בתוכה. בתרשים הגבהים המספר בכל משבצת הוא מספר הקוביות בעמודה הזאת; אפס הוא מקום ריק.', 'כדי למצוא כמה קוביות יש בסך הכול, מחברים את כל המספרים בתרשים. לדוגמה, גבהים 1, 2, 0, 1 נותנים יחד 4 קוביות. השתמשו בתרשים גם כשהאיור מסתיר חלק מהמבנה.'],
+  ['איור יכול להסתיר קוביות מאחורי עמודות אחרות. לכן לא סופרים רק את הפאות הנראות: גם קובייה מוסתרת היא חלק מהמבנה.', 'תרשים הגבהים מציין את כל הקוביות בכל עמודה. אם כתוב 3, יש שם שלוש קוביות גם אם רואים רק חלק מהן. מחברים את כל הגבהים; לדוגמה, 2 ועוד 3 ועוד 1 הם 6 קוביות.'],
+  ['תרשים גבהים הוא מבט על המקומות שבהם עומדות העמודות. המספר שבמשבצת אומר כמה קוביות נמצאות בעמודה; אפס אומר שאין עמודה.', 'בשאלות כאן סופרים שורות מלמעלה ועמודות משמאל. למשל, שורה 2 ועמודה 1 היא המשבצת הראשונה משמאל בשורה השנייה. קוראים רק את המספר במשבצת שהתבקשה.'],
+  ['במבט מלמעלה רואים אם מקום תפוס, בלי לדעת כמה קוביות נמצאות זו על גבי זו. עמודה בגובה 1 ועמודה בגובה 4 תופסות כל אחת משבצת אחת במבט הזה.', 'כדי לספור את המשבצות התפוסות, סופרים כמה מספרים בתרשים גדולים מאפס. לדוגמה, בשורה 2, 0, 3 יש שתי משבצות תפוסות, אף שיש בה חמש קוביות.'],
+  ['למבט מלפנים עומדים מול השורה התחתונה בתרשים. בכל עמודת תרשים מסתכלים לאורך השורות, מן הקרובה לרחוקה. העמודה הגבוהה ביותר בקו הזה קובעת את הגובה שרואים.', 'מוצאים את המספר הגדול ביותר בכל עמודת תרשים ורושמים את הגבהים משמאל לימין. למשל, אם בקו אחד הגבהים הם 1, 3, 2, הגובה הנראה הוא 3. רצף התשובה מוצג משמאל לימין.'],
+  ['למבט מימין מסתכלים לרוחב כל שורה בתרשים. בכל שורה קובעת העמודה הגבוהה ביותר, ולכן בוחרים את המספר הגדול בשורה.', 'בתשובות כאן כותבים את השורות מהקרובה לרחוקה: מתחילים בשורה התחתונה בתרשים וממשיכים כלפי מעלה. לדוגמה, אם בשורה התחתונה הגובה המרבי הוא 2 ובאמצעית 3, הרצף מתחיל ב־2 ואחריו 3. הרצף מוצג משמאל לימין.'],
+  ['הוספת קובייה אחת מעל עמודה קיימת מגדילה את מספר הקוביות הכולל באחת. שאר העמודות נשארות כפי שהיו.', 'תחילה מחברים את הגבהים בתרשים כדי למצוא את הסכום הקיים, ואז מוסיפים 1. לדוגמה, אם היו 9 קוביות, לאחר ההוספה יהיו 10.'],
+  ['הסרת עמודה שלמה מסירה את כל הקוביות שבה, ולא רק את הקובייה העליונה. גובה העמודה מופיע במשבצת שלה בתרשים.', 'כאן מסירים את העמודה בפינה השמאלית העליונה: שורה 1 מלמעלה ועמודה 1 משמאל. מחברים את כל הגבהים, ואז מחסרים את הגובה במשבצת הזאת. לדוגמה, מסכום 12 והסרת עמודה בגובה 3 יישארו 9 קוביות.'],
+  ['מבט מלמעלה מתאר אילו מקומות תפוסים. מבטי צד מתארים את הגובה המרבי בכל קו ראייה. לכן שינוי בגובה לא תמיד משנה את כל המבטים.', 'בשאלות כאן מוסיפים קובייה מעל העמודה הגבוהה ביותר. לא נוצר מקום תפוס חדש, ולכן המבט מלמעלה נשאר זהה. גובהה החדש של העמודה גדול מכל האחרות, ולכן לפחות גובה אחד בכל מבט צד עולה.'],
+  ['הגובה המרבי הוא הגובה של העמודה הגבוהה ביותר. הסרת קובייה מהראש שלה מקטינה את גובהה באחת; שאר העמודות אינן משתנות.', 'בשאלות כאן העמודה בפינה השמאלית העליונה גבוהה באחת מכל שאר העמודות הגבוהות. אחרי שמסירים ממנה קובייה, גובהה משתווה לגובה המרבי שהיה בשאר המבנה. לדוגמה, אם גובהה 4 והאחרות לכל היותר 3, הגובה המרבי החדש יהיה 3.']
+];
+const modules=[{id:'cubes',moduleId:'math-035372/cubes',title:'ראייה מרחבית — קוביות',skills:skillIds.map((id,index)=>({id,index,title:skills[index],intro:introductions[index]})),makeQuestion:skill=>make(skill.index)}];
+function skillSpec(id,unit='cubes'){const module=modules.find(m=>m.id===unit),skill=module?.skills.find(k=>k.id===id);return skill?{module,skill}:null}
+function requestedPractice(){if(!query.has('unit')&&!query.has('skill'))return null;return skillSpec(query.get('skill'),query.get('unit'))||{invalid:true}}
+const requested=requestedPractice();
+function practiceHref(spec){const url=new URL(courseHref());url.searchParams.set('unit',spec.module.id);url.searchParams.set('skill',spec.skill.id);return url.href}
+
+$('verificationBanner').hidden=!verification;
+$('reportLink').href=courseHref(report?'':'progress/');
+$('reportLink').textContent=report?'ללומדה':'לדוח המורה';
+if(report){$('gateTitle').textContent='דוח התקדמות למורה';$('gateSubtitle').textContent='מתמטיקה 035372 · כניסת מורה';document.title='דוח התקדמות למורה · מתמטיקה 372'}
+let token='',revision=0,queue=Promise.resolve(),pendingSaves=0,blocked=false,preview=false,navigating=false,navigationAttempt=0,visitKey='';
+let practice=null,practiceSpec=null,practiceIndex=0,practiceStarted=false,practiceLoading=false,mainNeedsSave=false,practiceAttempts=[],practiceSummaries=[],previewAttempts=new Map();
+let s;const rand=n=>Math.floor(Math.random()*n),sum=m=>m.flat().reduce((a,b)=>a+b,0),front=m=>m[0].map((_,c)=>Math.max(...m.map(r=>r[c]))),right=m=>m.map(r=>Math.max(...r)).reverse(),fmt=a=>a.join(' · '),shuffle=a=>{for(let i=a.length-1;i>0;i--){let j=rand(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
 function make(i){let n=i<2?2:i<6?3:4,m=Array.from({length:n},()=>Array.from({length:n},()=>rand(i===0?2:4)));m[0][0]=1+rand(2);let q,a,ex,opts=[],t=sum(m),kind=i<2?'iso':'grid';if(i<2){q='כמה קוביות יש במבנה כולו?';a=t;ex='סכום גובהי העמודות: '+m.flat().join(' + ')+' = '+t}if(i===2){let r=rand(n),c=rand(n);q='כמה קוביות בעמודה בשורה '+(r+1)+' מלמעלה, עמודה '+(c+1)+' משמאל?';a=m[r][c];ex='קוראים את המספר במשבצת המבוקשת.'}if(i===3){q='כמה משבצות תפוסות במבט מלמעלה?';a=m.flat().filter(v=>v>0).length;ex='סופרים את המשבצות שאינן אפס.'}if(i===4||i===5){q=i===4?'מה גובהי המבנה במבט מלפנים משמאל לימין?':'מה גובהי המבנה במבט מימין, מהשורה הקרובה לרחוקה?';let v=i===4?front(m):right(m);a=fmt(v);for(let k=1;k<=3;k++){let z=v.slice();z[0]=(z[0]+k)%5;opts.push(fmt(z))}ex='בכל קו ראייה בוחרים את הגובה המרבי: '+a}if(i===6){q='מוסיפים קובייה אחת מעל עמודה קיימת. כמה קוביות יהיו?';a=t+1;ex=t+' ועוד 1.'}if(i===7){q='מסירים את כל העמודה בפינה השמאלית העליונה. כמה קוביות נשארות?';a=t-m[0][0];ex=t+' פחות '+m[0][0]+'.'}if(i===8){q='מוסיפים קובייה על העמודה הגבוהה ביותר. איזה מבט לא ישתנה?';a='מלמעלה';opts=['מלפנים','מימין','משמאל'];ex='המקומות התפוסים מלמעלה לא השתנו; הגובה המרבי גדל.'}if(i===9){m[0][0]=Math.max(...m.flat())+1;q='מסירים קובייה מראש העמודה השמאלית העליונה. מה הגובה המרבי החדש במבט מלפנים?';a=m[0][0]-1;ex='העמודה הגבוהה ביותר קטנה באחד.'}if(!opts.length){for(let d of [-1,1,2,-2,3])if(a+d>=0&&opts.length<3)opts.push(a+d)}return {m,q,a,ex,kind,opts:shuffle([a,...opts])}}
 function fresh(){return {i:0,qs:skills.map((_,i)=>make(i)),answers:[],warm:s?.warm||false,best:s?.best||0}}
-if(!s||!s.qs||s.qs.length!==10)s=fresh();function save(){try{localStorage.setItem(key,JSON.stringify(s))}catch{}}
-function grid(m){return '<table aria-label="תרשים גבהים">'+m.map(r=>'<tr>'+r.map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('')+'</table><small>השורה התחתונה קרובה לצופה מלפנים. העמודות משמאל לימין.</small>'}
-function iso(m){let p=[];for(let r=0;r<m.length;r++)for(let c=0;c<m.length;c++)for(let z=0;z<m[r][c];z++)p.push({r,c,z});p.sort((a,b)=>a.r+a.c-b.r-b.c||a.z-b.z);let h='<svg viewBox="0 0 300 220" role="img" aria-label="מבנה קוביות">';for(let {r,c,z} of p){let x=150+(c-r)*36,y=105+(c+r)*18-z*36;h+='<g transform="translate('+x+' '+y+')" stroke="#37536b" stroke-linejoin="round"><path fill="#c8e0fa" d="M0 0L36 18 0 36 -36 18Z"/><path fill="#85b0d9" d="M-36 18L0 36 0 72 -36 54Z"/><path fill="#4d81b0" d="M0 36L36 18 36 54 0 72Z"/></g>'}return h+'</svg><small>כל עמודה מלאה. אפשר לבדוק את הגבהים אחרי הבחירה.</small>'}
-function map(){let done=s.best>=8,n=s.answers.length;$('pct').textContent=done?'17%':'0%';$('count').textContent=(done?1:0)+'/6';$('best').textContent=s.best+'/10';$('overall').value=done?1:0;$('status').textContent=done?'קוביות בשליטה — אפשר לחזור לתרגול':n===10?'כדאי לחזור על הטעויות':'קוביות: '+n+' מתוך 10 שאלות נענו';$('topics').innerHTML=names.map((v,i)=>'<div class="topic '+(i===0?(done?'done':n===10?'review':'active'):'')+'"><strong>'+(i+1)+'. '+v+'</strong><br><small>'+(i===0?(done?'בשליטה':n===10?'לחזרה':'בלמידה'):'טרם פותח')+'</small>'+(i===0?'<progress max="10" value="'+n+'"></progress><details><summary>צ׳קליסט מיומנויות</summary>'+skills.map((v,j)=>'<div class="check">'+(s.answers[j]===undefined?'○':s.answers[j].ok?'✓':'↻')+' '+v+'</div>').join('')+'</details>':'')+'</div>').join('')}
-function render(){map();$('warm').checked=s.warm;$('qbar').value=s.answers.length;$('next').hidden=true;$('choices').replaceChildren();if(s.i===10){$('step').textContent='סבב הושלם';$('question').textContent=s.answers.filter(x=>x.ok).length+' מתוך 10 נכונות';$('picture').innerHTML='';$('feedback').textContent='אפשר להתחיל סבב חדש ולשפר את התוצאה.';return}let q=s.qs[s.i],old=s.answers[s.i];$('step').textContent='שאלה '+(s.i+1)+' מתוך 10';$('question').textContent=q.q;$('picture').innerHTML=q.kind==='iso'&&!old?iso(q.m):grid(q.m);$('feedback').textContent=old?(old.ok?'נכון! ':'התשובה הנכונה: '+q.a+'. ')+q.ex:'';q.opts.forEach(v=>{let b=document.createElement('button');b.className='choice';b.textContent=v;if(old){b.disabled=true;if(v===q.a)b.classList.add('good');else if(v===old.v)b.classList.add('bad')}b.onclick=()=>{s.answers[s.i]={v,ok:v===q.a};if(s.answers.length===10)s.best=Math.max(s.best,s.answers.filter(x=>x.ok).length);save();render()};$('choices').append(b)});$('next').hidden=!old;$('next').textContent=s.i===9?'לסיכום':'לשאלה הבאה'}
-$('next').onclick=()=>{if(s.answers[s.i]){s.i++;save();render()}};$('restart').onclick=()=>{if(confirm('להתחיל סבב חדש? השיא נשמר.')){s=fresh();save();render()}};$('warm').onchange=e=>{s.warm=e.target.checked;save()};$('continue').onclick=()=>$('lesson').scrollIntoView({behavior:'smooth'});save();render();
-</script></html>
+if(!s||!s.qs||s.qs.length!==10)s=fresh();
+function syncStatus(){
+  $('sync').textContent=preview?'מצב התנסות למורה — הפעילות אינה נשמרת ואינה נספרת':blocked?'השמירה נכשלה או שהנתונים השתנו במכשיר אחר. לחצו יציאה והיכנסו מחדש כדי לטעון את מה שנשמר בשרת.':pendingSaves?'שומר את ההתקדמות… ('+pendingSaves+' פעולות ממתינות)':'✓ מחובר לשרת · כל מענה נשמר';
+  updatePracticeSaved();
+}
+function lockStudentControls(){
+  document.querySelectorAll('#student button,#student input').forEach(b=>{if(b.id!=='logout')b.disabled=true});
+  document.querySelectorAll('#student a').forEach(a=>a.setAttribute('aria-disabled','true'));
+}
+function enqueueWrite(task){
+  if(preview||!token||blocked)return queue;
+  pendingSaves++;syncStatus();
+  queue=queue.catch(()=>{}).then(async()=>{
+    try{if(!blocked)await task()}
+    catch{blocked=true;lockStudentControls()}
+    finally{pendingSaves--;syncStatus()}
+  });
+  return queue;
+}
+function save(){
+  if(preview||!token||blocked)return queue;
+  const snapshot=JSON.parse(JSON.stringify(s));
+  return enqueueWrite(async()=>{const data=await api('POST',{state:snapshot,revision});revision=data.revision});
+}
+async function drainSaves(){while(pendingSaves>0)await queue;return !blocked}
+window.addEventListener('beforeunload',e=>{if(pendingSaves>0&&!preview){e.preventDefault();e.returnValue=''}});
+document.addEventListener('click',async e=>{
+  const link=e.target.closest?.('#student a');
+  if(!link||preview||!token)return;
+  if(blocked||navigating){e.preventDefault();syncStatus();return}
+  if(!pendingSaves||link.target==='_blank'||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||e.button!==0)return;
+  e.preventDefault();navigating=true;lockStudentControls();const attempt=++navigationAttempt;
+  if(await drainSaves()&&attempt===navigationAttempt)location.assign(link.href);
+  else{navigating=false;syncStatus()}
+});
+function grid(m){return '<div class="height-grid"><table dir="ltr" aria-label="תרשים גבהים"><caption>תרשים גבהים — מספר הקוביות בכל עמודה</caption><tbody>'+m.map((r,i)=>'<tr>'+r.map((v,j)=>'<td aria-label="שורה '+(i+1)+' מלמעלה, עמודה '+(j+1)+' משמאל: '+v+' קוביות">'+v+'</td>').join('')+'</tr>').join('')+'</tbody></table><small>השורה התחתונה קרובה לצופה מלפנים. העמודות משמאל לימין. אפס מציין מקום ריק.</small></div>'}
+function iso(m){let p=[];for(let r=0;r<m.length;r++)for(let c=0;c<m.length;c++)for(let z=0;z<m[r][c];z++)p.push({r,c,z});p.sort((a,b)=>a.r+a.c-b.r-b.c||a.z-b.z);let h='<svg viewBox="0 0 300 220" role="img" aria-label="מבנה קוביות">';for(let {r,c,z} of p){let x=150+(c-r)*36,y=105+(c+r)*18-z*36;h+='<g transform="translate('+x+' '+y+')" stroke="#37536b" stroke-linejoin="round"><path fill="#c8e0fa" d="M0 0L36 18 0 36 -36 18Z"/><path fill="#85b0d9" d="M-36 18L0 36 0 72 -36 54Z"/><path fill="#4d81b0" d="M0 36L36 18 36 54 0 72Z"/></g>'}return h+'</svg><small>כל עמודה מלאה. תרשים הגבהים מפרט גם עמודות המוסתרות באיור.</small>'}
+function map(){
+  const done=s.best>=8,n=s.answers.length;
+  $('pct').textContent=done?'17%':'0%';$('count').textContent=(done?1:0)+'/6';$('best').textContent=s.best+'/10';$('overall').value=done?1:0;
+  $('status').textContent=done?'קוביות בשליטה — אפשר לחזור לתרגול':n===10?'כדאי לחזור על הטעויות':'קוביות: '+n+' מתוך 10 שאלות נענו';
+  $('topics').innerHTML=names.map((v,i)=>'<div class="topic '+(i===0?(done?'done':n===10?'review':'active'):'')+'"><strong>'+(i+1)+'. '+v+'</strong><br><small>'+(i===0?(done?'בשליטה':n===10?'לחזרה':'בלמידה'):'טרם פותח')+'</small>'+(i===0?'<progress max="10" value="'+n+'"></progress><details><summary>תרגול לפי מיומנות וקישורים לשיתוף</summary>'+modules[0].skills.map(k=>'<div class="skill-row"><strong>'+(s.answers[k.index]===undefined?'○':s.answers[k.index].ok?'✓':'↻')+' '+k.title+'</strong><small class="check">הסימון מתייחס לסבב הכללי. התרגול הנקודתי נשמר בנפרד.</small><div class="skill-actions"><button data-open-skill="'+k.id+'">תרגול נקודתי — 3 שאלות</button><button class="muted" data-copy-skill="'+k.id+'">העתקת קישור לתרגול</button></div></div>').join('')+'</details>':'')+'</div>').join('');
+}
+function appendMathText(node,value){
+  const parts=String(value).split(/(\d+(?:\s*·\s*\d+)+|\d+(?:\s*[+−=]\s*\d+)+)/g);
+  parts.forEach((part,i)=>{if(i%2){const span=document.createElement('bdi');span.dir='ltr';span.className='math-sequence';span.textContent=part;node.append(span)}else node.append(document.createTextNode(part))});
+}
+function focusQuestion(id='question'){const question=$(id);question.focus({preventScroll:true});question.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})}
+function render(){
+  const frame=document.querySelector('iframe'),skipWarmup=preview||verification;
+  $('warmContent').hidden=skipWarmup;$('warmPreview').hidden=!skipWarmup;
+  $('warmPreview').textContent=preview?'התנסות המורה כוללת את עשר השאלות. משחק החימום החיצוני אינו נטען כאן.':'בדיקת הפריסה כוללת את עשר השאלות. משחק החימום החיצוני אינו נטען באזור הבדיקה.';
+  if(frame){if(skipWarmup){frame.removeAttribute('src');frame.hidden=true}else{frame.hidden=false;if(!frame.getAttribute('src'))frame.src=frame.dataset.src}}
+  map();$('warm').checked=s.warm;$('qbar').value=s.answers.length;$('next').hidden=true;$('choices').replaceChildren();$('feedback').replaceChildren();
+  if(s.i===10){$('step').textContent='סבב הושלם';$('question').textContent=s.answers.filter(x=>x.ok).length+' מתוך 10 נכונות';$('picture').innerHTML='';$('feedback').textContent='אפשר להתחיל סבב חדש ולשפר את התוצאה.';return}
+  const q=s.qs[s.i],old=s.answers[s.i];
+  $('step').textContent='שאלה '+(s.i+1)+' מתוך 10';$('question').textContent=q.q;
+  $('picture').innerHTML=q.kind==='iso'?'<div class="cube-reference"><div>'+iso(q.m)+'</div>'+grid(q.m)+'</div>':grid(q.m);
+  if(old)appendMathText($('feedback'),(old.ok?'נכון! ':'התשובה הנכונה: '+q.a+'. ')+q.ex);
+  q.opts.forEach(v=>{
+    const b=document.createElement('button');b.className='choice';appendMathText(b,v);
+    if(old){b.disabled=true;if(v===q.a)b.classList.add('good');else if(v===old.v)b.classList.add('bad')}
+    b.onclick=()=>{if(blocked||navigating)return;s.answers[s.i]={v,ok:v===q.a};if(s.answers.length===10)s.best=Math.max(s.best,s.answers.filter(x=>x.ok).length);save();render()};
+    $('choices').append(b);
+  });
+  $('next').hidden=!old;$('next').textContent=s.i===9?'לסיכום':'לשאלה הבאה';
+  if(blocked||navigating)lockStudentControls();
+}
+$('next').onclick=()=>{if(!blocked&&!navigating&&s.answers[s.i]){s.i++;save();render();focusQuestion()}};
+$('restart').onclick=()=>{if(!blocked&&!navigating&&confirm('להתחיל סבב חדש? השיא נשמר.')){s=fresh();save();render();focusQuestion()}};
+$('warm').onchange=e=>{if(blocked||navigating)return;s.warm=e.target.checked;save()};
+$('continue').onclick=()=>$('lesson').scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+async function api(method='GET',body){
+  const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),20000);
+  try{
+    const res=await fetch(apiUrl,{method,headers:{Authorization:'Bearer '+token,'Content-Type':'application/json',...(verification?{'X-Math372-Verification':'1'}:{})},cache:'no-store',keepalive:method==='POST',signal:controller.signal,...(body?{body:JSON.stringify(body)}:{})});
+    if(!res.ok)throw Error(String(res.status));return await res.json();
+  }finally{clearTimeout(timeout)}
+}
+function hydratePracticeData(d){practiceAttempts=Array.isArray(d.practiceAttempts)?d.practiceAttempts:[];practiceSummaries=Array.isArray(d.practiceSummary)?d.practiceSummary:[]}
+function practiceStatus(status){return {opened:'נפתחה',practicing:'בתרגול',completed:'הושלמה'}[status]||'טרם נפתחה'}
+function timeLabel(value){return value?new Date(value).toLocaleString('he-IL',{timeZone:'Asia/Jerusalem'}):'—'}
+function latestAttempt(spec){
+  if(preview)return previewAttempts.get(spec.skill.id)||null;
+  const summary=practiceSummaries.find(x=>x.moduleId===spec.module.moduleId&&x.skillId===spec.skill.id);
+  return summary?.lastAttempt||practiceAttempts.find(x=>x.moduleId===spec.module.moduleId&&x.skillId===spec.skill.id)||null;
+}
+function rememberAttempt(attempt){
+  if(preview){previewAttempts.set(attempt.skillId,attempt);return}
+  const copy=JSON.parse(JSON.stringify(attempt));
+  practiceAttempts=[copy,...practiceAttempts.filter(x=>x.attemptKey!==copy.attemptKey)].slice(0,50);
+  const summary=practiceSummaries.find(x=>x.moduleId===copy.moduleId&&x.skillId===copy.skillId);
+  if(summary)summary.lastAttempt=copy;
+  else practiceSummaries.push({moduleId:copy.moduleId,skillId:copy.skillId,lastAttempt:copy});
+}
+function stopWarmup(){const frame=document.querySelector('iframe');if(frame){frame.removeAttribute('src');frame.hidden=true}}
+function setStudentView(view){$('courseView').hidden=view!=='course';$('practiceView').hidden=view!=='practice';$('invalidPractice').hidden=view!=='invalid';if(view!=='course')stopWarmup()}
+function updatePracticeSaved(){
+  const node=$('practiceSaved');if(!node||!practice)return;
+  node.textContent=preview?'התנסות מורה: התוצאה מוצגת כאן בלבד ואינה נכללת בדוח.':blocked?'הדיווח לשרת לא הושלם. יש לצאת ולהיכנס מחדש כדי לראות אילו תשובות נשמרו.':pendingSaves?'שומר את התשובות ומדווח על ההשלמה…':practice.status==='completed'?'✓ ההשלמה והתוצאה נשמרו בדוח המורה.':'התשובות שנענו נשמרות בשרת.';
+}
+async function openPractice(spec,{forceNew=false,changeURL=true}={}){
+  if(!spec||blocked||navigating||practiceLoading)return;
+  navigating=true;const ready=await drainSaves();navigating=false;if(!ready)return;
+  practiceSpec=spec;practice=null;practiceStarted=false;practiceIndex=0;practiceLoading=true;
+  if(changeURL&&!preview)history.replaceState(null,'',practiceHref(spec));
+  setStudentView('practice');$('practiceTitle').textContent=spec.skill.title+' — לומדים ומתרגלים';
+  $('practiceIntro').replaceChildren();spec.skill.intro.forEach(value=>{const p=document.createElement('p');appendMathText(p,value);$('practiceIntro').append(p)});
+  $('practiceOpening').textContent=preview?'מכינים שלוש שאלות להתנסות ללא שמירה…':'פותחים תרגול ושומרים את נקודת ההתחלה…';
+  $('practiceBegin').hidden=false;$('practiceBegin').disabled=true;$('practiceBack').disabled=true;$('practiceExercise').hidden=true;$('practiceSummary').hidden=true;
+  focusQuestion('practiceTitle');
+  let existing=forceNew?null:latestAttempt(spec);
+  if(existing){practice=JSON.parse(JSON.stringify(existing));$('practiceOpening').textContent='ממשיכים ניסיון קיים: '+practice.state.answers.length+' מתוך 3 שאלות כבר נענו.'}
+  else{
+    const state={qs:Array.from({length:3},()=>spec.module.makeQuestion(spec.skill)),answers:[]};
+    const attemptKey=crypto.randomUUID();
+    if(preview){practice={attemptKey,moduleId:spec.module.moduleId,skillId:spec.skill.id,state,revision:0,status:'opened',answered:0,total:3,correct:0};rememberAttempt(practice)}
+    else await enqueueWrite(async()=>{const data=await api('POST',{action:'practice-start',attemptKey,moduleId:spec.module.moduleId,skillId:spec.skill.id,state});practice=data.attempt;rememberAttempt(practice)});
+    if(!blocked)$('practiceOpening').textContent=preview?'שלוש שאלות להתנסות. לא יישמרו כניסה, תשובות או השלמה.':'התרגול נפתח. קראו את ההסבר ולחצו כדי לענות על שלוש שאלות, אחת בכל פעם.';
+  }
+  practiceLoading=false;$('practiceBegin').disabled=blocked||!practice;$('practiceBack').disabled=blocked;
+  $('practiceBegin').textContent=practice?.state.answers.length?'המשך לשאלה '+(practice.state.answers.length+1)+' מתוך 3':'מתחילים — שלוש שאלות';
+  if(blocked){$('practiceOpening').textContent='לא ניתן לפתוח את התרגול. לחצו יציאה והיכנסו מחדש כדי לנסות שוב.';lockStudentControls()}
+  syncStatus();
+  if(practice?.status==='completed'&&!blocked){practiceStarted=true;practiceIndex=3;renderPractice();focusQuestion('practiceSummaryTitle')}
+}
+function renderPractice(){
+  if(!practice||!practiceStarted)return;
+  $('practiceBegin').hidden=true;$('practiceOpening').textContent='';
+  const answers=practice.state.answers,complete=practiceIndex>=3;
+  $('practiceExercise').hidden=complete;$('practiceSummary').hidden=!complete;
+  if(complete){$('practiceResult').textContent=answers.filter(a=>a.ok).length+' מתוך 3 תשובות נכונות';updatePracticeSaved();if(blocked||navigating)lockStudentControls();return}
+  const q=practice.state.qs[practiceIndex],old=answers[practiceIndex];
+  $('practiceStep').textContent='שאלה '+(practiceIndex+1)+' מתוך 3';$('practiceBar').value=answers.length;$('practiceQuestion').textContent=q.q;
+  $('practicePicture').innerHTML=q.kind==='iso'?'<div class="cube-reference"><div>'+iso(q.m)+'</div>'+grid(q.m)+'</div>':grid(q.m);
+  $('practiceChoices').replaceChildren();$('practiceFeedback').replaceChildren();
+  if(old)appendMathText($('practiceFeedback'),(old.ok?'נכון! ':'התשובה הנכונה: '+q.a+'. ')+q.ex);
+  q.opts.forEach(v=>{
+    const b=document.createElement('button');b.className='choice';appendMathText(b,v);
+    if(old){b.disabled=true;if(v===q.a)b.classList.add('good');else if(v===old.v)b.classList.add('bad')}
+    b.onclick=()=>{
+      if(blocked||navigating||practiceLoading||practice.state.answers[practiceIndex])return;
+      const current=practice;current.state.answers.push({v,ok:v===q.a});
+      if(preview){current.answered=current.state.answers.length;current.correct=current.state.answers.filter(a=>a.ok).length;current.status=current.answered===3?'completed':'practicing';rememberAttempt(current)}
+      else{
+        const state=JSON.parse(JSON.stringify(current.state));
+        enqueueWrite(async()=>{
+          const data=await api('POST',{action:'practice-save',attemptKey:current.attemptKey,revision:current.revision,state});
+          const saved=data.attempt,tail=current.state.answers.slice(saved.state.answers.length);
+          Object.assign(current,saved,{state:{qs:saved.state.qs,answers:[...saved.state.answers,...tail]}});
+          rememberAttempt(saved);
+        });
+      }
+      renderPractice();
+    };
+    $('practiceChoices').append(b);
+  });
+  $('practiceNext').hidden=!old;$('practiceNext').textContent=practiceIndex===2?'לסיכום התרגול':'לשאלה הבאה';
+  if(blocked||navigating)lockStudentControls();
+}
+async function returnToCourse({changeURL=true}={}){
+  if(blocked||navigating||practiceLoading)return;
+  navigating=true;const ready=await drainSaves();navigating=false;if(!ready)return;
+  practice=null;practiceSpec=null;practiceStarted=false;
+  if(changeURL&&!preview)history.replaceState(null,'',courseHref());
+  setStudentView('course');render();syncStatus();
+  if(mainNeedsSave&&!preview){mainNeedsSave=false;save()}
+  focusQuestion();
+}
+function showInvalidPractice(){setStudentView('invalid');syncStatus()}
+async function startTeacherPreview(spec){
+  preview=true;blocked=false;mainNeedsSave=false;s=undefined;s=fresh();previewAttempts=new Map();practice=null;
+  $('teacher').hidden=true;$('student').hidden=false;$('logout').textContent='חזרה לדוח המורה';syncStatus();
+  if(spec?.invalid)showInvalidPractice();else if(spec)await openPractice(spec,{changeURL:false});else await returnToCourse({changeURL:false});
+}
+async function copyPracticeLink(button,spec){
+  if(!spec)return;
+  const parent=button.parentElement;parent.querySelector('.copy-box')?.remove();
+  const box=document.createElement('div');box.className='copy-box';box.setAttribute('role','status');parent.append(box);
+  const url=practiceHref(spec);
+  try{if(!navigator.clipboard?.writeText)throw Error('clipboard');await navigator.clipboard.writeText(url);box.textContent='הקישור הועתק. הכניסה לתרגול דורשת סיסמה.'}
+  catch{
+    const label=document.createElement('p');label.textContent='אפשר להעתיק את הקישור מהשדה הבא. הסיסמה אינה נכללת בקישור.';
+    const input=document.createElement('input');input.type='text';input.readOnly=true;input.dir='ltr';input.value=url;input.setAttribute('aria-label','קישור לתרגול להעתקה');box.append(label,input);input.focus();input.select();
+  }
+}
+document.addEventListener('click',e=>{
+  const copy=e.target.closest?.('[data-copy-skill]');if(copy){copyPracticeLink(copy,skillSpec(copy.dataset.copySkill));return}
+  const open=e.target.closest?.('[data-open-skill]');if(open){openPractice(skillSpec(open.dataset.openSkill));return}
+  const demo=e.target.closest?.('[data-preview-skill]');if(demo)startTeacherPreview(skillSpec(demo.dataset.previewSkill));
+});
+$('practiceBegin').onclick=()=>{if(!practice||blocked||practiceLoading)return;practiceStarted=true;practiceIndex=practice.state.answers.length;renderPractice();focusQuestion(practiceIndex<3?'practiceQuestion':'practiceSummaryTitle')};
+$('practiceNext').onclick=()=>{if(blocked||navigating||!practice?.state.answers[practiceIndex])return;practiceIndex++;renderPractice();focusQuestion(practiceIndex<3?'practiceQuestion':'practiceSummaryTitle')};
+$('practiceAgain').onclick=()=>openPractice(practiceSpec,{forceNew:true});
+$('practiceBack').onclick=()=>returnToCourse();$('invalidBack').onclick=()=>returnToCourse();
+$('practiceCopy').onclick=()=>copyPracticeLink($('practiceCopy'),practiceSpec);
+function teacher(d){
+  hydratePracticeData(d);practice=null;practiceSpec=null;
+  const t=$('teacher');t.hidden=false;t.replaceChildren();
+  function line(tag,value){const e=document.createElement(tag);e.textContent=value;t.append(e);return e}
+  function table(headers){const wrap=document.createElement('div');wrap.className='report-scroll';wrap.tabIndex=0;wrap.setAttribute('aria-label','טבלת תרגול, אפשר לגלול אופקית');const el=document.createElement('table');el.className='report-table';const head=document.createElement('thead'),row=document.createElement('tr');headers.forEach(v=>{const th=document.createElement('th');th.scope='col';th.textContent=v;row.append(th)});head.append(row);const body=document.createElement('tbody');el.append(head,body);wrap.append(el);t.append(wrap);return body}
+  function cell(row,value){const td=document.createElement('td');td.textContent=value;row.append(td);return td}
+  line('h1','דוח התקדמות · מתמטיקה 372');
+  const direct=document.createElement('a');direct.href=courseHref('progress/');direct.textContent='קישור ישיר לדוח המורה';t.append(direct);
+  line('p',(verification?'כניסות בדיקה: ':'כניסות תלמיד: ')+(d.visitCount??0));
+  line('p','כניסה נרשמת לאחר כניסה בסיסמה. היא אינה מעידה שנענתה שאלה. בתרגול הנקודתי מוצגים בנפרד פתיחת ניסיון, מספר התשובות, השלמה ותוצאה.');
+  line('p','עדכון הסבב הכללי: '+(d.updated?timeLabel(d.updated):'טרם התקבלה פעילות'));
+  const a=d.state?.answers??[];line('p','הספק בסבב הכללי: '+a.length+'/10 · שיא: '+(d.state?.best??0)+'/10');
+  const actions=document.createElement('div');actions.className='teacher-actions';
+  const refresh=document.createElement('button');refresh.textContent='רענון הדוח';refresh.onclick=async()=>{refresh.disabled=true;try{teacher(await api())}catch{line('p','לא ניתן לרענן');refresh.disabled=false}};actions.append(refresh);
+  const demo=document.createElement('button');demo.textContent='התנסות בלומדה כמורה';demo.onclick=()=>startTeacherPreview();actions.append(demo);
+  const out=document.createElement('button');out.textContent='יציאה';out.onclick=()=>location.reload();actions.append(out);t.append(actions);
+  line('h2','תרגול נקודתי — עשר מיומנויות');
+  line('p','כל קישור פותח הסבר קצר ושלוש שאלות משתנות. מספר הניסיונות וההשלמות נספר מכל ההיסטוריה. ניסיון הושלם כשנענו שלוש שאלות, גם אם חלק מהתשובות שגויות. התרגול הנקודתי אינו משנה את הסבב הכללי.');
+  const summaries=table(['מיומנות וקישור','פעילות אחרונה','מצב אחרון ומענים','תוצאה אחרונה','ניסיונות והשלמות']);
+  modules.forEach(module=>module.skills.forEach(skill=>{
+    const summary=practiceSummaries.find(x=>x.moduleId===module.moduleId&&x.skillId===skill.id),last=summary?.lastAttempt;
+    const row=document.createElement('tr'),name=cell(row,skill.title),buttons=document.createElement('div');buttons.className='skill-actions';
+    const copy=document.createElement('button');copy.textContent='העתקת קישור לתרגול';copy.dataset.copySkill=skill.id;buttons.append(copy);
+    const trial=document.createElement('button');trial.textContent='התנסות כמורה';trial.className='muted';trial.dataset.previewSkill=skill.id;buttons.append(trial);name.append(buttons);
+    cell(row,timeLabel(last?.updated));cell(row,practiceStatus(last?.status)+(last?' · '+last.answered+'/3 נענו':''));
+    cell(row,last?.answered?last.correct+'/'+last.answered+' נכונות':'טרם נענתה שאלה');
+    cell(row,(summary?.attemptCount??0)+' ניסיונות · '+(summary?.completedCount??0)+' הושלמו');summaries.append(row);
+  }));
+  line('h2','50 הניסיונות האחרונים');
+  if(!practiceAttempts.length)line('p','עדיין לא נפתח תרגול נקודתי.');
+  else{
+    const attempts=table(['מיומנות','נפתחה','עדכון / השלמה','מצב','מענים ותוצאה']);
+    practiceAttempts.slice(0,50).forEach(attempt=>{const spec=modules.find(m=>m.moduleId===attempt.moduleId)?.skills.find(k=>k.id===attempt.skillId),row=document.createElement('tr');cell(row,spec?.title||attempt.skillId);cell(row,timeLabel(attempt.started));cell(row,timeLabel(attempt.completedAt||attempt.updated));cell(row,practiceStatus(attempt.status));cell(row,attempt.answered+'/3 נענו · '+attempt.correct+' נכונות');attempts.append(row)});
+  }
+  line('h2','מפת נושאים בסבב הכללי');names.forEach((n,i)=>line('p',n+' — '+(i===0?((d.state?.best??0)>=8?'בשליטה':a.length?'בלמידה':'טרם התחיל'):'טרם פותח')));
+  line('h2','מיומנויות בסבב הכללי');skills.forEach((n,i)=>line('p',(a[i]?(a[i].ok?'✓ ':'↻ '):'○ ')+n));
+  line('h2',verification?'100 כניסות הבדיקה האחרונות':'100 הכניסות האחרונות');(d.visits??[]).forEach(v=>line('p',timeLabel(v.entered)));
+}
+$('login').onsubmit=async e=>{
+  e.preventDefault();const btn=e.currentTarget.querySelector('button');btn.disabled=true;token=$('password').value;$('loginStatus').textContent='מתחברים…';
+  try{
+    const d=await api();if(report&&d.role!=='teacher')throw Error('teacher');
+    if(d.role==='teacher'){$('gate').hidden=true;hydratePracticeData(d);if(requested&&!report)await startTeacherPreview(requested);else teacher(d);return}
+    if(d.role!=='student')throw Error('role');
+    if(!visitKey)visitKey=crypto.randomUUID();
+    await api('POST',{visit:visitKey});
+    revision=d.revision;hydratePracticeData(d);s=d.state||fresh();mainNeedsSave=!d.state;
+    $('gate').hidden=true;$('student').hidden=false;syncStatus();
+    if(requested?.invalid)showInvalidPractice();else if(requested)await openPractice(requested,{changeURL:false});else await returnToCourse({changeURL:false});
+  }catch{$('loginStatus').textContent='סיסמה שגויה או שהשרת אינו זמין. נסו שוב.';token=''}finally{btn.disabled=false}
+};
+$('logout').onclick=async()=>{
+  ++navigationAttempt;
+  if(preview){
+    $('student').hidden=true;
+    try{const d=await api();preview=false;teacher(d);$('teacher').scrollIntoView({block:'start'})}
+    catch{$('student').hidden=false;$('sync').textContent='לא ניתן לטעון דוח; נסו שוב'}
+    return;
+  }
+  await drainSaves();location.reload();
+};
+</script></body></html>
