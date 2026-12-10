@@ -484,7 +484,15 @@
           "route": "core",
           "routeLabel": "רכיב במסלול",
           "note": "",
-          "resources": [],
+          "resources": [
+            {
+              "title": "מסלול הכנה 372 — ההתקדמות שלי",
+              "url": "./learning/math-35372/",
+              "description": "מפת נושאים, צ׳קליסט אישי ותרגול קוביות מדורג; יתר היחידות טרם פותחו.",
+              "local": true,
+              "linkLabel": "התחלה או המשך הלמידה"
+            }
+          ],
           "events": [
             {
               "date": "2027-01-12",
