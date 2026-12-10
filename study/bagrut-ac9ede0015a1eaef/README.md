@@ -26,6 +26,10 @@ Thought-study resources distinguish the current 5787 focus from historical pract
 
 The hub menu and calendar have no analytics, login, or personal record storage. Teaching decks linked from a module use the central presentation engine described below. The civics deck stores only the last slide number locally in the device's browser.
 
+## Mathematics 035372 — exam-style visual familiarization, 2026-12-10
+
+New rounds retain the exact D1 question/state schema and skill IDs. The ten steps start with simple counting, a number-map choice and overhead view, then progress to front/right projections, a single-cube mirror-symmetry addition, removal comparison and changed views. Learners see one task at a time, with local diagrams and four choices; hints are optional and number maps are no longer automatically shown before front/right projection questions. The source model is question 5, page 12, summer 2026 questionnaire 035372; all generated shapes are original. This is familiarization, not a complete exam simulation. Existing attempts remain unchanged and old question strings are still rendered. The question generator must follow the production validator's fixed matrix sizes (2 for indices 0–1, 3 for 2–5, 4 for 6–9), kinds, and exact keys. No server or D1 migration is required. The user performs browser and phone verification manually.
+
 ## Mathematics 035372: server progress and targeted practice — 2026-12-10
 
 `learning/math-35372/index.html` is the only published learner entry point. `learning/math-35372/progress/index.html` is the separate teacher report. Keep both inside this unlisted project tree; do not add them to the English homepage, public Teachers navigation, class catalogues, or a sitemap. Both pages use `noindex,nofollow,noarchive` and disable the phone remote. Generic learning content and interface code may be public; passwords, individual answers, visit logs, and progress records must not be copied into the public repository.
