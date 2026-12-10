@@ -57,7 +57,7 @@ if(report){$('gateTitle').textContent='דוח התקדמות למורה';$('gate
 let token='',revision=0,queue=Promise.resolve(),pendingSaves=0,blocked=false,preview=false,navigating=false,navigationAttempt=0,visitKey='';
 let practice=null,practiceSpec=null,practiceIndex=0,practiceStarted=false,practiceLoading=false,mainNeedsSave=false,practiceAttempts=[],practiceSummaries=[],previewAttempts=new Map();
 let s;const rand=n=>Math.floor(Math.random()*n),sum=m=>m.flat().reduce((a,b)=>a+b,0),front=m=>m[0].map((_,c)=>Math.max(...m.map(r=>r[c]))),right=m=>m.map(r=>Math.max(...r)).reverse(),fmt=a=>a.join(' · '),shuffle=a=>{for(let i=a.length-1;i>0;i--){let j=rand(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
-function make(i){let n=i<3?2:i<7?3:4,m=Array.from({length:n},()=>Array.from({length:n},()=>rand(i===0?2:i<5?3:4)));m[0][0]=i===0?1:1+rand(2);let q,a,ex,opts=[],t=sum(m),kind=i<2?'iso':'grid';if(i<2){q='כמה קוביות יש במבנה כולו?';a=t;ex='סכום גובהי העמודות: '+m.flat().join(' + ')+' = '+t}if(i===2){let r=rand(n),c=rand(n);q='כמה קוביות בעמודה בשורה '+(r+1)+' מלמעלה, עמודה '+(c+1)+' משמאל?';a=m[r][c];ex='קוראים את המספר במשבצת המבוקשת.'}if(i===3){q='כמה משבצות תפוסות במבט מלמעלה?';a=m.flat().filter(v=>v>0).length;ex='סופרים את המשבצות שאינן אפס.'}if(i===4||i===5){q=i===4?'מה גובהי המבנה במבט מלפנים משמאל לימין?':'מה גובהי המבנה במבט מימין, מהשורה הקרובה לרחוקה?';let v=i===4?front(m):right(m);a=fmt(v);for(let k=1;k<=3;k++){let z=v.slice();z[0]=(z[0]+k)%5;opts.push(fmt(z))}ex='בכל קו ראייה בוחרים את הגובה המרבי: '+a}if(i===6){q='מוסיפים קובייה אחת מעל עמודה קיימת. כמה קוביות יהיו?';a=t+1;ex=t+' ועוד 1.'}if(i===7){q='מסירים את כל העמודה בפינה השמאלית העליונה. כמה קוביות נשארות?';a=t-m[0][0];ex=t+' פחות '+m[0][0]+'.'}if(i===8){q='מוסיפים קובייה על העמודה הגבוהה ביותר. איזה מבט לא ישתנה?';a='מלמעלה';opts=['מלפנים','מימין','משמאל'];ex='המקומות התפוסים מלמעלה לא השתנו; הגובה המרבי גדל.'}if(i===9){m[0][0]=Math.max(...m.flat())+1;q='מסירים קובייה מראש העמודה השמאלית העליונה. מה הגובה המרבי החדש במבט מלפנים?';a=m[0][0]-1;ex='העמודה הגבוהה ביותר קטנה באחד.'}if(!opts.length){for(let d of [-1,1,2,-2,3])if(a+d>=0&&opts.length<3)opts.push(a+d)}return {m,q,a,ex,kind,opts:shuffle([a,...opts])}}
+function make(i){let n=i<3?2:i<7?3:4,m=Array.from({length:n},()=>Array.from({length:n},()=>rand(i===0?2:i<5?3:4)));m[0][0]=i===0?1:1+rand(2);let q,a,ex,opts=[],t=sum(m),kind=i<2?'iso':'grid';if(i<2){q='כמה קוביות יש במבנה כולו?';a=t;ex='סכום גובהי העמודות: '+m.flat().join(' + ')+' = '+t}if(i===2){let r=rand(n),c=rand(n);q='כמה קוביות בעמודה בשורה '+(r+1)+' מלמעלה, עמודה '+(c+1)+' משמאל?';a=m[r][c];ex='קוראים את המספר במשבצת המבוקשת.'}if(i===3){q='כמה משבצות תפוסות במבט מלמעלה?';a=m.flat().filter(v=>v>0).length;ex='סופרים את המשבצות שאינן אפס.'}if(i===4||i===5){q=i===4?'מה גובהי המבנה במבט מלפנים משמאל לימין?':'מה גובהי המבנה במבט מימין, מהשורה הקרובה לרחוקה?';let v=i===4?front(m):right(m);a=fmt(v);for(let k=1;k<=3;k++){let z=v.slice();z[0]=(z[0]+k)%5;opts.push(fmt(z))}ex='בכל קו ראייה בוחרים את הגובה המרבי: '+a}if(i===6){const v=front(m),h=Math.max(...v);q='כמה קוביות צריך להוסיף כדי שבמבט מלפנים כל הטורים יהיו בגובה '+h+'?';a=v.reduce((s,x)=>s+h-x,0);ex='הגבהים מלפנים: '+fmt(v)+'. משלימים כל טור לגובה '+h+' ומחברים את החוסרים.'}if(i===7){q='מסירים את כל העמודה בפינה השמאלית העליונה. כמה קוביות נשארות?';a=t-m[0][0];ex=t+' פחות '+m[0][0]+'.'}if(i===8){q='מוסיפים קובייה על העמודה הגבוהה ביותר. איזה מבט לא ישתנה?';a='מלמעלה';opts=['מלפנים','מימין','משמאל'];ex='המקומות התפוסים מלמעלה לא השתנו; הגובה המרבי גדל.'}if(i===9){m[0][0]=Math.max(...m.flat())+1;q='מסירים קובייה מראש העמודה השמאלית העליונה. מה הגובה המרבי החדש במבט מלפנים?';a=m[0][0]-1;ex='העמודה הגבוהה ביותר קטנה באחד.'}if(!opts.length){for(let d of [-1,1,2,-2,3])if(a+d>=0&&opts.length<3)opts.push(a+d)}return {m,q,a,ex,kind,opts:shuffle([a,...opts])}}
 function fresh(){return {i:0,qs:skills.map((_,i)=>make(i)),answers:[],warm:s?.warm||false,best:s?.best||0}}
 if(!s||!s.qs||s.qs.length!==10)s=fresh();
 function syncStatus(){
@@ -113,7 +113,7 @@ function render(){
   const q=s.qs[s.i],old=s.answers[s.i];
   $('step').textContent='שאלה '+(s.i+1)+' מתוך 10';$('question').textContent=q.q;
   $('picture').innerHTML=questionPicture(q);
-  if(old)appendMathText($('feedback'),(old.ok?'נכון! ':'התשובה הנכונה: '+q.a+'. ')+q.ex);
+  if(old)appendMathText($('feedback'),(old.ok?'כל הכבוד! ':'כמעט! התשובה הנכונה: '+q.a+'. ')+q.ex);
   q.opts.forEach(v=>{
     const b=document.createElement('button');b.className='choice';optionText(b,v);
     if(old){b.disabled=true;if(v===q.a)b.classList.add('good');else if(v===old.v)b.classList.add('bad')}
@@ -161,7 +161,7 @@ async function openPractice(spec,{forceNew=false,changeURL=true}={}){
   if(changeURL&&!preview)history.replaceState(null,'',practiceHref(spec));
   setStudentView('practice');$('practiceTitle').textContent=spec.skill.title;
   $('practiceIntro').replaceChildren();spec.skill.intro.forEach(value=>{const p=document.createElement('p');appendMathText(p,value);$('practiceIntro').append(p)});
-  $('practiceOpening').textContent=preview?'מכינים שלוש שאלות להתנסות ללא שמירה…':'פותחים תרגול ושומרים את נקודת ההתחלה…';
+  $('practiceOpening').textContent=preview?'מכינים שאלות…':'פותחים תרגול…';
   $('practiceBegin').hidden=true;$('practiceBegin').disabled=true;$('practiceBack').disabled=true;$('practiceExercise').hidden=true;$('practiceSummary').hidden=true;
   focusQuestion('practiceTitle');
   let existing=forceNew?null:latestAttempt(spec);
@@ -171,7 +171,7 @@ async function openPractice(spec,{forceNew=false,changeURL=true}={}){
     const attemptKey=crypto.randomUUID();
     if(preview){practice={attemptKey,moduleId:spec.module.moduleId,skillId:spec.skill.id,state,revision:0,status:'opened',answered:0,total:3,correct:0};rememberAttempt(practice)}
     else await enqueueWrite(async()=>{const data=await api('POST',{action:'practice-start',attemptKey,moduleId:spec.module.moduleId,skillId:spec.skill.id,state});practice=data.attempt;rememberAttempt(practice)});
-    if(!blocked)$('practiceOpening').textContent=preview?'שלוש שאלות להתנסות. לא יישמרו כניסה, תשובות או השלמה.':'התרגול נפתח. קראו את ההסבר ולחצו כדי לענות על שלוש שאלות, אחת בכל פעם.';
+    if(!blocked)$('practiceOpening').textContent=preview?'שלוש שאלות להתנסות. לא יישמרו כניסה, תשובות או השלמה.':'התרגול מוכן.';
   }
   practiceLoading=false;$('practiceBegin').disabled=blocked||!practice;$('practiceBack').disabled=blocked;
   $('practiceBegin').textContent=practice?.state.answers.length?'המשך לשאלה '+(practice.state.answers.length+1)+' מתוך 3':'מתחילים — שלוש שאלות';
@@ -189,7 +189,7 @@ function renderPractice(){
   $('practiceStep').textContent='שאלה '+(practiceIndex+1)+' מתוך 3';$('practiceBar').value=answers.length;$('practiceQuestion').textContent=q.q;
   $('practicePicture').innerHTML=questionPicture(q);
   $('practiceChoices').replaceChildren();$('practiceFeedback').replaceChildren();
-  if(old)appendMathText($('practiceFeedback'),(old.ok?'נכון! ':'התשובה הנכונה: '+q.a+'. ')+q.ex);
+  if(old)appendMathText($('practiceFeedback'),(old.ok?'כל הכבוד! ':'כמעט! התשובה הנכונה: '+q.a+'. ')+q.ex);
   q.opts.forEach(v=>{
     const b=document.createElement('button');b.className='choice';optionText(b,v);
     if(old){b.disabled=true;if(v===q.a)b.classList.add('good');else if(v===old.v)b.classList.add('bad')}
