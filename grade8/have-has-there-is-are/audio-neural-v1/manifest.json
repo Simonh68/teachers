@@ -1,0 +1,258 @@
+{
+  "voice": "am_michael",
+  "speed": 0.85,
+  "slides": [
+    {
+      "file": "01.mp3",
+      "text": "I have a bag.\nThere is a bag in the room."
+    },
+    {
+      "file": "02.mp3",
+      "text": "Dan has a dog."
+    },
+    {
+      "file": "03.mp3",
+      "text": "I have a dog."
+    },
+    {
+      "file": "04.mp3",
+      "text": "What does Dan have?"
+    },
+    {
+      "file": "05.mp3",
+      "text": "He has a dog."
+    },
+    {
+      "file": "06.mp3",
+      "text": "I have a bag."
+    },
+    {
+      "file": "07.mp3",
+      "text": "Dan has a dog. I have a dog."
+    },
+    {
+      "file": "08.mp3",
+      "text": "I have a book."
+    },
+    {
+      "file": "09.mp3",
+      "text": "She has a book."
+    },
+    {
+      "file": "10.mp3",
+      "text": "Who has a book?"
+    },
+    {
+      "file": "11.mp3",
+      "text": "We have books."
+    },
+    {
+      "file": "12.mp3",
+      "text": "I have a book. She has a book."
+    },
+    {
+      "file": "13.mp3",
+      "text": "She has a pen."
+    },
+    {
+      "file": "14.mp3",
+      "text": "They have pens."
+    },
+    {
+      "file": "15.mp3",
+      "text": "What does she have?"
+    },
+    {
+      "file": "16.mp3",
+      "text": "They have a bag."
+    },
+    {
+      "file": "17.mp3",
+      "text": "She has a pen. They have pens."
+    },
+    {
+      "file": "18.mp3",
+      "text": "There is a book on the table."
+    },
+    {
+      "file": "19.mp3",
+      "text": "There is a pen in the bag."
+    },
+    {
+      "file": "20.mp3",
+      "text": "Where is the pen?"
+    },
+    {
+      "file": "21.mp3",
+      "text": "It is in the bag."
+    },
+    {
+      "file": "22.mp3",
+      "text": "Maya has a bag. There is a book in the bag. There are two pens in the bag."
+    },
+    {
+      "file": "23.mp3",
+      "text": "Who has a bag?"
+    },
+    {
+      "file": "24.mp3",
+      "text": "Maya has a bag."
+    },
+    {
+      "file": "25.mp3",
+      "text": "How many pens are in the bag?"
+    },
+    {
+      "file": "26.mp3",
+      "text": "There are two pens."
+    },
+    {
+      "file": "27.mp3",
+      "text": "There are two books on the table."
+    },
+    {
+      "file": "28.mp3",
+      "text": "There are three pens in the bag."
+    },
+    {
+      "file": "29.mp3",
+      "text": "There are three pens."
+    },
+    {
+      "file": "30.mp3",
+      "text": "There is one pen in the bag."
+    },
+    {
+      "file": "31.mp3",
+      "text": "There is one book. There are two books."
+    },
+    {
+      "file": "32.mp3",
+      "text": "We have two balls."
+    },
+    {
+      "file": "33.mp3",
+      "text": "There are two balls in the room."
+    },
+    {
+      "file": "34.mp3",
+      "text": "Where are the balls?"
+    },
+    {
+      "file": "35.mp3",
+      "text": "They are in the room."
+    },
+    {
+      "file": "36.mp3",
+      "text": "Dan has two balls."
+    },
+    {
+      "file": "37.mp3",
+      "text": "There is a dog in the yard."
+    },
+    {
+      "file": "38.mp3",
+      "text": "Where is the dog?"
+    },
+    {
+      "file": "39.mp3",
+      "text": "It is in the yard."
+    },
+    {
+      "file": "40.mp3",
+      "text": "They have three books."
+    },
+    {
+      "file": "41.mp3",
+      "text": "There are three books on the desk."
+    },
+    {
+      "file": "42.mp3",
+      "text": "How many books are on the desk?"
+    },
+    {
+      "file": "43.mp3",
+      "text": "There are three books."
+    },
+    {
+      "file": "44.mp3",
+      "text": "He has three books."
+    },
+    {
+      "file": "45.mp3",
+      "text": "Tom and Ben have a ball. There is a tree in the yard. There are two cats near the tree."
+    },
+    {
+      "file": "46.mp3",
+      "text": "What do Tom and Ben have?"
+    },
+    {
+      "file": "47.mp3",
+      "text": "They have a ball."
+    },
+    {
+      "file": "48.mp3",
+      "text": "Where are the cats?"
+    },
+    {
+      "file": "49.mp3",
+      "text": "They are near the tree."
+    },
+    {
+      "file": "50.mp3",
+      "text": "There are two children in the room."
+    },
+    {
+      "file": "51.mp3",
+      "text": "There is a teacher in the room."
+    },
+    {
+      "file": "52.mp3",
+      "text": "Who is in the room?"
+    },
+    {
+      "file": "53.mp3",
+      "text": "A teacher is in the room."
+    },
+    {
+      "file": "54.mp3",
+      "text": "There are three chairs in the room."
+    },
+    {
+      "file": "55.mp3",
+      "text": "Dan has a bag. There is a book in the bag."
+    },
+    {
+      "file": "56.mp3",
+      "text": "There are two pens in the bag."
+    },
+    {
+      "file": "57.mp3",
+      "text": "He has a bag."
+    },
+    {
+      "file": "58.mp3",
+      "text": "She has a bag. There are two books in the bag."
+    },
+    {
+      "file": "59.mp3",
+      "text": "He has a bag. There are two pens in the bag."
+    },
+    {
+      "file": "60.mp3",
+      "text": "I have two pens. There is one pen on the table."
+    },
+    {
+      "file": "61.mp3",
+      "text": "There are three books on the table."
+    },
+    {
+      "file": "62.mp3",
+      "text": "She has a dog."
+    },
+    {
+      "file": "63.mp3",
+      "text": "I have a bag.\nShe has a bag.\nThere is a bag in the room.\nThere are two bags in the room."
+    }
+  ]
+}
