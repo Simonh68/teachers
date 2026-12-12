@@ -1,5 +1,10 @@
 # Repository instructions
 
+## Mandatory classroom HTML presentation identity (2026-12-12)
+
+For every new or revised Teachers classroom slide deck, use the existing To Be visual identity and established classroom examples: deep navy/black, high contrast cyan and lime, Heebo/Nunito or equivalent, large readable text, stable question/answer layout, minimal controls. ArrowDown advances one step (question → answer → next question), ArrowUp reverses one step; visible navigation buttons are only ↓ and ↑. No left/right arrow navigation or separate reveal button. Vertical swipe up advances and swipe down goes back. Keep essential non-navigation controls (home, audio, PDF, Hebrew, QR where applicable) unobtrusive. English sentences automatically play exactly four seconds after first becoming visible, including revealed English answers; use recorded English audio, moderately slow (about 0.75× normal speech, or recordings already made at that pace played at 1×). Never read Hebrew, hidden answers or worksheet blanks; cancel timers and playback on navigation or hiding the tab. Provide a manual play/replay fallback for browser autoplay restrictions. Save position locally. These defaults override conflicting older general navigation or timing guidance; specialized Read Along modes retain their explicitly approved timing only when specifically requested. Verify desktop and phone and actual audio before declaring completion. See PROJECT_CHARTER.md.
+
+
 ## Mandatory QR phone remote in every Teachers HTML presentation
 
 As of 2026-11-01, **every current and newly published teaching slide deck** in the Teachers site must offer a working bilingual QR phone remote, with explicit computer-side approval and no teacher sign-up. The shared implementation and automatic rollout live under `shared/phone-remote/` and `tools/rollout-phone-remote.py`. Do not mistake a QR opening the deck for a real remote. Preserve each presentation's text/audio/layout, respect existing Sentence Detective integrations, and keep English for Noar untouched. Before marking done verify actual pairing/approval/navigation and published deployment; report any exclusions.
