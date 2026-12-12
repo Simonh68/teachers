@@ -1,0 +1,81 @@
+name: Build Grade 10 Thinking lesson audio
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/build-grade10-thinking-audio.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: grade10-thinking-audio
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: classroom/grade10
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install speech dependencies
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq espeak-ng ffmpeg libsndfile1
+          python -m pip install --quiet torch==2.6.0 --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install --quiet 'kokoro==0.9.4' 'soundfile==0.13.1' 'numpy<3' 'transformers<5' 'huggingface-hub<1'
+      - name: Generate and verify all recordings
+        env:
+          HF_HUB_DISABLE_XET: '1'
+          TOKENIZERS_PARALLELISM: 'false'
+        run: |
+          python - <<'PY'
+          import json, pathlib, subprocess, tempfile
+          import numpy as np
+          import soundfile as sf
+          from kokoro import KPipeline
+          root=pathlib.Path('grade10/group-a/learning-how-to-think')
+          plan=json.loads((root/'audio-plan.json').read_text())
+          assert len(plan['slides'])==64
+          assert plan['voice']=='am_michael' and plan['speed']==0.85
+          target=root/'audio'
+          target.mkdir(exist_ok=True)
+          pipeline=KPipeline(lang_code='a',device='cpu')
+          for index, item in enumerate(plan['slides'],1):
+              assert item['file']==f'{index:02}.mp3' and item['text']
+              parts=[]
+              for result in pipeline(item['text'],voice=plan['voice'],speed=plan['speed'],split_pattern=r'\n+'):
+                  audio=np.asarray(result.audio,dtype=np.float32)
+                  if len(audio):
+                      parts.append(audio)
+                      parts.append(np.zeros(3600,dtype=np.float32))
+              assert parts,item['file']
+              data=np.concatenate(parts)
+              assert len(data)>12000 and np.isfinite(data).all()
+              with tempfile.TemporaryDirectory() as tmp:
+                  wav=pathlib.Path(tmp)/'clip.wav'
+                  sf.write(wav,data,24000)
+                  dest=target/item['file']
+                  subprocess.run(['ffmpeg','-v','error','-y','-i',str(wav),'-ar','24000','-ac','1','-b:a','64k',str(dest)],check=True)
+                  subprocess.run(['ffmpeg','-v','error','-xerror','-i',str(dest),'-f','null','-'],check=True)
+              print('Verified',item['file'],flush=True)
+          assert len(list(target.glob('*.mp3')))==64
+          PY
+      - name: Save verified audio on classroom branch
+        run: |
+          set -euo pipefail
+          git config user.name 'Teachers Lesson Builder'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add grade10/group-a/learning-how-to-think/audio
+          if ! git diff --cached --quiet; then git commit -m 'Record 64 Grade 10 thinking slides in male English voice'; fi
+          git fetch origin classroom/grade10
+          git rebase origin/classroom/grade10
+          git push origin HEAD:classroom/grade10
+      - name: Publish classroom site
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run publish-classrooms.yml --ref main --repo "$GITHUB_REPOSITORY"
