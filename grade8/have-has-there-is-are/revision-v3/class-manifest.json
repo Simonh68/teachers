@@ -1,0 +1,155 @@
+{
+  "schemaVersion": 1,
+  "grade": 8,
+  "materials": [
+    {
+      "id": "have-has-there-is-are",
+      "title": "Have / Has / There is / There are",
+      "description": "70 שקפים בפועל, כולל חשיפת תשובות, שלוש רמות, הקראה, שאלות ושלילה ועשר משימות מגוונות.",
+      "url": "grade8/have-has-there-is-are/",
+      "worksheet": "grade8/have-has-there-is-are/worksheet.pdf",
+      "unit": "Grammar practice",
+      "date": "2026-12-12"
+    },
+    {
+      "id": "have-has-there-is-are-worksheet",
+      "title": "דף עבודה PDF · ארבע דרכים לומר יש",
+      "description": "עמוד להדפסה: ארבע השלמות, שלושה סידורי משפטים ושלושה תרגומי משפטים מלאים, כולל שאלה ושלילה. הוראות בעברית בלבד.",
+      "url": "grade8/have-has-there-is-are/worksheet.pdf",
+      "unit": "Grammar practice",
+      "date": "2026-12-12"
+    },
+    {
+      "id": "hanukkah-words-40",
+      "title": "Hanukkah · Words & Actions",
+      "description": "40 שקפים ברמת A2 נמוכה על חפצים, מאכלים, פעלים, חופשה ואירועי חנוכה. הקראה באנגלית, תמיכה בעברית ותרגול בחץ למטה.",
+      "url": "grade8/hanukkah-words/",
+      "worksheet": "grade8/hanukkah-words/worksheet.pdf",
+      "unit": "Hanukkah",
+      "date": "2026-11-30"
+    },
+    {
+      "id": "hanukkah-words-worksheet",
+      "title": "חנוכה · דף עבודה PDF לכיתה ח׳",
+      "description": "שני עמודים: טקסט בן 130 מילים, 7 שאלות הבנה, 10 השלמות, 5 סידורי מילים ו־5 משפטים אישיים מודרכים.",
+      "url": "grade8/hanukkah-words/worksheet.pdf",
+      "unit": "Hanukkah",
+      "date": "2026-11-30"
+    },
+    {
+      "id": "grade8-hanukkah-courage",
+      "title": "The Courage to Be Different · רנה לונדון",
+      "url": "grade7/hanukkah-courage/",
+      "unit": "חנוכה · חטיבת ביניים · A1–A2 · 45 דקות",
+      "description": "חומרי המקור מאת רנה לונדון. שיעור חנוכה באנגלית ברמת A1–A2: קומיקס מקורי, שיר, קריאה, אוצר מילים, פנטומימה, דיבור וכתיבה. 107 שלבים בחץ למטה, עם הקראה מוקלטת."
+    },
+    {
+      "id": "translation-challenge-70",
+      "title": "Translation Challenge · 70 אתגרים",
+      "description": "מצגת לכיתה ח׳: קל–מתאים שלוש פעמים, ואז קשה. 30 שאלות רב־ברירה ו־40 פתוחות. חץ למטה בלבד חושף תשובה, הסבר קצר ואת השאלה הבאה. 210 שלבי תצוגה ודף עבודה PDF.",
+      "url": "grade8/translation-challenge/",
+      "worksheet": "grade8/translation-challenge/worksheet.pdf",
+      "unit": "Grammar practice",
+      "date": "2026-11-26"
+    },
+    {
+      "id": "translation-challenge-worksheet",
+      "title": "דף עבודה PDF · אתגרי תרגום לכיתה ח׳",
+      "description": "שני עמודים להדפסה, 14 אתגרים מתוך המצגת עם מספרים תואמים, מקום לכתיבה וקוד QR למצגת.",
+      "url": "grade8/translation-challenge/worksheet.pdf",
+      "unit": "Grammar practice",
+      "date": "2026-11-26"
+    },
+    {
+      "id": "test2-practice-60",
+      "title": "Test 2 Practice — 60 Interactive Exercises",
+      "description": "חזרה למבחן 2 על בסיס דף העבודה: אוצר מילים, דקדוק, איות, בניית משפטים, תרגום וכתיבה. שלוש רמות, רמזים, בדיקה ושמירת התקדמות.",
+      "url": "grade8/test2-practice/",
+      "unit": "Unit 2",
+      "date": "2026-11-16"
+    },
+    {
+      "id": "hanukkah-at-the-beach",
+      "title": "Hanukkah at the Beach",
+      "description": "הסיפור של דניאל בבריזבן · Read-Along ודף עבודה",
+      "url": "grade8/hanukkah-at-the-beach/",
+      "unit": "Unit 2",
+      "date": "2026-11-05"
+    },
+    {
+      "id": "life-in-different-places-20261103",
+      "title": "Life in Different Places — Comparatives",
+      "description": "52 שקפים דו־לשוניים על אוסטרליה, קובר פדי והשוואות; כולל דף עבודה.",
+      "url": "grade8/unit2/life-in-different-places/",
+      "worksheet": "grade8/unit2/life-in-different-places/worksheet.html",
+      "unit": "Unit 2",
+      "date": "2026-11-03"
+    },
+    {
+      "id": "legacy-001",
+      "title": "Australia & Coober Pedy · Full Lesson",
+      "url": "grade8/unit-2/lesson/",
+      "unit": "Unit 2"
+    },
+    {
+      "id": "legacy-002",
+      "title": "דף עבודה — אוסטרליה וקובר פדי",
+      "url": "grade8/unit-2/worksheet.html",
+      "unit": "Unit 2"
+    },
+    {
+      "id": "legacy-003",
+      "title": "דף העבודה PDF · 2 עמודים",
+      "url": "grade8/unit-2/files/Grade8-Unit2-Australia-CooberPedy-Worksheet.pdf",
+      "unit": "Unit 2"
+    },
+    {
+      "id": "legacy-004",
+      "title": "למורה: תסריט שיעור ומפתח תשובות",
+      "url": "grade8/unit-2/teacher-guide.html",
+      "unit": "Unit 2"
+    },
+    {
+      "id": "legacy-005",
+      "title": "Australia and Coober Pedy — All Unit 2 Materials",
+      "url": "grade8/unit-2/",
+      "unit": "Unit 2"
+    },
+    {
+      "id": "legacy-006",
+      "title": "Australia: Opposite Seasons and Different Climates",
+      "url": "grade8/unit-2/australia/?view=sentences",
+      "unit": "Unit 2"
+    },
+    {
+      "id": "legacy-007",
+      "title": "Coober Pedy: The Town Under the Ground",
+      "url": "grade8/unit-2/coober-pedy/?view=sentences",
+      "unit": "Unit 2"
+    },
+    {
+      "id": "legacy-009",
+      "title": "Simple Tenses — Class Challenge",
+      "url": "grade8/simple-tenses-challenge/",
+      "unit": "Other"
+    },
+    {
+      "id": "legacy-010",
+      "title": "Simple Tenses — Printable Worksheet",
+      "url": "grade8/simple-tenses-worksheet/",
+      "unit": "Other"
+    },
+    {
+      "id": "legacy-011",
+      "title": "Simple & Continuous Tenses — Interactive",
+      "url": "grade8/simple-tenses/",
+      "unit": "Other"
+    },
+    {
+      "id": "legacy-015",
+      "title": "פתיחת השנה · New Directions",
+      "url": "grade8/opening/",
+      "unit": "Other"
+    }
+  ]
+}
