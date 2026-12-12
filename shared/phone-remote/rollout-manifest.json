@@ -68,6 +68,7 @@
     "grade7/unit-2/vocabulary/full.html",
     "grade7/unit-2/wheelchair-lesson/index.html",
     "grade7/unit-2/wheelchair-lesson/practice.html",
+    "grade8/have-has-there-is-are/index.html",
     "grade8/opening/index.html",
     "grade8/simple-tenses-challenge/index.html",
     "grade8/simple-tenses/index.html",
@@ -113,7 +114,7 @@
   "pending": [],
   "support_documents_excluded": 84,
   "counts": {
-    "enabled": 102,
+    "enabled": 103,
     "custom_existing": 2,
     "pending": 0
   },
@@ -185,6 +186,7 @@
     "grade7/unit-2/vocabulary/full.html",
     "grade7/unit-2/wheelchair-lesson/index.html",
     "grade7/unit-2/wheelchair-lesson/practice.html",
+    "grade8/have-has-there-is-are/index.html",
     "grade8/opening/index.html",
     "grade8/simple-tenses-challenge/index.html",
     "grade8/simple-tenses/index.html",
