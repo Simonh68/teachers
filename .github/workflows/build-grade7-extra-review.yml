@@ -1,0 +1,145 @@
+name: Build and publish Grade 7 additional review
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/build-grade7-extra-review.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: grade7-extra-review
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: classroom/grade7
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install speech dependencies
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq espeak-ng ffmpeg libsndfile1
+          python -m pip install --quiet torch==2.6.0 --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install --quiet 'kokoro==0.9.4' 'soundfile==0.13.1' 'numpy<3' 'transformers<5' 'huggingface-hub<1'
+      - name: Generate and verify all recordings
+        env:
+          HF_HUB_DISABLE_XET: '1'
+          TOKENIZERS_PARALLELISM: 'false'
+        run: |
+          python - <<'PY'
+          import json, pathlib, subprocess, tempfile
+          import numpy as np
+          import soundfile as sf
+          from kokoro import KPipeline
+          root=pathlib.Path('grade7/have-has-there-is-are')
+          page=root/'index.html'
+          original=page.read_text(encoding='utf-8')
+          start=original.index('const slides=')+len('const slides=')
+          rec_start=original.index(';const recordings=',start)+1
+          rec_end=original.index('\nconst $=',rec_start)
+          old_slides=json.loads(original[start:rec_start-1])
+          assert len(old_slides)==75
+          old_recordings=json.loads(original[rec_start+len('const recordings='):rec_end].strip().removesuffix(';'))
+          assert len(old_recordings)==39
+          assert all((root/p).is_file() for p in old_recordings.values())
+          extra=json.loads(r'''[{"level":0,"cat":"review","mode":"title","en":"","he":"חזרה נוספת – אם יהיה זמן","reveal":false,"audio":[]},{"cat":"review","pair":77,"blank":"","opts":"","hint":"","level":1,"mode":"en","en":"There is a pencil.","he":"יש עיפרון.","highlight":"There is","reveal":false,"audio":["There is a pencil."]},{"cat":"review","pair":77,"blank":"","opts":"","hint":"","level":1,"mode":"en","en":"There is a pencil.","he":"יש עיפרון.","highlight":"There is","reveal":true,"audio":["There is a pencil."]},{"cat":"review","pair":79,"blank":"","opts":"","hint":"","level":1,"mode":"he","en":"I have a ruler.","he":"יש לי סרגל.","highlight":"have","reveal":false,"audio":[]},{"cat":"review","pair":79,"blank":"","opts":"","hint":"","level":1,"mode":"he","en":"I have a ruler.","he":"יש לי סרגל.","highlight":"have","reveal":true,"audio":["I have a ruler."]},{"cat":"review","pair":81,"blank":"There ___ three pencils.","opts":"is / are / has","hint":"","level":2,"mode":"fill","en":"There are three pencils.","he":"יש שלושה עפרונות.","highlight":"are","reveal":false,"audio":[]},{"cat":"review","pair":81,"blank":"There ___ three pencils.","opts":"is / are / has","hint":"","level":2,"mode":"fill","en":"There are three pencils.","he":"יש שלושה עפרונות.","highlight":"are","reveal":true,"audio":["There are three pencils."]},{"cat":"review","pair":83,"blank":"","opts":"","hint":"","level":1,"mode":"en","en":"She has a red bag.","he":"יש לה תיק אדום.","highlight":"has","reveal":false,"audio":["She has a red bag."]},{"cat":"review","pair":83,"blank":"","opts":"","hint":"","level":1,"mode":"en","en":"She has a red bag.","he":"יש לה תיק אדום.","highlight":"has","reveal":true,"audio":["She has a red bag."]},{"cat":"review","pair":85,"blank":"","opts":"","hint":"","level":1,"mode":"he","en":"There is a cup.","he":"יש כוס.","highlight":"There is","reveal":false,"audio":[]},{"cat":"review","pair":85,"blank":"","opts":"","hint":"","level":1,"mode":"he","en":"There is a cup.","he":"יש כוס.","highlight":"There is","reveal":true,"audio":["There is a cup."]},{"cat":"review","pair":87,"blank":"They ___ two cups.","opts":"has / are / have","hint":"","level":2,"mode":"fill","en":"They have two cups.","he":"יש להם שתי כוסות.","highlight":"have","reveal":false,"audio":[]},{"cat":"review","pair":87,"blank":"They ___ two cups.","opts":"has / are / have","hint":"","level":2,"mode":"fill","en":"They have two cups.","he":"יש להם שתי כוסות.","highlight":"have","reveal":true,"audio":["They have two cups."]},{"cat":"review","pair":89,"blank":"","opts":"","hint":"","level":1,"mode":"en","en":"There are two apples.","he":"יש שני תפוחים.","highlight":"There are","reveal":false,"audio":["There are two apples."]},{"cat":"review","pair":89,"blank":"","opts":"","hint":"","level":1,"mode":"en","en":"There are two apples.","he":"יש שני תפוחים.","highlight":"There are","reveal":true,"audio":["There are two apples."]},{"cat":"review","pair":91,"blank":"He ___ an apple.","opts":"has / have / is","hint":"","level":1,"mode":"fill","en":"He has an apple.","he":"יש לו תפוח.","highlight":"has","reveal":false,"audio":[]},{"cat":"review","pair":91,"blank":"He ___ an apple.","opts":"has / have / is","hint":"","level":1,"mode":"fill","en":"He has an apple.","he":"יש לו תפוח.","highlight":"has","reveal":true,"audio":["He has an apple."]},{"cat":"review","pair":93,"blank":"","opts":"","hint":"","level":2,"mode":"he","en":"Daniel has a ball.\nThere is a ball.","he":"לדניאל יש כדור.\nיש כדור.","highlight":"has|There is","reveal":false,"audio":[]},{"cat":"review","pair":93,"blank":"","opts":"","hint":"","level":2,"mode":"he","en":"Daniel has a ball.\nThere is a ball.","he":"לדניאל יש כדור.\nיש כדור.","highlight":"has|There is","reveal":true,"audio":["Daniel has a ball.","There is a ball."]},{"cat":"review","pair":95,"blank":"","opts":"","hint":"","level":1,"mode":"he","en":"There are four books.","he":"יש ארבעה ספרים.","highlight":"There are","reveal":false,"audio":[]},{"cat":"review","pair":95,"blank":"","opts":"","hint":"","level":1,"mode":"he","en":"There are four books.","he":"יש ארבעה ספרים.","highlight":"There are","reveal":true,"audio":["There are four books."]}]''')
+          assert len(extra)==21 and extra[0]['mode']=='title'
+          slides=old_slides+extra
+          assert len(slides)==96
+          texts=list(dict.fromkeys(t for s in extra for t in s['audio'] if t not in old_recordings))
+          assert len(texts)==11
+          assert all(not any('\u0590'<=ch<='\u05ff' for ch in t) for t in texts)
+          plan=dict(voice='am_michael',speed=0.85,slides=[dict(file=f'{i:02}.mp3',text=t) for i,t in enumerate(texts,1)])
+          assert len(plan['slides'])==11
+          assert plan['voice']=='am_michael' and plan['speed']==0.85
+          target=root/'audio-neural-v3-review'
+          target.mkdir(exist_ok=True)
+          pipeline=KPipeline(lang_code='a',device='cpu')
+          for index, item in enumerate(plan['slides'],1):
+              assert item['file']==f'{index:02}.mp3' and item['text']
+              parts=[]
+              for result in pipeline(item['text'],voice=plan['voice'],speed=plan['speed'],split_pattern=r'\n+'):
+                  audio=np.asarray(result.audio,dtype=np.float32)
+                  if len(audio):
+                      parts.append(audio)
+                      parts.append(np.zeros(3600,dtype=np.float32))
+              assert parts,item['file']
+              data=np.concatenate(parts)
+              assert len(data)>12000 and np.isfinite(data).all()
+              with tempfile.TemporaryDirectory() as tmp:
+                  wav=pathlib.Path(tmp)/'clip.wav'
+                  sf.write(wav,data,24000)
+                  dest=target/item['file']
+                  subprocess.run(['ffmpeg','-v','error','-y','-i',str(wav),'-ar','24000','-ac','1','-b:a','64k',str(dest)],check=True)
+                  subprocess.run(['ffmpeg','-v','error','-xerror','-i',str(dest),'-f','null','-'],check=True)
+              print('Verified',item['file'],flush=True)
+          assert len(list(target.glob('*.mp3')))==11
+          mapping={**old_recordings, **{item['text']:'audio-neural-v3-review/'+item['file'] for item in plan['slides']}}
+          new=original[:start]+json.dumps(slides,ensure_ascii=False)+';const recordings='+json.dumps(mapping,ensure_ascii=False)+';'+original[rec_end:]
+          assert 'player.src=recordings[queue[pos]]' in new
+          assert 'timer=setTimeout(()=>run(token),4000)' in new
+          assert 'player.playbackRate=1' in new
+          assert all((root/p).is_file() for p in mapping.values())
+          assert json.loads(new[new.index('const slides=')+len('const slides='):new.index(';const recordings=')])==slides
+          assert len(mapping)==50
+          assert slides[:75]==old_slides
+          page.write_text(new,encoding='utf-8')
+          manifest_path=root.parent/'manifest.json'
+          manifest=json.loads(manifest_path.read_text(encoding='utf-8'))
+          entry=next(x for x in manifest['materials'] if x['id']=='grade7-have-has-there-75')
+          entry['unit']=entry['unit'].replace('75','96')
+          entry['description']=entry['description'].replace('60 שקפי לימוד ועוד 15 שקפי חזרה אם יישאר זמן.', '60 שקפי לימוד, 15 שקפי חזרה ועוד 21 שקפים לחזרה נוספת (כותרת ו־20 שקפי תרגול).')
+          manifest_path.write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+          index_path=root.parent/'index.html'
+          index=index_path.read_text(encoding='utf-8')
+          import re
+          def update_card(match):
+              return match.group(0).replace('75 שקפים','96 שקפים').replace('60 שקפי לימוד ועוד 15 שקפי חזרה אם יישאר זמן.', '60 שקפי לימוד, 15 שקפי חזרה ועוד 21 שקפים לחזרה נוספת (כותרת ו־20 שקפי תרגול).')
+          index,n=re.subn(r'<a\b[^>]*id="have-has-there-75"[^>]*>.*?</a>',update_card,index,flags=re.S)
+          assert n==1
+          index_path.write_text(index,encoding='utf-8')
+          (target/'manifest.json').write_text(json.dumps(plan,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+          with tempfile.TemporaryDirectory() as tmp:
+              js=pathlib.Path(tmp)/'lesson.js'
+              js.write_text('const slides='+new.split('<script>const slides=',1)[1].split('</script>',1)[0],encoding='utf-8')
+              subprocess.run(['node','--check',str(js)],check=True)
+          print('GRADE7_REVIEW_OK: 96 slides, 11 new clips, 39 preserved clips, 4-second delay')
+          PY
+      - name: Save verified audio on classroom branch
+        run: |
+          set -euo pipefail
+          git config user.name 'Teachers Lesson Builder'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add grade7/have-has-there-is-are/audio-neural-v3-review grade7/have-has-there-is-are/index.html grade7/index.html grade7/manifest.json
+          if ! git diff --cached --quiet; then git commit -m 'Append 21 Grade 7 review slides with verified neural audio'; fi
+          git fetch origin classroom/grade7
+          git rebase origin/classroom/grade7
+          git push origin HEAD:classroom/grade7
+      - name: Refresh homepage listing
+        run: |
+          set -euo pipefail
+          git fetch origin main
+          git checkout -B main origin/main
+          python - <<'PY'
+          import pathlib,re
+          p=pathlib.Path('index.html')
+          s=p.read_text(encoding='utf-8')
+          def update_card(match):
+              return match.group(0).replace('75 שקפים','96 שקפים').replace('60 שקפי לימוד ועוד 15 שקפי חזרה אם יישאר זמן.', '60 שקפי לימוד, 15 שקפי חזרה ועוד 21 שקפים לחזרה נוספת (כותרת ו־20 שקפי תרגול).')
+          s,n=re.subn(r'<a\b[^>]*id="grade7-have-has-there-75"[^>]*>.*?</a>',update_card,s,flags=re.S)
+          assert n==1
+          p.write_text(s,encoding='utf-8')
+          PY
+          git add index.html
+          if ! git diff --cached --quiet; then git commit -m 'Update homepage Grade 7 lesson to 96 slides'; git push origin main; fi
+      - name: Publish classroom site
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run publish-classrooms.yml --ref main --repo "$GITHUB_REPOSITORY"
