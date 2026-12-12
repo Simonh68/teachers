@@ -1,0 +1,109 @@
+name: Build Grade 8 Have Has neural audio
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/build-grade8-have-has-audio.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: grade8-have-has-audio
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: classroom/grade8
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install speech dependencies
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq espeak-ng ffmpeg libsndfile1
+          python -m pip install --quiet torch==2.6.0 --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install --quiet 'kokoro==0.9.4' 'soundfile==0.13.1' 'numpy<3' 'transformers<5' 'huggingface-hub<1'
+      - name: Generate and verify all recordings
+        env:
+          HF_HUB_DISABLE_XET: '1'
+          TOKENIZERS_PARALLELISM: 'false'
+        run: |
+          python - <<'PY'
+          import json, pathlib, subprocess, tempfile
+          import numpy as np
+          import soundfile as sf
+          from kokoro import KPipeline
+          root=pathlib.Path('grade8/have-has-there-is-are')
+          page=root/'index.html'
+          original=page.read_text(encoding='utf-8')
+          start=original.index('const slides=')+len('const slides=')
+          rec_start=original.index(';const recordings=',start)+1
+          rec_end=original.index('const steps=',rec_start)
+          slides=json.loads(original[start:rec_start-1])
+          assert len(slides)==71 and sum(s['write'] for s in slides)==10
+          texts=list(dict.fromkeys(t for s in slides if not s['write'] for t,on in [(s['p'],s['pe']),(s['a'],s['ae'])] if on and t))
+          assert len(texts)==63
+          assert all(not any('\u0590'<=ch<='\u05ff' for ch in t) for t in texts)
+          plan=dict(voice='am_michael',speed=0.85,slides=[dict(file=f'{i:02}.mp3',text=t) for i,t in enumerate(texts,1)])
+          assert len(plan['slides'])==63
+          assert plan['voice']=='am_michael' and plan['speed']==0.85
+          target=root/'audio-neural-v1'
+          target.mkdir(exist_ok=True)
+          pipeline=KPipeline(lang_code='a',device='cpu')
+          for index, item in enumerate(plan['slides'],1):
+              assert item['file']==f'{index:02}.mp3' and item['text']
+              parts=[]
+              for result in pipeline(item['text'],voice=plan['voice'],speed=plan['speed'],split_pattern=r'\n+'):
+                  audio=np.asarray(result.audio,dtype=np.float32)
+                  if len(audio):
+                      parts.append(audio)
+                      parts.append(np.zeros(3600,dtype=np.float32))
+              assert parts,item['file']
+              data=np.concatenate(parts)
+              assert len(data)>12000 and np.isfinite(data).all()
+              with tempfile.TemporaryDirectory() as tmp:
+                  wav=pathlib.Path(tmp)/'clip.wav'
+                  sf.write(wav,data,24000)
+                  dest=target/item['file']
+                  subprocess.run(['ffmpeg','-v','error','-y','-i',str(wav),'-ar','24000','-ac','1','-b:a','64k',str(dest)],check=True)
+                  subprocess.run(['ffmpeg','-v','error','-xerror','-i',str(dest),'-f','null','-'],check=True)
+              print('Verified',item['file'],flush=True)
+          assert len(list(target.glob('*.mp3')))==63
+          mapping={item['text']:'audio-neural-v1/'+item['file'] for item in plan['slides']}
+          new=original[:rec_start]+'const recordings='+json.dumps(mapping,ensure_ascii=False)+';\n'+original[rec_end:]
+          old_player="new Audio('data:audio/mpeg;base64,'+recordings[t])"
+          new_player='new Audio(recordings[t])'
+          assert old_player in new or new_player in new
+          new=new.replace(old_player,new_player)
+          assert 'setTimeout(()=>{if(id===epoch)play(t)},4000)' in new
+          assert 'player.playbackRate=1' in new
+          assert 'data:audio/mpeg;base64,' not in new
+          assert all((root/p).is_file() for p in mapping.values())
+          assert json.loads(new[new.index('const slides=')+len('const slides='):new.index(';const recordings=')])==slides
+          page.write_text(new,encoding='utf-8')
+          (target/'manifest.json').write_text(json.dumps(plan,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+          with tempfile.TemporaryDirectory() as tmp:
+              js=pathlib.Path(tmp)/'lesson.js'
+              js.write_text(new.split('<script>const slides=',1)[1].split('</script>',1)[0].join(['const slides=','']),encoding='utf-8')
+              subprocess.run(['node','--check',str(js)],check=True)
+          print('GRADE8_NEURAL_AUDIO_OK: 63 verified clips, unchanged lesson content and 4-second delay')
+          PY
+      - name: Save verified audio on classroom branch
+        run: |
+          set -euo pipefail
+          git config user.name 'Teachers Lesson Builder'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add grade8/have-has-there-is-are/audio-neural-v1 grade8/have-has-there-is-are/index.html
+          if ! git diff --cached --quiet; then git commit -m 'Record natural English audio for Grade 8 grammar lesson'; fi
+          git fetch origin classroom/grade8
+          git rebase origin/classroom/grade8
+          git push origin HEAD:classroom/grade8
+      - name: Publish classroom site
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run publish-classrooms.yml --ref main --repo "$GITHUB_REPOSITORY"
