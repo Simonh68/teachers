@@ -42,7 +42,7 @@ jobs:
           plan=json.loads((root/'audio-plan.json').read_text())
           assert len(plan['slides'])==64
           assert plan['voice']=='am_michael' and plan['speed']==0.85
-          target=root/'audio'
+          target=root/'audio-v2'
           target.mkdir(exist_ok=True)
           pipeline=KPipeline(lang_code='a',device='cpu')
           for index, item in enumerate(plan['slides'],1):
@@ -70,8 +70,8 @@ jobs:
           set -euo pipefail
           git config user.name 'Teachers Lesson Builder'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add grade10/group-a/learning-how-to-think/audio
-          if ! git diff --cached --quiet; then git commit -m 'Record 64 Grade 10 thinking slides in male English voice'; fi
+          git add grade10/group-a/learning-how-to-think/audio-v2
+          if ! git diff --cached --quiet; then git commit -m 'Record main-content-only English audio for 64 Grade 10 slides'; fi
           git fetch origin classroom/grade10
           git rebase origin/classroom/grade10
           git push origin HEAD:classroom/grade10
