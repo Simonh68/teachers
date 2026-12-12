@@ -36,11 +36,13 @@ jobs:
           root=pathlib.Path('grade9/simple-or-continuous')
           plan=json.loads((root/'audio-plan.json').read_text())
           files={i['file'] for i in plan['slides']}
-          for filename,count in [('index.html',61),('part-b.html',71)]:
+          for filename,count in [('index.html',62),('part-b.html',71)]:
               s=(root/filename).read_text()
               slides=json.loads(re.search(r',slides=(\[.*?\]);</script>',s,re.S).group(1))
               assert len(slides)==count
-              learning=[x for x in slides if x['level']]
+              learning=[x for x in slides if x['level'] and x['kind']!='habit-gloss']
+              if filename=='index.html':
+                  assert slides[6]['kind']=='habit-gloss' and not slides[6]['audio']
               for i in range(0,len(learning),10):
                   assert [x['level'] for x in learning[i:i+10]]==[1,1,1,1,2,2,2,2,3,3]
               assert all(not x['audio'] or x['audio'] in files for x in slides)
@@ -58,13 +60,17 @@ jobs:
           from kokoro import KPipeline
           root=pathlib.Path('grade9/simple-or-continuous')
           plan=json.loads((root/'audio-plan.json').read_text())
-          assert len(plan['slides'])==82
+          assert len(plan['slides'])==86
           assert plan['voice']=='am_michael' and plan['speed']==0.85
           target=root/'audio'
           target.mkdir(exist_ok=True)
           pipeline=KPipeline(lang_code='a',device='cpu')
           for index, item in enumerate(plan['slides'],1):
               assert item['file']==f'{index:03}.mp3' and item['text']
+              existing=target/item['file']
+              if existing.is_file() and existing.stat().st_size>1000:
+                  subprocess.run(['ffmpeg','-v','error','-xerror','-i',str(existing),'-f','null','-'],check=True)
+                  continue
               parts=[]
               for result in pipeline(item['text'],voice=plan['voice'],speed=plan['speed'],split_pattern=r'\n+'):
                   audio=np.asarray(result.audio,dtype=np.float32)
@@ -81,7 +87,7 @@ jobs:
                   subprocess.run(['ffmpeg','-v','error','-y','-i',str(wav),'-ar','24000','-ac','1','-b:a','64k',str(dest)],check=True)
                   subprocess.run(['ffmpeg','-v','error','-xerror','-i',str(dest),'-f','null','-'],check=True)
               print('Verified',item['file'],flush=True)
-          assert len(list(target.glob('*.mp3')))==82
+          assert len(list(target.glob('*.mp3')))==86
           PY
       - name: Save verified audio on classroom branch
         run: |
