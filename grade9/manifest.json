@@ -3,6 +3,26 @@
   "grade": 9,
   "materials": [
     {
+      "id": "grade9-simple-continuous-a",
+      "title": "Simple or Continuous? · חלק א׳",
+      "url": "grade9/simple-or-continuous/",
+      "unit": "Grammar",
+      "description": "61 שקפים · Stative Verbs, Think, Have, Own · שלוש רמות מחזוריות",
+      "worksheet": "grade9/simple-or-continuous/worksheet.html",
+      "created": "2026-12-12",
+      "createdHebrew": "ג׳ בטבת תשפ״ז"
+    },
+    {
+      "id": "grade9-simple-continuous-b",
+      "title": "Simple or Continuous? · חלק ב׳",
+      "url": "grade9/simple-or-continuous/part-b.html",
+      "unit": "Grammar",
+      "description": "71 שקפים · פעלים המשנים משמעות, קריאה וחזרה",
+      "worksheet": "grade9/simple-or-continuous/worksheet.html",
+      "created": "2026-12-12",
+      "createdHebrew": "ג׳ בטבת תשפ״ז"
+    },
+    {
       "id": "grade9-hanukkah-courage",
       "title": "The Courage to Be Different · רנה לונדון",
       "url": "grade7/hanukkah-courage/",

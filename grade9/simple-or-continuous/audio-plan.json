@@ -1,0 +1,338 @@
+{
+  "voice": "am_michael",
+  "speed": 0.85,
+  "slides": [
+    {
+      "file": "001.mp3",
+      "text": "I play football every day."
+    },
+    {
+      "file": "002.mp3",
+      "text": "I need help now."
+    },
+    {
+      "file": "003.mp3",
+      "text": "I walk to school every day."
+    },
+    {
+      "file": "004.mp3",
+      "text": "I walk to school every day.\nI'm walking to school now."
+    },
+    {
+      "file": "005.mp3",
+      "text": "Daniel studies English every day."
+    },
+    {
+      "file": "006.mp3",
+      "text": "David plays football every week. Today he is watching a game."
+    },
+    {
+      "file": "007.mp3",
+      "text": "No, he is watching a game."
+    },
+    {
+      "file": "008.mp3",
+      "text": "I want a new phone."
+    },
+    {
+      "file": "009.mp3",
+      "text": "I know the answer."
+    },
+    {
+      "file": "010.mp3",
+      "text": "I need your help now."
+    },
+    {
+      "file": "011.mp3",
+      "text": "Rina understands the question."
+    },
+    {
+      "file": "012.mp3",
+      "text": "I want to go home."
+    },
+    {
+      "file": "013.mp3",
+      "text": "I think you're right."
+    },
+    {
+      "file": "014.mp3",
+      "text": "I think it's a good idea."
+    },
+    {
+      "file": "015.mp3",
+      "text": "I think it's a good idea.\nI'm thinking about your idea."
+    },
+    {
+      "file": "016.mp3",
+      "text": "I am thinking about your question right now."
+    },
+    {
+      "file": "017.mp3",
+      "text": "What do you think?"
+    },
+    {
+      "file": "018.mp3",
+      "text": "What do you think?\nWhat are you thinking about?"
+    },
+    {
+      "file": "019.mp3",
+      "text": "I have a new bike."
+    },
+    {
+      "file": "020.mp3",
+      "text": "I'm having fun now."
+    },
+    {
+      "file": "021.mp3",
+      "text": "I have a phone."
+    },
+    {
+      "file": "022.mp3",
+      "text": "I have a phone.\nI'm having a great time."
+    },
+    {
+      "file": "023.mp3",
+      "text": "Daniel is having lunch right now."
+    },
+    {
+      "file": "024.mp3",
+      "text": "I usually have a good time here."
+    },
+    {
+      "file": "025.mp3",
+      "text": "I usually have a good time here.\nI'm having a good time now."
+    },
+    {
+      "file": "026.mp3",
+      "text": "David owns a car."
+    },
+    {
+      "file": "027.mp3",
+      "text": "This bag belongs to me."
+    },
+    {
+      "file": "028.mp3",
+      "text": "I own this bike."
+    },
+    {
+      "file": "029.mp3",
+      "text": "This phone belongs to Rina."
+    },
+    {
+      "file": "030.mp3",
+      "text": "I've owned this bike for two years."
+    },
+    {
+      "file": "031.mp3",
+      "text": "I've owned this bike for two years.\nI've been looking for my bike."
+    },
+    {
+      "file": "032.mp3",
+      "text": "I remember this song."
+    },
+    {
+      "file": "033.mp3",
+      "text": "I agree with you."
+    },
+    {
+      "file": "034.mp3",
+      "text": "She doesn't like this song."
+    },
+    {
+      "file": "035.mp3",
+      "text": "Do you need help?"
+    },
+    {
+      "file": "036.mp3",
+      "text": "Daniel has a new bike. He wants to ride it, but it is raining. He is thinking about taking the bus. He thinks it is safer."
+    },
+    {
+      "file": "037.mp3",
+      "text": "He is thinking about a plan. He thinks it is safer."
+    },
+    {
+      "file": "038.mp3",
+      "text": "I prefer tea."
+    },
+    {
+      "file": "039.mp3",
+      "text": "She believes you."
+    },
+    {
+      "file": "040.mp3",
+      "text": "John knows the answer now."
+    },
+    {
+      "file": "041.mp3",
+      "text": "I like this song."
+    },
+    {
+      "file": "042.mp3",
+      "text": "I like this song.\nI'm listening to this song."
+    },
+    {
+      "file": "043.mp3",
+      "text": "I've known him for years."
+    },
+    {
+      "file": "044.mp3",
+      "text": "The soup tastes good."
+    },
+    {
+      "file": "045.mp3",
+      "text": "You look tired."
+    },
+    {
+      "file": "046.mp3",
+      "text": "The soup tastes good.\nI'm tasting the soup."
+    },
+    {
+      "file": "047.mp3",
+      "text": "The flowers smell nice."
+    },
+    {
+      "file": "048.mp3",
+      "text": "The flowers smell nice.\nI'm smelling the flowers."
+    },
+    {
+      "file": "049.mp3",
+      "text": "He is rude."
+    },
+    {
+      "file": "050.mp3",
+      "text": "He is rude.\nHe is being rude."
+    },
+    {
+      "file": "051.mp3",
+      "text": "Do you want a drink?"
+    },
+    {
+      "file": "052.mp3",
+      "text": "I don't understand the question."
+    },
+    {
+      "file": "053.mp3",
+      "text": "What are you thinking about?"
+    },
+    {
+      "file": "054.mp3",
+      "text": "Does she want a new bag?"
+    },
+    {
+      "file": "055.mp3",
+      "text": "Are you having fun?"
+    },
+    {
+      "file": "056.mp3",
+      "text": "Are you having fun?\nDo you have a bike?"
+    },
+    {
+      "file": "057.mp3",
+      "text": "Rina has a dog. She loves it. Today she is looking for it in the garden."
+    },
+    {
+      "file": "058.mp3",
+      "text": "She has a dog."
+    },
+    {
+      "file": "059.mp3",
+      "text": "She is looking for her dog now."
+    },
+    {
+      "file": "060.mp3",
+      "text": "David wants a new phone. He thinks his old phone is too slow. He is saving money for a new one."
+    },
+    {
+      "file": "061.mp3",
+      "text": "He wants a new phone."
+    },
+    {
+      "file": "062.mp3",
+      "text": "David thinks his old phone is too slow."
+    },
+    {
+      "file": "063.mp3",
+      "text": "Daniel usually has lunch at home. Today he is having lunch with his friends. He thinks the food is great."
+    },
+    {
+      "file": "064.mp3",
+      "text": "He usually has lunch at home. Today he is having lunch with his friends."
+    },
+    {
+      "file": "065.mp3",
+      "text": "I'm waiting for you."
+    },
+    {
+      "file": "066.mp3",
+      "text": "I'm looking for my keys now."
+    },
+    {
+      "file": "067.mp3",
+      "text": "I know Daniel."
+    },
+    {
+      "file": "068.mp3",
+      "text": "I know Daniel.\nI've known Daniel for years."
+    },
+    {
+      "file": "069.mp3",
+      "text": "I own this phone."
+    },
+    {
+      "file": "070.mp3",
+      "text": "I'm waiting for you.\nI've been waiting for you."
+    },
+    {
+      "file": "071.mp3",
+      "text": "I need a new bag."
+    },
+    {
+      "file": "072.mp3",
+      "text": "She wants to go home."
+    },
+    {
+      "file": "073.mp3",
+      "text": "This book belongs to John."
+    },
+    {
+      "file": "074.mp3",
+      "text": "I think you're right.\nI'm thinking about your answer."
+    },
+    {
+      "file": "075.mp3",
+      "text": "I've had this phone for years."
+    },
+    {
+      "file": "076.mp3",
+      "text": "I've had this phone for years.\nI've been trying to call you."
+    },
+    {
+      "file": "077.mp3",
+      "text": "I understand the problem."
+    },
+    {
+      "file": "078.mp3",
+      "text": "They're having fun now."
+    },
+    {
+      "file": "079.mp3",
+      "text": "He knows my name."
+    },
+    {
+      "file": "080.mp3",
+      "text": "You look happy."
+    },
+    {
+      "file": "081.mp3",
+      "text": "You look happy.\nYou're looking at the screen."
+    },
+    {
+      "file": "082.mp3",
+      "text": "Olivia owns a bike. She usually rides it to school. Today she is having a difficult day because her bike is broken."
+    },
+    {
+      "file": "083.mp3",
+      "text": "Olivia owns a bike. She is having a difficult day."
+    }
+  ]
+}
