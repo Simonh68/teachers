@@ -1,0 +1,162 @@
+{
+  "voice": "am_michael",
+  "speed": 0.85,
+  "slides": [
+    {
+      "file": "01.mp3",
+      "text": "There is a dog."
+    },
+    {
+      "file": "02.mp3",
+      "text": "There are two dogs."
+    },
+    {
+      "file": "03.mp3",
+      "text": "I have a dog."
+    },
+    {
+      "file": "04.mp3",
+      "text": "There is a cat."
+    },
+    {
+      "file": "05.mp3",
+      "text": "He has a cat."
+    },
+    {
+      "file": "06.mp3",
+      "text": "There are two cats."
+    },
+    {
+      "file": "07.mp3",
+      "text": "We have books."
+    },
+    {
+      "file": "08.mp3",
+      "text": "He has a dog."
+    },
+    {
+      "file": "09.mp3",
+      "text": "There is a pen."
+    },
+    {
+      "file": "10.mp3",
+      "text": "She has a pen."
+    },
+    {
+      "file": "11.mp3",
+      "text": "There are three pens."
+    },
+    {
+      "file": "12.mp3",
+      "text": "There was a dog."
+    },
+    {
+      "file": "13.mp3",
+      "text": "They have bags."
+    },
+    {
+      "file": "14.mp3",
+      "text": "I have a bag."
+    },
+    {
+      "file": "15.mp3",
+      "text": "There is a chair."
+    },
+    {
+      "file": "16.mp3",
+      "text": "There are four chairs."
+    },
+    {
+      "file": "17.mp3",
+      "text": "David has a bag."
+    },
+    {
+      "file": "18.mp3",
+      "text": "There are two books."
+    },
+    {
+      "file": "19.mp3",
+      "text": "You have a book."
+    },
+    {
+      "file": "20.mp3",
+      "text": "There is a window."
+    },
+    {
+      "file": "21.mp3",
+      "text": "There are two windows."
+    },
+    {
+      "file": "22.mp3",
+      "text": "Daniel has a bike."
+    },
+    {
+      "file": "23.mp3",
+      "text": "I have a bike."
+    },
+    {
+      "file": "24.mp3",
+      "text": "There were two dogs."
+    },
+    {
+      "file": "25.mp3",
+      "text": "There is a book on the desk."
+    },
+    {
+      "file": "26.mp3",
+      "text": "There are two doors."
+    },
+    {
+      "file": "27.mp3",
+      "text": "We have two pens."
+    },
+    {
+      "file": "28.mp3",
+      "text": "There are two pens."
+    },
+    {
+      "file": "29.mp3",
+      "text": "He has a ball."
+    },
+    {
+      "file": "30.mp3",
+      "text": "Rona has a cat."
+    },
+    {
+      "file": "31.mp3",
+      "text": "There are three dogs."
+    },
+    {
+      "file": "32.mp3",
+      "text": "There are two balls."
+    },
+    {
+      "file": "33.mp3",
+      "text": "She has a bag."
+    },
+    {
+      "file": "34.mp3",
+      "text": "David has two pens."
+    },
+    {
+      "file": "35.mp3",
+      "text": "There are two bags."
+    },
+    {
+      "file": "36.mp3",
+      "text": "She has a book."
+    },
+    {
+      "file": "37.mp3",
+      "text": "There is a book."
+    },
+    {
+      "file": "38.mp3",
+      "text": "We have a ball."
+    },
+    {
+      "file": "39.mp3",
+      "text": "There are three books."
+    }
+  ]
+}
