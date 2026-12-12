@@ -1,0 +1,50 @@
+{
+  "voice": "am_michael",
+  "speed": 0.85,
+  "slides": [
+    {
+      "file": "01.mp3",
+      "text": "There is a pencil."
+    },
+    {
+      "file": "02.mp3",
+      "text": "I have a ruler."
+    },
+    {
+      "file": "03.mp3",
+      "text": "There are three pencils."
+    },
+    {
+      "file": "04.mp3",
+      "text": "She has a red bag."
+    },
+    {
+      "file": "05.mp3",
+      "text": "There is a cup."
+    },
+    {
+      "file": "06.mp3",
+      "text": "They have two cups."
+    },
+    {
+      "file": "07.mp3",
+      "text": "There are two apples."
+    },
+    {
+      "file": "08.mp3",
+      "text": "He has an apple."
+    },
+    {
+      "file": "09.mp3",
+      "text": "Daniel has a ball."
+    },
+    {
+      "file": "10.mp3",
+      "text": "There is a ball."
+    },
+    {
+      "file": "11.mp3",
+      "text": "There are four books."
+    }
+  ]
+}
