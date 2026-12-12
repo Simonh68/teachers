@@ -3,6 +3,23 @@
   "grade": 8,
   "materials": [
     {
+      "id": "have-has-there-is-are",
+      "title": "Have / Has / There is / There are",
+      "description": "71 שקפים אינטראקטיביים בשלוש רמות, תרגום, הקראה ושאלות ותשובות; עשר משימות השלמה.",
+      "url": "grade8/have-has-there-is-are/",
+      "worksheet": "grade8/have-has-there-is-are/worksheet.pdf",
+      "unit": "Grammar practice",
+      "date": "2026-12-12"
+    },
+    {
+      "id": "have-has-there-is-are-worksheet",
+      "title": "דף עבודה PDF · ארבע דרכים לומר יש",
+      "description": "עמוד אחד להדפסה, עשר משימות השלמה והוראות בעברית בלבד.",
+      "url": "grade8/have-has-there-is-are/worksheet.pdf",
+      "unit": "Grammar practice",
+      "date": "2026-12-12"
+    },
+    {
       "id": "hanukkah-words-40",
       "title": "Hanukkah · Words & Actions",
       "description": "40 שקפים ברמת A2 נמוכה על חפצים, מאכלים, פעלים, חופשה ואירועי חנוכה. הקראה באנגלית, תמיכה בעברית ותרגול בחץ למטה.",
