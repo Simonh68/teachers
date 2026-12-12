@@ -10,3 +10,10 @@ header .home-link{color:var(--cyan);text-decoration:none;font-size:22px;padding:
 @media(max-height:420px){.stage{gap:4px;padding-top:2px}.stage .signal{height:34px;gap:6px}.stage .signal i{width:13px;border-radius:3px}}
 @media(max-width:450px){.stage .signal{height:48px;gap:8px}.stage .signal i{width:17px}}
 @media(max-width:450px) and (max-height:420px){.stage .signal{height:30px}.stage .signal i{width:12px}}
+
+/* Phone-style level indicator: upper-right inside the slide. */
+.stage .level-indicator{grid-row:1;justify-self:start;align-self:start;display:flex;flex-direction:column;align-items:center;gap:4px;margin-inline-start:clamp(0px,1vw,12px);direction:ltr;user-select:none}
+.stage .level-indicator .signal{height:clamp(28px,5.5vh,51px);gap:clamp(4px,.65vw,7px);margin:0}
+.stage .level-indicator .signal i{width:clamp(10px,1.5vw,18px);border:0;border-radius:3px;box-shadow:none}
+.stage .level-caption{font:400 clamp(10px,1.15vw,14px)/1 Arial,sans-serif;letter-spacing:.14em;color:#a6b9cd;text-align:center}
+@media(max-height:420px){.stage .level-indicator{gap:3px}.stage .level-indicator .signal{height:24px;gap:4px}.stage .level-indicator .signal i{width:10px;border-radius:2px}.stage .level-caption{font-size:9px}}
