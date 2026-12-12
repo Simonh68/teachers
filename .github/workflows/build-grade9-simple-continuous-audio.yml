@@ -1,0 +1,99 @@
+name: Build Grade 9 Simple or Continuous lesson audio
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/build-grade9-simple-continuous-audio.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: grade9-simple-continuous-audio
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: classroom/grade9
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install speech dependencies
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq espeak-ng ffmpeg libsndfile1
+          python -m pip install --quiet torch==2.6.0 --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install --quiet 'kokoro==0.9.4' 'soundfile==0.13.1' 'numpy<3' 'transformers<5' 'huggingface-hub<1'
+      - name: Validate slide structure and JavaScript
+        run: |
+          node --check grade9/simple-or-continuous/app.js
+          python - <<'PY'
+          import re, json, pathlib
+          root=pathlib.Path('grade9/simple-or-continuous')
+          plan=json.loads((root/'audio-plan.json').read_text())
+          files={i['file'] for i in plan['slides']}
+          for filename,count in [('index.html',61),('part-b.html',71)]:
+              s=(root/filename).read_text()
+              slides=json.loads(re.search(r',slides=(\[.*?\]);</script>',s,re.S).group(1))
+              assert len(slides)==count
+              learning=[x for x in slides if x['level']]
+              for i in range(0,len(learning),10):
+                  assert [x['level'] for x in learning[i:i+10]]==[1,1,1,1,2,2,2,2,3,3]
+              assert all(not x['audio'] or x['audio'] in files for x in slides)
+              assert all(not x['audio'] for x in slides if x['kind'] in ('error','fill','he','order') and not x['reveal'])
+          PY
+      - name: Generate and verify all recordings
+        env:
+          HF_HUB_DISABLE_XET: '1'
+          TOKENIZERS_PARALLELISM: 'false'
+        run: |
+          python - <<'PY'
+          import json, pathlib, subprocess, tempfile
+          import numpy as np
+          import soundfile as sf
+          from kokoro import KPipeline
+          root=pathlib.Path('grade9/simple-or-continuous')
+          plan=json.loads((root/'audio-plan.json').read_text())
+          assert len(plan['slides'])==82
+          assert plan['voice']=='am_michael' and plan['speed']==0.85
+          target=root/'audio'
+          target.mkdir(exist_ok=True)
+          pipeline=KPipeline(lang_code='a',device='cpu')
+          for index, item in enumerate(plan['slides'],1):
+              assert item['file']==f'{index:03}.mp3' and item['text']
+              parts=[]
+              for result in pipeline(item['text'],voice=plan['voice'],speed=plan['speed'],split_pattern=r'\n+'):
+                  audio=np.asarray(result.audio,dtype=np.float32)
+                  if len(audio):
+                      parts.append(audio)
+                      parts.append(np.zeros(3600,dtype=np.float32))
+              assert parts,item['file']
+              data=np.concatenate(parts)
+              assert len(data)>12000 and np.isfinite(data).all()
+              with tempfile.TemporaryDirectory() as tmp:
+                  wav=pathlib.Path(tmp)/'clip.wav'
+                  sf.write(wav,data,24000)
+                  dest=target/item['file']
+                  subprocess.run(['ffmpeg','-v','error','-y','-i',str(wav),'-ar','24000','-ac','1','-b:a','64k',str(dest)],check=True)
+                  subprocess.run(['ffmpeg','-v','error','-xerror','-i',str(dest),'-f','null','-'],check=True)
+              print('Verified',item['file'],flush=True)
+          assert len(list(target.glob('*.mp3')))==82
+          PY
+      - name: Save verified audio on classroom branch
+        run: |
+          set -euo pipefail
+          git config user.name 'Teachers Lesson Builder'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add grade9/simple-or-continuous/audio
+          if ! git diff --cached --quiet; then git commit -m 'Record verified Grade 9 Simple or Continuous English audio'; fi
+          git fetch origin classroom/grade9
+          git rebase origin/classroom/grade9
+          git push origin HEAD:classroom/grade9
+      - name: Publish classroom site
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run publish-classrooms.yml --ref main --repo "$GITHUB_REPOSITORY"
