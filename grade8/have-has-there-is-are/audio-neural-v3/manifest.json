@@ -1,0 +1,38 @@
+{
+  "voice": "am_michael",
+  "speed": 0.85,
+  "slides": [
+    {
+      "file": "01.mp3",
+      "text": "There is one book."
+    },
+    {
+      "file": "02.mp3",
+      "text": "There are two books."
+    },
+    {
+      "file": "03.mp3",
+      "text": "Is there a pen in the bag?"
+    },
+    {
+      "file": "04.mp3",
+      "text": "Are there two books on the table?"
+    },
+    {
+      "file": "05.mp3",
+      "text": "Does Dan have a dog?"
+    },
+    {
+      "file": "06.mp3",
+      "text": "There is not a pen in the bag."
+    },
+    {
+      "file": "07.mp3",
+      "text": "There are not any balls in the room."
+    },
+    {
+      "file": "08.mp3",
+      "text": "Dan does not have a dog."
+    }
+  ]
+}
