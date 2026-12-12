@@ -1,0 +1,167 @@
+name: Build and publish Grade 8 revised 70-step lesson
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/build-grade8-have-has-v3.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: grade8-have-has-v3
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: classroom/grade8
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install speech dependencies
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq espeak-ng ffmpeg libsndfile1 poppler-utils
+          python -m pip install --quiet torch==2.6.0 --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install --quiet 'kokoro==0.9.4' 'soundfile==0.13.1' 'numpy<3' 'transformers<5' 'huggingface-hub<1'
+      - name: Generate eight new recordings and validate revised lesson
+        env:
+          HF_HUB_DISABLE_XET: '1'
+          TOKENIZERS_PARALLELISM: 'false'
+        run: |
+          python - <<'PY'
+          import json, pathlib, subprocess, tempfile
+          import numpy as np
+          import soundfile as sf
+          from kokoro import KPipeline
+          root=pathlib.Path('grade8/have-has-there-is-are')
+          import re, shutil
+          pending=root/'revision-v3'
+          page=pending/'deck.html'
+          original=page.read_text(encoding='utf-8')
+          start=original.index('const slides=')+len('const slides=')
+          rec_start=original.index(';const recordings=',start)+1
+          rec_end=original.index('const steps=',rec_start)
+          slides=json.loads(original[start:rec_start-1])
+          assert len(slides)==40 and sum(bool(s['write']) for s in slides)==10
+          assert sum(1 if s['write'] else 2 for s in slides)==70
+          assert [s['task'] for s in slides if s['write']]==list(range(1,11))
+          plan=json.loads((pending/'audio-plan.json').read_text(encoding='utf-8'))
+          assert len(plan['slides'])==8
+          assert plan['voice']=='am_michael' and plan['speed']==0.85
+          target=root/'audio-neural-v3'
+          target.mkdir(exist_ok=True)
+          pipeline=KPipeline(lang_code='a',device='cpu')
+          for index, item in enumerate(plan['slides'],1):
+              assert item['file']==f'{index:02}.mp3' and item['text']
+              parts=[]
+              for result in pipeline(item['text'],voice=plan['voice'],speed=plan['speed'],split_pattern=r'\n+'):
+                  audio=np.asarray(result.audio,dtype=np.float32)
+                  if len(audio):
+                      parts.append(audio)
+                      parts.append(np.zeros(3600,dtype=np.float32))
+              assert parts,item['file']
+              data=np.concatenate(parts)
+              assert len(data)>12000 and np.isfinite(data).all()
+              with tempfile.TemporaryDirectory() as tmp:
+                  wav=pathlib.Path(tmp)/'clip.wav'
+                  sf.write(wav,data,24000)
+                  dest=target/item['file']
+                  subprocess.run(['ffmpeg','-v','error','-y','-i',str(wav),'-ar','24000','-ac','1','-b:a','64k',str(dest)],check=True)
+                  subprocess.run(['ffmpeg','-v','error','-xerror','-i',str(dest),'-f','null','-'],check=True)
+              print('Verified',item['file'],flush=True)
+          assert len(list(target.glob('*.mp3')))==8
+          mapping=json.loads(original[rec_start+len('const recordings='):rec_end].strip().rstrip(';'))
+          assert len(mapping)==30
+          assert all((root/p).is_file() for p in mapping.values())
+          for rel in mapping.values():
+              subprocess.run(['ffmpeg','-v','error','-xerror','-i',str(root/rel),'-f','null','-'],check=True)
+          assert 'setTimeout(()=>{if(id===epoch)play(t)},4000)' in original
+          assert 'player.playbackRate=1' in original
+          assert "new Audio(recordings[t])" in original
+          assert all(not re.search(r'[\u0590-\u05ff]',t) for t in mapping)
+          with tempfile.TemporaryDirectory() as tmp:
+              js=pathlib.Path(tmp)/'lesson.js'
+              js.write_text(original.split('<script>',1)[1].split('</script>',1)[0],encoding='utf-8')
+              subprocess.run(['node','--check',str(js)],check=True)
+          info=subprocess.check_output(['pdfinfo',str(pending/'worksheet.pdf')],text=True)
+          assert re.search(r'^Pages:\s+1$',info,re.M),info
+          # Update only the targeted catalog entries, retaining concurrent unrelated edits.
+          classpage=root.parent/'index.html'
+          catalog=root.parent/'manifest.json'
+          pattern=r'<a class="card" id="have-has-there-is-are"[\s\S]*?</a>'
+          fresh=(pending/'class-index.html').read_text(encoding='utf-8')
+          replacement=re.search(pattern,fresh).group(0)
+          current=classpage.read_text(encoding='utf-8')
+          assert len(re.findall(pattern,current))==1
+          classpage.write_text(re.sub(pattern,lambda _:replacement,current),encoding='utf-8')
+          mf=json.loads(catalog.read_text(encoding='utf-8'))
+          staged=json.loads((pending/'class-manifest.json').read_text(encoding='utf-8'))
+          ids={'have-has-there-is-are','have-has-there-is-are-worksheet'}
+          updated={x['id']:x for x in staged['materials'] if x['id'] in ids}
+          assert len(updated)==2 and sum(x['id'] in ids for x in mf['materials'])==2
+          mf['materials']=[updated.get(x['id'],x) for x in mf['materials']]
+          catalog.write_text(json.dumps(mf,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+          shutil.copyfile(page,root/'index.html')
+          shutil.copyfile(pending/'worksheet.pdf',root/'worksheet.pdf')
+          (target/'manifest.json').write_text(json.dumps(plan,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+          print('GRADE8_V3_OK: 70 visible steps, 10 worksheet tasks, 30 neural clips, one-page PDF')
+          PY
+      - name: Install browser QA
+        run: |
+          python -m pip install --quiet playwright
+          python -m playwright install --with-deps chromium
+      - name: Verify desktop and mobile lesson navigation
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          from playwright.sync_api import sync_playwright
+          path=Path('grade8/have-has-there-is-are/index.html').resolve()
+          with sync_playwright() as pw:
+              browser=pw.chromium.launch()
+              for width,height in [(1280,800),(360,740)]:
+                  page=browser.new_page(viewport={'width':width,'height':height})
+                  errors=[]
+                  page.on('pageerror',lambda err: errors.append(str(err)))
+                  page.goto(path.as_uri())
+                  assert page.locator('#count').inner_text()=='1 / 70'
+                  ncompare=0
+                  for n in range(1,71):
+                      assert page.locator('#count').inner_text()==f'{n} / 70'
+                      assert page.evaluate('document.documentElement.scrollWidth <= innerWidth+1'),(width,n)
+                      if page.locator('#content').evaluate("(e)=>e.classList.contains('compare')"):
+                          ncompare+=1
+                          assert page.locator('#example').is_visible()
+                          assert page.locator('#prompt').is_visible()
+                          assert page.locator('#sub').is_visible()
+                          assert not page.locator('#slot').is_visible()
+                          box=[page.locator(sel).bounding_box() for sel in ['#example','#prompt','#sub']]
+                          assert box[0]['y']+box[0]['height']<=box[1]['y']+1 and box[1]['y']+box[1]['height']<=box[2]['y']+1,(n,box)
+                      if n<70: page.keyboard.press('ArrowDown')
+                  assert ncompare==26,ncompare
+                  assert page.locator('#next').is_disabled()
+                  page.keyboard.press('ArrowUp')
+                  assert page.locator('#count').inner_text()=='69 / 70'
+                  assert not errors,errors
+                  page.close()
+              browser.close()
+          print('GRADE8_V3_BROWSER_OK')
+          PY
+      - name: Save verified lesson and PDF on classroom branch
+        run: |
+          set -euo pipefail
+          git config user.name 'Teachers Lesson Builder'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add grade8/have-has-there-is-are/audio-neural-v3 grade8/have-has-there-is-are/index.html grade8/have-has-there-is-are/worksheet.pdf grade8/index.html grade8/manifest.json
+          if ! git diff --cached --quiet; then git commit -m 'Publish revised 70-step Grade 8 lesson and mixed worksheet'; fi
+          git fetch origin classroom/grade8
+          git rebase origin/classroom/grade8
+          git push origin HEAD:classroom/grade8
+      - name: Publish classroom site
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run publish-classrooms.yml --ref main --repo "$GITHUB_REPOSITORY"
