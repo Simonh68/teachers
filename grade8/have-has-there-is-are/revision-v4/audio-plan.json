@@ -1,0 +1,206 @@
+{
+  "voice": "am_michael",
+  "speed": 0.85,
+  "slides": [
+    {
+      "file": "01.mp3",
+      "text": "Who has a book?"
+    },
+    {
+      "file": "02.mp3",
+      "text": "I have a ball."
+    },
+    {
+      "file": "03.mp3",
+      "text": "He has a bag."
+    },
+    {
+      "file": "04.mp3",
+      "text": "We have a bag."
+    },
+    {
+      "file": "05.mp3",
+      "text": "They have a cat."
+    },
+    {
+      "file": "06.mp3",
+      "text": "Rina has a ruler."
+    },
+    {
+      "file": "07.mp3",
+      "text": "He has a pencil."
+    },
+    {
+      "file": "08.mp3",
+      "text": "She has two bags."
+    },
+    {
+      "file": "09.mp3",
+      "text": "I have two pens."
+    },
+    {
+      "file": "10.mp3",
+      "text": "David has two pens."
+    },
+    {
+      "file": "11.mp3",
+      "text": "You have a notebook."
+    },
+    {
+      "file": "12.mp3",
+      "text": "We have a dog."
+    },
+    {
+      "file": "13.mp3",
+      "text": "John has a book."
+    },
+    {
+      "file": "14.mp3",
+      "text": "There is a chair near the door."
+    },
+    {
+      "file": "15.mp3",
+      "text": "There are three cats in the garden."
+    },
+    {
+      "file": "16.mp3",
+      "text": "There is one pencil on the desk."
+    },
+    {
+      "file": "17.mp3",
+      "text": "There are five pencils on the desk."
+    },
+    {
+      "file": "18.mp3",
+      "text": "There is a dog in the room."
+    },
+    {
+      "file": "19.mp3",
+      "text": "There is a ball in the garden."
+    },
+    {
+      "file": "20.mp3",
+      "text": "There are two windows in the room."
+    },
+    {
+      "file": "21.mp3",
+      "text": "Rina has a bag."
+    },
+    {
+      "file": "22.mp3",
+      "text": "There is a bag near the door."
+    },
+    {
+      "file": "23.mp3",
+      "text": "There is a teacher near the window."
+    },
+    {
+      "file": "24.mp3",
+      "text": "There are four chairs in the classroom."
+    },
+    {
+      "file": "25.mp3",
+      "text": "There are three notebooks on the desk."
+    },
+    {
+      "file": "26.mp3",
+      "text": "You have a book."
+    },
+    {
+      "file": "27.mp3",
+      "text": "Do you have a book?"
+    },
+    {
+      "file": "28.mp3",
+      "text": "She has a cat."
+    },
+    {
+      "file": "29.mp3",
+      "text": "Does she have a cat?"
+    },
+    {
+      "file": "30.mp3",
+      "text": "Is there a chair near the door?"
+    },
+    {
+      "file": "31.mp3",
+      "text": "Are there two windows in the room?"
+    },
+    {
+      "file": "32.mp3",
+      "text": "Does he have a bag?"
+    },
+    {
+      "file": "33.mp3",
+      "text": "Do you have a pen?"
+    },
+    {
+      "file": "34.mp3",
+      "text": "Does Rina have a book?"
+    },
+    {
+      "file": "35.mp3",
+      "text": "Is there a dog near the door?"
+    },
+    {
+      "file": "36.mp3",
+      "text": "Are there five books in the bag?"
+    },
+    {
+      "file": "37.mp3",
+      "text": "Do they have two pens?"
+    },
+    {
+      "file": "38.mp3",
+      "text": "I have a pencil."
+    },
+    {
+      "file": "39.mp3",
+      "text": "I do not have a pencil."
+    },
+    {
+      "file": "40.mp3",
+      "text": "He has a book."
+    },
+    {
+      "file": "41.mp3",
+      "text": "He does not have a book."
+    },
+    {
+      "file": "42.mp3",
+      "text": "There is a chair in the room."
+    },
+    {
+      "file": "43.mp3",
+      "text": "There is not a chair in the room."
+    },
+    {
+      "file": "44.mp3",
+      "text": "There are not any cats in the garden."
+    },
+    {
+      "file": "45.mp3",
+      "text": "She does not have a pen."
+    },
+    {
+      "file": "46.mp3",
+      "text": "We do not have a ruler."
+    },
+    {
+      "file": "47.mp3",
+      "text": "They do not have a ball."
+    },
+    {
+      "file": "48.mp3",
+      "text": "There is not a dog in the garden."
+    },
+    {
+      "file": "49.mp3",
+      "text": "There are not any books in the bag."
+    },
+    {
+      "file": "50.mp3",
+      "text": "There is not a teacher in the room."
+    }
+  ]
+}
