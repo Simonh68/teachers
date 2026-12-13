@@ -54,15 +54,17 @@ const lesson=Math.max(1,Math.min(4,parseInt(params.get("lesson"),10)||1));
 const config=lessons[lesson-1],title="שיעור "+lesson+" מתוך 4";document.title="Module C – Learn to Write · "+title;
 function p(t,i,lv=1,tr=true){const x=TOPICS[t].p[i];if(x)pair(x[0],x[1],t,lv,tr)}
 function intro(t){const x=TOPICS[t];add("understand","מה שואלים כאן?",x.q,t,1,false);add("meaning",x.h,x.q,t,1,true)}
-section("פתיחה · "+title);pair(...core[1]);pair(...core[3]);pair(...core[14]);pair("ראשית, אנחנו יכולים לעזור.","First, we can help.");
-section("נושאים מתחלפים");for(const t of config.topics){intro(t);p(t,0);pair(...reasons[t][0],t,1,true)}
-section("ממחזרים משפטים");for(const t of [...config.topics].reverse())pair(...reasons[t][1],t,1,lesson<=2);
-section("מדעה לחיבור");pair("לדוגמה, אנחנו יכולים לעזור.","For example, we can help.",-1,2);pair("שנית, אנחנו יכולים ללמוד דברים חדשים.","Second, we can learn new things.",-1,2);pair("לכן אני חושב שזה רעיון טוב.","That is why I think it is a good idea.",-1,2);
-const model=TOPICS[config.model],a=model.p.map(x=>x[1]);for(const i of [2,3,5])p(config.model,i,2,true);
-if(lesson===4){pair(...core[18]);intro(11);pair(...bank[1],11,1,true);pair(...bank[0],11,1,true)}
-section("מחיבור משפטים לחיבור שלם");add("essay","חיבור לדוגמה",a[0]+"\n\n"+a.slice(1,-1).join(" ")+"\n\n"+a.at(-1),config.model,2,true);add("write","כתבו דעה, שני נימוקים וסיום.","",config.model,2,true);
+const modelExtras={"3":[["לדוגמה, אנחנו יכולים לבקר במוזיאון או בפארק.","For example, we can visit a museum or a park."],["אנחנו יכולים ללמוד דברים חדשים על המדינה שלנו.","We can learn new things about our country."],["אנחנו יכולים לדבר עם החברים שלנו ולעזור זה לזה.","We can talk to our friends and help each other."],["אנחנו יכולים גם להכיר חברים חדשים.","We can also make new friends."],["לכן אני חושב שכל תלמיד צריך לצאת לטיול השנתי.","That is why I think every pupil should go on the yearly school trip."]],"11":[["לדוגמה, אנחנו יכולים לעזור לאנשים מבוגרים בבית שלהם.","For example, we can help old people in their homes."],["אנחנו יכולים לקנות להם אוכל בחנות.","We can buy food for them at the store."],["אנחנו יכולים להכיר אנשים חדשים וללמוד מהם.","We can meet new people and learn from them."],["התנדבות טובה לתלמידים ולאנשים בקהילה שלנו.","Volunteer work is good for pupils and for other people in our community."],["לכן אני חושב שכל תלמידי התיכון צריכים להתנדב.","That is why I think all high school pupils should volunteer."]],"14":[["לדוגמה, הם יכולים לישון שעה נוספת בכל לילה במהלך השבוע.","For example, they can sleep one more hour every night during the week."],["הם יכולים לאכול ארוחת בוקר בבית לפני הלימודים.","They can eat breakfast at home before school."],["הם יכולים ללמוד טוב יותר בשיעור הראשון.","They can learn better in the first lesson."],["זה טוב לתלמידים וגם למורים שלהם.","It is good for students and also for their teachers."],["לכן אני חושב שיום הלימודים צריך להתחיל מאוחר יותר.","That is why I think the school day should begin later."]],"17":[["לדוגמה, מצלמה יכולה לעזור למשטרה למצוא גנב.","For example, a camera can help the police find a thief."],["מצלמות יכולות לעזור למשטרה למצוא מכונית שנגנבה.","Cameras can help the police find a stolen car."],["הורים יכולים להרגיש טוב יותר כשהילדים שלהם בפארק.","Parents can feel better when their children are in the park."],["אבל אסור לנו לשים מצלמות בבתים של אנשים.","But we should not put cameras in people's homes."],["לכן אני חושב שמצלמות במקומות ציבוריים הן רעיון טוב.","That is why I think cameras in public places are a good idea."]]};
+function reason(t,i){const [he,en]=reasons[t][i];const prefix=i===0?["ראשית, ","First, "]:["שנית, ","Second, "];return [prefix[0]+he,prefix[1]+(en.startsWith("I ")?en:en[0].toLowerCase()+en.slice(1))]}
+section("פתיחה · "+title);pair(...core[1]);pair(...core[3]);pair(...core[14]);
+section("נושאים מתחלפים");for(const t of config.topics){intro(t);p(t,0);pair(...reason(t,0),t,1,true)}
+section("אותו מבנה · נימוק שני");for(const t of [...config.topics].reverse())pair(...reason(t,1),t,1,true);
+section("מדעה לחיבור");const m=config.model,model=TOPICS[m],extra=modelExtras[m];pair(...extra[0],m,2,true);pair(...extra[4],m,2,true);
+const a=[model.p[0][1],reason(m,0)[1],extra[0][1],extra[1][1],reason(m,1)[1],extra[2][1],extra[3][1],extra[4][1]];
+add("essay","חיבור לדוגמה",a[0]+"\n\n"+a.slice(1,4).join(" ")+"\n\n"+a.slice(4,7).join(" ")+"\n\n"+a.at(-1),m,2,true);
+add("write","כתבו דעה, שני נימוקים וסיום.","",m,2,true);
 let units=0;slides.forEach(s=>{if(!["answer","meaning"].includes(s.kind))units++;s.unit=units;});
-const key="grade12-module-c-writing-compact-v3:"+lesson+":";
+const key="grade12-module-c-writing-compact-v4:"+lesson+":";
 function load(k,d){try{return localStorage.getItem(key+k)??d}catch{return d}}
 function save(k,v){try{localStorage.setItem(key+k,v)}catch{}}
 let n=Math.max(0,Math.min(slides.length-1,Number(load("page",0))||0)),sound=load("sound","1")==="1",timer;
@@ -82,7 +84,7 @@ function render(){stop();const s=slides[n],t=TOPICS[s.t],isChallenge=s.kind==="c
  $("question").hidden=!t||isUnderstand||s.kind==="meaning";if(t){paint($("qen"),t.q,words);$("qh").textContent=s.tr?t.h:"";$("qh").hidden=!s.tr}
  $("he").textContent=isUnderstand?"":s.h;$("he").className=isEssay||isWrite?"small":"";
  $("en").className=isEssay?"essay":"";$("en").hidden=isChallenge||isWrite;paint($("en"),isChallenge||isWrite?"":s.e,words);
- $("hint").textContent=isChallenge?"נסחו באנגלית":isUnderstand?s.h:s.kind==="meaning"?vocab[s.t].join("  ·  "):isWrite?"70–90 מילים":"";
+ $("hint").textContent=isChallenge?"נסחו באנגלית":isUnderstand?s.h:s.kind==="meaning"?vocab[s.t].join("  ·  "):isWrite?"70–90 מילים · I think… / First… / For example… / Second… / That is why…":"";
  $("draft").hidden=!isWrite;$("status").textContent=isEssay?s.e.trim().split(/\s+/).length+" words":"";$("status").style.color="var(--muted)";
  if(isWrite){$("draft").value=load("draft-"+n,"");count()}
  $("level").textContent=s.lv===1?"A1":"A2";document.querySelector(".bars").replaceChildren(...[5,9,13,17,21,25].map((h,i)=>{const b=document.createElement("i");b.style.height=h+"px";b.className=i<(s.lv===1?2:4)?"on":"";return b}));
