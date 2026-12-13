@@ -1,12 +1,12 @@
 <!doctype html>
 <html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Module C – Learn to Write</title>
 <style>
-:root{color-scheme:dark;--bg:#081529;--panel:#10253c;--ink:#f5fbff;--muted:#b4cfe0;--accent:#8de8c1;--line:#36526b}*{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:Arial,system-ui,sans-serif;background:var(--bg);color:var(--ink)}body{min-height:100dvh;display:flex;flex-direction:column}button,select{font:inherit;background:#21415c;color:var(--ink);border:1px solid #54718a;border-radius:12px;padding:9px 15px;cursor:pointer}button:disabled{opacity:.35}button:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #f7d478}header,footer{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 20px}header a{color:var(--muted);text-decoration:none}header .tools{display:flex;gap:6px}main{flex:1;display:flex;align-items:stretch;justify-content:center;min-height:0;padding:8px 18px}article{width:min(1180px,100%);border-radius:24px;border:1px solid var(--line);background:var(--panel);min-height:72dvh;display:flex;flex-direction:column;padding:16px 28px 22px;gap:12px;position:relative}.topline{display:flex;direction:ltr;justify-content:space-between;align-items:center;color:var(--muted);font-size:14px}.level{display:flex;gap:7px;align-items:center}.bars{display:flex;align-items:flex-end;gap:2px;height:25px}.bars i{width:4px;border-radius:1px;background:#435d74}.bars i.on{background:var(--accent)}#question{padding:9px 4px 12px;border-bottom:1px solid var(--line);text-align:center}#qen{font-size:clamp(16px,2.3vw,27px);font-weight:600;line-height:1.35;direction:ltr;user-select:text}#qh{font-size:clamp(13px,1.65vw,19px);color:var(--muted);margin-top:5px;line-height:1.35}#center{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:clamp(12px,3vh,30px);padding:12px 2px}#he,#en{font-weight:750;line-height:1.28;font-size:clamp(28px,5.1vw,66px);max-width:100%;overflow-wrap:break-word}#en{direction:ltr;color:var(--accent)}#hint,#status{color:var(--muted);font-size:clamp(13px,1.65vw,18px)}#en.essay{font-size:clamp(17px,2.6vw,31px);text-align:left;line-height:1.5;font-weight:500;color:var(--ink);white-space:pre-line;max-width:940px}#he.small{font-size:clamp(19px,2.8vw,34px)}mark{color:var(--mark);background:transparent;text-decoration:underline;text-underline-offset:.17em;text-decoration-thickness:.075em}textarea{width:min(900px,100%);min-height:145px;resize:vertical;background:#081529;color:var(--ink);font:20px/1.5 Arial;padding:14px;border:1px solid #54718a;border-radius:10px}footer{flex-wrap:wrap;padding-bottom:max(10px,env(safe-area-inset-bottom))}#next{background:var(--accent);color:#082719;font-weight:800}#progress{height:4px;background:#36526b}#progress i{display:block;height:100%;background:var(--accent)}#sections{max-width:43vw}#position{direction:ltr;color:var(--muted);font-variant-numeric:tabular-nums}[hidden]{display:none!important}#source{font-size:12px;color:var(--muted);text-align:center}#source a{color:var(--muted)}@media(max-width:650px){header,footer{padding:8px}main{padding:4px 7px}article{padding:12px 12px 16px;min-height:70dvh;border-radius:17px}button,select{padding:8px 11px}#center{gap:18px}#sections{max-width:40vw}header .tools{gap:4px;flex-wrap:wrap;justify-content:flex-end}}@media(orientation:landscape) and (max-height:500px){article{min-height:52dvh;padding:6px 15px;gap:4px}#center{gap:8px;padding:4px}#he,#en{font-size:clamp(20px,6vh,42px)}#qen{font-size:15px}#qh{font-size:12px}#question{padding:3px}header,footer{padding:4px 8px}#en.essay{font-size:15px;line-height:1.3}}@media print{header,footer,#progress{display:none}article{background:white;color:black}}
+:root{color-scheme:dark;--bg:#081529;--panel:#10253c;--ink:#f5fbff;--muted:#b4cfe0;--accent:#8de8c1;--line:#36526b}*{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:Arial,system-ui,sans-serif;background:var(--bg);color:var(--ink)}body{min-height:100dvh;display:flex;flex-direction:column}button,select{font:inherit;background:#21415c;color:var(--ink);border:1px solid #54718a;border-radius:12px;padding:9px 15px;cursor:pointer}button:disabled{opacity:.35}button:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #f7d478}header,footer{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 20px}header a{color:var(--muted);text-decoration:none}header .tools{display:flex;gap:6px}main{flex:1;display:flex;align-items:stretch;justify-content:center;min-height:0;padding:8px 18px}article{width:min(1180px,100%);border-radius:24px;border:1px solid var(--line);background:var(--panel);min-height:72dvh;display:flex;flex-direction:column;padding:16px 28px 22px;gap:12px;position:relative}.topline{display:flex;direction:ltr;justify-content:space-between;align-items:center;color:var(--muted);font-size:14px}.level{display:flex;gap:7px;align-items:center}.bars{display:flex;align-items:flex-end;gap:2px;height:25px}.bars i{width:4px;border-radius:1px;background:#435d74}.bars i.on{background:var(--accent)}#question{padding:9px 4px 12px;border-bottom:1px solid var(--line);text-align:center}#qen{font-size:clamp(16px,2.3vw,27px);font-weight:600;line-height:1.35;direction:ltr;user-select:text}#qh{font-size:clamp(13px,1.65vw,19px);color:var(--muted);margin-top:5px;line-height:1.35}#center{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:clamp(12px,3vh,30px);padding:12px 2px}#he,#en{font-weight:750;line-height:1.28;font-size:clamp(28px,5.1vw,66px);max-width:100%;overflow-wrap:break-word}#en{direction:ltr;color:var(--accent)}#hint,#status{color:var(--muted);font-size:clamp(13px,1.65vw,18px)}#en.essay{font-size:clamp(17px,2.6vw,31px);text-align:left;line-height:1.5;font-weight:500;color:var(--ink);white-space:pre-line;max-width:940px}#he.small{font-size:clamp(19px,2.8vw,34px)}mark{color:var(--mark);background:transparent;text-decoration:underline;text-underline-offset:.17em;text-decoration-thickness:.075em}textarea{width:min(900px,100%);min-height:145px;resize:vertical;background:#081529;color:var(--ink);font:20px/1.5 Arial;padding:14px;border:1px solid #54718a;border-radius:10px}footer{flex-wrap:wrap;padding-bottom:max(10px,env(safe-area-inset-bottom))}#next{background:var(--accent);color:#082719;font-weight:800}#progress{height:4px;background:#36526b}#progress i{display:block;height:100%;background:var(--accent)}#sections{max-width:43vw}#position{direction:ltr;color:var(--muted);font-variant-numeric:tabular-nums}[hidden]{display:none!important}#source{font-size:12px;color:var(--muted);text-align:center}#source a{color:var(--muted)}#reference{max-width:850px;margin:auto;text-align:start;padding:12px;font-size:16px;line-height:1.5}#reference summary{cursor:pointer;padding:5px}@media(max-width:650px){header,footer{padding:8px}main{padding:4px 7px}article{padding:12px 12px 16px;min-height:70dvh;border-radius:17px}button,select{padding:8px 11px}#center{gap:18px}#sections{max-width:40vw}header .tools{gap:4px;flex-wrap:wrap;justify-content:flex-end}}@media(orientation:landscape) and (max-height:500px){article{min-height:52dvh;padding:6px 15px;gap:4px}#center{gap:8px;padding:4px}#he,#en{font-size:clamp(20px,6vh,42px)}#qen{font-size:15px}#qh{font-size:12px}#question{padding:3px}header,footer{padding:4px 8px}#en.essay{font-size:15px;line-height:1.3}}@media print{header,footer,#progress{display:none}article{background:white;color:black}}
 </style></head><body>
 <header><a href="../../../#grade12four">חומרי כיתה י״ב · 4 יח״ל</a><div class="tools"><select id="lessonPick" aria-label="בחר שיעור"><option value="1">שיעור 1</option><option value="2">שיעור 2</option><option value="3">שיעור 3</option><option value="4">שיעור 4</option></select><button id="audio" aria-label="הפעלה או השתקת הקראה" title="שמע">🔊</button><button id="play" aria-label="הקרא עכשיו" title="הקרא עכשיו">▶</button><button id="full" aria-label="מסך מלא" title="מסך מלא">⛶</button></div></header>
 <main id="stage"><article><div class="topline"><div class="level"><span class="bars" aria-hidden="true"></span><span id="level"></span></div><span id="position"></span></div><div id="question" hidden><div id="qen" lang="en" dir="ltr"></div><div id="qh" dir="rtl"></div></div><div id="center"><div id="hint"></div><div id="he" dir="rtl"></div><div id="en" lang="en" dir="ltr"></div><textarea id="draft" dir="ltr" lang="en" placeholder="Write your opinion here..." hidden></textarea><div id="status" role="status"></div></div></article></main><div id="progress"><i></i></div>
 <footer><button id="prev">הקודם</button><select id="sections" aria-label="שלב למידה"></select><button id="next">הבא</button></footer>
-<div id="source" hidden>תרגול בניסוח מקורי לפי 19 נושאי תשפ״ו (אימות ישיר של תשפ״ז טרם הושלם). כתיבה: 70–90 מילים.</div>
+<div id="source" hidden><details><summary>19 חיבורים לדוגמה לעיון בבית (לא חלק מהשיעור)</summary><div id="reference"></div></details>תרגול בניסוח מקורי לפי 19 נושאי תשפ״ו (אימות ישיר של תשפ״ז טרם הושלם). כתיבה: 70–90 מילים.</div>
 <script src="data.js"></script><script>
 "use strict";
 const $=id=>document.getElementById(id), slides=[], sections=[];
@@ -18,32 +18,51 @@ const core=[
 ["אני יכול לעזור.","I can help."],["אני יכול לעזור לאחרים.","I can help others."],["אנחנו יכולים ללמוד.","We can learn."],["אנחנו יכולים ללמוד דברים חדשים.","We can learn new things."],["אנחנו יכולים לעזור זה לזה.","We can help each other."],["אנחנו יכולים להכיר חברים חדשים.","We can make new friends."],["אנחנו יכולים להרוויח כסף.","We can make money."],["אנחנו יכולים לחסוך זמן.","We can save time."],["אנחנו יכולים להרגיש טוב יותר.","We can feel better."],["אנחנו יכולים ליהנות.","We can have fun."],["אנחנו צריכים יותר זמן.","We need more time."],["זה רעיון טוב.","It is a good idea."],["זה חשוב מאוד.","It is very important."],["זה יכול לעזור לנו.","It can help us."],["אני חושב שזה רעיון טוב.","I think it is a good idea."],["אני חושב שזה חשוב.","I think it is important."],["אנחנו לא צריכים את זה.","We do not need it."],["אני לא חושב שזה רעיון טוב.","I do not think it is a good idea."],["תלמידים צריכים לעזור.","Students should help."],["אנחנו יכולים ללמוד בבית.","We can study at home."],["אנחנו יכולים ללמוד בבית הספר.","We can study at school."],["אנחנו יכולים לבקר במקומות חדשים.","We can visit new places."],["אנחנו יכולים לדבר עם אנשים אחרים.","We can talk to other people."],["אנחנו יכולים לבלות זמן עם המשפחה שלנו.","We can spend time with our family."]];
 const vocab=[
 ["prefer = להעדיף","at school = בבית הספר"],["childhood = ילדות","important = חשוב"],["project = פרויקט","environment = סביבה"],["yearly = שנתי","take part = להשתתף"],["more = יותר","school trips = טיולי בית ספר"],["teenagers = בני נוער","job = עבודה"],["changes = שינויים","better place = מקום טוב יותר"],["important = חשוב","study English = ללמוד אנגלית"],["language = שפה","in addition to = בנוסף ל־"],["emphasis = דגש","grades = ציונים"],["famous person = אדם מפורסם","give a talk = לתת הרצאה"],["volunteer work = עבודת התנדבות","high school pupils = תלמידי תיכון"],["spend a vacation = לבלות חופשה","best way = הדרך הטובה ביותר"],["instead of = במקום","each week / a week = בשבוע"],["begin later = להתחיל מאוחר יותר","in the morning = בבוקר"],["prevent = למנוע","cheating on tests = העתקה במבחנים"],["at what age = באיזה גיל","own cellphone = טלפון נייד משלו"],["public places = מקומות ציבוריים","cameras = מצלמות"],["driver's license = רישיון נהיגה","raised = שיועלה"]];
-const lessons=[
-{topics:[5,7,11,4,12],core:[1,3,6,14,9],model:11,review:[7,13,22]},
-{topics:[0,14,13,6,2],core:[1,3,10,14,4],model:14,review:[21,8,23]},
-{topics:[3,8,1,9,10],core:[3,1,5,14,12],model:3,review:[4,22,18]},
-{topics:[15,16,17,18],core:[1,3,14,10,13],model:17,review:[8,18,22,11,17,4]}
-];
+const lessons=[{topics:[5,7,11,4,12],model:11},{topics:[0,14,13,6,2],model:14},{topics:[3,8,1,9,10],model:3},{topics:[15,16,17,18],model:17}];
+const bank=[
+["אנחנו יכולים ללמוד דברים חדשים.","We can learn new things."],
+["אנחנו יכולים לעזור לאחרים.","We can help others."],
+["אנחנו יכולים להכיר חברים חדשים.","We can make new friends."],
+["אנחנו יכולים לבלות עם החברים שלנו.","We can spend time with our friends."],
+["אנחנו יכולים לבלות יותר זמן עם המשפחה שלנו.","We can spend more time with our family."],
+["אנחנו יכולים לבקר במקומות חדשים.","We can visit new places."],
+["אנחנו יכולים לדבר עם יותר אנשים.","We can talk to more people."],
+["אנחנו יכולים לעבוד יחד.","We can work together."],
+["אנחנו צריכים זמן לנוח.","We need time to rest."],
+["אנחנו יכולים להרגיש טוב יותר.","We can feel better."],
+["אנחנו יכולים לבקש עזרה.","We can ask for help."],
+["אנחנו יכולים לעזור זה לזה.","We can help each other."],
+["אנשים יכולים להרגיש בטוחים יותר.","People can feel safer."]];
+const reasons=[
+[["אנחנו יכולים ללמוד עם החברים שלנו.","We can study with our friends."],bank[11]],
+[["ילדים יכולים ללמוד דברים חדשים.","Children can learn new things."],["הם יכולים להכיר חברים חדשים.","They can make new friends."]],
+[["אנחנו יכולים לשמור על בית הספר שלנו נקי.","We can keep our school clean."],bank[7]],
+[bank[5],bank[3]],[bank[5],bank[0]],
+[["בני נוער יכולים להרוויח כסף.","Teenagers can make money."],["הם יכולים ללמוד דברים חדשים.","They can learn new things."]],
+[["אנחנו צריכים יותר מחשבים.","We need more computers."],["אנחנו צריכים מקום שקט ללמוד בו.","We need a quiet place to study."]],
+[bank[6],bank[0]],[["אני יכול לדבר עם יותר אנשים.","I can talk to more people."],["אני יכול להכיר חברים חדשים.","I can make new friends."]],
+[bank[8],["אנחנו יכולים ללמוד גם באמצעות פרויקטים.","We can also learn through projects."]],
+[bank[0],["אנחנו יכולים ללמוד ממנו איך לעבוד קשה.","We can learn from him how to work hard."]],
+[bank[1],bank[0]],[bank[5],bank[4]],[bank[4],bank[8]],
+[["תלמידים יכולים לישון יותר.","Students can sleep more."],["הם יכולים להרגיש טוב יותר.","They can feel better."]],
+[["תלמידים צריכים לשים את הטלפונים שלהם בתיקים.","Students should put their phones in their bags."],["הם יכולים לשבת רחוק זה מזה.","They can sit far from each other."]],
+[["ילדים יכולים להתקשר להורים שלהם.","Children can call their parents."],["הם יכולים לבקש עזרה.","They can ask for help."]],
+[["מצלמות יכולות לעזור למשטרה.","Cameras can help the police."],bank[12]],
+[["לצעירים יכול להיות יותר זמן ללמוד על נהיגה בטוחה.","Young people can have more time to learn about safe driving."],["הם יכולים לסיים את הלימודים לפני שהם מתחילים לנהוג.","They can finish school before they start driving."]]];
 const params=new URLSearchParams(location.search);
 const lesson=Math.max(1,Math.min(4,parseInt(params.get("lesson"),10)||1));
-const config=lessons[lesson-1], title="שיעור "+lesson+" מתוך 4";
-document.title="Module C – Learn to Write · "+title;
+const config=lessons[lesson-1],title="שיעור "+lesson+" מתוך 4";document.title="Module C – Learn to Write · "+title;
 function p(t,i,lv=1,tr=true){const x=TOPICS[t].p[i];if(x)pair(x[0],x[1],t,lv,tr)}
 function intro(t){const x=TOPICS[t];add("understand","מה שואלים כאן?",x.q,t,1,false);add("meaning",x.h,x.q,t,1,true)}
-section("פתיחה · "+title);
-config.core.forEach(i=>pair(...core[i]));
-section("נושאים מתחלפים");
-for(const t of config.topics){intro(t);p(t,0,1);p(t,1,1);}
-section("נימוק נוסף ודוגמה");
-for(const t of [...config.topics].reverse()){p(t,3,2,lesson===1);p(t,4,2,lesson===1)}
-section("חזרה קצרה");
-config.review.forEach((i,j)=>{if(j===0)pair("ראשית, אנחנו יכולים לעזור.","First, we can help.",-1,1);else if(j===1)pair("לכן אני חושב שזה רעיון טוב.","That is why I think it is a good idea.",-1,2);else pair(...core[i])});
-section("מחיבור משפטים לחיבור שלם");
-const model=TOPICS[config.model], a=model.p.map(x=>x[1]);
-add("essay","חיבור לדוגמה",a[0]+"\n\n"+a.slice(1,-1).join(" ")+"\n\n"+a.at(-1),config.model,2,true);
-add("write","כתבו דעה, שני נימוקים וסיום.","",config.model,2,true);
-let units=0;slides.forEach((s,i)=>{if(!["answer","meaning"].includes(s.kind))units++;s.unit=units;});
-const key="grade12-module-c-writing-compact-v2:"+lesson+":";
+section("פתיחה · "+title);pair(...core[1]);pair(...core[3]);pair(...core[14]);pair("ראשית, אנחנו יכולים לעזור.","First, we can help.");
+section("נושאים מתחלפים");for(const t of config.topics){intro(t);p(t,0);pair(...reasons[t][0],t,1,true)}
+section("ממחזרים משפטים");for(const t of [...config.topics].reverse())pair(...reasons[t][1],t,1,lesson<=2);
+section("מדעה לחיבור");pair("לדוגמה, אנחנו יכולים לעזור.","For example, we can help.",-1,2);pair("שנית, אנחנו יכולים ללמוד דברים חדשים.","Second, we can learn new things.",-1,2);pair("לכן אני חושב שזה רעיון טוב.","That is why I think it is a good idea.",-1,2);
+const model=TOPICS[config.model],a=model.p.map(x=>x[1]);for(const i of [2,3,5])p(config.model,i,2,true);
+if(lesson===4){pair(...core[18]);intro(11);pair(...bank[1],11,1,true);pair(...bank[0],11,1,true)}
+section("מחיבור משפטים לחיבור שלם");add("essay","חיבור לדוגמה",a[0]+"\n\n"+a.slice(1,-1).join(" ")+"\n\n"+a.at(-1),config.model,2,true);add("write","כתבו דעה, שני נימוקים וסיום.","",config.model,2,true);
+let units=0;slides.forEach(s=>{if(!["answer","meaning"].includes(s.kind))units++;s.unit=units;});
+const key="grade12-module-c-writing-compact-v3:"+lesson+":";
 function load(k,d){try{return localStorage.getItem(key+k)??d}catch{return d}}
 function save(k,v){try{localStorage.setItem(key+k,v)}catch{}}
 let n=Math.max(0,Math.min(slides.length-1,Number(load("page",0))||0)),sound=load("sound","1")==="1",timer;
@@ -56,6 +75,7 @@ function stop(){clearTimeout(timer);if("speechSynthesis" in window)speechSynthes
 function readable(s){return ["answer","teach","meaning","end"].includes(s.kind)?s.e:""}
 function speak(){const e=readable(slides[n]);if(!e||!("speechSynthesis" in window))return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(e);u.lang="en-US";u.rate=.7;const v=speechSynthesis.getVoices().find(x=>x.lang==="en-US");if(v)u.voice=v;speechSynthesis.speak(u)}catch{}}
 function count(){const k=$("draft").value.trim().split(/\s+/).filter(Boolean).length;$("status").textContent=k+" / 70–90 words";$("status").style.color=k>=70&&k<=90?"var(--accent)":"var(--muted)"}
+for(const t of TOPICS){const d=document.createElement("details");const s=document.createElement("summary");s.textContent=t.name;d.append(s);const q=document.createElement("p");q.dir="ltr";q.textContent=t.q;d.append(q);const p=document.createElement("p");p.dir="ltr";p.lang="en";p.textContent=t.p.map(z=>z[1]).join(" ");d.append(p);$("reference").append(d)}
 for(const [label,i] of sections){const o=document.createElement("option");o.value=i;o.textContent=label;$("sections").append(o)}
 $("lessonPick").value=lesson;$("lessonPick").onchange=e=>{params.set("lesson",e.target.value);location.search=params.toString()};
 function render(){stop();const s=slides[n],t=TOPICS[s.t],isChallenge=s.kind==="challenge",isUnderstand=s.kind==="understand",isEssay=s.kind==="essay",isWrite=s.kind==="write";const words=t&&["challenge","answer","essay"].includes(s.kind)?shared(t.q,s.e):[];
