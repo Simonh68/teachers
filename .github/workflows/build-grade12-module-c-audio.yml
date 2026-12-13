@@ -1,0 +1,96 @@
+name: Build Grade 12 Module C prerecorded writing audio
+on:
+  push:
+    branches: ['classroom/grade12']
+    paths: ['.github/workflows/build-grade12-module-c-audio.yml']
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: grade12-module-c-writing-audio
+  cancel-in-progress: false
+jobs:
+  record:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: classroom/grade12
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install same neural speech engine as Grade 9
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq espeak-ng ffmpeg libsndfile1
+          python -m pip install --quiet torch==2.6.0 --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install --quiet 'kokoro==0.9.4' 'soundfile==0.13.1' 'numpy<3' 'transformers<5' 'huggingface-hub<1'
+      - name: Generate and verify 87 MP3 recordings at 0.7
+        env:
+          HF_HUB_DISABLE_XET: '1'
+          TOKENIZERS_PARALLELISM: 'false'
+        run: |
+          python - <<'PY'
+          import json, pathlib, subprocess, tempfile, re
+          import numpy as np
+          import soundfile as sf
+          from kokoro import KPipeline
+          root=pathlib.Path('grade12/four-units/module-c-writing-spiral')
+          plan=json.loads((root/'audio-plan.json').read_text())
+          assert plan['voice']=='am_michael' and plan['speed']==0.7
+          assert len(plan['slides'])==87
+          assert len({i['text'] for i in plan['slides']})==87
+          target=root/'audio'
+          target.mkdir(exist_ok=True)
+          pipeline=KPipeline(lang_code='a',device='cpu')
+          for index,item in enumerate(plan['slides'],1):
+              assert item['file']==f'{index:03}.mp3'
+              assert item['text'] and not re.search(r'[\u0590-\u05ff]',item['text'])
+              parts=[]
+              for result in pipeline(item['text'],voice=plan['voice'],speed=plan['speed'],split_pattern=r'\n+'):
+                  a=np.asarray(result.audio,dtype=np.float32)
+                  if len(a):
+                      parts.extend([a,np.zeros(3600,dtype=np.float32)])
+              assert parts,item['file']
+              data=np.concatenate(parts)
+              assert len(data)>12000 and np.isfinite(data).all()
+              with tempfile.TemporaryDirectory() as tmp:
+                  wav=pathlib.Path(tmp)/'clip.wav'
+                  sf.write(wav,data,24000)
+                  dest=target/item['file']
+                  subprocess.run(['ffmpeg','-v','error','-y','-i',str(wav),'-ar','24000','-ac','1','-b:a','64k',str(dest)],check=True)
+                  subprocess.run(['ffmpeg','-v','error','-xerror','-i',str(dest),'-f','null','-'],check=True)
+              print('Verified',item['file'],flush=True)
+          assert len(list(target.glob('*.mp3')))==87
+          page=(root/'recorded-deck.pending.txt').read_text(encoding='utf-8')
+          mapping=json.loads(re.search(r'const recordings=(\{.*?\});',page,re.S).group(1))
+          assert mapping=={x['text']:'audio/'+x['file'] for x in plan['slides']}
+          assert all((root/p).stat().st_size>1000 for p in mapping.values())
+          assert 'speechSynthesis' not in page
+          assert 'setTimeout(speak,4000)' in page
+          assert 'player.playbackRate=1' in page
+          js=page.split('<script>\n',1)[1].split('</script>',1)[0]
+          with tempfile.TemporaryDirectory() as tmp:
+              f=pathlib.Path(tmp)/'app.js'
+              f.write_text(js,encoding='utf-8')
+              subprocess.run(['node','--check',str(f)],check=True)
+          (root/'index.html').write_text(page,encoding='utf-8')
+          (target/'manifest.json').write_text(json.dumps(plan,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+          print('MODULE_C_AUDIO_OK',flush=True)
+          PY
+      - name: Commit only verified Grade 12 lesson assets
+        run: |
+          set -euo pipefail
+          git config user.name 'Teachers Lesson Builder'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add grade12/four-units/module-c-writing-spiral/audio grade12/four-units/module-c-writing-spiral/index.html
+          if ! git diff --cached --quiet; then git commit -m 'Publish verified prerecorded Module C writing audio'; fi
+          git fetch origin classroom/grade12
+          git rebase origin/classroom/grade12
+          git push origin HEAD:classroom/grade12
+      - name: Request central site publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run publish-classrooms.yml --ref main --repo "$GITHUB_REPOSITORY"
