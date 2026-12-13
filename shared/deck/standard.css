@@ -66,3 +66,13 @@ button,a{-webkit-tap-highlight-color:transparent}button{font:inherit;cursor:poin
 .riddle .media-stage{container-type:inline-size}
 .riddle .idiom-answer h3{font-size:clamp(12px,5cqw,36px)}
 .riddle .idiom-answer p{font-size:clamp(8px,2.7cqw,21px)}
+
+/* 2026-12-13: approved refined cellular difficulty indicator; opt-in, shared. */
+.difficulty-signal{display:inline-flex;direction:ltr;align-items:flex-end;gap:4px;height:34px;flex-shrink:0;vertical-align:middle}
+.difficulty-signal>i{display:block;width:7px;flex:0 0 7px;border-radius:3.5px;background:#344359}
+.difficulty-signal>i:nth-child(1){height:20px}
+.difficulty-signal>i:nth-child(2){height:26px}
+.difficulty-signal>i:nth-child(3){height:32px}
+.difficulty-signal:is([data-level="1"],[data-level="2"],[data-level="3"])>i:nth-child(1),.difficulty-signal:is([data-level="2"],[data-level="3"])>i:nth-child(2),.difficulty-signal[data-level="3"]>i:nth-child(3){background:#a3e635}
+.difficulty-signal[data-level="0"]{visibility:hidden}
+.learning-highlight{color:#ffe000;background:none;font-weight:inherit}
