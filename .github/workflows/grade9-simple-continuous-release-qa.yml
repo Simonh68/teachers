@@ -1,15 +1,17 @@
 name: Grade 9 Simple or Continuous release QA
 on:
-  push:
+  workflow_run:
+    workflows: ['Build Grade 9 Simple or Continuous lesson audio']
+    types: [completed]
     branches: [main]
-    paths: ['.github/workflows/grade9-simple-continuous-release-qa.yml']
   workflow_dispatch:
 permissions:
   contents: read
 jobs:
   qa:
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
         with:
@@ -33,11 +35,11 @@ jobs:
           plan=json.loads((root/'audio-plan.json').read_text())
           audio={x['file']:x['text'] for x in plan['slides']}
           assert plan['voice']=='am_michael' and plan['speed']==.85
-          assert len(audio)==86
+          assert len(audio)==136
           for file in audio:
               assert (root/'audio'/file).stat().st_size>1000,file
           slides={}
-          for file,count in [('index.html',62),('part-b.html',71)]:
+          for file,count in [('index.html',102),('part-b.html',111)]:
               source=(root/file).read_text()
               arr=json.loads(re.search(r',slides=(\[.*?\]);</script>',source,re.S).group(1))
               slides[file]=arr
@@ -92,6 +94,8 @@ jobs:
                       page.goto(base+prefix+file+'?qa=20261213#slide-1',wait_until='domcontentloaded')
                       page.wait_for_selector('#frame > *')
                       assert page.locator('.level-caption').inner_text()=='LEVEL'
+                      assert page.locator('#signal').evaluate('(el) => parseFloat(getComputedStyle(el).gap) <= 4')
+                      assert page.locator('#signal').evaluate('(el) => [...el.children].every((bar,i,a) => i===0 || bar.getBoundingClientRect().height > a[i-1].getBoundingClientRect().height)')
                       assert page.locator('script[src*="phone-remote"]').count()==0
                       for i,s in enumerate(arr):
                           if i: page.locator('#next').click()
@@ -110,16 +114,16 @@ jobs:
                       if file=='index.html':
                           page.locator('#next').click()
                           page.wait_for_url('**/part-b.html#slide-1')
-                          assert page.locator('#counter').inner_text()=='1 / 71'
+                          assert page.locator('#counter').inner_text()=='1 / 111'
                       else:
                           assert page.locator('#next').is_disabled()
                   page.goto(base+prefix+'index.html#slide-5',wait_until='domcontentloaded')
                   page.locator('#next').click()
-                  assert page.locator('#counter').inner_text()=='6 / 62'
+                  assert page.locator('#counter').inner_text()=='6 / 102'
                   page.reload(wait_until='domcontentloaded')
-                  assert page.locator('#counter').inner_text()=='6 / 62'
+                  assert page.locator('#counter').inner_text()=='6 / 102'
                   page.locator('#prev').click()
-                  assert page.locator('#counter').inner_text()=='5 / 62'
+                  assert page.locator('#counter').inner_text()=='5 / 102'
                   # Real audio playback through a user-initiated play action.
                   page.locator('#play').click()
                   page.wait_for_function("player.readyState >= 2 && player.currentTime > 0",timeout=12000)
@@ -131,7 +135,7 @@ jobs:
                   page.wait_for_function("!player.paused || player.currentTime > 0",timeout=7000)
                   if viewport['width']!=1366:
                       page.evaluate("""() => { const e=document.getElementById('stage');e.dispatchEvent(new TouchEvent('touchstart',{touches:[new Touch({identifier:1,target:e,clientX:100,clientY:240})]}));e.dispatchEvent(new TouchEvent('touchend',{changedTouches:[new Touch({identifier:1,target:e,clientX:100,clientY:110})]})); }""")
-                      assert page.locator('#counter').inner_text()=='7 / 62'
+                      assert page.locator('#counter').inner_text()=='7 / 102'
                   assert not errors,errors
                   print(label,viewport,'PASS',flush=True)
                   context.close()
@@ -148,5 +152,5 @@ jobs:
                       time.sleep(12)
               browser_pass(browser,public,'Published browser')
               browser.close()
-          print('PASS: all 133 slides, 86 audio files, source + public browser tests, navigation and 2.5-second audio.',flush=True)
+          print('PASS: all 213 slides, 136 audio files, source + public browser tests, navigation and 2.5-second audio.',flush=True)
           PY

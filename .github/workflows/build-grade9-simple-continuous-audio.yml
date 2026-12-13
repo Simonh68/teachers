@@ -17,7 +17,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: classroom/grade9
+          ref: work/grade9-simple-continuous-expanded-20261213
           fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
@@ -36,7 +36,7 @@ jobs:
           root=pathlib.Path('grade9/simple-or-continuous')
           plan=json.loads((root/'audio-plan.json').read_text())
           files={i['file'] for i in plan['slides']}
-          for filename,count in [('index.html',62),('part-b.html',71)]:
+          for filename,count in [('index.html',102),('part-b.html',111)]:
               s=(root/filename).read_text()
               slides=json.loads(re.search(r',slides=(\[.*?\]);</script>',s,re.S).group(1))
               assert len(slides)==count
@@ -60,7 +60,7 @@ jobs:
           from kokoro import KPipeline
           root=pathlib.Path('grade9/simple-or-continuous')
           plan=json.loads((root/'audio-plan.json').read_text())
-          assert len(plan['slides'])==86
+          assert len(plan['slides'])==136
           assert plan['voice']=='am_michael' and plan['speed']==0.85
           target=root/'audio'
           target.mkdir(exist_ok=True)
@@ -87,9 +87,9 @@ jobs:
                   subprocess.run(['ffmpeg','-v','error','-y','-i',str(wav),'-ar','24000','-ac','1','-b:a','64k',str(dest)],check=True)
                   subprocess.run(['ffmpeg','-v','error','-xerror','-i',str(dest),'-f','null','-'],check=True)
               print('Verified',item['file'],flush=True)
-          assert len(list(target.glob('*.mp3')))==86
+          assert len(list(target.glob('*.mp3')))==136
           PY
-      - name: Save verified audio on classroom branch
+      - name: Publish expanded slides and verified audio atomically on classroom branch
         run: |
           set -euo pipefail
           git config user.name 'Teachers Lesson Builder'
