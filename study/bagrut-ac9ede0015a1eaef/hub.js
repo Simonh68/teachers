@@ -77,11 +77,13 @@
     return state.data.schoolEvents.filter(event => event.subjectId === subject.id && event.kind === 'מתכונת' && !isPast(event)).sort(sortDates)[0];
   }
   function nearestText(subject) {
+    const test = state.data.schoolEvents.filter(event => event.subjectId === subject.id && event.kind === 'מבחן' && !isPast(event)).sort(sortDates)[0];
     const exam = nearestBagrut(subject), mock = nearestMock(subject);
     const oralWindow = allSubjectEvents(subject).filter(event => event.window && !isPast(event)).sort(sortDates)[0];
     return `<div class="mini-dates">
       <div class="mini-date"><span class="mini-date-label">${oralWindow ? 'בגרות בכתב' : subject.category === 'school' ? 'השלמה' : 'בגרות קרובה'}</span><div><strong>${exam ? esc(fullDate(exam.date)) : subject.category === 'school' ? 'מועד נקבע בבית הספר' : 'טרם נמצא מועד מאומת'}</strong>${exam ? `<span class="status ${exam.status === 'טיוטה' ? 'draft' : ''}">${esc(exam.status)}${exam.scope === 'מקצוע' ? ' · מועד למקצוע' : ''}</span>` : ''}</div></div>
       ${oralWindow ? `<div class="mini-date"><span class="mini-date-label">חלון בעל־פה</span><div><strong>${esc(dateRange(oralWindow))}</strong><span class="status draft">נדרש שיבוץ בית־ספרי</span></div></div>` : ''}
+      ${test ? `<div class="mini-date"><span class="mini-date-label">מבחן בית־ספרי</span><div><strong>${esc(fullDate(test.date))}</strong><span class="status">${esc(gradeName(test.grade))} · לוח בית הספר</span></div></div>` : ''}
       <div class="mini-date"><span class="mini-date-label">מתכונת</span><div><strong>${mock ? esc(fullDate(mock.date)) : 'לא מופיעה בלוחות שנבדקו'}</strong>${mock ? `<span class="status">${esc(gradeName(mock.grade))} · ${esc(mock.status || 'לוח בית־ספרי')}</span>` : ''}</div></div>
     </div>`;
   }
@@ -166,9 +168,11 @@
     dayRefreshTimer = setTimeout(() => { refreshUpcomingHome(); scheduleDayRefresh(); }, Math.min(untilMidnight, 3600000));
   }
   function renderHome() {
+    const tests = state.data.schoolEvents.filter(event => event.grade === 12 && event.kind === 'מבחן' && !isPast(event)).sort(sortDates).slice(0,5);
     main.innerHTML = header('כל המקצועות', state.data.intro || 'בוחרים מקצוע, פותחים שאלון ומגיעים לחומרי הלמידה ולמועדי הבחינות.') + `
       <div class="toolbar"><div class="search"><label class="sr-only" for="subject-search">חיפוש מקצוע או שאלון</label><input id="subject-search" type="search" placeholder="חיפוש מקצוע, מודולה או מספר שאלון…" autocomplete="off"></div><a class="button-link" href="#calendar/winter">לוח הבחינות המלא ↗</a></div>
       <section class="upcoming-panel" aria-labelledby="upcoming-title"><div class="upcoming-heading"><div><span class="eyebrow">בגרויות ומתכונות</span><h2 id="upcoming-title">הבחינות הקרובות</h2><p id="upcoming-as-of" class="small-note"></p></div><a class="button-link" href="#calendar/winter">ללוחות המלאים ↗</a></div><div class="upcoming-list" id="upcoming-events-list"></div><p class="upcoming-footnote">עד חמשת המועדים הקרובים מכל המקצועות. מתכונות מוצגות לפי שכבה ואינן אישור לרישום אישי.</p></section>
+      ${tests.length ? `<section class="upcoming-panel"><div class="upcoming-heading"><div><span class="eyebrow">לוח כיתה י״ב · 13.12.2026</span><h2>מבחנים בית־ספריים קרובים</h2></div><a class="button-link" href="#calendar/school">ללוח בית הספר ↗</a></div><div class="calendar-list">${tests.map(event => eventCard(event, true)).join('')}</div></section>` : ''}
       <section class="math-alert-panel" aria-labelledby="math-alert-title"><div class="upcoming-heading"><div><span class="eyebrow">תזכורת חודש מראש</span><h2 id="math-alert-title">מתמטיקה — בחינות בטווח ההתראה</h2></div><a class="source-link" href="#subject/math">למקצוע מתמטיקה ↗</a></div><div class="upcoming-list" id="math-alert-list"></div></section>
       <section id="academic-section"><div class="section-title"><h2>מקצועות הבגרות</h2><p>שאלונים וחומרי למידה</p></div><div class="cards" id="academic-cards"></div></section>
       <section id="school-section"><div class="section-title"><h2>רכיבים בית־ספריים</h2><p>השלמות והערכה פנימית</p></div><div class="cards" id="school-cards"></div></section><section id="questionnaire-summary" aria-label="רשימת המקצועות והשאלונים"></section><div id="no-results" hidden>${empty('לא נמצאו מקצועות', 'אפשר לחפש לפי שם המקצוע או מספר השאלון.')}</div>`;
@@ -195,8 +199,8 @@
     return `<nav class="breadcrumb" aria-label="מיקום במרחב"><a href="#home">כל המקצועות</a><span aria-hidden="true">/</span>${module ? `<a href="${esc(subjectURL(subject.id))}">${esc(subject.title)}</a><span aria-hidden="true">/</span><span>${esc(module.title)}</span>` : `<span>${esc(subject.title)}</span>`}</nav>`;
   }
   function schoolSubjectSection(subject) {
-    const mocks = state.data.schoolEvents.filter(event => event.subjectId === subject.id && event.kind === 'מתכונת' && !isPast(event)).sort(sortDates);
-    return `<section><div class="section-title"><h2>מתכונות בבית הספר · י׳–י״ב</h2><a class="source-link" href="#calendar/school">לכל המתכונות ↗</a></div>${mocks.length ? `<div class="calendar-list">${mocks.map(event => eventCard(event, true)).join('')}</div>` : '<div class="empty-state compact">לא נמצאה מתכונת למקצוע זה בלוחות י׳–י״ב שנבדקו.</div>'}</section>`;
+    const mocks = state.data.schoolEvents.filter(event => event.subjectId === subject.id && !isPast(event)).sort(sortDates);
+    return `<section><div class="section-title"><h2>בחינות בבית הספר · י׳–י״ב</h2><a class="source-link" href="#calendar/school">ללוח בית הספר ↗</a></div>${mocks.length ? `<div class="calendar-list">${mocks.map(event => eventCard(event, true)).join('')}</div>` : '<div class="empty-state compact">לא נמצאו בחינות למקצוע זה בלוחות י׳–י״ב שנבדקו.</div>'}</section>`;
   }
   function mergeResources(...lists) {
     const resources = new Map();
@@ -232,8 +236,8 @@
   function renderModule(subject, module) {
     const resources = mergeResources(subject.resources, module.resources);
     const events = module.events || [];
-    const school = state.data.schoolEvents.filter(event => event.subjectId === subject.id && event.kind === 'מתכונת' && !isPast(event)).sort(sortDates);
-    main.innerHTML = header(module.title, subject.title + ' · ' + (module.code ? 'שאלון ' : '') + codeLabel(module), { breadcrumb: breadcrumb(subject, module), eyebrow: subject.unitLabel, copy: true }) + `<div class="fact-panel"><div class="tag-row"><span class="tag ${module.assessment === 'פנימי' ? 'internal' : ''}">${esc(module.assessment)}</span>${module.routeLabel ? `<span class="tag ${module.route === 'alternative' ? 'alternative' : 'lime'}">${esc(module.routeLabel)}</span>` : ''}</div>${module.note ? `<p>${esc(module.note)}</p>` : ''}</div>` + (module.route === 'alternative' ? notice('רכיב זה שייך למסלול חלופי. אין לצרף אותו אוטומטית לשאלוני המסלול המורחב.', true) : '') + resourceSection(resources) + `<section><div class="section-title"><h2>מועדי הבחינה</h2></div><div class="dates-grid">${datePanel('חורף תשפ״ז', events.filter(event => event.season === 'winter'))}${datePanel('קיץ תשפ״ז', events.filter(event => event.season === 'summer'))}</div></section><section><div class="section-title"><h2>מתכונות במקצוע</h2><p>לפי שכבה, ללא שיוך מאומת לשאלון</p></div>${school.length ? `<div class="calendar-list">${school.map(event => eventCard(event, true)).join('')}</div>` : '<div class="empty-state compact">לא נמצאה מתכונת למקצוע בלוחות בית הספר שנבדקו.</div>'}</section>`;
+    const school = state.data.schoolEvents.filter(event => event.subjectId === subject.id && !isPast(event)).sort(sortDates);
+    main.innerHTML = header(module.title, subject.title + ' · ' + (module.code ? 'שאלון ' : '') + codeLabel(module), { breadcrumb: breadcrumb(subject, module), eyebrow: subject.unitLabel, copy: true }) + `<div class="fact-panel"><div class="tag-row"><span class="tag ${module.assessment === 'פנימי' ? 'internal' : ''}">${esc(module.assessment)}</span>${module.routeLabel ? `<span class="tag ${module.route === 'alternative' ? 'alternative' : 'lime'}">${esc(module.routeLabel)}</span>` : ''}</div>${module.note ? `<p>${esc(module.note)}</p>` : ''}</div>` + (module.route === 'alternative' ? notice('רכיב זה שייך למסלול חלופי. אין לצרף אותו אוטומטית לשאלוני המסלול המורחב.', true) : '') + resourceSection(resources) + `<section><div class="section-title"><h2>מועדי הבחינה</h2></div><div class="dates-grid">${datePanel('חורף תשפ״ז', events.filter(event => event.season === 'winter'))}${datePanel('קיץ תשפ״ז', events.filter(event => event.season === 'summer'))}</div></section><section><div class="section-title"><h2>בחינות במקצוע לפי לוח בית הספר</h2><p>לפי שכבה, ללא שיוך מאומת לשאלון</p></div>${school.length ? `<div class="calendar-list">${school.map(event => eventCard(event, true)).join('')}</div>` : '<div class="empty-state compact">לא נמצאו בחינות למקצוע בלוחות בית הספר שנבדקו.</div>'}</section>`;
   }
   function eventCard(event, school = false) {
     const subject = subjectById(event.subjectId), d = dateParts(event.date);
@@ -242,7 +246,7 @@
     return `<article class="event-card ${isPast(event) ? 'past' : ''}"><div class="event-date"><span class="day">${esc(d.weekday)}</span><span class="hebrew-date">${esc(d.hebrew)}</span><time class="civil-date" datetime="${esc(event.date)}">(${esc(d.civil)})</time>${event.endDate && event.endDate !== event.date ? `<span class="small-note">עד ${esc(fullDate(event.endDate))}</span>` : ''}${timeLabel(event) ? `<span class="time">${esc(timeLabel(event))}</span>` : ''}</div><div class="event-body"><h3><a href="${esc(link)}">${esc(title)}</a></h3><div class="tag-row">${school ? `<span class="tag ${event.kind === 'מתכונת' ? 'lime' : 'alternative'}">${esc(event.kind)}</span><span class="tag">${esc(gradeName(event.grade))}</span>` : `<span class="tag">${esc(event.window ? 'בעל־פה' : event.kind || 'בגרות')}</span>${event.codes?.length ? `<span class="tag alternative">${event.codes.map(code => `<bdi>${esc(code)}</bdi>`).join(' · ')}</span>` : event.module?.code ? `<span class="tag alternative"><bdi>${esc(event.module.code)}</bdi></span>` : ''}`}${statusTag(event)}${isPast(event) ? '<span class="tag alternative">המועד עבר</span>' : ''}</div>${event.note || event.label ? `<p>${esc(event.note || event.label)}</p>` : ''}${event.window ? '<p>חלון ארצי לבחינה; אין בכך אישור לשיבוץ ביום מסוים.</p>' : ''}${event.scope === 'מקצוע' ? '<p>מועד למקצוע בטיוטת הקיץ; פרטי השאלונים והשעות טרם אומתו.</p>' : ''}<div class="event-meta">${sourceLink(event.sourceId)}</div></div></article>`;
   }
   function calendarEvents(season) {
-    if (season === 'school') return state.data.schoolEvents.filter(event => event.kind === 'מתכונת').map(event => ({ ...event }));
+    if (season === 'school') return state.data.schoolEvents.map(event => ({ ...event }));
     const events = state.data.subjects.flatMap(subject => allSubjectEvents(subject)).filter(event => event.season === season);
     const grouped = new Map();
     for (const event of events) {
@@ -258,14 +262,14 @@
     const notes = {
       winter: 'מועדי חורף לפי לוח הבחינות הארצי. מספר השאלון קובע את המועד; חלון בחינה בעל־פה דורש שיבוץ של בית הספר.',
       summer: 'מועדי הקיץ מבוססים על טיוטה לפי מקצוע. השעות והשאלונים המדויקים ייקבעו בפרסום המפורט.',
-      school: 'מתכונות י׳, י״א וי״ב מתוך לוחות בית הספר שנבדקו. השיוך למסלול, לשאלון ולרישום האישי דורש אישור בית הספר.'
+      school: 'מבחנים, מתכונות ומועדי בגרות שכבתיים מתוך לוחות בית הספר שנבדקו. לוח י״ב: צילום שהתקבל 13.12.2026. השיוך למסלול, לשאלון ולרישום האישי דורש אישור בית הספר.'
     };
-    main.innerHTML = header('לוח בחינות', 'בגרויות ומתכונות לפי מקצוע ושכבה.', { copy: true }) + `<nav class="tabs" aria-label="בחירת לוח"><a class="tab ${season === 'winter' ? 'active' : ''}" href="#calendar/winter" ${season === 'winter' ? 'aria-current="page"' : ''}>בגרויות חורף</a><a class="tab ${season === 'summer' ? 'active' : ''}" href="#calendar/summer" ${season === 'summer' ? 'aria-current="page"' : ''}>בגרויות קיץ</a><a class="tab ${school ? 'active' : ''}" href="#calendar/school" ${school ? 'aria-current="page"' : ''}>מתכונות בית הספר</a></nav>` + notice(notes[season], season === 'summer') + `<div class="toolbar"><div class="filter-group"><label for="calendar-subject">מקצוע</label><select id="calendar-subject"><option value="all">כל המקצועות</option>${state.data.subjects.map(subject => `<option value="${esc(subject.id)}" ${state.subject === subject.id ? 'selected' : ''}>${esc(subject.title)}</option>`).join('')}</select>${school ? `<label for="calendar-grade">שכבה</label><select id="calendar-grade"><option value="all">י׳–י״ב</option>${[10,11,12].map(grade => `<option value="${grade}" ${String(grade) === state.grade ? 'selected' : ''}>${esc(gradeName(grade))}</option>`).join('')}</select>` : ''}</div><label class="check-label"><input type="checkbox" id="show-past" ${state.past ? 'checked' : ''}>גם מועדים שעברו</label></div><div class="calendar-list" id="calendar-list"></div><p class="small-note" id="calendar-caption"></p>`;
+    main.innerHTML = header('לוח בחינות', 'בגרויות, מתכונות ומבחנים לפי מקצוע ושכבה.', { copy: true }) + `<nav class="tabs" aria-label="בחירת לוח"><a class="tab ${season === 'winter' ? 'active' : ''}" href="#calendar/winter" ${season === 'winter' ? 'aria-current="page"' : ''}>בגרויות חורף</a><a class="tab ${season === 'summer' ? 'active' : ''}" href="#calendar/summer" ${season === 'summer' ? 'aria-current="page"' : ''}>בגרויות קיץ</a><a class="tab ${school ? 'active' : ''}" href="#calendar/school" ${school ? 'aria-current="page"' : ''}>בחינות בית הספר</a></nav>` + notice(notes[season], season === 'summer') + `<div class="toolbar"><div class="filter-group"><label for="calendar-subject">מקצוע</label><select id="calendar-subject"><option value="all">כל המקצועות</option>${state.data.subjects.map(subject => `<option value="${esc(subject.id)}" ${state.subject === subject.id ? 'selected' : ''}>${esc(subject.title)}</option>`).join('')}</select>${school ? `<label for="calendar-grade">שכבה</label><select id="calendar-grade"><option value="all">י׳–י״ב</option>${[10,11,12].map(grade => `<option value="${grade}" ${String(grade) === state.grade ? 'selected' : ''}>${esc(gradeName(grade))}</option>`).join('')}</select>` : ''}</div><label class="check-label"><input type="checkbox" id="show-past" ${state.past ? 'checked' : ''}>גם מועדים שעברו</label></div><div class="calendar-list" id="calendar-list"></div><p class="small-note" id="calendar-caption"></p>`;
     function fillCalendar() {
       let events = calendarEvents(season).filter(event => (state.subject === 'all' || event.subjectId === state.subject) && (!school || state.grade === 'all' || String(event.grade) === state.grade));
       events = events.filter(event => state.past || !isPast(event)).sort((a, b) => Number(isPast(a)) - Number(isPast(b)) || sortDates(a, b));
       document.querySelector('#calendar-list').innerHTML = events.length ? events.map(event => eventCard(event, school)).join('') : empty('אין מועדים להצגה בבחירה זו', 'אפשר לשנות מקצוע או שכבה. היעדר תאריך בלוח אינו אישור לפטור מהשלמת הרכיב.');
-      document.querySelector('#calendar-caption').textContent = school ? 'מוצגים מועדים שסומנו במקור כמתכונות. יש לאשר התאמה לשאלון ולרישום האישי.' : 'השאלונים החלופיים למסלול הבסיס מופיעים בתוך המקצוע ואינם נספרים כאן כחובות נוספות.';
+      document.querySelector('#calendar-caption').textContent = school ? 'מוצגים מועדים לפי סוג הבחינה שסומן בלוח בית הספר. יש לאשר התאמה לשאלון ולרישום האישי.' : 'השאלונים החלופיים למסלול הבסיס מופיעים בתוך המקצוע ואינם נספרים כאן כחובות נוספות.';
     }
     document.querySelector('#calendar-subject').addEventListener('change', event => { state.subject = event.target.value; fillCalendar(); });
     document.querySelector('#calendar-grade')?.addEventListener('change', event => { state.grade = event.target.value; fillCalendar(); });
@@ -329,7 +333,7 @@
     if (window.matchMedia('(max-width: 780px)').matches) document.querySelector('.subject-nav-wrap').open = false;
     window.scrollTo({ top: 0, behavior: 'instant' });
   });
-  fetch('./data.json?v=20261201-literature-89', { cache: 'no-store' }).then(response => {
+  fetch('./data.json?v=20261213-g12-calendar', { cache: 'no-store' }).then(response => {
     if (!response.ok) throw new Error('Cannot load catalogue');
     return response.json();
   }).then(data => {
