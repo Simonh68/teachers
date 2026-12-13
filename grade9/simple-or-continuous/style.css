@@ -28,3 +28,10 @@ header .home-link{color:var(--cyan);text-decoration:none;font-size:22px;padding:
 .stage .level-indicator .signal i.on{background:#a3e635;border:0;box-shadow:none}
 .stage .level-indicator .level-caption{font-weight:400;letter-spacing:.17em}
 @media(max-height:420px){.stage .level-indicator .signal{height:31px;gap:6px}.stage .level-indicator .signal i{width:7px}}
+
+/* Compact phone-style cellular signal: narrow bars, close spacing. */
+.stage .level-indicator .signal{height:clamp(35px,6.8vh,60px);gap:clamp(2px,.25vw,4px);width:max-content}
+.stage .level-indicator .signal i{width:clamp(8px,.85vw,12px);border-radius:999px}
+.stage .level-indicator .signal i:nth-child(1){height:47%}.stage .level-indicator .signal i:nth-child(2){height:73.5%}.stage .level-indicator .signal i:nth-child(3){height:100%}
+.stage .level-indicator .level-caption{letter-spacing:.11em}
+@media(max-height:420px){.stage .level-indicator .signal{height:31px;gap:2px}.stage .level-indicator .signal i{width:7px}}
