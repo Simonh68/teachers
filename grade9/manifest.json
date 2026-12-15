@@ -3,6 +3,34 @@
   "grade": 9,
   "materials": [
     {
+      "id": "grade9-what-happened",
+      "title": "What Happened? · Past Simple & Past Progressive",
+      "url": "grade9/what-happened/",
+      "unit": "Grammar",
+      "description": "120 שקפים · הקניה ותרגול A2.2–B1.1 · When, While, Stative Verbs · תרגול מחזורי, הקראה מוקלטת ועתודת חזרה",
+      "worksheet": "grade9/what-happened/Grade9_The_Dark_Side_of_Being_Famous.pdf",
+      "created": "2026-12-15",
+      "createdHebrew": "ו׳ בטבת תשפ״ז"
+    },
+    {
+      "id": "grade9-famous-unseen-20261215",
+      "title": "The Dark Side of Being Famous · אנסין A2.1–A2.2",
+      "unit": "Reading",
+      "url": "grade9/what-happened/Grade9_The_Dark_Side_of_Being_Famous.pdf",
+      "description": "עמוד A4 · 255 מילים · 5 שאלות ו־6 משפטי תרגום, חזרה על הווה פשוט וממושך ופעלי מצב",
+      "created": "2026-12-15",
+      "createdHebrew": "ו׳ בטבת תשפ״ז"
+    },
+    {
+      "id": "grade9-room-unseen-20261215",
+      "title": "A Room for Everyone · אנסין A2.1–A2.2",
+      "unit": "Reading",
+      "url": "grade9/what-happened/Grade9_Unseen_and_Translation_A2.pdf",
+      "description": "עמוד A4 · 255 מילים · 5 שאלות ו־6 משפטי תרגום",
+      "created": "2026-12-15",
+      "createdHebrew": "ו׳ בטבת תשפ״ז"
+    },
+    {
       "id": "grade9-simple-continuous-a",
       "title": "Simple or Continuous? · חלק א׳",
       "url": "grade9/simple-or-continuous/",
