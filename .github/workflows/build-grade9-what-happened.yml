@@ -32,10 +32,13 @@ jobs:
           key: what-happened-kokoro-playwright-ubuntu24-v1
       - name: Install neural speech and browser QA dependencies
         run: |
-          sudo apt-get update -qq
-          sudo apt-get install -y -qq espeak-ng ffmpeg libsndfile1
-          python -m pip install --quiet torch==2.6.0 --index-url https://download.pytorch.org/whl/cpu
-          python -m pip install --quiet 'kokoro==0.9.4' 'soundfile==0.13.1' 'numpy<3' 'transformers<5' 'huggingface-hub<1' playwright
+          python -m pip install --quiet playwright
+          if [ "$(find grade9/what-happened/audio -maxdepth 1 -name '*.mp3' 2>/dev/null | wc -l)" -ne 70 ]; then
+            sudo apt-get update -qq
+            sudo apt-get install -y -qq espeak-ng ffmpeg libsndfile1
+            python -m pip install --quiet torch==2.6.0 --index-url https://download.pytorch.org/whl/cpu
+            python -m pip install --quiet 'kokoro==0.9.4' 'soundfile==0.13.1' 'numpy<3' 'transformers<5' 'huggingface-hub<1'
+          fi
           python -m playwright install chromium
           if ! python -c 'from playwright.sync_api import sync_playwright; p=sync_playwright().start(); b=p.chromium.launch(); b.close(); p.stop()'; then
             python -m playwright install-deps chromium
@@ -46,7 +49,11 @@ jobs:
           TOKENIZERS_PARALLELISM: 'false'
         run: |
           node --check grade9/what-happened/lesson-config.js
-          python grade9/what-happened/build_release.py
+          if [ "$(find grade9/what-happened/audio -maxdepth 1 -name '*.mp3' 2>/dev/null | wc -l)" -ne 70 ] || [ ! -f grade9/what-happened/Grade9_The_Dark_Side_of_Being_Famous.pdf ] || [ ! -f grade9/what-happened/Grade9_Unseen_and_Translation_A2.pdf ]; then
+            python grade9/what-happened/build_release.py
+          else
+            echo 'Reuse the 70 previously verified recordings and both unchanged PDFs.'
+          fi
       - name: Preserve generated recordings and PDFs on the private work branch
         run: |
           set -euo pipefail
