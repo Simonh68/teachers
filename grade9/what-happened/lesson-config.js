@@ -12,7 +12,7 @@
   function play(token){if(token!==epoch||document.hidden||remote||!active?.dataset.audio)return;player.src='audio/'+active.dataset.audio;player.playbackRate=1;player.play().then(()=>{if(token===epoch)button.textContent='Ⅱ';else player.pause()}).catch(()=>{if(token===epoch)button.textContent='▶'})}
   function schedule(){if(active?.dataset.audio&&!document.hidden&&!remote){const token=epoch;timer=setTimeout(()=>{timer=null;play(token)},4000)}}
   function sync(){const next=document.querySelector('.slide.active:not([hidden])');if(!next||next===active)return;stop();active=next;
-    const level=Number(next.dataset.level||0);signal.dataset.level=String(level);signal.setAttribute('aria-label',['שקף מעבר','A2.2','A2.3','B1.1'][level]);levelText.textContent=['','A2.2','A2.3','B1.1'][level];
+    const level=Number(next.dataset.level||0);signal.dataset.level=String(level);signal.setAttribute('aria-label',['שקף מעבר','A2.1','A2.2','B1.1'][level]);levelText.textContent=['','A2.1','A2.2','B1.1'][level];
     button.disabled=!next.dataset.audio;try{if(!remote)localStorage.setItem(key,String(slides.indexOf(next)+1))}catch{}schedule();}
   player.addEventListener('ended',()=>button.textContent='▶');
   button.addEventListener('click',()=>{if(!player.paused){stop();return}stop();play(epoch)});
