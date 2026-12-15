@@ -1,0 +1,294 @@
+{
+  "voice": "am_michael",
+  "speed": 0.85,
+  "slides": [
+    {
+      "text": "I play football every day.",
+      "file": "001.mp3"
+    },
+    {
+      "text": "I played football yesterday.",
+      "file": "002.mp3"
+    },
+    {
+      "text": "He makes videos every day.",
+      "file": "003.mp3"
+    },
+    {
+      "text": "He made a video yesterday.",
+      "file": "004.mp3"
+    },
+    {
+      "text": "They go to school.",
+      "file": "005.mp3"
+    },
+    {
+      "text": "They went to school yesterday.",
+      "file": "006.mp3"
+    },
+    {
+      "text": "Last night, I watched a video.",
+      "file": "007.mp3"
+    },
+    {
+      "text": "Yesterday, he saw a new comment on his video.",
+      "file": "008.mp3"
+    },
+    {
+      "text": "She reads comments every night.",
+      "file": "009.mp3"
+    },
+    {
+      "text": "She read comments last night.",
+      "file": "010.mp3"
+    },
+    {
+      "text": "He posted a video.",
+      "file": "011.mp3"
+    },
+    {
+      "text": "He did not post a video.",
+      "file": "012.mp3"
+    },
+    {
+      "text": "He did not see the message yesterday.",
+      "file": "013.mp3"
+    },
+    {
+      "text": "He played yesterday.",
+      "file": "014.mp3"
+    },
+    {
+      "text": "Did he play yesterday?",
+      "file": "015.mp3"
+    },
+    {
+      "text": "Did you watch the video?",
+      "file": "016.mp3"
+    },
+    {
+      "text": "I know the answer.",
+      "file": "017.mp3"
+    },
+    {
+      "text": "I knew the answer yesterday.",
+      "file": "018.mp3"
+    },
+    {
+      "text": "I thought about my plan last night.",
+      "file": "019.mp3"
+    },
+    {
+      "text": "Daniel posted a video. The next day, he saw many new comments.",
+      "file": "020.mp3"
+    },
+    {
+      "text": "I am playing football now.",
+      "file": "021.mp3"
+    },
+    {
+      "text": "I was playing football at five.",
+      "file": "022.mp3"
+    },
+    {
+      "text": "They are watching a video now.",
+      "file": "023.mp3"
+    },
+    {
+      "text": "They were watching a video at nine.",
+      "file": "024.mp3"
+    },
+    {
+      "text": "At eight yesterday, he was filming.",
+      "file": "025.mp3"
+    },
+    {
+      "text": "At ten last night, we were studying.",
+      "file": "026.mp3"
+    },
+    {
+      "text": "At seven yesterday, they were editing a video.",
+      "file": "027.mp3"
+    },
+    {
+      "text": "She was reading.",
+      "file": "028.mp3"
+    },
+    {
+      "text": "She was not reading.",
+      "file": "029.mp3"
+    },
+    {
+      "text": "He was waiting.",
+      "file": "030.mp3"
+    },
+    {
+      "text": "Was he waiting?",
+      "file": "031.mp3"
+    },
+    {
+      "text": "Were you listening to music at six?",
+      "file": "032.mp3"
+    },
+    {
+      "text": "He has many followers.",
+      "file": "033.mp3"
+    },
+    {
+      "text": "He had many followers last year.",
+      "file": "034.mp3"
+    },
+    {
+      "text": "At eight, he was having dinner.",
+      "file": "035.mp3"
+    },
+    {
+      "text": "At seven, I was having dinner with my family.",
+      "file": "036.mp3"
+    },
+    {
+      "text": "At that moment, she was thinking about her new video.",
+      "file": "037.mp3"
+    },
+    {
+      "text": "At nine, he was not talking on the phone.",
+      "file": "038.mp3"
+    },
+    {
+      "text": "I was playing football.",
+      "file": "039.mp3"
+    },
+    {
+      "text": "I was playing football when it started to rain.",
+      "file": "040.mp3"
+    },
+    {
+      "text": "My phone rang while I was playing.",
+      "file": "041.mp3"
+    },
+    {
+      "text": "I was making a video.",
+      "file": "042.mp3"
+    },
+    {
+      "text": "I was making a video when my phone rang.",
+      "file": "043.mp3"
+    },
+    {
+      "text": "While he was filming, the phone suddenly rang.",
+      "file": "044.mp3"
+    },
+    {
+      "text": "While we were making dinner, Mum called.",
+      "file": "045.mp3"
+    },
+    {
+      "text": "Something unexpected happened.",
+      "file": "046.mp3"
+    },
+    {
+      "text": "He noticed a new comment.",
+      "file": "047.mp3"
+    },
+    {
+      "text": "When the teacher walked in, we were watching a video.",
+      "file": "048.mp3"
+    },
+    {
+      "text": "She realized that the message was not true.",
+      "file": "049.mp3"
+    },
+    {
+      "text": "While I was waiting for my friend, it started to rain.",
+      "file": "050.mp3"
+    },
+    {
+      "text": "He did not expect the surprise.",
+      "file": "051.mp3"
+    },
+    {
+      "text": "His friends reacted quickly.",
+      "file": "052.mp3"
+    },
+    {
+      "text": "When he read the comment, he decided to turn off his phone.",
+      "file": "053.mp3"
+    },
+    {
+      "text": "I think this video is funny.",
+      "file": "054.mp3"
+    },
+    {
+      "text": "I thought the video was funny.",
+      "file": "055.mp3"
+    },
+    {
+      "text": "I knew the answer when he asked me.",
+      "file": "056.mp3"
+    },
+    {
+      "text": "He wanted more free time.",
+      "file": "057.mp3"
+    },
+    {
+      "text": "At that moment, she was thinking about a new plan.",
+      "file": "058.mp3"
+    },
+    {
+      "text": "Dan was editing a video when his computer suddenly stopped working. He decided to ask his sister for help.",
+      "file": "059.mp3"
+    },
+    {
+      "text": "She made a new video yesterday.",
+      "file": "060.mp3"
+    },
+    {
+      "text": "He did not read the message.",
+      "file": "061.mp3"
+    },
+    {
+      "text": "Did they watch the video last night?",
+      "file": "062.mp3"
+    },
+    {
+      "text": "At six, my friends were playing online.",
+      "file": "063.mp3"
+    },
+    {
+      "text": "He did not go to school yesterday.",
+      "file": "064.mp3"
+    },
+    {
+      "text": "I saw a new message.",
+      "file": "065.mp3"
+    },
+    {
+      "text": "She was having lunch at twelve.",
+      "file": "066.mp3"
+    },
+    {
+      "text": "While we were watching the game, the phone rang.",
+      "file": "067.mp3"
+    },
+    {
+      "text": "He knew the answer, but he did not say it.",
+      "file": "068.mp3"
+    },
+    {
+      "text": "When Dad called, I was reading comments.",
+      "file": "069.mp3"
+    },
+    {
+      "text": "Daniel decided to spend more time with his friends.",
+      "file": "070.mp3"
+    },
+    {
+      "text": "At that moment, she was thinking about her plan.",
+      "file": "071.mp3"
+    },
+    {
+      "text": "While Tom was walking home, he saw his friend. They stopped and talked for a few minutes.",
+      "file": "072.mp3"
+    }
+  ]
+}
