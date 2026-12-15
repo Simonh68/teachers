@@ -48,7 +48,7 @@ with sync_playwright() as p:
   assert not errors,errors
   assert page.locator('[data-step="1"]').is_disabled()
   page.goto(url+'#slide-10',wait_until='domcontentloaded');page.locator('[data-step="1"]').click();page.reload(wait_until='domcontentloaded');assert page.locator('#counter').inner_text()=='11 / 120'
-  page.goto(url,wait_until='domcontentloaded');assert page.locator('#counter').inner_text()=='11 / 120'
+  page.goto(url+'?resume=1',wait_until='domcontentloaded');assert page.locator('#counter').inner_text()=='11 / 120'
   page.keyboard.press('ArrowUp');assert page.locator('#counter').inner_text()=='10 / 120'
   page.keyboard.press('ArrowRight');assert page.locator('#counter').inner_text()=='10 / 120'
   if w!=1366:
