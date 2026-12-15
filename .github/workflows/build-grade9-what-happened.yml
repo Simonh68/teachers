@@ -22,13 +22,24 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
+      - name: Restore reusable build downloads
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cache/pip
+            ~/.cache/huggingface
+            ~/.cache/ms-playwright
+          key: what-happened-kokoro-playwright-ubuntu24-v1
       - name: Install neural speech and browser QA dependencies
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y -qq espeak-ng ffmpeg libsndfile1
           python -m pip install --quiet torch==2.6.0 --index-url https://download.pytorch.org/whl/cpu
           python -m pip install --quiet 'kokoro==0.9.4' 'soundfile==0.13.1' 'numpy<3' 'transformers<5' 'huggingface-hub<1' playwright
-          python -m playwright install --with-deps chromium
+          python -m playwright install chromium
+          if ! python -c 'from playwright.sync_api import sync_playwright; p=sync_playwright().start(); b=p.chromium.launch(); b.close(); p.stop()'; then
+            python -m playwright install-deps chromium
+          fi
       - name: Generate recorded English and restore worksheet PDFs
         env:
           HF_HUB_DISABLE_XET: '1'
@@ -36,6 +47,16 @@ jobs:
         run: |
           node --check grade9/what-happened/lesson-config.js
           python grade9/what-happened/build_release.py
+      - name: Preserve generated recordings and PDFs on the private work branch
+        run: |
+          set -euo pipefail
+          git config user.name 'Teachers Lesson Builder'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add grade9/what-happened
+          if ! git diff --cached --quiet; then
+            git commit -m 'Preserve verified mixed-level Grade 9 recordings and printable PDFs before browser QA'
+            git push origin HEAD:work/grade9-what-happened-20261215
+          fi
       - name: Validate all 120 slides using the actual published shared runtime
         run: |
           set -euo pipefail
@@ -58,7 +79,7 @@ jobs:
           git config user.name 'Teachers Lesson Builder'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add grade9/what-happened
-          git commit -m 'Record and verify What Happened lesson and two printable unseens'
+          if ! git diff --cached --quiet; then git commit -m 'Record and verify What Happened lesson and two printable unseens'; fi
           git fetch origin classroom/grade9
           git rebase origin/classroom/grade9
           git push origin HEAD:classroom/grade9
@@ -75,7 +96,7 @@ jobs:
           if 'id="grade9-what-happened"' not in s:
               anchor='<div id="grade9" class="grade-panel list hidden">'
               assert s.count(anchor)==1
-              snippet='<a class="material" id="grade9-what-happened" href="grade9/what-happened/"><div><span class="tag">חדש · כיתה ט׳ · 120 שקפים</span><h3 lang="en" dir="ltr">What Happened? · Past Simple &amp; Past Progressive</h3><p>רמות A2.2–B1.1 · When, While, Stative Verbs, תרגול מחזורי והקראה מוקלטת</p><div class="created"><span class="label">נוצר:</span> ו׳ בטבת תשפ״ז · <time datetime="2026-12-15">15.12.2026</time></div></div><span class="arrow">←</span></a><div class="extras"><a href="grade9/what-happened/Grade9_The_Dark_Side_of_Being_Famous.pdf" type="application/pdf">The Dark Side of Being Famous · PDF</a><a href="grade9/what-happened/Grade9_Unseen_and_Translation_A2.pdf" type="application/pdf">A Room for Everyone · PDF</a></div>'
+              snippet='<a class="material" id="grade9-what-happened" href="grade9/what-happened/"><div><span class="tag">חדש · כיתה ט׳ · 120 שקפים</span><h3 lang="en" dir="ltr">What Happened? · Past Simple &amp; Past Progressive</h3><p>רמות A2.1 / A2.2 / B1.1 · When, While, Stative Verbs, תרגול מחזורי והקראה מוקלטת</p><div class="created"><span class="label">נוצר:</span> ו׳ בטבת תשפ״ז · <time datetime="2026-12-15">15.12.2026</time></div></div><span class="arrow">←</span></a><div class="extras"><a href="grade9/what-happened/Grade9_The_Dark_Side_of_Being_Famous.pdf" type="application/pdf">The Dark Side of Being Famous · PDF</a><a href="grade9/what-happened/Grade9_Unseen_and_Translation_A2.pdf" type="application/pdf">A Room for Everyone · PDF</a></div>'
               p.write_text(s.replace(anchor,anchor+snippet,1),encoding='utf-8')
           PY
           git add index.html
