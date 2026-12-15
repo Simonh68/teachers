@@ -1,0 +1,484 @@
+[
+  [
+    "Past Simple",
+    "פעולה או מצב בעבר. בשאלה ובשלילה: did + צורת הבסיס.",
+    [
+      {
+        "k": "compare",
+        "l": 1,
+        "a": "I play football every day.",
+        "b": "I played football yesterday.",
+        "he": "שיחקתי כדורגל אתמול.",
+        "m1": "play|every day",
+        "m2": "played|yesterday"
+      },
+      {
+        "k": "compare",
+        "l": 1,
+        "a": "He makes videos every day.",
+        "b": "He made a video yesterday.",
+        "he": "הוא הכין סרטון אתמול.",
+        "m1": "makes|every day",
+        "m2": "made|yesterday"
+      },
+      {
+        "k": "compare",
+        "l": 2,
+        "a": "They go to school.",
+        "b": "They went to school yesterday.",
+        "he": "הם הלכו לבית הספר אתמול.",
+        "m1": "go",
+        "m2": "went"
+      },
+      {
+        "k": "fill",
+        "l": 2,
+        "q": "Last night, I ___ a video.",
+        "opts": "watch / watched / watching",
+        "a": "Last night, I watched a video.",
+        "he": "אתמול בערב צפיתי בסרטון.",
+        "m": "watched"
+      },
+      {
+        "k": "he",
+        "l": 3,
+        "a": "Yesterday, he saw a new comment on his video.",
+        "he": "אתמול הוא ראה תגובה חדשה לסרטון שלו.",
+        "m": "saw"
+      },
+      {
+        "k": "compare",
+        "l": 1,
+        "a": "She reads comments every night.",
+        "b": "She read comments last night.",
+        "he": "היא קראה תגובות אתמול בערב.",
+        "m1": "reads",
+        "m2": "read"
+      },
+      {
+        "k": "compare",
+        "l": 1,
+        "a": "He posted a video.",
+        "b": "He did not post a video.",
+        "he": "הוא לא פרסם סרטון.",
+        "m1": "posted",
+        "m2": "did not post"
+      },
+      {
+        "k": "fill",
+        "l": 2,
+        "q": "He did not ___ the message yesterday.",
+        "opts": "saw / see / seeing",
+        "a": "He did not see the message yesterday.",
+        "he": "הוא לא ראה את ההודעה אתמול.",
+        "m": "did not see"
+      },
+      {
+        "k": "compare",
+        "l": 2,
+        "a": "He played yesterday.",
+        "b": "Did he play yesterday?",
+        "he": "האם הוא שיחק אתמול?",
+        "m1": "played",
+        "m2": "Did|play"
+      },
+      {
+        "k": "correct",
+        "l": 3,
+        "q": "Did you watched the video?",
+        "a": "Did you watch the video?",
+        "he": "האם צפית בסרטון?",
+        "m": "Did|watch"
+      },
+      {
+        "k": "compare",
+        "l": 1,
+        "a": "I know the answer.",
+        "b": "I knew the answer yesterday.",
+        "he": "ידעתי את התשובה אתמול.",
+        "m1": "know",
+        "m2": "knew"
+      },
+      {
+        "k": "en",
+        "l": 1,
+        "a": "I thought about my plan last night.",
+        "he": "חשבתי על התוכנית שלי אתמול בערב.",
+        "m": "thought"
+      },
+      {
+        "k": "read",
+        "l": 2,
+        "a": "Daniel posted a video. The next day, he saw many new comments.",
+        "q": "מה הוא ראה ביום הבא?",
+        "he": "הוא ראה תגובות חדשות רבות."
+      }
+    ]
+  ],
+  [
+    "Past Progressive",
+    "פעולה שהייתה בעיצומה. was / were + ing",
+    [
+      {
+        "k": "compare",
+        "l": 1,
+        "a": "I am playing football now.",
+        "b": "I was playing football at five.",
+        "he": "שיחקתי כדורגל בשעה חמש.",
+        "m1": "am playing",
+        "m2": "was playing"
+      },
+      {
+        "k": "compare",
+        "l": 1,
+        "a": "They are watching a video now.",
+        "b": "They were watching a video at nine.",
+        "he": "הם צפו בסרטון בשעה תשע.",
+        "m1": "are watching",
+        "m2": "were watching"
+      },
+      {
+        "k": "fill",
+        "l": 2,
+        "q": "At eight yesterday, he ___ filming.",
+        "opts": "was / were / did",
+        "a": "At eight yesterday, he was filming.",
+        "he": "אתמול בשעה שמונה הוא היה באמצע צילום.",
+        "m": "was filming"
+      },
+      {
+        "k": "fill",
+        "l": 2,
+        "q": "At ten last night, we ___ studying.",
+        "opts": "was / were / did",
+        "a": "At ten last night, we were studying.",
+        "he": "אתמול בערב בשעה עשר היינו באמצע הלימודים.",
+        "m": "were studying"
+      },
+      {
+        "k": "he",
+        "l": 3,
+        "a": "At seven yesterday, they were editing a video.",
+        "he": "אתמול בשעה שבע הם היו באמצע עריכת סרטון.",
+        "m": "were editing"
+      },
+      {
+        "k": "compare",
+        "l": 1,
+        "a": "She was reading.",
+        "b": "She was not reading.",
+        "he": "היא לא הייתה באמצע קריאה.",
+        "m1": "was reading",
+        "m2": "was not reading"
+      },
+      {
+        "k": "compare",
+        "l": 1,
+        "a": "He was waiting.",
+        "b": "Was he waiting?",
+        "he": "האם הוא חיכה?",
+        "m1": "was waiting",
+        "m2": "Was|waiting"
+      },
+      {
+        "k": "fill",
+        "l": 2,
+        "q": "___ you listening to music at six?",
+        "opts": "Did / Were / Was",
+        "a": "Were you listening to music at six?",
+        "he": "האם האזנת למוזיקה בשעה שש?",
+        "m": "Were|listening"
+      },
+      {
+        "k": "compare",
+        "l": 2,
+        "a": "He has many followers.",
+        "b": "He had many followers last year.",
+        "he": "היו לו עוקבים רבים בשנה שעברה.",
+        "m1": "has",
+        "m2": "had"
+      },
+      {
+        "k": "correct",
+        "l": 3,
+        "q": "At eight, he were having dinner.",
+        "a": "At eight, he was having dinner.",
+        "he": "בשעה שמונה הוא היה באמצע ארוחת ערב.",
+        "m": "was having"
+      },
+      {
+        "k": "en",
+        "l": 1,
+        "a": "At seven, I was having dinner with my family.",
+        "he": "בשעה שבע אכלתי ארוחת ערב עם משפחתי.",
+        "m": "was having"
+      },
+      {
+        "k": "en",
+        "l": 1,
+        "a": "At that moment, she was thinking about her new video.",
+        "he": "באותו רגע היא חשבה על הסרטון החדש שלה.",
+        "m": "At that moment|was thinking"
+      },
+      {
+        "k": "he",
+        "l": 2,
+        "a": "At nine, he was not talking on the phone.",
+        "he": "בשעה תשע הוא לא היה באמצע שיחה בטלפון.",
+        "m": "was not talking"
+      }
+    ]
+  ],
+  [
+    "When and While",
+    "פעולה בעיצומה ואירוע שהתרחש בזמן הפעולה",
+    [
+      {
+        "k": "compare",
+        "l": 1,
+        "a": "I was playing football.",
+        "b": "I was playing football when it started to rain.",
+        "he": "שיחקתי כדורגל כאשר התחיל לרדת גשם.",
+        "m1": "was playing",
+        "m2": "when|started"
+      },
+      {
+        "k": "en",
+        "l": 1,
+        "a": "My phone rang while I was playing.",
+        "he": "הטלפון שלי צלצל בזמן ששיחקתי.",
+        "m": "rang|while|was playing"
+      },
+      {
+        "k": "compare",
+        "l": 2,
+        "a": "I was making a video.",
+        "b": "I was making a video when my phone rang.",
+        "he": "הייתי באמצע הכנת סרטון כשהטלפון שלי צלצל.",
+        "m1": "was making",
+        "m2": "when|rang"
+      },
+      {
+        "k": "fill",
+        "l": 2,
+        "q": "While he was filming, the phone suddenly ___.",
+        "opts": "rang / ring / ringing",
+        "a": "While he was filming, the phone suddenly rang.",
+        "he": "בזמן שהוא צילם, הטלפון צלצל לפתע.",
+        "m": "suddenly|rang"
+      },
+      {
+        "k": "he",
+        "l": 3,
+        "a": "While we were making dinner, Mum called.",
+        "he": "בזמן שהכנו ארוחת ערב, אמא התקשרה.",
+        "m": "While|were making|called"
+      },
+      {
+        "k": "en",
+        "l": 1,
+        "a": "Something unexpected happened.",
+        "he": "קרה משהו בלתי צפוי.",
+        "m": "unexpected|happened"
+      },
+      {
+        "k": "en",
+        "l": 1,
+        "a": "He noticed a new comment.",
+        "he": "הוא הבחין בתגובה חדשה.",
+        "m": "noticed"
+      },
+      {
+        "k": "fill",
+        "l": 2,
+        "q": "When the teacher walked in, we ___ a video.",
+        "opts": "was watching / were watching / watching",
+        "a": "When the teacher walked in, we were watching a video.",
+        "he": "כשהמורה נכנס, היינו באמצע צפייה בסרטון.",
+        "m": "were watching"
+      },
+      {
+        "k": "en",
+        "l": 2,
+        "a": "She realized that the message was not true.",
+        "he": "היא הבינה שההודעה לא הייתה נכונה.",
+        "m": "realized"
+      },
+      {
+        "k": "correct",
+        "l": 3,
+        "q": "While I was waited for my friend, it started to rain.",
+        "a": "While I was waiting for my friend, it started to rain.",
+        "he": "בזמן שחיכיתי לחבר שלי, התחיל לרדת גשם.",
+        "m": "was waiting|started"
+      },
+      {
+        "k": "en",
+        "l": 1,
+        "a": "He did not expect the surprise.",
+        "he": "הוא לא ציפה להפתעה.",
+        "m": "did not expect"
+      },
+      {
+        "k": "en",
+        "l": 1,
+        "a": "His friends reacted quickly.",
+        "he": "החברים שלו הגיבו במהירות.",
+        "m": "reacted"
+      },
+      {
+        "k": "fill",
+        "l": 2,
+        "q": "When he read the comment, he ___ to turn off his phone.",
+        "opts": "decided / decide / deciding",
+        "a": "When he read the comment, he decided to turn off his phone.",
+        "he": "כשהוא קרא את התגובה, הוא החליט לכבות את הטלפון.",
+        "m": "decided"
+      },
+      {
+        "k": "compare",
+        "l": 2,
+        "a": "I think this video is funny.",
+        "b": "I thought the video was funny.",
+        "he": "חשבתי שהסרטון היה מצחיק.",
+        "m1": "think",
+        "m2": "thought|was"
+      },
+      {
+        "k": "correct",
+        "l": 3,
+        "q": "I was knowing the answer when he asked me.",
+        "a": "I knew the answer when he asked me.",
+        "he": "ידעתי את התשובה כשהוא שאל אותי.",
+        "m": "knew"
+      },
+      {
+        "k": "en",
+        "l": 1,
+        "a": "He wanted more free time.",
+        "he": "הוא רצה יותר זמן פנוי.",
+        "m": "wanted"
+      },
+      {
+        "k": "he",
+        "l": 2,
+        "a": "At that moment, she was thinking about a new plan.",
+        "he": "באותו רגע היא חשבה על תוכנית חדשה.",
+        "m": "At that moment|was thinking"
+      },
+      {
+        "k": "read",
+        "l": 3,
+        "a": "Dan was editing a video when his computer suddenly stopped working. He decided to ask his sister for help.",
+        "q": "מה קרה בזמן שדן ערך סרטון, ומה הוא החליט לעשות?",
+        "he": "המחשב הפסיק לעבוד לפתע. דן החליט לבקש מאחותו עזרה."
+      }
+    ]
+  ],
+  [
+    "חזרה – אם יהיה זמן",
+    "תרגול נוסף",
+    [
+      {
+        "k": "en",
+        "l": 1,
+        "a": "She made a new video yesterday.",
+        "he": "היא הכינה סרטון חדש אתמול.",
+        "m": "made"
+      },
+      {
+        "k": "he",
+        "l": 1,
+        "a": "He did not read the message.",
+        "he": "הוא לא קרא את ההודעה.",
+        "m": "did not read"
+      },
+      {
+        "k": "fill",
+        "l": 2,
+        "q": "Did they ___ the video last night?",
+        "opts": "watched / watch / watching",
+        "a": "Did they watch the video last night?",
+        "he": "האם הם צפו בסרטון אתמול בערב?",
+        "m": "Did|watch"
+      },
+      {
+        "k": "fill",
+        "l": 2,
+        "q": "At six, my friends ___ playing online.",
+        "opts": "was / were / did",
+        "a": "At six, my friends were playing online.",
+        "he": "בשעה שש החברים שלי היו באמצע משחק מקוון.",
+        "m": "were playing"
+      },
+      {
+        "k": "correct",
+        "l": 3,
+        "q": "He did not went to school yesterday.",
+        "a": "He did not go to school yesterday.",
+        "he": "הוא לא הלך לבית הספר אתמול.",
+        "m": "did not go"
+      },
+      {
+        "k": "en",
+        "l": 1,
+        "a": "I saw a new message.",
+        "he": "ראיתי הודעה חדשה.",
+        "m": "saw"
+      },
+      {
+        "k": "en",
+        "l": 1,
+        "a": "She was having lunch at twelve.",
+        "he": "בשעה שתים עשרה היא אכלה ארוחת צהריים.",
+        "m": "was having"
+      },
+      {
+        "k": "fill",
+        "l": 2,
+        "q": "While we were watching the game, the phone ___.",
+        "opts": "rang / ring / ringing",
+        "a": "While we were watching the game, the phone rang.",
+        "he": "בזמן שצפינו במשחק, הטלפון צלצל.",
+        "m": "rang"
+      },
+      {
+        "k": "he",
+        "l": 2,
+        "a": "He knew the answer, but he did not say it.",
+        "he": "הוא ידע את התשובה, אבל הוא לא אמר אותה.",
+        "m": "knew|did not say"
+      },
+      {
+        "k": "he",
+        "l": 3,
+        "a": "When Dad called, I was reading comments.",
+        "he": "כשאבא התקשר, הייתי באמצע קריאת תגובות.",
+        "m": "When|called|was reading"
+      },
+      {
+        "k": "en",
+        "l": 1,
+        "a": "Daniel decided to spend more time with his friends.",
+        "he": "דניאל החליט לבלות יותר זמן עם החברים שלו.",
+        "m": "decided"
+      },
+      {
+        "k": "fill",
+        "l": 2,
+        "q": "At that moment, she ___ about her plan.",
+        "opts": "was thinking / were thinking / thinking",
+        "a": "At that moment, she was thinking about her plan.",
+        "he": "באותו רגע היא חשבה על התוכנית שלה.",
+        "m": "was thinking"
+      },
+      {
+        "k": "read",
+        "l": 3,
+        "a": "While Tom was walking home, he saw his friend. They stopped and talked for a few minutes.",
+        "q": "מה טום עשה כאשר ראה את חברו, ומה קרה לאחר מכן?",
+        "he": "הוא היה בדרך הביתה. הם עצרו ודיברו במשך כמה דקות."
+      }
+    ]
+  ]
+]
