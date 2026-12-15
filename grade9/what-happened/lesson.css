@@ -24,3 +24,14 @@
 .progress-fill{background:#a3e635}
 @media(max-width:450px){.lesson-level{right:14px;top:14px}.lesson-tools{left:64px;top:16px}.learn-en{font-size:clamp(28px,7.2vw,37px)}.compare .learn-en,.fill .learn-en,.correct .learn-en{font-size:clamp(26px,6.8vw,35px)}.learn-he{font-size:clamp(24px,6.1vw,31px)}.compare .learn-he,.small-he{font-size:clamp(20px,5.5vw,27px)}.reading-text{font-size:clamp(23px,6.2vw,32px)}.options{font-size:clamp(19px,5vw,24px)}}
 @media(max-height:450px){:root{--nav-height:60px;--top-height:53px}.lesson-level{top:8px}.lesson-tools,.home{top:7px}.lesson-tools button,.lesson-tools a,.home{height:36px;min-width:36px}.practice .frame{gap:8px}.learn-en{font-size:clamp(24px,4.3vw,50px)}.learn-he{font-size:clamp(20px,3.8vw,37px)}.compare .learn-en,.fill .learn-en,.correct .learn-en{font-size:clamp(23px,4vw,44px)}.options{font-size:22px}.prompt{font-size:15px}.reading-text{font-size:clamp(22px,3.5vw,37px)}.small-he{font-size:19px}}
+
+/* Keep the level visible beside the separate QR remote control, even on phones. */
+.lesson-level{left:50%;right:auto;top:19px;transform:translateX(-50%);gap:6px;min-height:28px}
+.lesson-level .difficulty-signal{height:24px;gap:2px}
+.lesson-level .difficulty-signal>i{width:5px;flex-basis:5px;border-radius:2px}
+.lesson-level .difficulty-signal>i:nth-child(1){height:12px}
+.lesson-level .difficulty-signal>i:nth-child(2){height:17px}
+.lesson-level .difficulty-signal>i:nth-child(3){height:22px}
+@media(max-width:450px){.lesson-level{top:18px;left:auto;right:129px;transform:none;font-size:12px;gap:4px}}
+@media(max-width:350px){:root{--top-height:94px}.lesson-level{top:62px;right:14px}}
+@media(max-height:450px) and (min-width:451px){.lesson-level{top:10px}}
