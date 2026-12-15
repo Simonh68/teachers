@@ -13,8 +13,15 @@
         "m2": "played|yesterday"
       },
       {
-        "k": "compare",
+        "k": "en",
         "l": 1,
+        "a": "I watched a video yesterday.",
+        "he": "צפיתי בסרטון אתמול.",
+        "m": "watched"
+      },
+      {
+        "k": "compare",
+        "l": 2,
         "a": "He makes videos every day.",
         "b": "He made a video yesterday.",
         "he": "הוא הכין סרטון אתמול.",
@@ -22,29 +29,27 @@
         "m2": "made|yesterday"
       },
       {
-        "k": "compare",
-        "l": 2,
-        "a": "They go to school.",
-        "b": "They went to school yesterday.",
-        "he": "הם הלכו לבית הספר אתמול.",
-        "m1": "go",
-        "m2": "went"
-      },
-      {
         "k": "fill",
         "l": 2,
         "q": "Last night, I ___ a video.",
-        "opts": "watch / watched / watching",
-        "a": "Last night, I watched a video.",
-        "he": "אתמול בערב צפיתי בסרטון.",
-        "m": "watched"
+        "opts": "make / made / making",
+        "a": "Last night, I made a video.",
+        "he": "אתמול בערב הכנתי סרטון.",
+        "m": "made"
       },
       {
         "k": "he",
         "l": 3,
-        "a": "Yesterday, he saw a new comment on his video.",
-        "he": "אתמול הוא ראה תגובה חדשה לסרטון שלו.",
-        "m": "saw"
+        "a": "He made a new video yesterday and watched it with his friends.",
+        "he": "הוא הכין סרטון חדש אתמול וצפה בו עם חבריו.",
+        "m": "made|watched"
+      },
+      {
+        "k": "en",
+        "l": 1,
+        "a": "They went to school yesterday.",
+        "he": "הם הלכו לבית הספר אתמול.",
+        "m": "went"
       },
       {
         "k": "compare",
@@ -57,7 +62,7 @@
       },
       {
         "k": "compare",
-        "l": 1,
+        "l": 2,
         "a": "He posted a video.",
         "b": "He did not post a video.",
         "he": "הוא לא פרסם סרטון.",
@@ -68,14 +73,22 @@
         "k": "fill",
         "l": 2,
         "q": "He did not ___ the message yesterday.",
-        "opts": "saw / see / seeing",
-        "a": "He did not see the message yesterday.",
-        "he": "הוא לא ראה את ההודעה אתמול.",
-        "m": "did not see"
+        "opts": "read / reads / reading",
+        "a": "He did not read the message yesterday.",
+        "he": "הוא לא קרא את ההודעה אתמול.",
+        "m": "did not read"
+      },
+      {
+        "k": "correct",
+        "l": 3,
+        "q": "He did not watched the video, but his friends did.",
+        "a": "He did not watch the video, but his friends did.",
+        "he": "הוא לא צפה בסרטון, אבל חבריו כן.",
+        "m": "did not watch"
       },
       {
         "k": "compare",
-        "l": 2,
+        "l": 1,
         "a": "He played yesterday.",
         "b": "Did he play yesterday?",
         "he": "האם הוא שיחק אתמול?",
@@ -83,16 +96,15 @@
         "m2": "Did|play"
       },
       {
-        "k": "correct",
-        "l": 3,
-        "q": "Did you watched the video?",
+        "k": "he",
+        "l": 1,
         "a": "Did you watch the video?",
         "he": "האם צפית בסרטון?",
         "m": "Did|watch"
       },
       {
         "k": "compare",
-        "l": 1,
+        "l": 2,
         "a": "I know the answer.",
         "b": "I knew the answer yesterday.",
         "he": "ידעתי את התשובה אתמול.",
@@ -101,17 +113,17 @@
       },
       {
         "k": "en",
-        "l": 1,
+        "l": 2,
         "a": "I thought about my plan last night.",
         "he": "חשבתי על התוכנית שלי אתמול בערב.",
         "m": "thought"
       },
       {
         "k": "read",
-        "l": 2,
-        "a": "Daniel posted a video. The next day, he saw many new comments.",
-        "q": "מה הוא ראה ביום הבא?",
-        "he": "הוא ראה תגובות חדשות רבות."
+        "l": 3,
+        "a": "Daniel made a video yesterday. His friends watched it, but his sister did not.",
+        "q": "מה דניאל עשה אתמול, ומי לא צפה בסרטון?",
+        "he": "דניאל הכין סרטון. אחותו לא צפתה בו."
       }
     ]
   ],
@@ -129,8 +141,15 @@
         "m2": "was playing"
       },
       {
-        "k": "compare",
+        "k": "en",
         "l": 1,
+        "a": "She was reading at six.",
+        "he": "היא קראה בשעה שש.",
+        "m": "was reading"
+      },
+      {
+        "k": "compare",
+        "l": 2,
         "a": "They are watching a video now.",
         "b": "They were watching a video at nine.",
         "he": "הם צפו בסרטון בשעה תשע.",
@@ -147,20 +166,11 @@
         "m": "was filming"
       },
       {
-        "k": "fill",
-        "l": 2,
-        "q": "At ten last night, we ___ studying.",
-        "opts": "was / were / did",
-        "a": "At ten last night, we were studying.",
-        "he": "אתמול בערב בשעה עשר היינו באמצע הלימודים.",
-        "m": "were studying"
-      },
-      {
         "k": "he",
         "l": 3,
-        "a": "At seven yesterday, they were editing a video.",
-        "he": "אתמול בשעה שבע הם היו באמצע עריכת סרטון.",
-        "m": "were editing"
+        "a": "At seven, they were editing a video and I was writing a message.",
+        "he": "בשעה שבע הם היו באמצע עריכת סרטון ואני הייתי באמצע כתיבת הודעה.",
+        "m": "were editing|was writing"
       },
       {
         "k": "compare",
@@ -190,6 +200,36 @@
         "m": "Were|listening"
       },
       {
+        "k": "fill",
+        "l": 2,
+        "q": "At ten last night, we ___ studying.",
+        "opts": "was / were / did",
+        "a": "At ten last night, we were studying.",
+        "he": "אתמול בערב בשעה עשר היינו באמצע הלימודים.",
+        "m": "were studying"
+      },
+      {
+        "k": "he",
+        "l": 3,
+        "a": "At seven, I was having dinner and my brother was watching a video.",
+        "he": "בשעה שבע אני אכלתי ארוחת ערב, ואחי צפה בסרטון.",
+        "m": "was having|was watching"
+      },
+      {
+        "k": "en",
+        "l": 1,
+        "a": "He had a new phone.",
+        "he": "היה לו טלפון חדש.",
+        "m": "had"
+      },
+      {
+        "k": "en",
+        "l": 1,
+        "a": "He was having lunch.",
+        "he": "הוא היה באמצע ארוחת צהריים.",
+        "m": "was having"
+      },
+      {
         "k": "compare",
         "l": 2,
         "a": "He has many followers.",
@@ -199,33 +239,19 @@
         "m2": "had"
       },
       {
-        "k": "correct",
-        "l": 3,
-        "q": "At eight, he were having dinner.",
-        "a": "At eight, he was having dinner.",
-        "he": "בשעה שמונה הוא היה באמצע ארוחת ערב.",
-        "m": "was having"
-      },
-      {
         "k": "en",
-        "l": 1,
-        "a": "At seven, I was having dinner with my family.",
-        "he": "בשעה שבע אכלתי ארוחת ערב עם משפחתי.",
-        "m": "was having"
-      },
-      {
-        "k": "en",
-        "l": 1,
+        "l": 2,
         "a": "At that moment, she was thinking about her new video.",
         "he": "באותו רגע היא חשבה על הסרטון החדש שלה.",
         "m": "At that moment|was thinking"
       },
       {
-        "k": "he",
-        "l": 2,
-        "a": "At nine, he was not talking on the phone.",
-        "he": "בשעה תשע הוא לא היה באמצע שיחה בטלפון.",
-        "m": "was not talking"
+        "k": "correct",
+        "l": 3,
+        "q": "He was having many followers last year. At eight, he was having dinner.",
+        "a": "He had many followers last year. At eight, he was having dinner.",
+        "he": "היו לו עוקבים רבים בשנה שעברה. בשמונה הוא היה באמצע ארוחת ערב.",
+        "m": "had|was having"
       }
     ]
   ],
@@ -238,25 +264,23 @@
         "l": 1,
         "a": "I was playing football.",
         "b": "I was playing football when it started to rain.",
-        "he": "שיחקתי כדורגל כאשר התחיל לרדת גשם.",
+        "he": "שיחקתי כדורגל כשהתחיל לרדת גשם.",
         "m1": "was playing",
         "m2": "when|started"
       },
       {
         "k": "en",
         "l": 1,
+        "a": "My phone rang.",
+        "he": "הטלפון שלי צלצל.",
+        "m": "rang"
+      },
+      {
+        "k": "en",
+        "l": 2,
         "a": "My phone rang while I was playing.",
         "he": "הטלפון שלי צלצל בזמן ששיחקתי.",
         "m": "rang|while|was playing"
-      },
-      {
-        "k": "compare",
-        "l": 2,
-        "a": "I was making a video.",
-        "b": "I was making a video when my phone rang.",
-        "he": "הייתי באמצע הכנת סרטון כשהטלפון שלי צלצל.",
-        "m1": "was making",
-        "m2": "when|rang"
       },
       {
         "k": "fill",
@@ -284,8 +308,8 @@
       {
         "k": "en",
         "l": 1,
-        "a": "He noticed a new comment.",
-        "he": "הוא הבחין בתגובה חדשה.",
+        "a": "He noticed a comment.",
+        "he": "הוא הבחין בתגובה.",
         "m": "noticed"
       },
       {
@@ -345,28 +369,6 @@
         "m2": "thought|was"
       },
       {
-        "k": "correct",
-        "l": 3,
-        "q": "I was knowing the answer when he asked me.",
-        "a": "I knew the answer when he asked me.",
-        "he": "ידעתי את התשובה כשהוא שאל אותי.",
-        "m": "knew"
-      },
-      {
-        "k": "en",
-        "l": 1,
-        "a": "He wanted more free time.",
-        "he": "הוא רצה יותר זמן פנוי.",
-        "m": "wanted"
-      },
-      {
-        "k": "he",
-        "l": 2,
-        "a": "At that moment, she was thinking about a new plan.",
-        "he": "באותו רגע היא חשבה על תוכנית חדשה.",
-        "m": "At that moment|was thinking"
-      },
-      {
         "k": "read",
         "l": 3,
         "a": "Dan was editing a video when his computer suddenly stopped working. He decided to ask his sister for help.",
@@ -414,9 +416,9 @@
       {
         "k": "correct",
         "l": 3,
-        "q": "He did not went to school yesterday.",
-        "a": "He did not go to school yesterday.",
-        "he": "הוא לא הלך לבית הספר אתמול.",
+        "q": "He did not went to school yesterday because he was sick.",
+        "a": "He did not go to school yesterday because he was sick.",
+        "he": "הוא לא הלך לבית הספר אתמול כי הוא היה חולה.",
         "m": "did not go"
       },
       {
@@ -464,20 +466,11 @@
         "m": "decided"
       },
       {
-        "k": "fill",
-        "l": 2,
-        "q": "At that moment, she ___ about her plan.",
-        "opts": "was thinking / were thinking / thinking",
-        "a": "At that moment, she was thinking about her plan.",
-        "he": "באותו רגע היא חשבה על התוכנית שלה.",
-        "m": "was thinking"
-      },
-      {
-        "k": "read",
-        "l": 3,
-        "a": "While Tom was walking home, he saw his friend. They stopped and talked for a few minutes.",
-        "q": "מה טום עשה כאשר ראה את חברו, ומה קרה לאחר מכן?",
-        "he": "הוא היה בדרך הביתה. הם עצרו ודיברו במשך כמה דקות."
+        "k": "en",
+        "l": 1,
+        "a": "He wanted more free time.",
+        "he": "הוא רצה יותר זמן פנוי.",
+        "m": "wanted"
       }
     ]
   ]
