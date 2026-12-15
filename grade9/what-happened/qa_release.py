@@ -44,6 +44,9 @@ with sync_playwright() as p:
    if i:page.locator('[data-step="1"]').click()
    assert page.locator('body > nav.nav #counter').inner_text()==f'{i+1} / 120',(i,page.locator('body > nav.nav #counter').inner_text())
    page.wait_for_function("document.querySelector('#signal').dataset.level === document.querySelector('.slide.active').dataset.level")
+   # Verify the visible level is not under the fixed QR remote or another control.
+   if page.locator('.slide.active').get_attribute('data-level')!='0':
+    assert page.evaluate("""() => {const el=document.querySelector('.lesson-level'),r=el.getBoundingClientRect(),t=document.elementFromPoint(r.left+r.width/2,r.top+r.height/2);return r.left>=0&&r.right<=innerWidth&&r.top>=0&&r.bottom<=innerHeight&&(t===el||el.contains(t))}"""),(w,h,i+1,'difficulty signal occluded')
    b=page.evaluate("""() => {const s=document.querySelector('.slide.active'),f=s.querySelector('.frame'),r=f.getBoundingClientRect(),a=s.getBoundingClientRect(),cs=getComputedStyle(s);return {top:r.top,bottom:r.bottom,left:r.left,right:r.right,max:a.bottom-parseFloat(cs.paddingBottom),min:a.top+parseFloat(cs.paddingTop),scroll:s.scrollHeight-s.clientHeight,text:f.innerText}}""")
    if b['left']<-2 or b['right']>w+2 or b['bottom']>b['max']+5 or b['top']<b['min']-5:
     failures.append((i+1,b));page.screenshot(path=str(out/f'{w}x{h}-issue-{i+1:03}.png'),animations='disabled')
