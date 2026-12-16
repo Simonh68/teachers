@@ -29,6 +29,10 @@ jobs:
           python -m pip install --quiet torch==2.6.0 --index-url https://download.pytorch.org/whl/cpu
           python -m pip install --quiet 'kokoro==0.9.4' 'soundfile==0.13.1' 'numpy<3' 'transformers<5' 'huggingface-hub<1' playwright pillow
           python -m playwright install --with-deps chromium
+      - uses: actions/cache/restore@v4
+        with:
+          path: grade7/a-day-at-school/audio
+          key: grade7-school-day-20261216-cumulative-61
       - name: Prepare classroom files and generate all approved Kokoro recordings
         env:
           HF_HUB_DISABLE_XET: '1'
@@ -111,6 +115,10 @@ jobs:
           subprocess.run(['node','--check',str(tmp)],check=True)
           print('CONTENT_OK: 124 slides (55/31/38), 15 task stops, 3 independent, 61 clips, 4 parallel worksheets')
           PY
+      - uses: actions/cache/save@v4
+        with:
+          path: grade7/a-day-at-school/audio
+          key: grade7-school-day-20261216-cumulative-61
       - name: Check every slide on desktop and phone, navigation, resume and actual timed playback
         run: |
           set -euo pipefail
@@ -144,7 +152,7 @@ jobs:
                   for i,s in enumerate(slide_data):
                       page.evaluate('(i)=>window.__lesson.render(i,false)',i)
                       assert page.locator('#part').inner_text()=='Part '+s['part']
-                      assert page.locator('#counter').inner_text()==f"{s['number']}/{s['total']}"
+                      assert page.locator('body > nav #counter').inner_text()==f"{s['number']}/{s['total']}"
                       assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+1')
                       layout=page.evaluate("""()=>{const m=document.getElementById('stage'),r=m.getBoundingClientRect();return [...m.querySelectorAll('p,h1,div.words')].filter(e=>getComputedStyle(e).visibility!=='hidden').map(e=>({text:e.textContent.slice(0,60),box:e.getBoundingClientRect().toJSON()})).filter(e=>e.box.left<r.left-2||e.box.right>r.right+2||e.box.top<r.top-2||e.box.bottom>r.bottom+2)}""")
                       assert not layout,(width,height,i+1,layout)
@@ -161,14 +169,14 @@ jobs:
                       assert active==str(s['level'])
                       if width==1280:
                           page.screenshot(path=str(out/f'{i+1:03}.png'),animations='disabled')
-                  assert page.locator('#next').is_disabled()
+                  assert page.locator('body > nav #next').is_disabled()
                   page.keyboard.press('ArrowUp')
-                  assert page.locator('#counter').inner_text()=='37/38'
+                  assert page.locator('body > nav #counter').inner_text()=='37/38'
                   page.reload(wait_until='domcontentloaded')
-                  assert page.locator('#counter').inner_text()=='37/38'
+                  assert page.locator('body > nav #counter').inner_text()=='37/38'
                   page.evaluate('window.__lesson.render(0,false)')
                   page.keyboard.press('ArrowDown')
-                  assert page.locator('#counter').inner_text()=='2/55'
+                  assert page.locator('body > nav #counter').inner_text()=='2/55'
                   if width==1280:
                       page.evaluate('window.__lesson.render(3,true)')
                       page.wait_for_timeout(3200)
@@ -179,7 +187,7 @@ jobs:
                       page.keyboard.press('ArrowDown')
                       assert page.evaluate('window.__lesson.audio.paused')
                       if remote.locator('#close').is_visible():remote.locator('#close').click()
-                      page.locator('#play').click()
+                      page.locator('body > header #play').click()
                       page.wait_for_function('!window.__lesson.audio.paused || (window.__lesson.audio.ended && window.__lesson.audio.currentTime>0)')
                   assert not errors,errors
                   page.close()
