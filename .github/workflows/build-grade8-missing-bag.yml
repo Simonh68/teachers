@@ -9,7 +9,7 @@ permissions:
   actions: write
 concurrency:
   group: grade8-missing-bag-release
-  cancel-in-progress: false
+  cancel-in-progress: true
 jobs:
   build:
     runs-on: ubuntu-24.04
@@ -52,9 +52,24 @@ jobs:
           for n in [1,2,4,5,7,8,10,11,13,14]:
               assert sorted(s['level'] for s in slides if s['kind']=='answers' and s['task']==n)==[1,2,3]
           assert not re.search(r'There (?:is|are|was|were) not',html,re.I)
+          question_sequences={}
+          for s in slides:
+              if s['kind']=='question-build':
+                  question_sequences.setdefault(s['group'],[]).append(s)
+          assert len(question_sequences)==9
+          assert sum(map(len,question_sequences.values()))==26
+          for group,seq in question_sequences.items():
+              assert [s['stage'] for s in seq]==list(range(1,len(seq)+1))
+              assert len(seq) in (2,3)
+              for j,s in enumerate(seq):
+                  assert len(s['rows'])==j+1 and s['rows'][-1]==s['en']==s['voice']
+                  assert s['rows'][:-1]==(seq[j-1]['rows'] if j else [])
+                  assert all(f.lower() in s['en'].lower() for f in s['focuses'])
+          assert 'question-build-line' in html
+
           plan=json.loads((pending/'audio-plan.json').read_text())
           assert plan['voice']=='am_michael' and plan['speed']==0.85
-          assert len(plan['clips'])==80 and len({v['file'] for v in plan['clips']})==80
+          assert len(plan['clips'])==92 and len({v['file'] for v in plan['clips']})==92
           expected={s['audio']+'.mp3':s['voice'] for s in slides if 'audio' in s}
           assert expected=={v['file']:v['text'] for v in plan['clips']}
           assert all(not re.search(r'[\u0590-\u05ff]',v['text']) for v in plan['clips'])
@@ -74,7 +89,7 @@ jobs:
                   dest=target/item['file']
                   subprocess.run(['ffmpeg','-v','error','-y','-i',str(wav),'-ar','24000','-ac','1','-b:a','64k',str(dest)],check=True)
                   subprocess.run(['ffmpeg','-v','error','-xerror','-i',str(dest),'-f','null','-'],check=True)
-              print(f'Neural recording {i}/80 verified: {item["file"]}',flush=True)
+              print(f'Neural recording {i}/92 verified: {item["file"]}',flush=True)
           assert set(p.name for p in target.glob('*.mp3'))==set(expected)
           (target/'manifest.json').write_text(json.dumps(plan,ensure_ascii=False,indent=2)+'\n')
           (root/'index.html').write_text(html,encoding='utf-8')
@@ -85,7 +100,7 @@ jobs:
           for code in ['41','42','43','44']:assert txt.count('VERSION '+code)==2
           tmp=pathlib.Path('/tmp/missing-bag-deck.js');tmp.write_text(html.split('<script>',1)[1].split('</script>',1)[0])
           subprocess.run(['node','--check',str(tmp)],check=True)
-          print('Content QA: 150 slides in 75/45/30; 15 matching written checkpoints; 5 independent; 80 verified neural recordings; 4 two-page print versions')
+          print('Content QA: 150 slides in 75/45/30; 15 matching written checkpoints; 5 independent; 92 verified neural recordings; 4 two-page print versions')
           PY
       - name: Verify all slides on desktop and mobile, keyboard, resume, timed neural audio and shared remote mounting
         run: |
@@ -114,6 +129,7 @@ jobs:
                   page.wait_for_function('window.__lesson.slides.length===150')
                   page.wait_for_function('window.teachersPhoneRemote !== undefined')
                   page.evaluate('window.__lesson.render(0,false)')
+                  previous_question_rows={}
                   for i in range(150):
                       page.evaluate('(i)=>window.__lesson.render(i,false)',i)
                       part,number,total=('A',i+1,75) if i<75 else ('B',i-74,45) if i<120 else ('C',i-119,30)
@@ -122,6 +138,29 @@ jobs:
                       assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+1')
                       layout=page.evaluate("""()=>{const m=document.getElementById('main'),r=m.getBoundingClientRect();return [...m.querySelectorAll('div')].filter(e=>getComputedStyle(e).visibility!=='hidden').map(e=>({text:e.textContent.slice(0,60),box:e.getBoundingClientRect().toJSON()})).filter(e=>e.box.left<r.left-2||e.box.right>r.right+2||e.box.top<r.top-2||e.box.bottom>r.bottom+2)}""")
                       assert not layout,(width,height,i+1,layout)
+                      s=page.evaluate('window.__lesson.slides[window.__lesson.index]')
+                      if s['kind']=='question-build':
+                          rows=page.locator('.question-build-line')
+                          assert rows.count()==3
+                          visible=[]
+                          for j in range(3):
+                              row=rows.nth(j)
+                              if j<s['stage']:
+                                  assert row.inner_text()==s['rows'][j],(i,j)
+                                  assert row.evaluate('(e)=>getComputedStyle(e).textAlign')=='left'
+                                  assert row.evaluate('(e)=>getComputedStyle(e).direction')=='ltr'
+                                  b=row.bounding_box()
+                                  assert b and b['height']>0
+                                  assert row.evaluate('(e)=>e.scrollHeight<=e.clientHeight+2 && e.scrollWidth<=e.clientWidth+2'),(width,height,i,j)
+                                  assert row.locator('mark').count()==(len(s['focuses']) if j==s['stage']-1 else 0)
+                                  visible.append((b['x'],b['y'],b['width'],b['height']))
+                              else:
+                                  assert row.get_attribute('aria-hidden')=='true'
+                                  assert row.inner_text()==''
+                          past=previous_question_rows.get(s['group'],[])
+                          assert all(all(abs(a-b)<1 for a,b in zip(prev,new)) for prev,new in zip(past,visible)),(width,height,i,past,visible)
+                          previous_question_rows[s['group']]=visible
+
                       if width==1280:
                           page.screenshot(path=str(out/f'{i+1:03}.png'),animations='disabled')
                   assert page.locator('#next').is_disabled()
@@ -143,6 +182,13 @@ jobs:
                       assert page.evaluate('window.__lesson.audio.paused')
                       page.locator('#play').click()
                       page.wait_for_function('!window.__lesson.audio.paused || window.__lesson.audio.ended')
+                      page.evaluate("window.__lesson.render(23)")
+                      page.wait_for_timeout(3200)
+                      assert page.evaluate('window.__lesson.audio.paused')
+                      page.wait_for_timeout(1500)
+                      page.wait_for_function('!window.__lesson.audio.paused || window.__lesson.audio.ended')
+                      assert page.evaluate('window.__lesson.audio.src.endsWith(window.__lesson.slides[23].audio+".mp3")')
+
                   assert not errors,errors
                   page.close()
               browser.close()
@@ -152,7 +198,7 @@ jobs:
                   pic=Image.open(out/f'{group*30+j+1:03}.png').convert('RGB').resize((320,180))
                   sheet.paste(pic,((j%5)*320,(j//5)*180))
               sheet.save(out/f'montage-{group+1}.jpg',quality=88)
-          print('Verified all 150 slides in 3 viewport sizes, keyboard, local resume, four-second recording, replay and remote mounting')
+          print('Verified all 150 slides on 3 viewport sizes, 26 left-aligned cumulative question slides (stable positions), keyboard, local resume, four-second recording, replay and remote mounting')
           PY
       - uses: actions/upload-artifact@v4
         if: always()
