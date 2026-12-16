@@ -1,0 +1,149 @@
+name: Release Grade 9 Avengers Doomsday worksheet
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/release-grade9-avengers-worksheet.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: grade9-avengers-worksheet-release
+  cancel-in-progress: false
+jobs:
+  release:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: classroom/grade9
+          fetch-depth: 0
+      - name: Restore and validate the new PDF
+        run: |
+          set -euo pipefail
+          git fetch origin work/grade9-avengers-worksheet-20261216
+          git show origin/work/grade9-avengers-worksheet-20261216:grade9/what-happened/avengers-worksheet.pdf.b64 | base64 -d > grade9/what-happened/Grade9_Avengers_Doomsday.pdf
+          echo 'ce53466757e7b364d1552cb58a3e199c0f50307e8f91f2c9a3cf9764fa2b6165  grade9/what-happened/Grade9_Avengers_Doomsday.pdf' | sha256sum -c
+          python - <<'PY'
+          from pathlib import Path
+          p = Path('grade9/what-happened/Grade9_Avengers_Doomsday.pdf')
+          assert p.read_bytes().startswith(b'%PDF-') and b'%%EOF' in p.read_bytes()[-100:]
+          assert len(p.read_bytes()) > 40000
+          PY
+      - name: Replace active worksheet links without changing the lesson
+        run: |
+          set -euo pipefail
+          git config user.name 'Teachers Lesson Builder'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          python - <<'PY'
+          from pathlib import Path
+          import json, re
+          old='Grade9_The_Dark_Side_of_Being_Famous.pdf'
+          new='Grade9_Avengers_Doomsday.pdf'
+          url='grade9/what-happened/'+new
+          material_id='grade9-avengers-unseen-20261216'
+          mf=Path('grade9/manifest.json')
+          data=json.loads(mf.read_text())
+          materials=data['materials']
+          deck=next(item for item in materials if item['id']=='grade9-what-happened')
+          deck['worksheet']=url
+          materials=[item for item in materials if item['id'] not in {'grade9-famous-unseen-20261215',material_id}]
+          materials.insert(0, {'id':material_id,'title':'Avengers: Doomsday · A Hero Beyond the Screen','unit':'Reading','url':url,'description':'אנסין A4 · 250 מילים · 5 שאלות ו־6 משפטי תרגום · A2.1 / A2.2 / B1.1 · Past Simple, Past Progressive, When and While · ללא ספוילרים','created':'2026-12-16','createdHebrew':'ו׳ בטבת תשפ״ז'})
+          data['materials']=materials
+          mf.write_text(json.dumps(data,ensure_ascii=False,indent=2)+'\n')
+          p=Path('grade9/index.html'); s=p.read_text()
+          oldlink='<a style="color:white;display:inline-block;padding:10px" href="./what-happened/'+old+'">The Dark Side of Being Famous · PDF</a> '
+          if oldlink in s:
+              assert s.count(oldlink)==1
+              s=s.replace(oldlink,'',1)
+          if 'id="avengers-worksheet-material"' not in s:
+              anchor='<section id="what-happened-material"'
+              assert s.count(anchor)==1
+              card='<section id="avengers-worksheet-material" style="position:relative;z-index:10;padding:16px;background:#102b43;border-bottom:2px solid #a3e635;text-align:center;color:white"><strong lang="en" dir="ltr" style="display:block;font-size:24px">Avengers: Doomsday · A Hero Beyond the Screen</strong><p>250 מילים · 5 שאלות · 6 משפטי תרגום · A2.1 / A2.2 / B1.1 · ללא ספוילרים</p><a style="color:#07111f;background:#a3e635;padding:10px;border-radius:8px;display:inline-block" href="./what-happened/'+new+'">דף עבודה להדפסה · PDF</a><small style="display:block;margin-top:8px">נוצר: ו׳ בטבת תשפ״ז · 16.12.2026</small></section>\n'
+              s=s.replace(anchor,card+anchor,1)
+          assert s.index('id="avengers-worksheet-material"') < s.index('id="what-happened-material"')
+          assert new in s and old not in s
+          p.write_text(s)
+          p=Path('grade9/what-happened/index.html'); s=p.read_text()
+          if old in s:
+              assert s.count(old)==1
+              s=s.replace(old,new)
+          assert s.count(new)==1 and len(re.findall(r'<section class="slide ',s))==120
+          assert len(set(re.findall(r'data-audio="([^"]+)"',s)))==70
+          p.write_text(s)
+          assert Path('grade9/what-happened/'+old).is_file(), 'Preserve prior worksheet link'
+          assert Path('grade9/what-happened/Grade9_Unseen_and_Translation_A2.pdf').is_file()
+          assert len(list(Path('grade9/what-happened/audio').glob('*.mp3')))==70
+          print('PASS: new PDF first in Grade 9 manifest and class page, slide deck worksheet link updated, 120 slides and 70 recordings retained.')
+          PY
+          git add grade9/manifest.json grade9/index.html grade9/what-happened/index.html grade9/what-happened/Grade9_Avengers_Doomsday.pdf
+          if ! git diff --cached --quiet; then
+            git commit -m 'Publish Avengers Doomsday worksheet and replace Grade 9 active handout links'
+            git push origin HEAD:classroom/grade9
+          fi
+          echo "Grade 9 source revision: $(git rev-parse HEAD)" >> "$GITHUB_STEP_SUMMARY"
+      - name: Place the new handout first on the stable homepage
+        run: |
+          set -euo pipefail
+          git fetch origin main
+          git switch -C main origin/main
+          python - <<'PY'
+          from pathlib import Path
+          p=Path('index.html')
+          s=p.read_text()
+          old='<a href="grade9/what-happened/Grade9_The_Dark_Side_of_Being_Famous.pdf" type="application/pdf">The Dark Side of Being Famous · PDF</a>'
+          if old in s:
+              assert s.count(old)==1
+              s=s.replace(old,'',1)
+          if 'id="grade9-avengers-unseen-20261216"' not in s:
+              anchor='<div id="grade9" class="grade-panel list hidden">'
+              assert s.count(anchor)==1
+              card='<a class="material" id="grade9-avengers-unseen-20261216" href="grade9/what-happened/Grade9_Avengers_Doomsday.pdf" type="application/pdf"><div><span class="tag">חדש · כיתה ט׳ · A2.1 / A2.2 / B1.1</span><h3 lang="en" dir="ltr">Avengers: Doomsday · A Hero Beyond the Screen</h3><p>אנסין להדפסה: 250 מילים, 5 שאלות ו־6 משפטי תרגום · ללא ספוילרים</p><div class="created"><span class="label">נוצר:</span> ו׳ בטבת תשפ״ז · <time datetime="2026-12-16">16.12.2026</time></div></div><span class="arrow">←</span></a>'
+              s=s.replace(anchor,anchor+card,1)
+          assert s.index('id="grade9-avengers-unseen-20261216"')<s.index('id="grade9-what-happened"')
+          assert 'Grade9_Avengers_Doomsday.pdf' in s and 'Grade9_The_Dark_Side_of_Being_Famous.pdf' not in s
+          p.write_text(s)
+          PY
+          git add index.html
+          if ! git diff --cached --quiet; then
+            git commit -m 'Place Grade 9 Avengers worksheet first on the homepage'
+            git push origin main
+          fi
+          echo "Stable homepage SHA: $(git rev-parse HEAD)" >> "$GITHUB_STEP_SUMMARY"
+      - name: Dispatch classroom publication
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run publish-classrooms.yml --ref main --repo "$GITHUB_REPOSITORY"
+      - name: Verify new public PDF and all entry point links
+        run: |
+          python - <<'PY'
+          import hashlib, time, urllib.request, json, os
+          root='https://simonh68.github.io/teachers/'
+          pdf='grade9/what-happened/Grade9_Avengers_Doomsday.pdf'
+          def get(path):
+              req=urllib.request.Request(root+path+'?avengers_check='+os.environ['GITHUB_RUN_ID']+'-'+str(time.time_ns()),headers={'Cache-Control':'no-cache','User-Agent':'TeachersReleaseQA/1.0'})
+              with urllib.request.urlopen(req,timeout=30) as r:
+                  assert r.status==200
+                  return r.read()
+          error=None
+          for attempt in range(30):
+              try:
+                  assert hashlib.sha256(get(pdf)).hexdigest()=='ce53466757e7b364d1552cb58a3e199c0f50307e8f91f2c9a3cf9764fa2b6165'
+                  main=get('index.html').decode()
+                  grade=get('grade9/').decode()
+                  deck=get('grade9/what-happened/').decode()
+                  manifest=json.loads(get('data/grade9.json'))
+                  assert main.index('id="grade9-avengers-unseen-20261216"') < main.index('id="grade9-what-happened"')
+                  assert grade.index('id="avengers-worksheet-material"') < grade.index('id="what-happened-material"')
+                  assert 'href="Grade9_Avengers_Doomsday.pdf"' in deck
+                  assert manifest['materials'][0]['url']==pdf
+                  print('PASS: GitHub Pages returns the exact new PDF; homepage, Grade 9 page, deck and manifest all point to it.')
+                  break
+              except Exception as exc:
+                  error=exc
+                  print('Waiting for updated Pages deployment:',repr(exc),flush=True)
+                  time.sleep(10)
+          else:
+              raise RuntimeError('Live verification did not pass') from error
+          PY
