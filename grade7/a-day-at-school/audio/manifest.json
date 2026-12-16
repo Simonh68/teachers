@@ -1,0 +1,250 @@
+{
+  "voice": "am_michael",
+  "speed": 0.85,
+  "clips": [
+    {
+      "text": "I have a bag.",
+      "file": "60ebf136fcae8fd9.mp3"
+    },
+    {
+      "text": "He has a bag.",
+      "file": "e78a32dd8ad8e723.mp3"
+    },
+    {
+      "text": "She has a pen.",
+      "file": "761e2275e8f91229.mp3"
+    },
+    {
+      "text": "notebook\npencil case\nruler\nbottle",
+      "file": "acd4c334d68d1a41.mp3"
+    },
+    {
+      "text": "I have a notebook now.",
+      "file": "2c303fecb329b7d2.mp3"
+    },
+    {
+      "text": "I have a new notebook in my bag.",
+      "file": "5a08662cd2742abc.mp3"
+    },
+    {
+      "text": "Dan has a pencil case.",
+      "file": "0965084a780d5c8a.mp3"
+    },
+    {
+      "text": "Dan has a blue pencil case in his bag.",
+      "file": "b7d60d1e2b189792.mp3"
+    },
+    {
+      "text": "There is a dog.",
+      "file": "20a55f2761500a95.mp3"
+    },
+    {
+      "text": "There are two dogs.",
+      "file": "56eb434352a88f78.mp3"
+    },
+    {
+      "text": "There is a book on the desk.",
+      "file": "d4edcb53b1071238.mp3"
+    },
+    {
+      "text": "There are two books.",
+      "file": "8e1d5eb278d4cc8e.mp3"
+    },
+    {
+      "text": "on the desk\non the shelf\nnear the door\nposter",
+      "file": "4995f08be155ae50.mp3"
+    },
+    {
+      "text": "There is a clock on the desk.",
+      "file": "2f9e49a4f7644ee6.mp3"
+    },
+    {
+      "text": "There is a clock on the desk now.",
+      "file": "119038791d7d78b2.mp3"
+    },
+    {
+      "text": "There are two notebooks on the desk.",
+      "file": "738b9dceb87d4e67.mp3"
+    },
+    {
+      "text": "There are two notebooks on the desk today.",
+      "file": "8b728bf982699d83.mp3"
+    },
+    {
+      "text": "I have a bike.",
+      "file": "16865b73f371d968.mp3"
+    },
+    {
+      "text": "I had a bike yesterday.",
+      "file": "07f8a67823cfbc7b.mp3"
+    },
+    {
+      "text": "There was a dog.",
+      "file": "af6d427cd0bc12f0.mp3"
+    },
+    {
+      "text": "There were two dogs.",
+      "file": "85d8c3908c0949f4.mp3"
+    },
+    {
+      "text": "yesterday morning\nat break time\nbefore the lesson\nclassroom",
+      "file": "5077e76a54cb9df4.mp3"
+    },
+    {
+      "text": "Yesterday I had a sandwich.",
+      "file": "0dda3d0fe4fdbf91.mp3"
+    },
+    {
+      "text": "Yesterday I had a sandwich at break time.",
+      "file": "a4811597d8c65d21.mp3"
+    },
+    {
+      "text": "There was a clock on the desk yesterday.",
+      "file": "b7ae048ba7ec54cc.mp3"
+    },
+    {
+      "text": "There was a clock on the desk yesterday morning.",
+      "file": "6669a5bda05243aa.mp3"
+    },
+    {
+      "text": "I do not have a bag.",
+      "file": "d54aae1c6dfd4336.mp3"
+    },
+    {
+      "text": "She does not have a pen.",
+      "file": "98464536a4f5a81d.mp3"
+    },
+    {
+      "text": "There is no dog.",
+      "file": "22baec76068a0a84.mp3"
+    },
+    {
+      "text": "There are no dogs.",
+      "file": "db20212e6e5259e7.mp3"
+    },
+    {
+      "text": "There is no book.",
+      "file": "2a38606828d480a4.mp3"
+    },
+    {
+      "text": "There are no books.",
+      "file": "7d50513764ebebd6.mp3"
+    },
+    {
+      "text": "I do not have a notebook.",
+      "file": "b55c9ef68336050f.mp3"
+    },
+    {
+      "text": "I do not have a notebook in my bag today.",
+      "file": "ee6cbaf0e9347852.mp3"
+    },
+    {
+      "text": "Dan does not have a pencil case.",
+      "file": "38065699d54f51e5.mp3"
+    },
+    {
+      "text": "Dan does not have a pencil case in his bag today.",
+      "file": "9f8e507a4d0272ea.mp3"
+    },
+    {
+      "text": "There is no clock in the classroom.",
+      "file": "0362f496e33f52e2.mp3"
+    },
+    {
+      "text": "There is no clock in the classroom today.",
+      "file": "fa4dc6dc4969b006.mp3"
+    },
+    {
+      "text": "There are no books on the desk.",
+      "file": "0e2b1121d9f29832.mp3"
+    },
+    {
+      "text": "There are no books on the desk now.",
+      "file": "ddae755ceb18b228.mp3"
+    },
+    {
+      "text": "There is a house on the street.",
+      "file": "4d2bd640689f8f5d.mp3"
+    },
+    {
+      "text": "Is there a house on the street?",
+      "file": "b52165ed20ac67e7.mp3"
+    },
+    {
+      "text": "Why is there a house on the street?",
+      "file": "89b39e659f9cf5dc.mp3"
+    },
+    {
+      "text": "Does she have a pen?",
+      "file": "f3623e6c69286db8.mp3"
+    },
+    {
+      "text": "Why does she have a pen?",
+      "file": "7deac9c43ff98f73.mp3"
+    },
+    {
+      "text": "Are there two books?",
+      "file": "3bd8f09cfaad224b.mp3"
+    },
+    {
+      "text": "How many books are there?",
+      "file": "9ad4d51f55c80663.mp3"
+    },
+    {
+      "text": "Was there a dog?",
+      "file": "fe451eccc90203a0.mp3"
+    },
+    {
+      "text": "Why was there a dog?",
+      "file": "dbb3b09af0a87279.mp3"
+    },
+    {
+      "text": "I had a book yesterday.",
+      "file": "715951686ae2ae0e.mp3"
+    },
+    {
+      "text": "Did I have a book yesterday?",
+      "file": "0443c57f023cc6b9.mp3"
+    },
+    {
+      "text": "Why did I have a book yesterday?",
+      "file": "12ab4d2c3078f357.mp3"
+    },
+    {
+      "text": "Does he have a bag?",
+      "file": "cccb87f12d5f72da.mp3"
+    },
+    {
+      "text": "Did he have a bag?",
+      "file": "cd533c7ae8407867.mp3"
+    },
+    {
+      "text": "Does Dan have a pencil case?",
+      "file": "5024761b71c4ed6f.mp3"
+    },
+    {
+      "text": "Does Dan have a pencil case in his bag?",
+      "file": "92dcc89cee5935d9.mp3"
+    },
+    {
+      "text": "Are there two notebooks on the desk?",
+      "file": "c8c476889b4b7c08.mp3"
+    },
+    {
+      "text": "Are there two notebooks on the desk now?",
+      "file": "6e0d6e7ba1aa29fc.mp3"
+    },
+    {
+      "text": "There are no books on the shelf.",
+      "file": "202aa668f1eb7e57.mp3"
+    },
+    {
+      "text": "Did he have a ruler yesterday?",
+      "file": "35ef9d04c524f2ae.mp3"
+    },
+    {
+      "text": "There was a bag near the door.",
+      "file": "61eacbb3e6258d79.mp3"
+    }
+  ]
+}

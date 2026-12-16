@@ -3,6 +3,23 @@
   "grade": 7,
   "materials": [
     {
+      "id": "grade7-a-day-at-school-20261216",
+      "title": "A Day at School · חזרה וצעד אחד קדימה",
+      "url": "grade7/a-day-at-school/",
+      "unit": "כיתה ז׳ · 124 שקפים · 15 משימות",
+      "description": "Have / Has / Had, There is / are / was / were, שאלה ושלילה, שלוש רמות לבחירה, ארבע גרסאות דף עבודה והקראה מוקלטת.",
+      "created": "2026-12-16",
+      "worksheet": "grade7/a-day-at-school/worksheet.pdf"
+    },
+    {
+      "id": "grade7-a-day-at-school-worksheet",
+      "title": "A Day at School · דף עבודה",
+      "url": "grade7/a-day-at-school/worksheet.pdf",
+      "unit": "כיתה ז׳ · PDF להדפסה",
+      "description": "15 משימות, 4 גרסאות, שני עמודים לכל תלמיד.",
+      "created": "2026-12-16"
+    },
+    {
       "id": "grade7-have-has-there-75",
       "title": "Have / Has · There is / There are",
       "url": "grade7/have-has-there-is-are/",
