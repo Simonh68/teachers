@@ -3,21 +3,21 @@
   "grade": 9,
   "materials": [
     {
+      "id": "grade9-avengers-unseen-20261216",
+      "title": "Avengers: Doomsday · A Hero Beyond the Screen",
+      "unit": "Reading",
+      "url": "grade9/what-happened/Grade9_Avengers_Doomsday.pdf",
+      "description": "אנסין A4 · 250 מילים · 5 שאלות ו־6 משפטי תרגום · A2.1 / A2.2 / B1.1 · Past Simple, Past Progressive, When and While · ללא ספוילרים",
+      "created": "2026-12-16",
+      "createdHebrew": "ו׳ בטבת תשפ״ז"
+    },
+    {
       "id": "grade9-what-happened",
       "title": "What Happened? · Past Simple & Past Progressive",
       "url": "grade9/what-happened/",
       "unit": "Grammar",
       "description": "120 שקפים · A2.1, A2.2, B1.1 · מחזור 10 שקפים: 4 נגישים, 4 ברמת כיתה, 2 אתגר · When, While, Stative Verbs · הקראה מוקלטת ועתודת חזרה",
-      "worksheet": "grade9/what-happened/Grade9_The_Dark_Side_of_Being_Famous.pdf",
-      "created": "2026-12-15",
-      "createdHebrew": "ו׳ בטבת תשפ״ז"
-    },
-    {
-      "id": "grade9-famous-unseen-20261215",
-      "title": "The Dark Side of Being Famous · אנסין A2.1–A2.2",
-      "unit": "Reading",
-      "url": "grade9/what-happened/Grade9_The_Dark_Side_of_Being_Famous.pdf",
-      "description": "עמוד A4 · 255 מילים · 5 שאלות ו־6 משפטי תרגום, חזרה על הווה פשוט וממושך ופעלי מצב",
+      "worksheet": "grade9/what-happened/Grade9_Avengers_Doomsday.pdf",
       "created": "2026-12-15",
       "createdHebrew": "ו׳ בטבת תשפ״ז"
     },
