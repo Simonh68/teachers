@@ -9,7 +9,7 @@ permissions:
   actions: write
 concurrency:
   group: grade7-school-day-release
-  cancel-in-progress: false
+  cancel-in-progress: true
 jobs:
   build:
     runs-on: ubuntu-24.04
@@ -40,11 +40,11 @@ jobs:
           import numpy as np
           import soundfile as sf
           from kokoro import KPipeline
-          release=json.loads(pathlib.Path('lesson-staging/grade7-school-day-20261216/release.json').read_text(encoding='utf-8'))
+          release=json.loads(pathlib.Path('lesson-staging/grade7-school-day-20261216/release-v2.json').read_text(encoding='utf-8'))
           html=release['page']
           slides=json.JSONDecoder().raw_decode(html.split('const slides=',1)[1])[0]
           mapping=json.JSONDecoder().raw_decode(html.split('const recordings=',1)[1])[0]
-          assert len(slides)==115 and Counter(s['part'] for s in slides)=={'A':55,'B':30,'C':30}
+          assert len(slides)==124 and Counter(s['part'] for s in slides)=={'A':55,'B':31,'C':38}
           assert [s['n'] for s in slides if s['kind']=='work']==list(range(1,16))
           assert [s['n'] for s in slides if s['kind']=='work' and s['independent']]==[7,14,15]
           for n in range(1,16):
@@ -54,19 +54,35 @@ jobs:
                   assert [s['kind'] for s in items]==['task','work','task','task','task']
                   assert not items[0]['reveal'] and all(s['reveal'] for s in items[2:])
                   assert [s['level'] for s in items[2:]]==[1,2,3]
+          cumulative=[s for s in slides if s['kind']=='cumulative']
+          assert len(cumulative)==37
+          for idx,s in enumerate(slides):
+              if s['kind']=='cumulative':
+                  assert s['audio']==s['rows'][s['shown']-1]['en']
+                  if s['shown']>1:assert slides[idx-1]['rows']==s['rows'] and slides[idx-1]['shown']==s['shown']-1
+          house=[s for s in cumulative if s['rows'][0]['en']=='There is a house on the street.']
+          assert [s['audio'] for s in house]==['There is a house on the street.','Is there a house on the street?','Why is there a house on the street?']
           assert not re.search(r'There (?:is|are|was|were) not',html,re.I)
           root=pathlib.Path('grade7/a-day-at-school');root.mkdir(parents=True,exist_ok=True)
           target=root/'audio';target.mkdir(exist_ok=True)
           plan=release['audio_plan']
           assert plan['voice']=='am_michael' and plan['speed']==0.85
-          assert len(plan['clips'])==52
+          assert len(plan['clips'])==61
           expected={s['audio'] for s in slides if s['audio']}
           assert expected==set(mapping)=={v['text'] for v in plan['clips']}
           assert mapping=={v['text']:'audio/'+v['file'] for v in plan['clips']}
           assert all(not re.search(r'[\u0590-\u05ff]',v['text']) for v in plan['clips'])
+          # Remove only clips that are obsolete in this lesson's previous release.
+          for old in target.glob('*.mp3'):
+              if old.name not in {x['file'] for x in plan['clips']}:old.unlink()
           pipeline=KPipeline(lang_code='a',device='cpu')
           for i,item in enumerate(plan['clips'],1):
               assert re.fullmatch(r'[0-9a-f]{16}\.mp3',item['file'])
+              existing=target/item['file']
+              if existing.exists():
+                  subprocess.run(['ffmpeg','-v','error','-xerror','-i',str(existing),'-f','null','-'],check=True)
+                  print(f'Reused verified recording {i}/61: {item["file"]}',flush=True)
+                  continue
               samples=[]
               for result in pipeline(item['text'],voice=plan['voice'],speed=plan['speed'],split_pattern=r'\n+'):
                   a=np.asarray(result.audio,dtype=np.float32)
@@ -79,11 +95,11 @@ jobs:
                   dest=target/item['file']
                   subprocess.run(['ffmpeg','-v','error','-y','-i',str(wav),'-ar','24000','-ac','1','-b:a','64k',str(dest)],check=True)
                   subprocess.run(['ffmpeg','-v','error','-xerror','-i',str(dest),'-f','null','-'],check=True)
-              print(f'Recording {i}/52 verified: {item["file"]}',flush=True)
+              print(f'Recording {i}/61 verified: {item["file"]}',flush=True)
           assert set(p.name for p in target.glob('*.mp3'))=={v['file'] for v in plan['clips']}
           (target/'manifest.json').write_text(json.dumps(plan,ensure_ascii=False,indent=2)+'\n')
           (root/'index.html').write_text(html,encoding='utf-8')
-          for key,name,expected_pages in [('worksheet','worksheet.pdf',8),('slides_pdf','slides.pdf',115)]:
+          for key,name,expected_pages in [('worksheet','worksheet.pdf',8),('slides_pdf','slides.pdf',124)]:
               pdf=root/name;pdf.write_bytes(base64.b64decode(release[key],validate=True))
               info=subprocess.check_output(['pdfinfo',str(pdf)],text=True)
               assert re.search(r'Pages:\s+'+str(expected_pages)+r'\b',info)
@@ -93,7 +109,7 @@ jobs:
           tmp=pathlib.Path('/tmp/grade7-school-day.js')
           tmp.write_text(html.split('<script>',1)[1].split('</script>',1)[0])
           subprocess.run(['node','--check',str(tmp)],check=True)
-          print('CONTENT_OK: 115 slides (55/30/30), 15 task stops, 3 independent, 52 clips, 4 parallel worksheets')
+          print('CONTENT_OK: 124 slides (55/31/38), 15 task stops, 3 independent, 61 clips, 4 parallel worksheets')
           PY
       - name: Check every slide on desktop and phone, navigation, resume and actual timed playback
         run: |
@@ -118,12 +134,13 @@ jobs:
                   errors=[]
                   page.on('pageerror',lambda err:errors.append(str(err)))
                   page.goto(url,wait_until='domcontentloaded')
-                  page.wait_for_function('window.__lesson.slides.length===115')
+                  page.wait_for_function('window.__lesson.slides.length===124')
                   page.wait_for_function('window.teachersPhoneRemote !== undefined')
                   remote=page.locator('#teachers-qr-remote-host')
                   page.wait_for_timeout(1000)
                   if remote.locator('#close').is_visible():remote.locator('#close').click()
                   slide_data=page.evaluate('window.__lesson.slides')
+                  previous_rows=None
                   for i,s in enumerate(slide_data):
                       page.evaluate('(i)=>window.__lesson.render(i,false)',i)
                       assert page.locator('#part').inner_text()=='Part '+s['part']
@@ -131,15 +148,24 @@ jobs:
                       assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+1')
                       layout=page.evaluate("""()=>{const m=document.getElementById('stage'),r=m.getBoundingClientRect();return [...m.querySelectorAll('p,h1,div.words')].filter(e=>getComputedStyle(e).visibility!=='hidden').map(e=>({text:e.textContent.slice(0,60),box:e.getBoundingClientRect().toJSON()})).filter(e=>e.box.left<r.left-2||e.box.right>r.right+2||e.box.top<r.top-2||e.box.bottom>r.bottom+2)}""")
                       assert not layout,(width,height,i+1,layout)
+                      if s['kind']=='cumulative':
+                          rows=page.locator('.cumulative-stack .en').evaluate_all('(els)=>els.map(e=>({box:e.getBoundingClientRect().toJSON(),html:e.innerHTML,hidden:getComputedStyle(e).visibility==="hidden"}))')
+                          assert len(rows)==len(s['rows'])
+                          assert [r['hidden'] for r in rows]==[j>=s['shown'] for j in range(len(rows))]
+                          if s['shown']>1:
+                              assert previous_rows is not None
+                              for a,b in zip(previous_rows,rows):
+                                  assert a['box']==b['box'] and a['html']==b['html'],(width,height,i+1,a,b)
+                          previous_rows=rows
                       active=page.locator('#signal').get_attribute('data-level')
                       assert active==str(s['level'])
                       if width==1280:
                           page.screenshot(path=str(out/f'{i+1:03}.png'),animations='disabled')
                   assert page.locator('#next').is_disabled()
                   page.keyboard.press('ArrowUp')
-                  assert page.locator('#counter').inner_text()=='29/30'
+                  assert page.locator('#counter').inner_text()=='37/38'
                   page.reload(wait_until='domcontentloaded')
-                  assert page.locator('#counter').inner_text()=='29/30'
+                  assert page.locator('#counter').inner_text()=='37/38'
                   page.evaluate('window.__lesson.render(0,false)')
                   page.keyboard.press('ArrowDown')
                   assert page.locator('#counter').inner_text()=='2/55'
@@ -166,7 +192,7 @@ jobs:
                   pic=Image.open(f).convert('RGB').resize((320,180))
                   sheet.paste(pic,((j%5)*320,(j//5)*180))
               sheet.save(out/f'montage-{group+1}.jpg',quality=88)
-          print('BROWSER_OK: 115 slides at three viewport sizes, resume, keyboard, actual playback and remote mounting')
+          print('BROWSER_OK: 124 slides at three viewport sizes, resume, keyboard, actual playback and remote mounting')
           PY
       - name: Try actual shared QR pairing and navigation
         continue-on-error: true
@@ -211,14 +237,17 @@ jobs:
           from pathlib import Path
           import json
           p=Path('grade7/manifest.json');d=json.loads(p.read_text())
-          new=[{'id':'grade7-a-day-at-school-20261216','title':'A Day at School · חזרה וצעד אחד קדימה','url':'grade7/a-day-at-school/','unit':'כיתה ז׳ · 115 שקפים · 15 משימות','description':'Have / Has / Had, There is / are / was / were, שאלה ושלילה, שלוש רמות לבחירה, ארבע גרסאות דף עבודה והקראה מוקלטת.','created':'2026-12-16','worksheet':'grade7/a-day-at-school/worksheet.pdf'},{'id':'grade7-a-day-at-school-worksheet','title':'A Day at School · דף עבודה','url':'grade7/a-day-at-school/worksheet.pdf','unit':'כיתה ז׳ · PDF להדפסה','description':'15 משימות, 4 גרסאות, שני עמודים לכל תלמיד.','created':'2026-12-16'}]
+          new=[{'id':'grade7-a-day-at-school-20261216','title':'A Day at School · חזרה וצעד אחד קדימה','url':'grade7/a-day-at-school/','unit':'כיתה ז׳ · 124 שקפים · 15 משימות','description':'Have / Has / Had, There is / are / was / were, שאלה ושלילה, שלוש רמות לבחירה, ארבע גרסאות דף עבודה והקראה מוקלטת.','created':'2026-12-16','worksheet':'grade7/a-day-at-school/worksheet.pdf'},{'id':'grade7-a-day-at-school-worksheet','title':'A Day at School · דף עבודה','url':'grade7/a-day-at-school/worksheet.pdf','unit':'כיתה ז׳ · PDF להדפסה','description':'15 משימות, 4 גרסאות, שני עמודים לכל תלמיד.','created':'2026-12-16'}]
           d['materials']=new+[x for x in d['materials'] if x.get('id') not in {y['id'] for y in new}]
           p.write_text(json.dumps(d,ensure_ascii=False,indent=2)+'\n')
           p=Path('grade7/index.html');h=p.read_text()
           marker='<a class="card"'
-          card='<a class="card" id="grade7-a-day-at-school-20261216" href="a-day-at-school/"><span class="tag">חדש · A1 · 115 שקפים · 15 משימות</span><h2 lang="en" dir="ltr">A Day at School</h2><p>חזרה ושדרוג: Have / Has / Had, There is / are / was / were, שאלות ושלילה. 15 משימות בדף מקביל, שלוש רמות לבחירה והקראה מוקלטת.</p><p style="font-size:14px">נוצר: 16.12.2026</p><span class="open">פתיחת המצגת</span></a><div style="display:flex;gap:18px;flex-wrap:wrap;margin:14px 6px 0;color:#6be9ff"><a href="a-day-at-school/worksheet.pdf">דף עבודה PDF · ארבע גרסאות</a><a href="a-day-at-school/slides.pdf">מצגת גיבוי PDF</a></div>'
+          card='<a class="card" id="grade7-a-day-at-school-20261216" href="a-day-at-school/"><span class="tag">חדש · A1 · 124 שקפים · 15 משימות</span><h2 lang="en" dir="ltr">A Day at School</h2><p>חזרה ושדרוג: Have / Has / Had, There is / are / was / were, שאלות ושלילה. 15 משימות בדף מקביל, שלוש רמות לבחירה והקראה מוקלטת.</p><p style="font-size:14px">נוצר: 16.12.2026</p><span class="open">פתיחת המצגת</span></a><div style="display:flex;gap:18px;flex-wrap:wrap;margin:14px 6px 0;color:#6be9ff"><a href="a-day-at-school/worksheet.pdf">דף עבודה PDF · ארבע גרסאות</a><a href="a-day-at-school/slides.pdf">מצגת גיבוי PDF</a></div>'
           assert marker in h
           if 'id="grade7-a-day-at-school-20261216"' not in h:p.write_text(h.replace(marker,card+marker,1))
+          else:
+              import re
+              p.write_text(re.sub(r'(<a[^>]*id="grade7-a-day-at-school-20261216".*?</a>)',lambda m:m[0].replace('115 שקפים','124 שקפים'),h,count=1,flags=re.S))
           PY
           git config user.name 'Teachers Lesson Builder'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
@@ -239,8 +268,11 @@ jobs:
           p=Path('index.html');h=p.read_text()
           marker='<div id="grade7" class="grade-panel list">'
           assert marker in h
-          card='<a class="material" id="grade7-a-day-at-school-20261216" href="grade7/a-day-at-school/"><div><span class="tag">חדש · כיתה ז׳ · 115 שקפים · 15 משימות כתיבה</span><h3 lang="en" dir="ltr">A Day at School</h3><p>חזרה וצעד אחד קדימה: Have / Has / Had, There is / are / was / were, שאלה ושלילה. שלוש רמות לבחירה, ארבע גרסאות PDF והקראה מוקלטת.</p><div class="created"><time datetime="2026-12-16">16.12.2026</time></div></div><span class="arrow">←</span></a><div class="extras"><a href="grade7/a-day-at-school/worksheet.pdf">דף עבודה PDF · 4 גרסאות</a> · <a href="grade7/a-day-at-school/slides.pdf">גיבוי מצגת PDF</a></div>'
+          card='<a class="material" id="grade7-a-day-at-school-20261216" href="grade7/a-day-at-school/"><div><span class="tag">חדש · כיתה ז׳ · 124 שקפים · 15 משימות כתיבה</span><h3 lang="en" dir="ltr">A Day at School</h3><p>חזרה וצעד אחד קדימה: Have / Has / Had, There is / are / was / were, שאלה ושלילה. שלוש רמות לבחירה, ארבע גרסאות PDF והקראה מוקלטת.</p><div class="created"><time datetime="2026-12-16">16.12.2026</time></div></div><span class="arrow">←</span></a><div class="extras"><a href="grade7/a-day-at-school/worksheet.pdf">דף עבודה PDF · 4 גרסאות</a> · <a href="grade7/a-day-at-school/slides.pdf">גיבוי מצגת PDF</a></div>'
           if 'id="grade7-a-day-at-school-20261216"' not in h:p.write_text(h.replace(marker,marker+card,1))
+          else:
+              import re
+              p.write_text(re.sub(r'(<a[^>]*id="grade7-a-day-at-school-20261216".*?</a>)',lambda m:m[0].replace('115 שקפים','124 שקפים'),h,count=1,flags=re.S))
           PY
           git add index.html
           if ! git diff --cached --quiet; then git commit -m 'Place A Day at School first in the Grade 7 homepage catalog'; fi
