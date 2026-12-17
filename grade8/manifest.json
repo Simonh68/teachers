@@ -3,6 +3,23 @@
   "grade": 8,
   "materials": [
     {
+      "id": "the-missing-bag-20261216",
+      "title": "The Missing Bag — English Detectives",
+      "description": "250 שקפים בשלושה חלקים, 50 אתגרים בעל פה ו־15 משימות כתיבה, שלוש רמות לבחירה וארבע גרסאות להדפסה דו-צדדית.",
+      "url": "grade8/the-missing-bag/",
+      "worksheet": "grade8/the-missing-bag/worksheet.pdf",
+      "unit": "Grammar practice",
+      "date": "2026-12-16"
+    },
+    {
+      "id": "the-missing-bag-worksheet-20261216",
+      "title": "The Missing Bag · דף עבודה",
+      "description": "15 משימות מדורגות, 4 גרסאות, שני עמודים לכל תלמיד.",
+      "url": "grade8/the-missing-bag/worksheet.pdf",
+      "unit": "Grammar practice",
+      "date": "2026-12-16"
+    },
+    {
       "id": "have-has-there-is-are",
       "title": "Have / Has / There is / There are",
       "description": "150 שקפים: 70 אתגרים שונים עם תשובות ו־10 משימות כתיבה, ללא קיצורים; שלוש רמות והקראה.",

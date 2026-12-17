@@ -1,0 +1,674 @@
+{
+  "voice": "am_michael",
+  "speed": 0.85,
+  "clips": [
+    {
+      "file": "75f7c4c3939c2419.mp3",
+      "text": "I have a ticket."
+    },
+    {
+      "file": "85273f0f6def4200.mp3",
+      "text": "Alex has a small bag."
+    },
+    {
+      "file": "9c32b74da37c6512.mp3",
+      "text": "We have two pens."
+    },
+    {
+      "file": "98f8e456c7e68b42.mp3",
+      "text": "I have a blue pencil."
+    },
+    {
+      "file": "3600ee0954865891.mp3",
+      "text": "She has a red folder."
+    },
+    {
+      "file": "165786191f50a3d5.mp3",
+      "text": "They have three notebooks."
+    },
+    {
+      "file": "80dd7607504be52d.mp3",
+      "text": "We have two tickets."
+    },
+    {
+      "file": "7099894066ab55d6.mp3",
+      "text": "He has a small map."
+    },
+    {
+      "file": "50367084626cbb24.mp3",
+      "text": "has. have. has. have."
+    },
+    {
+      "file": "d98231bee77b222c.mp3",
+      "text": "Dan has a key. We have two notebooks. Tom has a bottle. We have two bottles."
+    },
+    {
+      "file": "473f9b686b38617a.mp3",
+      "text": "Dan has a key in his bag. We have two notebooks in our room. Tom has a bottle in his bag. We have two bottles in our room."
+    },
+    {
+      "file": "7f2c67e0719c4026.mp3",
+      "text": "I have a key today."
+    },
+    {
+      "file": "6e27e46917c02e5e.mp3",
+      "text": "Alex had a bag yesterday."
+    },
+    {
+      "file": "bd790658a5bc971b.mp3",
+      "text": "We had two books yesterday."
+    },
+    {
+      "file": "1a0a40ad5aad903e.mp3",
+      "text": "Last week, I had a green folder."
+    },
+    {
+      "file": "1f0f7cb06c7093f9.mp3",
+      "text": "Yesterday, she had a yellow bag."
+    },
+    {
+      "file": "37fca128ef5ed756.mp3",
+      "text": "We had three tickets yesterday morning."
+    },
+    {
+      "file": "325ef3ab55866107.mp3",
+      "text": "had. had. had. had."
+    },
+    {
+      "file": "44f3b0fa42bcf266.mp3",
+      "text": "Dan had a black bag yesterday. Ben had a blue bag yesterday. Tom had a green bag yesterday. Sam had a gray bag yesterday."
+    },
+    {
+      "file": "9315c7a2399b77f0.mp3",
+      "text": "Dan had a black bag at school yesterday. Ben had a blue bag at school yesterday. Tom had a green bag at school yesterday. Sam had a gray bag at school yesterday."
+    },
+    {
+      "file": "4955c53c27f51b55.mp3",
+      "text": "There is a phone on the table."
+    },
+    {
+      "file": "aa9b72cdd176844c.mp3",
+      "text": "Is there a phone on the table?"
+    },
+    {
+      "file": "040afc052e0fda84.mp3",
+      "text": "Why is there a phone on the table?"
+    },
+    {
+      "file": "7602ef2dfb525201.mp3",
+      "text": "There are four chairs in the room."
+    },
+    {
+      "file": "634b7d8c0d5f362d.mp3",
+      "text": "There are two posters on the wall."
+    },
+    {
+      "file": "162f84d3fcb51a69.mp3",
+      "text": "There is a clock on the wall."
+    },
+    {
+      "file": "c4c2a1999514f54d.mp3",
+      "text": "There are four students near the window."
+    },
+    {
+      "file": "3d2629c927882214.mp3",
+      "text": "There are three children in the room."
+    },
+    {
+      "file": "04892a59ca112c3a.mp3",
+      "text": "There is a bag on the chair."
+    },
+    {
+      "file": "beba4e6e8b8bc680.mp3",
+      "text": "There was a bag on the chair yesterday."
+    },
+    {
+      "file": "a51759b07a47d04a.mp3",
+      "text": "There was a book beside the door."
+    },
+    {
+      "file": "e6b48abb80b0d8f8.mp3",
+      "text": "There was a pencil under the chair."
+    },
+    {
+      "file": "653a69c0e27b87c0.mp3",
+      "text": "There was a ruler in the drawer yesterday."
+    },
+    {
+      "file": "539577cab8315ecd.mp3",
+      "text": "There was a ticket on the floor yesterday."
+    },
+    {
+      "file": "b10aec54327f9ee2.mp3",
+      "text": "was. were. was. were."
+    },
+    {
+      "file": "632d2a63d00d5640.mp3",
+      "text": "There was a black bag under the bench. There were three books in the library. There was a green bag under the desk. There were three pens in the office."
+    },
+    {
+      "file": "32b68e2f0c62f1df.mp3",
+      "text": "There was a black bag under the bench this morning. There were three books in the library yesterday. There was a green bag under the desk this morning. There were three pens in the office yesterday."
+    },
+    {
+      "file": "cf6a31f78c9325a3.mp3",
+      "text": "There were two chairs near the window."
+    },
+    {
+      "file": "34c5c5f6f4d263ff.mp3",
+      "text": "There was a phone in the room."
+    },
+    {
+      "file": "99e4293e3a3e1f76.mp3",
+      "text": "There were three bags in the hall."
+    },
+    {
+      "file": "4d4395dc6830b6bf.mp3",
+      "text": "There were three posters on the wall."
+    },
+    {
+      "file": "4cfadbc4286d3c1e.mp3",
+      "text": "There were five students in the hall."
+    },
+    {
+      "file": "d5e01dd2fffc7683.mp3",
+      "text": "There were two chairs near the teacher yesterday morning."
+    },
+    {
+      "file": "cf301af3c98666bc.mp3",
+      "text": "were. was. were. was."
+    },
+    {
+      "file": "7071a6886c659e2a.mp3",
+      "text": "There were three pencils in the classroom. There was a blue bag beside the door. There were three notebooks in the gym. There was a gray bag beside the chair."
+    },
+    {
+      "file": "3ea59740352feb2c.mp3",
+      "text": "There were three pencils in the classroom yesterday. There was a blue bag beside the door this morning. There were three notebooks in the gym yesterday. There was a gray bag beside the chair this morning."
+    },
+    {
+      "file": "ce3c2131850e33ba.mp3",
+      "text": "There was a book on the chair."
+    },
+    {
+      "file": "d8d653c764a80ff9.mp3",
+      "text": "Was there a book on the chair?"
+    },
+    {
+      "file": "2018432d4a2dd52a.mp3",
+      "text": "Why was there a book on the chair?"
+    },
+    {
+      "file": "5971fba2082cda09.mp3",
+      "text": "There were two pens in the bag."
+    },
+    {
+      "file": "5b7fc6101498a4fe.mp3",
+      "text": "Were there two pens in the bag?"
+    },
+    {
+      "file": "46e0a6a1cb621906.mp3",
+      "text": "Were there two posters on the wall?"
+    },
+    {
+      "file": "b355347c4f7b73ad.mp3",
+      "text": "There was a clock in the hall."
+    },
+    {
+      "file": "2a1777c59b5be841.mp3",
+      "text": "Was there a clock in the hall?"
+    },
+    {
+      "file": "95b8705f16ba3e03.mp3",
+      "text": "There were four cups on the table."
+    },
+    {
+      "file": "13f15610d2711a08.mp3",
+      "text": "Were there four cups on the table?"
+    },
+    {
+      "file": "b4670d5da95f5a98.mp3",
+      "text": "There was a jacket on the chair."
+    },
+    {
+      "file": "1f1a5fd8a5ce76a0.mp3",
+      "text": "Why was there a jacket on the chair?"
+    },
+    {
+      "file": "ebde76ff88c804e5.mp3",
+      "text": "There were three books in the room."
+    },
+    {
+      "file": "adcca51155398a88.mp3",
+      "text": "Were there three books in the room?"
+    },
+    {
+      "file": "23029432e3a3b6db.mp3",
+      "text": "Why were there three books in the room?"
+    },
+    {
+      "file": "44d32692e46d3aa5.mp3",
+      "text": "There is no bag here."
+    },
+    {
+      "file": "37ddd18d0d05d996.mp3",
+      "text": "There was no phone on the table."
+    },
+    {
+      "file": "61577b14f6abe9e3.mp3",
+      "text": "There were no books beside the door."
+    },
+    {
+      "file": "4b8d5ce6719dd3b9.mp3",
+      "text": "There was no pencil in the drawer."
+    },
+    {
+      "file": "f72ed61331838472.mp3",
+      "text": "There was no clock in the room."
+    },
+    {
+      "file": "d282068e1906a180.mp3",
+      "text": "There was no bag near the teacher yesterday."
+    },
+    {
+      "file": "2e6f918a8c370998.mp3",
+      "text": "There was no black bag under the bench. There were no bags in the library. There was no green bag under the desk. There were no bags in the office."
+    },
+    {
+      "file": "933a88ccc5dac805.mp3",
+      "text": "There was no black bag under the bench after lunch. There were no bags in the library yesterday. There was no green bag under the desk after lunch. There were no bags in the office yesterday."
+    },
+    {
+      "file": "96ab64bff18ac69b.mp3",
+      "text": "There are no keys in the bag."
+    },
+    {
+      "file": "6582d81053f31cc5.mp3",
+      "text": "There were no students in the hall."
+    },
+    {
+      "file": "63758d5aaa926a28.mp3",
+      "text": "There were no chairs near the window."
+    },
+    {
+      "file": "ce0b74fa3fba017c.mp3",
+      "text": "There were no posters on the wall."
+    },
+    {
+      "file": "5e7bd6ac4d5ce2bf.mp3",
+      "text": "There were no cups on the table."
+    },
+    {
+      "file": "d8b66698ac0525f8.mp3",
+      "text": "There were no students near the gate yesterday morning."
+    },
+    {
+      "file": "be06b53e5b5bbc9f.mp3",
+      "text": "There were no bags in the classroom. There was no blue bag beside the door. There were no bags in the gym. There was no gray bag beside the chair."
+    },
+    {
+      "file": "bd48dddda5ed6642.mp3",
+      "text": "There were no bags in the classroom yesterday. There was no blue bag beside the door after lunch. There were no bags in the gym yesterday. There was no gray bag beside the chair after lunch."
+    },
+    {
+      "file": "ebb47ecd5db4bd76.mp3",
+      "text": "You had a pen yesterday."
+    },
+    {
+      "file": "0adefcd66e13acb2.mp3",
+      "text": "Did you have a pen yesterday?"
+    },
+    {
+      "file": "0779910f8d01c85f.mp3",
+      "text": "Why did you have a pen yesterday?"
+    },
+    {
+      "file": "5fe42fff13d07352.mp3",
+      "text": "Alex had a book this morning."
+    },
+    {
+      "file": "c4fc53de4dad1fcc.mp3",
+      "text": "Did Alex have a book this morning?"
+    },
+    {
+      "file": "fb0298ed6ed03c38.mp3",
+      "text": "Why did Alex have a book this morning?"
+    },
+    {
+      "file": "e7938bc2741bd8e3.mp3",
+      "text": "Maya had a ruler yesterday."
+    },
+    {
+      "file": "c9241c39bb040b51.mp3",
+      "text": "Did Maya have a ruler yesterday?"
+    },
+    {
+      "file": "e0529e6869a5d0aa.mp3",
+      "text": "Nina had a map this morning."
+    },
+    {
+      "file": "ffb0885d586eaa6d.mp3",
+      "text": "Did Nina have a map this morning?"
+    },
+    {
+      "file": "785489ae5ab250ca.mp3",
+      "text": "Did the teacher have a blue folder?"
+    },
+    {
+      "file": "dbeecafe800368c5.mp3",
+      "text": "Did you have a pencil after lunch?"
+    },
+    {
+      "file": "55123577bcbd19e1.mp3",
+      "text": "Why did he have an extra ticket?"
+    },
+    {
+      "file": "01d90f22d8506c3d.mp3",
+      "text": "Maya had a map in class."
+    },
+    {
+      "file": "7bd7105633bd16b0.mp3",
+      "text": "Why did Maya have a map in class?"
+    },
+    {
+      "file": "5ec69f51ca4a5534.mp3",
+      "text": "Max had a bag at school."
+    },
+    {
+      "file": "034638a67b75c2bb.mp3",
+      "text": "Did Max have a bag at school?"
+    },
+    {
+      "file": "7b8ab8897b3508a5.mp3",
+      "text": "What did Max have at school?"
+    },
+    {
+      "file": "d85e45527ee70083.mp3",
+      "text": "I did not have a phone."
+    },
+    {
+      "file": "156f227196ac57aa.mp3",
+      "text": "Alex did not have a ticket after lunch."
+    },
+    {
+      "file": "7aa0b4a33ca25f43.mp3",
+      "text": "We did not have a key."
+    },
+    {
+      "file": "ca7b02a538481522.mp3",
+      "text": "Max did not have a pen in his bag."
+    },
+    {
+      "file": "3504d437ab432d5c.mp3",
+      "text": "I had a ruler last week."
+    },
+    {
+      "file": "f7e3a5a0d4d00751.mp3",
+      "text": "I did not have a ruler yesterday."
+    },
+    {
+      "file": "01f645061a7e8ade.mp3",
+      "text": "She did not have a pencil."
+    },
+    {
+      "file": "2adba2cad6a9f15c.mp3",
+      "text": "They did not have a map this morning."
+    },
+    {
+      "file": "377c8330d62aff98.mp3",
+      "text": "He did not have an extra ticket."
+    },
+    {
+      "file": "10daa77ceae232bb.mp3",
+      "text": "We did not have a folder after class."
+    },
+    {
+      "file": "5aed09ef77149940.mp3",
+      "text": "have. did. have. did."
+    },
+    {
+      "file": "1a02b816b64f5469.mp3",
+      "text": "Dan did not have a bottle. We did not have two notebooks yesterday. Tom did not have a ticket. We did not have two bottles yesterday."
+    },
+    {
+      "file": "551d491459709e03.mp3",
+      "text": "Dan did not have a bottle in his bag. We did not have two notebooks in class yesterday. Tom did not have a ticket in his bag. We did not have two bottles in class yesterday."
+    },
+    {
+      "file": "6f00798709e70b1e.mp3",
+      "text": "The phone was on the table."
+    },
+    {
+      "file": "3e1648b415423b94.mp3",
+      "text": "Was the phone on the table?"
+    },
+    {
+      "file": "b3eb6d158fff97b4.mp3",
+      "text": "Where was the phone?"
+    },
+    {
+      "file": "a9f81f73577cf5e9.mp3",
+      "text": "Max was in the room after lunch."
+    },
+    {
+      "file": "fd2415dbc18a8067.mp3",
+      "text": "Was Max in the room after lunch?"
+    },
+    {
+      "file": "84a342cd4b0316e8.mp3",
+      "text": "When was Max in the room?"
+    },
+    {
+      "file": "750689cffd91efb4.mp3",
+      "text": "The ruler was under the chair."
+    },
+    {
+      "file": "e57d47140a550d71.mp3",
+      "text": "Where was the ruler?"
+    },
+    {
+      "file": "1166813d0542739e.mp3",
+      "text": "The map was beside the window."
+    },
+    {
+      "file": "40e64ed6ea4a888b.mp3",
+      "text": "Where was the map?"
+    },
+    {
+      "file": "773c75132f51fb05.mp3",
+      "text": "The teacher was in the hall before class."
+    },
+    {
+      "file": "2db4af003984c19a.mp3",
+      "text": "Maya was near the gate after lunch."
+    },
+    {
+      "file": "65336200aaa6ff03.mp3",
+      "text": "When was Maya near the gate?"
+    },
+    {
+      "file": "7641ec5665a2df29.mp3",
+      "text": "When were the students in the room?"
+    },
+    {
+      "file": "a2643b3ab505a1ab.mp3",
+      "text": "The students were in the gym after class."
+    },
+    {
+      "file": "6faeb4c5c8dd40b8.mp3",
+      "text": "Where were the students after class?"
+    },
+    {
+      "file": "bbe04e966f67cf0f.mp3",
+      "text": "Where. When. When. Where."
+    },
+    {
+      "file": "280e5b1e03ac709a.mp3",
+      "text": "Where was the bag? When was Ben in the library? When was Tom in the gym? Where was the bag?"
+    },
+    {
+      "file": "20ab7f08b5d2b2c8.mp3",
+      "text": "Where was Dan's bag this morning? When was Ben in the library yesterday? When was Tom in the gym yesterday? Where was Sam's bag this morning?"
+    },
+    {
+      "file": "81feb482b84ece67.mp3",
+      "text": "The key was on the desk before lunch."
+    },
+    {
+      "file": "3b45431b02a2494e.mp3",
+      "text": "Alex was in the hall after class."
+    },
+    {
+      "file": "7f1cc1f3bb770fff.mp3",
+      "text": "The bag was in the classroom before class."
+    },
+    {
+      "file": "244c5c6e62b42845.mp3",
+      "text": "The book was beside the door after class."
+    },
+    {
+      "file": "d552fb8b30b0c442.mp3",
+      "text": "The map was in the drawer before class."
+    },
+    {
+      "file": "c4a8dc58d573736c.mp3",
+      "text": "The teacher was near the gate after class."
+    },
+    {
+      "file": "1fe53cc47d58b851.mp3",
+      "text": "Maya was in the gym after lunch."
+    },
+    {
+      "file": "44168c128dd0cbbb.mp3",
+      "text": "The clock was on the wall beside the door."
+    },
+    {
+      "file": "53c38ab662d20606.mp3",
+      "text": "The ruler was under the chair before class."
+    },
+    {
+      "file": "a1fc3744940b888d.mp3",
+      "text": "The map was on the table after lunch."
+    },
+    {
+      "file": "10f302e14afc6062.mp3",
+      "text": "The bag has a tag."
+    },
+    {
+      "file": "2de53ad11e9d9150.mp3",
+      "text": "The bag had a small tag on it."
+    },
+    {
+      "file": "573c0f3bdbfc6f8a.mp3",
+      "text": "There was a key on the desk."
+    },
+    {
+      "file": "80e52ddc7650a2f8.mp3",
+      "text": "The jacket has a name on it."
+    },
+    {
+      "file": "2a041dda94a3beb4.mp3",
+      "text": "The folder had a sticker on it."
+    },
+    {
+      "file": "47a2225717aa793a.mp3",
+      "text": "The notebook had a label on it."
+    },
+    {
+      "file": "02bd84714cc36ea3.mp3",
+      "text": "The green tag was on the zipper."
+    },
+    {
+      "file": "a83c0278100d4919.mp3",
+      "text": "The blue folder had a name on it."
+    },
+    {
+      "file": "51770297e057b618.mp3",
+      "text": "on. on. on. on."
+    },
+    {
+      "file": "61755f7e3a888b0f.mp3",
+      "text": "The bag had a red tag on it. The bag had a blue tag on it. The bag had a green tag on it. The bag had a yellow tag on it."
+    },
+    {
+      "file": "21b9e0831afb11e9.mp3",
+      "text": "The missing bag had a red tag on it. The missing bag had a blue tag on it. The missing bag had a green tag on it. The missing bag had a yellow tag on it."
+    },
+    {
+      "file": "80814c84f3a1965b.mp3",
+      "text": "I find things every day."
+    },
+    {
+      "file": "af3a4be3cd0a4ec9.mp3",
+      "text": "Alex found a key near the door."
+    },
+    {
+      "file": "f474f6096131c9d4.mp3",
+      "text": "I found a book near the window."
+    },
+    {
+      "file": "d7e650e9675fd3e0.mp3",
+      "text": "I find small things in my room."
+    },
+    {
+      "file": "a1ea88b72b35a816.mp3",
+      "text": "Maya found a ruler in the hall."
+    },
+    {
+      "file": "eacbb4568f9fc293.mp3",
+      "text": "Yesterday, I found a map in the drawer."
+    },
+    {
+      "file": "78aee15fdbf2e38a.mp3",
+      "text": "He found a blue folder after class."
+    },
+    {
+      "file": "8de53e56975e8086.mp3",
+      "text": "We found a ticket near the teacher yesterday."
+    },
+    {
+      "file": "997d4749e8d2a0b0.mp3",
+      "text": "found. found. found. found."
+    },
+    {
+      "file": "19beebbf8ba6acc8.mp3",
+      "text": "Dan found a key near the bag yesterday. Ben found a pen near the bag yesterday. Tom found a bottle near the bag yesterday. Sam found a notebook near the bag yesterday."
+    },
+    {
+      "file": "53ebdf23f365e4fc.mp3",
+      "text": "Dan found a key near the bag after class. Ben found a pen near the bag after class. Tom found a bottle near the bag after class. Sam found a notebook near the bag after class."
+    },
+    {
+      "file": "f97215d6ad55ca91.mp3",
+      "text": "The missing bag had a tag."
+    },
+    {
+      "file": "4a3d47b61c96ef89.mp3",
+      "text": "A clue can help us find the bag."
+    },
+    {
+      "file": "6cd8b205febcf94f.mp3",
+      "text": "Where was the missing bag?"
+    },
+    {
+      "file": "199497e17c390bfd.mp3",
+      "text": "The detective asked about the missing map."
+    },
+    {
+      "file": "f787a07dca60ba90.mp3",
+      "text": "The ruler was under a chair."
+    },
+    {
+      "file": "a07ff3fb7faf084d.mp3",
+      "text": "A small clue helped us find the map."
+    },
+    {
+      "file": "c6be9c1644692891.mp3",
+      "text": "We found a clue after class near the gate."
+    },
+    {
+      "file": "10a0d8df5d7f8130.mp3",
+      "text": "I found a clue near the door."
+    }
+  ]
+}
