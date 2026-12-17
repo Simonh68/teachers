@@ -62,4 +62,4 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)stopAudio()
 el('prev').onclick=()=>step(-1);el('deck-next').onclick=()=>step(1);el('play').onclick=audioPlay;el('restart').onclick=()=>render(0);el('full').onclick=()=>{if(document.fullscreenElement)document.exitFullscreen?.();else document.documentElement.requestFullscreen?.()};
 let saved=0;try{saved=Number(localStorage.getItem('missing-bag-grade8-v3-index')||0)}catch(e){}if(!Number.isInteger(saved)||saved<0||saved>=slides.length)saved=0;render(saved);
 window.__lesson={slides,render,get index(){return index},get audio(){return player},get epoch(){return epoch}};
-</script><script defer src="../../shared/phone-remote/remote.js?v=20261102-qrfix3"></script></body></html>
+</script><script defer src="../../shared/phone-remote/remote.js?v=20261217-opening-slide-fix"></script></body></html>
