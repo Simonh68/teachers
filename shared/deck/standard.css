@@ -85,3 +85,11 @@ button,a{-webkit-tap-highlight-color:transparent}button{font:inherit;cursor:poin
 .question-build-translation{display:flex;min-height:0;align-items:center;justify-content:center;text-align:center;direction:rtl;unicode-bidi:isolate;color:#dae7f2;font:700 clamp(20px,2.7vw,32px)/1.25 Heebo,Arial,sans-serif}
 @media(max-width:600px){.question-build{gap:8px}.question-build-line{font-size:clamp(22px,6.15vw,30px)}.question-build-translation{font-size:clamp(18px,5.2vw,25px)}}
 @media(max-height:450px){.question-build{gap:4px}.question-build-line{font-size:clamp(18px,3.1vw,28px)}.question-build-translation{font-size:clamp(16px,2.5vw,23px)}}
+
+/* 2026-12-17: keep cumulative English rows close and reserve each row's natural wrap height. */
+.question-build.compact-question{grid-template-rows:none;grid-auto-rows:auto;height:auto;align-items:start;gap:clamp(4px,.8vh,8px);width:min(100%,1120px)}
+.compact-question .question-build-line{align-items:flex-start;line-height:1.16}
+.compact-question .question-build-line>span{display:block;line-height:inherit}
+.compact-question .question-build-translation{height:2.5em;margin-top:clamp(6px,1.1vh,12px);align-items:center;justify-content:flex-start;text-align:right}
+@media(max-width:600px){.question-build.compact-question{gap:5px}.compact-question .question-build-line{font-size:clamp(22px,6.15vw,30px)}}
+@media(max-height:450px){.question-build.compact-question{gap:3px}.compact-question .question-build-translation{margin-top:3px;height:2.5em}}
