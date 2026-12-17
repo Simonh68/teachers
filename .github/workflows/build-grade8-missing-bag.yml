@@ -9,7 +9,7 @@ permissions:
   actions: write
 concurrency:
   group: grade8-missing-bag-release
-  cancel-in-progress: true
+  cancel-in-progress: false
 jobs:
   build:
     runs-on: ubuntu-24.04
@@ -109,6 +109,16 @@ jobs:
                   page.wait_for_function('window.__lesson.slides.length===250')
                   page.wait_for_function('window.teachersPhoneRemote !== undefined')
                   page.evaluate('window.__lesson.render(0,false)')
+                  page.wait_for_timeout(1150)
+                  overlay=page.locator('#teachers-qr-remote-host').locator('#overlay')
+                  if width>=900:
+                      assert overlay.is_visible(),'Opening-slide phone-remote panel did not mount'
+                      page.keyboard.press('ArrowDown')
+                      page.wait_for_function("document.getElementById('teachers-qr-remote-host').shadowRoot.getElementById('overlay').hidden")
+                      assert page.locator('#deck #slide-counter').inner_text()=='2/120'
+                  else:
+                      assert not overlay.is_visible(),'QR must not interrupt mobile learning'
+                  page.evaluate('window.__lesson.render(0,false)')
                   page.evaluate('document.fonts.ready')
                   previous_question_rows={}
                   for i in range(250):
@@ -121,6 +131,10 @@ jobs:
                       assert not layout,(width,height,i+1,layout)
                       if width==1280:
                           page.screenshot(path=str(out/f'{i+1:03}.png'),animations='disabled')
+                      else:
+                          s0=page.evaluate('window.__lesson.slides[window.__lesson.index]')
+                          if s0['kind'] in ['question-build','write','answers'] or s0.get('revealMode')=='question':
+                              page.screenshot(path=str(out/f'mobile-{width}-{i+1:03}.png'),animations='disabled')
                       s=page.evaluate('window.__lesson.slides[window.__lesson.index]')
                       seq=(s['kind']=='question-build' or (s['kind']=='challenge' and s.get('mode')=='question') or (s['kind']=='model' and s.get('revealMode')=='question'))
                       if seq:
@@ -174,7 +188,7 @@ jobs:
           name: grade8-missing-bag-render-review
           path: /tmp/missing-bag-renders
           if-no-files-found: ignore
-      - uses: actions/cache@v4
+      - uses: actions/cache/restore@v4
         id: narration
         with:
           path: grade8/the-missing-bag/audio
@@ -223,6 +237,11 @@ jobs:
           assert set(p.name for p in target.glob('*.mp3'))==set(expected)
           (target/'manifest.json').write_text(json.dumps(plan,ensure_ascii=False,indent=2)+'\n')
           PY
+      - uses: actions/cache/save@v4
+        if: steps.narration.outputs.cache-hit != 'true'
+        with:
+          path: grade8/the-missing-bag/audio
+          key: ${{ steps.narration.outputs.cache-primary-key }}
       - name: Verify complete audio map and actual playback, four-second delay and cancellation
         run: |
           set -euo pipefail
@@ -248,6 +267,8 @@ jobs:
               page=browser.new_page(viewport={'width':1280,'height':720})
               page.goto('http://127.0.0.1:8124/grade8/the-missing-bag/',wait_until='domcontentloaded')
               page.wait_for_function('window.__lesson.slides.length===250')
+              close=page.locator('#teachers-qr-remote-host').locator('#close')
+              if close.is_visible():close.click()
               for index in [3,page.evaluate("window.__lesson.slides.findIndex(s=>s.kind==='question-build' && s.stage===3)"),page.evaluate("window.__lesson.slides.findIndex(s=>s.revealMode==='question')")]:
                   page.evaluate('(i)=>window.__lesson.render(i)',index)
                   page.wait_for_timeout(3200)
