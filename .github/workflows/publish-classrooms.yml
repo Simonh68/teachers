@@ -11,6 +11,7 @@ on:
       - '.github/workflows/publish-classrooms.yml'
       - 'tools/validate-publication.py'
       - 'tools/instrument-teacher-pages.py'
+      - 'shared/deck/grade-marker.css'
       - 'index.html'
       - 'index2.html'
       - 'study/bagrut-ac9ede0015a1eaef/**'
