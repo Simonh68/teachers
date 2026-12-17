@@ -51,6 +51,7 @@ jobs:
           mapping=json.JSONDecoder().raw_decode(html.split('const recordings=',1)[1])[0]
           old_slides=json.JSONDecoder().raw_decode(old_html.split('const slides=',1)[1])[0]
           original_mapping=json.JSONDecoder().raw_decode(old_html.split('const recordings=',1)[1])[0]
+          assert next(s for s in slides if s.get('warm')==1)['options']==['has','have','is']
           assert len(slides)==250 and Counter(s['part'] for s in slides)=={'A':115,'B':75,'C':60}
           orig=[{k:v for k,v in s.items() if k not in ('number','total')} for s in old_slides if s['kind']!='extra']
           kept=[{k:v for k,v in s.items() if k not in ('number','total')} for s in slides if s['kind']!='warm']
