@@ -88,7 +88,7 @@ button,a{-webkit-tap-highlight-color:transparent}button{font:inherit;cursor:poin
 
 /* 2026-12-17: keep cumulative English rows close and reserve each row's natural wrap height. */
 .question-build.compact-question{grid-template-rows:none;grid-auto-rows:auto;height:auto;align-items:start;gap:clamp(4px,.8vh,8px);width:min(100%,1120px)}
-.compact-question .question-build-line{align-items:flex-start;line-height:1.16}
+.compact-question .question-build-line{align-items:flex-start;line-height:1.25;padding-block:3px;overflow:visible}
 .compact-question .question-build-line>span{display:block;line-height:inherit}
 .compact-question .question-build-translation{height:2.5em;margin-top:clamp(6px,1.1vh,12px);align-items:center;justify-content:flex-start;text-align:right}
 @media(max-width:600px){.question-build.compact-question{gap:5px}.compact-question .question-build-line{font-size:clamp(22px,6.15vw,30px)}}
