@@ -1,0 +1,3 @@
+/* Standard classroom-grade identity. The grade remains visible when level 0 hides the bars. */
+.grade-identity{display:inline-flex;align-items:center;gap:6px;direction:ltr;white-space:nowrap;flex:none}
+.grade-marker{display:inline-block;flex:none;font:800 clamp(12px,1.5vw,16px)/1 Heebo,Nunito,Arial,sans-serif;color:#a9bdd2;letter-spacing:.035em;direction:ltr;unicode-bidi:isolate;white-space:nowrap}
