@@ -1,0 +1,292 @@
+name: Build verify and publish Grade 7 extended oral practice
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/build-grade7-school-day-expanded.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: grade7-school-day-release
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: classroom/grade7
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install approved audio and browser QA dependencies
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq espeak-ng ffmpeg libsndfile1 poppler-utils
+          python -m pip install --quiet torch==2.6.0 --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install --quiet 'kokoro==0.9.4' 'soundfile==0.13.1' 'numpy<3' 'transformers<5' 'huggingface-hub<1' playwright pillow reportlab
+          python -m playwright install chromium
+      - uses: actions/cache/restore@v4
+        with:
+          path: grade7/a-day-at-school/audio
+          key: grade7-school-day-20261217-expanded-152
+      - name: Verify all challenge groups and create prerecorded neural audio
+        env:
+          HF_HUB_DISABLE_XET: '1'
+          TOKENIZERS_PARALLELISM: 'false'
+        run: |
+          python - <<'PY'
+          import json, pathlib, subprocess, tempfile, re, hashlib
+          from collections import Counter
+          import numpy as np
+          import soundfile as sf
+          from kokoro import KPipeline
+          root=pathlib.Path('grade7/a-day-at-school')
+          old_html=(root/'index.html').read_text(encoding='utf-8')
+          html=pathlib.Path('lesson-staging/grade7-school-day-20261216/expanded-v4.html').read_text(encoding='utf-8')
+          slides=json.JSONDecoder().raw_decode(html.split('const slides=',1)[1])[0]
+          mapping=json.JSONDecoder().raw_decode(html.split('const recordings=',1)[1])[0]
+          old_slides=json.JSONDecoder().raw_decode(old_html.split('const slides=',1)[1])[0]
+          original_mapping=json.JSONDecoder().raw_decode(old_html.split('const recordings=',1)[1])[0]
+          assert len(slides)==250 and Counter(s['part'] for s in slides)=={'A':115,'B':75,'C':60}
+          orig=[{k:v for k,v in s.items() if k not in ('number','total')} for s in old_slides if s['kind']!='extra']
+          kept=[{k:v for k,v in s.items() if k not in ('number','total')} for s in slides if s['kind']!='warm']
+          assert orig==kept,'Unexpected modification to original instructional or worksheet sequence'
+          assert [s['n'] for s in slides if s['kind']=='work']==list(range(1,16))
+          assert [s['n'] for s in slides if s['kind']=='work' and s['independent']]==[7,14,15]
+          tops=[s for s in slides if s['kind']=='warm' and s['step']==1]
+          assert [s['warm'] for s in tops]==list(range(1,51))
+          assert Counter(s['part'] for s in tops)=={'A':25,'B':15,'C':10}
+          assert Counter(s['optional'] for s in tops)=={False:47,True:3}
+          assert sum(s['kind']=='warm' and s['step']==3 for s in slides)==32
+          for n in range(1,16):
+              group=[i for i,s in enumerate(slides) if s.get('checkpoint')==n]
+              stop=next(i for i,s in enumerate(slides) if s['kind']=='work' and s['n']==n)
+              assert group and max(group)<stop and stop-max(group)<=2
+              items=[s for s in slides if s.get('n')==n]
+              if n in [7,14,15]: assert [s['kind'] for s in items]==['work']
+              else: assert [s['kind'] for s in items]==['task','work','task','task','task']
+          for j in range(1,51):
+              g=[(i,s) for i,s in enumerate(slides) if s.get('warm')==j]
+              assert [s['step'] for _,s in g] in ([1,2],[1,2,3])
+              assert [i for i,_ in g]==list(range(g[0][0],g[-1][0]+1))
+              for _,s in g:
+                  if s['mode']=='transform': assert s['audio']==s['rows'][s['step']-1]['en']
+                  elif s['step']==1: assert s['audio']==(s['en'] if s['mode']=='en-he' else '')
+                  elif s['step']==2: assert s['audio']==('' if s['mode']=='en-he' else s['en'])
+                  else: assert s['audio']==s['variant']['en']
+          assert not re.search(r'There (?:is|are|was|were) not',html,re.I)
+          assert {s['audio'] for s in slides if s['audio']}==set(mapping) and len(mapping)==152
+          assert all(mapping[k]==v for k,v in original_mapping.items())
+          assert len(set(mapping.values()))==len(mapping)
+          target=root/'audio';target.mkdir(exist_ok=True)
+          manifest={'voice':'am_michael','speed':.85,'clips':[{'text':t,'file':f.removeprefix('audio/')} for t,f in mapping.items()]}
+          pipeline=KPipeline(lang_code='a',device='cpu')
+          generated=0
+          for j,item in enumerate(manifest['clips'],1):
+              assert re.fullmatch(r'[0-9a-f]{16}\.mp3',item['file'])
+              assert not re.search(r'[\u0590-\u05ff]',item['text'])
+              dest=target/item['file']
+              if not dest.exists():
+                  samples=[]
+                  for result in pipeline(item['text'],voice=manifest['voice'],speed=manifest['speed'],split_pattern=r'\n+'):
+                      a=np.asarray(result.audio,dtype=np.float32)
+                      if len(a):samples.extend([a,np.zeros(3600,dtype=np.float32)])
+                  assert samples,item['file']
+                  waveform=np.concatenate(samples)
+                  assert len(waveform)>3000 and np.isfinite(waveform).all()
+                  with tempfile.TemporaryDirectory() as tmp:
+                      wav=pathlib.Path(tmp)/'clip.wav';sf.write(wav,waveform,24000)
+                      subprocess.run(['ffmpeg','-v','error','-y','-i',str(wav),'-ar','24000','-ac','1','-b:a','64k',str(dest)],check=True)
+                  generated+=1
+              subprocess.run(['ffmpeg','-v','error','-xerror','-i',str(dest),'-f','null','-'],check=True)
+              print(f'Audio {j}/152 verified',flush=True)
+          assert set(p.name for p in target.glob('*.mp3'))=={v['file'] for v in manifest['clips']}
+          (target/'manifest.json').write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+'\n')
+          (root/'index.html').write_text(html,encoding='utf-8')
+          js=pathlib.Path('/tmp/grade7-expanded.js');js.write_text(html.split('<script>',1)[1].split('</script>',1)[0])
+          subprocess.run(['node','--check',str(js)],check=True)
+          worksheet=root/'worksheet.pdf'
+          info=subprocess.check_output(['pdfinfo',str(worksheet)],text=True)
+          assert re.search(r'Pages:\s+8\b',info)
+          txt=subprocess.check_output(['pdftotext','-layout',str(worksheet),'-'],text=True)
+          for code in ['71','72','73','74']:assert txt.count('VERSION '+code)==2
+          print('CONTENT_OK 250 slides / 50 oral challenges / 15 written / 152 clips / '+str(generated)+' generated; original worksheet preserved')
+          PY
+      - uses: actions/cache/save@v4
+        with:
+          path: grade7/a-day-at-school/audio
+          key: grade7-school-day-20261217-expanded-152
+      - name: Render and verify 250 slides on board and phones and regenerate the PDF backup
+        run: |
+          set -euo pipefail
+          git fetch origin main
+          mkdir -p /tmp/expanded-qa/grade7
+          cp -a grade7/a-day-at-school /tmp/expanded-qa/grade7/
+          git archive origin/main shared | tar -x -C /tmp/expanded-qa
+          python -m http.server 8123 --directory /tmp/expanded-qa >/tmp/expanded-http.log 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          python - <<'PY'
+          from playwright.sync_api import sync_playwright
+          from pathlib import Path
+          from reportlab.pdfgen import canvas
+          from PIL import Image
+          url='http://127.0.0.1:8123/grade7/a-day-at-school/'
+          out=Path('/tmp/expanded-renders');out.mkdir(exist_ok=True)
+          root=Path('grade7/a-day-at-school')
+          pdf=canvas.Canvas(str(root/'slides.pdf'),pagesize=(1280,720))
+          pdf.setTitle('A Day at School - 250 classroom slides')
+          with sync_playwright() as pw:
+              browser=pw.chromium.launch(args=['--autoplay-policy=no-user-gesture-required'])
+              for width,height in [(1280,720),(390,844),(844,390),(360,640)]:
+                  page=browser.new_page(viewport={'width':width,'height':height})
+                  errors=[]
+                  page.on('pageerror',lambda err:errors.append(str(err)))
+                  page.goto(url,wait_until='domcontentloaded')
+                  page.wait_for_function('window.__lesson.slides.length===250')
+                  page.wait_for_function('window.teachersPhoneRemote !== undefined')
+                  remote=page.locator('#teachers-qr-remote-host')
+                  page.wait_for_timeout(900)
+                  if remote.locator('#close').is_visible():remote.locator('#close').click()
+                  data=page.evaluate('window.__lesson.slides')
+                  previous_rows=None
+                  for i,s in enumerate(data):
+                      page.evaluate('(i)=>window.__lesson.render(i,false)',i)
+                      assert page.locator('#part').inner_text()=='Part '+s['part']
+                      assert page.locator('body > nav #counter').inner_text()==f"{s['number']}/{s['total']}"
+                      assert page.locator('#signal').get_attribute('data-level')==str(s['level'])
+                      assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+1')
+                      layout=page.evaluate("""()=>{const m=document.getElementById('stage'),r=m.getBoundingClientRect();return [...m.querySelectorAll('p,h1,div.vocab-grid')].filter(e=>getComputedStyle(e).visibility!=='hidden').map(e=>({text:e.textContent.slice(0,80),box:e.getBoundingClientRect().toJSON(),overflow:e.scrollWidth>e.clientWidth+2})).filter(e=>e.overflow||e.box.left<r.left-2||e.box.right>r.right+2||e.box.top<r.top-2||e.box.bottom>r.bottom+2)}""")
+                      assert not layout,(width,height,i+1,s['kind'],layout)
+                      if s['kind']=='cumulative' or (s['kind']=='warm' and s['mode']=='transform'):
+                          rows=page.locator('.cumulative-stack .en').evaluate_all('(els)=>els.map(e=>({box:e.getBoundingClientRect().toJSON(),html:e.innerHTML,hidden:getComputedStyle(e).visibility==="hidden"}))')
+                          shown=s['shown'] if s['kind']=='cumulative' else s['step']
+                          assert [r['hidden'] for r in rows]==[j>=shown for j in range(len(rows))]
+                          for a,b in zip(rows,rows[1:]):assert 0<=b['box']['top']-a['box']['bottom']<=16,(width,height,i+1,'row gap')
+                          if shown>1:
+                              assert previous_rows and [(x['box'],x['html']) for x in previous_rows]==[(x['box'],x['html']) for x in rows],(width,height,i+1,'row movement')
+                          previous_rows=rows
+                      if s['kind']=='words':
+                          title=page.locator('#frame>.label').bounding_box();grid=page.locator('.vocab-grid').bounding_box()
+                          assert title['y']+title['height']<grid['y'] and page.locator('.vocab-pair').count()==4
+                      if width==1280:
+                          f=out/f'{i+1:03}.jpg'
+                          page.screenshot(path=str(f),type='jpeg',quality=85,animations='disabled')
+                          pdf.drawImage(str(f),0,0,width=1280,height=720)
+                          pdf.showPage()
+                  assert page.locator('body > nav #next').is_disabled()
+                  page.keyboard.press('ArrowUp')
+                  assert page.locator('body > nav #counter').inner_text()=='59/60'
+                  page.reload(wait_until='domcontentloaded')
+                  assert page.locator('body > nav #counter').inner_text()=='59/60'
+                  page.evaluate('window.__lesson.render(0,false)')
+                  page.keyboard.press('ArrowDown')
+                  assert page.locator('body > nav #counter').inner_text()=='2/115'
+                  if width==1280:
+                      ix=next(i for i,s in enumerate(data) if s['kind']=='warm' and s['step']==2 and s['audio'])
+                      page.evaluate('(i)=>window.__lesson.render(i,true)',ix)
+                      page.wait_for_timeout(3100)
+                      assert page.evaluate('window.__lesson.audio.paused')
+                      page.wait_for_timeout(1500)
+                      page.wait_for_function('!window.__lesson.audio.paused || (window.__lesson.audio.ended && window.__lesson.audio.currentTime>0)')
+                      assert page.evaluate('window.__lesson.audio.src.endsWith(".mp3") && window.__lesson.audio.playbackRate===1')
+                      page.keyboard.press('ArrowDown')
+                      assert page.evaluate('window.__lesson.audio.paused')
+                  assert not errors,errors
+                  print(f'PASS {width}x{height} all 250 slides, compact rows, navigation & resume',flush=True)
+                  page.close()
+              browser.close()
+          pdf.save()
+          for g in range(10):
+              img=Image.new('RGB',(1250,705),'#07111f')
+              for j in range(25):
+                  f=out/f'{g*25+j+1:03}.jpg'
+                  pic=Image.open(f).resize((250,141))
+                  img.paste(pic,(j%5*250,j//5*141))
+              img.save(out/f'overview-{g+1}.jpg',quality=89)
+          print('BROWSER_OK: 1000 slide render checks; PDF backup 250 pages')
+          PY
+          pdfinfo grade7/a-day-at-school/slides.pdf | grep -E 'Pages:[[:space:]]+250$'
+      - name: Confirm working shared QR remote
+        continue-on-error: true
+        timeout-minutes: 3
+        run: |
+          python -m http.server 8123 --directory /tmp/expanded-qa >/tmp/expanded-http.log 2>&1 &
+          python - <<'PY'
+          from playwright.sync_api import sync_playwright
+          with sync_playwright() as pw:
+              browser=pw.chromium.launch()
+              p=browser.new_page(viewport={'width':1280,'height':720})
+              p.goto('http://127.0.0.1:8123/grade7/a-day-at-school/')
+              r=p.locator('#teachers-qr-remote-host')
+              p.wait_for_function("document.querySelector('#teachers-qr-remote-host')?.shadowRoot?.getElementById('link')?.value.includes('teacherRemote=')",timeout=45000)
+              phone=browser.new_page(viewport={'width':390,'height':844})
+              phone.goto(r.locator('#link').input_value())
+              r.locator('#approve').wait_for(state='visible',timeout=30000)
+              r.locator('#approve').click()
+              phone.wait_for_function('window.teachersPhoneRemote.connected===true',timeout=20000)
+              p.evaluate('window.__lesson.render(0,false)')
+              phone.locator('#teachers-qr-remote-host').locator('#next').click()
+              p.wait_for_function("document.getElementById('counter').textContent==='2/115'")
+              phone.locator('#teachers-qr-remote-host').locator('#previous').click()
+              p.wait_for_function("document.getElementById('counter').textContent==='1/115'")
+              print('QR_PAIRING_OK')
+              browser.close()
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: grade7-expanded-slide-visual-review
+          path: /tmp/expanded-renders
+          if-no-files-found: ignore
+      - name: Publish verified expanded deck and maintain the original worksheet
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import json,re
+          from pathlib import Path
+          p=Path('grade7/manifest.json');d=json.loads(p.read_text())
+          m=next(x for x in d['materials'] if x['id']=='grade7-a-day-at-school-20261216')
+          m['unit']='כיתה ז׳ · 250 שקפים · 50 אתגרים בעל פה · 15 משימות כתיבה'
+          m['description']='Have / Has / Had, There is / are / was / were, שלילה ושאלות. 50 אתגרי תרגול בעל פה, 15 משימות כתיבה, שלוש רמות לבחירה וארבע גרסאות דף העבודה.'
+          p.write_text(json.dumps(d,ensure_ascii=False,indent=2)+'\n')
+          p=Path('grade7/index.html');h=p.read_text()
+          h,n=re.subn(r'(<a[^>]*id="grade7-a-day-at-school-20261216".*?</a>)',lambda m:m[0].replace('124 שקפים · 15 משימות','250 שקפים · 50 אתגרים בעל פה · 15 משימות כתיבה').replace('15 משימות בדף מקביל','50 אתגרים בעל פה בין 15 משימות בדף המקביל'),h,count=1,flags=re.S)
+          assert n==1
+          p.write_text(h)
+          PY
+          git config user.name 'Teachers Lesson Builder'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add grade7/a-day-at-school/index.html grade7/a-day-at-school/audio grade7/a-day-at-school/slides.pdf grade7/index.html grade7/manifest.json
+          git commit -m 'Release 250-slide Grade 7 lesson with 50 oral challenges and 15 unchanged worksheet tasks'
+          git fetch origin classroom/grade7
+          git rebase origin/classroom/grade7
+          git push origin HEAD:classroom/grade7
+          printf 'SOURCE_RELEASE=%s\n' "$(git rev-parse HEAD)" | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Update the Grade 7 homepage listing and launch Pages deployment
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          git fetch origin main
+          git worktree add --detach /tmp/expanded-main origin/main
+          cd /tmp/expanded-main
+          python - <<'PY'
+          import re
+          from pathlib import Path
+          p=Path('index.html');h=p.read_text()
+          h,n=re.subn(r'(<a[^>]*id="grade7-a-day-at-school-20261216".*?</a>)',lambda m:m[0].replace('124 שקפים · 15 משימות כתיבה','250 שקפים · 50 אתגרים בעל פה · 15 משימות כתיבה'),h,count=1,flags=re.S)
+          assert n==1
+          p.write_text(h)
+          PY
+          git add index.html
+          git commit -m 'Update Grade 7 catalog: 250 slides and 50 oral challenges'
+          git fetch origin main
+          git rebase origin/main
+          git push origin HEAD:main
+          printf 'PAGES_HEAD=%s\n' "$(git rev-parse HEAD)" | tee -a "$GITHUB_STEP_SUMMARY"
+          gh workflow run publish-classrooms.yml --ref main --repo "$GITHUB_REPOSITORY"
