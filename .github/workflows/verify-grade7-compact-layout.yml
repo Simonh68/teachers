@@ -1,0 +1,116 @@
+name: Verify and publish Grade 7 compact slide layouts
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/verify-grade7-compact-layout.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: write
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: base
+      - uses: actions/checkout@v4
+        with:
+          ref: classroom/grade7
+          path: classroom
+      - name: Prepare verified presentation and shared QR remote
+        run: |
+          test "$(git -C classroom rev-parse HEAD)" = "a6f024415235b8eabff9cf399ec5e0f232e082c2"
+          mkdir -p /tmp/lesson/grade7
+          cp -a classroom/grade7/a-day-at-school /tmp/lesson/grade7/
+          cp -a base/shared /tmp/lesson/
+          python -m pip install --quiet playwright
+          python -m playwright install chromium
+      - name: Test actual compact and bilingual layouts on phones and classroom boards
+        run: |
+          python -m http.server 8123 --directory /tmp/lesson >/tmp/lesson-http.log 2>&1 &
+          python - <<'PY'
+          from playwright.sync_api import sync_playwright
+          from pathlib import Path
+          import json
+          path=Path('/tmp/lesson/grade7/a-day-at-school')
+          h=(path/'index.html').read_text()
+          lessons=json.JSONDecoder().raw_decode(h.split('const slides=',1)[1])[0]
+          clips=json.JSONDecoder().raw_decode(h.split('const recordings=',1)[1])[0]
+          assert len(lessons)==124 and len(clips)==61
+          assert all((path/r).is_file() for r in clips.values())
+          p=Path('/tmp/layout-previews');p.mkdir(exist_ok=True)
+          with sync_playwright() as w:
+              browser=w.chromium.launch(args=['--autoplay-policy=no-user-gesture-required'])
+              for width,height in [(320,568),(360,640),(393,852),(844,390),(1280,720),(1920,1080)]:
+                  page=browser.new_page(viewport={'width':width,'height':height})
+                  page.goto('http://127.0.0.1:8123/grade7/a-day-at-school/')
+                  page.wait_for_function('window.__lesson.slides.length===124')
+                  page.wait_for_function('window.teachersPhoneRemote !== undefined')
+                  page.wait_for_timeout(900)
+                  remote=page.locator('#teachers-qr-remote-host')
+                  if remote.locator('#close').is_visible():remote.locator('#close').click()
+                  prev=None
+                  for i,s in enumerate(lessons):
+                      if s['kind'] not in ('words','cumulative'):continue
+                      page.evaluate('(i)=>window.__lesson.render(i,false)',i)
+                      stage=page.locator('#stage').bounding_box()
+                      frame=page.locator('#frame').bounding_box()
+                      def inside(box):
+                          return box['x']>=stage['x']-1 and box['x']+box['width']<=stage['x']+stage['width']+1 and box['y']>=stage['y']-1 and box['y']+box['height']<=stage['y']+stage['height']+1
+                      assert inside(frame),(width,height,i+1,frame,stage)
+                      if s['kind']=='words':
+                          label=page.locator('#frame>.label').bounding_box()
+                          pairs=page.locator('.vocab-pair')
+                          assert pairs.count()==len(s['pairs'])
+                          assert label['y']+label['height'] < pairs.first.bounding_box()['y']
+                          assert page.locator('.vocab-grid').bounding_box()['width']>=frame['width']*.75
+                          prev_bottom=label['y']+label['height']
+                          for pair in pairs.all():
+                              row=pair.bounding_box();left=pair.locator('.en').bounding_box();right=pair.locator('.he').bounding_box()
+                              assert left['x']+left['width']<right['x'] and inside(row)
+                              assert row['y']>=prev_bottom-1
+                              prev_bottom=row['y']+row['height']
+                              assert pair.evaluate("(e)=>[...e.children].every(c=>c.scrollWidth<=c.clientWidth+1 && getComputedStyle(c).overflowWrap==='normal')")
+                      else:
+                          rows=page.locator('.cumulative-stack .en')
+                          assert rows.count()==len(s['rows'])
+                          items=rows.evaluate_all('(els)=>els.map(e=>({box:e.getBoundingClientRect().toJSON(),html:e.innerHTML,hidden:getComputedStyle(e).visibility==="hidden"}))')
+                          assert [r['hidden'] for r in items]==[j>=s['shown'] for j in range(len(items))]
+                          for item in items:
+                              assert inside(item['box']),(width,height,i+1,item)
+                              assert abs(item['box']['x']-items[0]['box']['x'])<=1
+                          for a,b in zip(items,items[1:]):
+                              gap=b['box']['top']-a['box']['bottom']
+                              assert 0<=gap<=15,(width,height,i+1,gap)
+                          if s['shown']>1:
+                              assert prev and [(r['box'],r['html']) for r in prev]==[(r['box'],r['html']) for r in items],(width,height,i+1,'movement')
+                          assert s['audio']==s['rows'][s['shown']-1]['en']
+                          prev=items
+                      if i in [25,87,88,89] and (width in [360,393,1280]):
+                          page.screenshot(path=str(p/f'{width}x{height}-slide-{i+1}.png'))
+                  if width==1280:
+                      page.evaluate('window.__lesson.render(89,true)')
+                      page.wait_for_timeout(3100)
+                      assert page.evaluate('window.__lesson.audio.paused')
+                      page.wait_for_timeout(1500)
+                      page.wait_for_function('!window.__lesson.audio.paused || (window.__lesson.audio.ended && window.__lesson.audio.currentTime>0)')
+                      page.keyboard.press('ArrowUp')
+                      assert page.locator('body > nav #counter').inner_text()=='3/38'
+                      page.reload(wait_until='domcontentloaded')
+                      assert page.locator('body > nav #counter').inner_text()=='3/38'
+                  print(f'PASS {width}x{height}: vocabulary, compact cumulative rows, visibility and stable placement',flush=True)
+                  page.close()
+              browser.close()
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: grade7-compact-layout-visual-review
+          path: /tmp/layout-previews
+          if-no-files-found: ignore
+      - name: Dispatch the classroom Pages release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run publish-classrooms.yml --ref main --repo "$GITHUB_REPOSITORY"
