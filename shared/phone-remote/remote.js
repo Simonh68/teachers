@@ -66,6 +66,7 @@ h1{font:900 clamp(25px,4vw,32px) Arial;margin:0 0 14px;color:#fff2bd}p{font-size
  </section>
 </div>`;
 const $=id=>root.getElementById(id), overlay=$("overlay");
+let autoOpeningPanel=false;
 function mount(){if(document.body&&!host.isConnected)document.body.append(host);}
 mount();
 // Several Read-Along engines replace body.innerHTML while initializing.
@@ -234,9 +235,10 @@ async function startPhone(){
 // Show the pairing entry only on the opening slide. A paired phone stays connected.
 function openingSlide(){
  if(controller)return false;
+ if(Number.isInteger(window.__lesson?.index))return window.__lesson.index===0;
  const d=window.__grade8Bilingual;
  if(d?.ready)return Number(d.page||0)===0;
- const values=["#counter","#v-position","#position","#count",".slide-counter"];
+ const values=["#counter","#slide-counter","#v-position","#position","#count",".slide-counter"];
  for(const selector of values){
   const el=document.querySelector(selector);
   if(!el)continue;
@@ -250,6 +252,8 @@ function openingSlide(){
 }
 function updateLaunchVisibility(){
  if(controller)return;
+ // Auto-open only on the true opening slide; advancing hides the panel without dropping the pairing session.
+ if(autoOpeningPanel&&!openingSlide()&&!overlay.hidden){autoOpeningPanel=false;hide();}
  // Keep the re-pairing entry accessible on every slide. The QR itself
  // is shown only when the teacher opens the pairing panel.
  $("launch").hidden=!overlay.hidden;
@@ -268,14 +272,14 @@ if(!controller){
      openingQrShown=true;return;
    }
    openingQrShown=true;
-   startHost();
+   autoOpeningPanel=true;startHost();
  };
  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",()=>setTimeout(tryOpeningQr,800),{once:true});
  else setTimeout(tryOpeningQr,800);
 }
-$("launch").onclick=startHost;
-$("close").onclick=hide;
-$("reset").onclick=startHost;
+$("launch").onclick=()=>{autoOpeningPanel=false;startHost();};
+$("close").onclick=()=>{autoOpeningPanel=false;hide();};
+$("reset").onclick=()=>{autoOpeningPanel=false;startHost();};
 $("approve").onclick=()=>{
  const conn=ctx.pending;
  if(!conn?.open||ctx.authorized)return;
