@@ -2,8 +2,23 @@
   'use strict';
   const $=id=>document.getElementById(id);
   if(new URLSearchParams(location.search).has('teacherRemote')){$('lesson').hidden=true;return;}
-  // Keep the published exercise and recording IDs stable when adding a teaching slide.
-  const slides=window.WRITING_LESSON.slice(), key='teachers.writing-better-sentences.v2';
+  // Reorder whole examples, keeping their original hints, reveals and MP3 IDs.
+  // Each row revisits be, the verb ending and a change of meaning, then a mixed recap.
+  const rounds=[
+    [1,10,16],
+    [4,13,3],
+    [7,12,17],
+    [5,11,6],
+    [8,14,18],
+    [2,15,9],
+    [20,19,21]
+  ];
+  const lesson=window.WRITING_LESSON, key='teachers.writing-better-sentences.v3';
+  const roundOf=new Map(rounds.flatMap((row,r)=>row.map(n=>[n,r+1])));
+  const slides=lesson.filter(s=>s.phase==='praise');
+  for(const number of rounds.flat()){
+    slides.push(...lesson.filter(s=>s.number===number));
+  }
   slides.splice(6,0,{
     phase:'policy',level:1,cue:'What does Harrison explain in lines 31–33?',
     notes:'שאלון G, חורף 2026, שאלה 7. הריסון מסביר מדוע בינה מלאכותית לא תחליף את הרופאים. קראו את תחילת המשפט יחד עם כל השלמה. בשורה הראשונה חסר will והמחוון פוסל את ההשלמה. בשנייה חסר is לפני going to והמחוון מפחית שלוש נקודות על לשון. בשורה האחרונה מופיעה השלמה שהמחוון מקבל במלואה.\n\nאפשר להבין את הכוונה גם כשמשפט אינו תקין. הניקוד נקבע לפי מחוון הסעיף. בחיבור בודקים את הטקסט כולו. השמטה אחת של פועל עזר אינה מאפסת חיבור.'
@@ -69,7 +84,9 @@
     const note=be==='link'
       ? 'בשאלון G בקיץ 2024, שאלה 2, ההשלמה cheaper נפסלה כי חסר בה פועל. ההשלמה are cheaper התקבלה.'
       : 'בשאלון G במועד ב׳ 2018, שאלה 2, נפסלה ההשלמה growing בלי פועל עזר. בשאלון G בחורף 2026, שאלה 7, הופחתו שלוש נקודות על מבנה עם going to שחסרה בו המילה is. המחוון של כל שאלה קובע את הניקוד.';
-    $('teacher-text').textContent=[s.notes,be && s.phase==='fix'?note:'',provenance].filter(Boolean).join('\n\n');
+    const round=roundOf.get(s.number);
+    const roundTitle=round ? 'סבב '+round+' מתוך '+rounds.length+(round===rounds.length?' · שילוב וסיכום':'') : '';
+    $('teacher-text').textContent=[roundTitle,s.notes,be && s.phase==='fix'?note:'',provenance].filter(Boolean).join('\n\n');
     $('counter').textContent=(i+1)+' / '+slides.length;
     $('meter').firstElementChild.style.width=(i+1)*100/slides.length+'%';
     $('signal').dataset.level=s.level;
@@ -173,8 +190,13 @@
   let start=fromHash();
   if(start<0)try{
     const saved=localStorage.getItem(key);
-    const old=Number(localStorage.getItem('teachers.writing-better-sentences.v1'));
-    start=saved===null?(old>=6?old+1:old):Number(saved);
+    if(saved!==null)start=Number(saved);
+    else{
+      // Readers of the earlier editions resume the same example and reveal.
+      const v2=localStorage.getItem('teachers.writing-better-sentences.v2');
+      const old=Number(v2??localStorage.getItem('teachers.writing-better-sentences.v1'));
+      start=v2!==null && old===6?6:slides.indexOf(lesson[v2!==null && old>6?old-1:old]);
+    }
   }catch{}
   go(Number.isInteger(start)&&start>=0&&start<slides.length?start:0);checkRelease();
 })();

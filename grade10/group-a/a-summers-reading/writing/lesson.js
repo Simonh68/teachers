@@ -259,7 +259,7 @@ window.WRITING_LESSON = [
   "bad": "George ashamed of his lie.",
   "good": "George [is] ashamed of his lie.",
   "meanings": null,
-  "notes": "כשמחליפים את He בשם George, האם עדיין צריך את is?",
+  "notes": "בסבב הקודם אמרנו ‎George feels ashamed.‎ עכשיו המילה feels נעלמה. מה צריך להוסיף לפני ashamed?",
   "phase": "try",
   "fromExam": false
  },
@@ -270,7 +270,7 @@ window.WRITING_LESSON = [
   "bad": "George ashamed of his lie.",
   "good": "George [is] ashamed of his lie.",
   "meanings": null,
-  "notes": "כשמחליפים את He בשם George, האם עדיין צריך את is?",
+  "notes": "בסבב הקודם אמרנו ‎George feels ashamed.‎ עכשיו המילה feels נעלמה. מה צריך להוסיף לפני ashamed?",
   "phase": "fix",
   "audio": "22.mp3",
   "fromExam": false
@@ -375,7 +375,7 @@ window.WRITING_LESSON = [
   "bad": "He tell Mr. Cattanzara a lie.",
   "good": "He tell[s] Mr. Cattanzara a lie.",
   "meanings": null,
-  "notes": "הצביעו על הפועל בשאלה. איזו אות תופיע בסופו בתשובה?\n\nהסבר לכיתה  •  בשאלה ‎What does George want?‎ המילה does מתאימה ל־George, והפועל want נשאר בצורת הבסיס. בתשובה בלי does מסמנים את הגוף השלישי בפועל עצמו ואומרים ‎George wants‎.\n\nתשובה מלאה יותר תפרט גם מה השקר שג׳ורג׳ מספר.",
+  "notes": "הצביעו על הפועל בשאלה. איזו אות תופיע בסופו בתשובה?\n\nבשאלה ‎What does George tell Mr. Cattanzara?‎ הפועל tell נשאר בצורת הבסיס אחרי does ו־George. בתשובה בלי does מוסיפים לפועל את האות s ואומרים ‎He tells Mr. Cattanzara a lie.‎\n\nתשובה מלאה יותר תפרט גם מה השקר שג׳ורג׳ מספר.",
   "phase": "try",
   "fromExam": true
  },
@@ -386,7 +386,7 @@ window.WRITING_LESSON = [
   "bad": "He tell Mr. Cattanzara a lie.",
   "good": "He tell[s] Mr. Cattanzara a lie.",
   "meanings": null,
-  "notes": "הצביעו על הפועל בשאלה. איזו אות תופיע בסופו בתשובה?\n\nהסבר לכיתה  •  בשאלה ‎What does George want?‎ המילה does מתאימה ל־George, והפועל want נשאר בצורת הבסיס. בתשובה בלי does מסמנים את הגוף השלישי בפועל עצמו ואומרים ‎George wants‎.\n\nתשובה מלאה יותר תפרט גם מה השקר שג׳ורג׳ מספר.",
+  "notes": "הצביעו על הפועל בשאלה. איזו אות תופיע בסופו בתשובה?\n\nבשאלה ‎What does George tell Mr. Cattanzara?‎ הפועל tell נשאר בצורת הבסיס אחרי does ו־George. בתשובה בלי does מוסיפים לפועל את האות s ואומרים ‎He tells Mr. Cattanzara a lie.‎\n\nתשובה מלאה יותר תפרט גם מה השקר שג׳ורג׳ מספר.",
   "phase": "fix",
   "audio": "31.mp3",
   "fromExam": true
@@ -517,7 +517,7 @@ window.WRITING_LESSON = [
    "ג׳ורג׳ קרא ספר בכל שבוע.",
    "ג׳ורג׳ קורא ספר בכל שבוע."
   ],
-  "notes": "גם בעבר אפשר היה לעשות משהו בכל שבוע. איזו מילה קובעת כאן את הזמן?",
+  "notes": "גם בעבר אפשר היה לעשות משהו בכל שבוע. איזו מילה בשאלה מראה שמדובר בהרגל בהווה? שימו לב ל־does בשאלה ולסיומת של reads בתשובה.",
   "phase": "try",
   "context": "הרגל בהווה",
   "fromExam": false
@@ -532,7 +532,7 @@ window.WRITING_LESSON = [
    "ג׳ורג׳ קרא ספר בכל שבוע.",
    "ג׳ורג׳ קורא ספר בכל שבוע."
   ],
-  "notes": "גם בעבר אפשר היה לעשות משהו בכל שבוע. איזו מילה קובעת כאן את הזמן?",
+  "notes": "גם בעבר אפשר היה לעשות משהו בכל שבוע. איזו מילה בשאלה מראה שמדובר בהרגל בהווה? שימו לב ל־does בשאלה ולסיומת של reads בתשובה.",
   "phase": "fix",
   "audio": "42.mp3",
   "context": "הרגל בהווה",
@@ -548,7 +548,7 @@ window.WRITING_LESSON = [
    "ג׳ורג׳ קרא ספר בכל שבוע.",
    "ג׳ורג׳ קורא ספר בכל שבוע."
   ],
-  "notes": "גם בעבר אפשר היה לעשות משהו בכל שבוע. איזו מילה קובעת כאן את הזמן?",
+  "notes": "גם בעבר אפשר היה לעשות משהו בכל שבוע. איזו מילה בשאלה מראה שמדובר בהרגל בהווה? שימו לב ל־does בשאלה ולסיומת של reads בתשובה.",
   "phase": "translate",
   "audio": "43.mp3",
   "context": "הרגל בהווה",
