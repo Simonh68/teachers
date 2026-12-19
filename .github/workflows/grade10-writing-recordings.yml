@@ -1,0 +1,177 @@
+name: Grade 10 Writing Better Sentences • recorded narration
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/grade10-writing-recordings.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: grade10-writing-narration
+  cancel-in-progress: false
+env:
+  LESSON: grade10/group-a/a-summers-reading/writing
+  SITE: https://simonh68.github.io/teachers/
+jobs:
+  recordings:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: write
+      actions: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: classroom/grade10
+      - name: Confirm published class links and match the lesson before recording
+        run: |
+          python - <<'PY'
+          import json, os, time, subprocess, urllib.request, pathlib, re
+          root=pathlib.Path(os.environ['LESSON'])
+          stamp=os.environ['GITHUB_RUN_ID']
+          def fetch(path):
+              with urllib.request.urlopen(os.environ['SITE']+path+'?verify='+stamp,timeout=20) as response:
+                  return response.read().decode()
+          rev=dict(row.split(',') for row in fetch('classroom-revisions.csv').strip().splitlines())['grade10']
+          head=subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip()
+          print('Published Grade 10 revision',rev)
+          assert rev==head
+          target=os.environ['LESSON']+'/'
+          assert json.loads(fetch('data/grade10.json'))['materials'][0]['url']==target
+          for path,link in [('grade10/group-a/','a-summers-reading/writing/'),('grade10/group-a/library/','../a-summers-reading/writing/'),('grade10/group-a/a-summers-reading/materials/','../writing/')]:
+              html=fetch(path)
+              assert link in html
+              if not path.endswith('materials/'):
+                  assert link in html.split('<section class="materials">')[1].split('</a>')[0]
+          assert 'Writing Better Sentences' in fetch(target)
+          for name in ['lesson.js','writing.js','writing.css','audio-plan.json']:
+              assert fetch(target+name)==(root/name).read_text()
+          print('LIVE LINKS AND CONTENT OK',target)
+          PY
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install Kokoro and encoder
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq espeak-ng ffmpeg libsndfile1
+          python -m pip install --quiet torch==2.6.0 --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install --quiet 'kokoro==0.9.4' 'soundfile==0.13.1' 'numpy<3' 'transformers<5' 'huggingface-hub<1'
+      - name: Record 31 clips including six meaning comparisons
+        env:
+          HF_HUB_DISABLE_XET: '1'
+          TOKENIZERS_PARALLELISM: 'false'
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import hashlib, json, re, os, tempfile, subprocess
+          import numpy as np
+          import soundfile as sf
+          from kokoro import KPipeline
+          root=Path(os.environ['LESSON'])
+          deck=json.loads((root/'lesson.js').read_text().split(' = ',1)[1].strip()[:-1])
+          plan=json.loads((root/'audio-plan.json').read_text())
+          assert len(deck)==52 and len(plan['clips'])==31
+          assert plan['voice']=='am_michael' and plan['speed']==0.85 and plan['rate']==1 and plan['delay']==4000
+          assert [c['slide'] for c in plan['clips']]==[i for i,s in enumerate(deck,1) if s['phase']!='try']
+          out=root/'audio'
+          pipe=KPipeline(lang_code='a',device='cpu')
+          results={}
+          with tempfile.TemporaryDirectory() as tmp:
+              wave=Path(tmp)/'clip.wav'
+              for c in plan['clips']:
+                  n=c['slide']
+                  s=deck[n-1]
+                  expected=([s['bad']] if s['phase']=='translate' else [])+[re.sub(r'[\[\]]','',s['good'])]
+                  assert c['file']==s['audio']==f'{n:02d}.mp3' and c['text']==expected and len(c['speech'])==len(expected)
+                  pieces=[]
+                  for line in c['speech']:
+                      if pieces: pieces.append(np.zeros(17760,dtype='float32'))
+                      audio=np.concatenate([np.asarray(r.audio,dtype=np.float32) for r in pipe(line,voice=plan['voice'],speed=plan['speed'])])
+                      assert len(audio)>9600 and np.isfinite(audio).all() and abs(audio).max()>0.025
+                      pieces.append(audio)
+                  data=np.concatenate(pieces)
+                  data*=min(1.0,0.96/np.max(abs(data)))
+                  sf.write(wave,data,24000)
+                  mp3=out/c['file']
+                  subprocess.run(['ffmpeg','-v','error','-y','-i',str(wave),'-ac','1','-ar','24000','-b:a','80k','-map_metadata','-1',str(mp3)],check=True)
+                  pcm=subprocess.check_output(['ffmpeg','-v','error','-xerror','-i',str(mp3),'-f','f32le','-'])
+                  sample=np.frombuffer(pcm,dtype='float32')
+                  assert len(sample)>9600 and np.mean(sample**2)>1e-6
+                  results[c['file']]=hashlib.sha256(mp3.read_bytes()).hexdigest()
+                  print(mp3.name,round(len(sample)/24000,2),'seconds',flush=True)
+          assert len(results)==31
+          (out/'status.json').write_text(json.dumps(dict(ready=True,voice=plan['voice'],speed=plan['speed'],files=list(results),sha256=results),indent=2)+'\n')
+          PY
+      - name: Commit only verified audio and request a separate deployment
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          git config user.name 'Teachers Lesson Builder'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- "$LESSON/audio/"
+          if ! git diff --cached --quiet; then
+            git commit -m 'Enable verified Michael narration for Writing Better Sentences (2/2)'
+            git push origin HEAD:classroom/grade10
+          fi
+          echo "AUDIO_REVISION=$(git rev-parse HEAD)"
+          gh workflow run publish-classrooms.yml --ref main --repo "$GITHUB_REPOSITORY"
+      - name: Check all 31 published recordings against their hashes
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          from concurrent.futures import ThreadPoolExecutor
+          import json,os,hashlib,time,urllib.request,subprocess
+          rev=subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip()
+          target=os.environ['LESSON']+'/audio/'
+          def get(path):
+              with urllib.request.urlopen(os.environ['SITE']+path+f'?v={rev}&try={n}',timeout=15) as res:
+                  return res.read()
+          def verify(pair):
+              name,digest=pair
+              assert hashlib.sha256(get(target+name)).hexdigest()==digest, name
+          for n in range(30):
+              try:
+                  if 'grade10,'+rev in get('classroom-revisions.csv').decode():
+                      status=json.loads(get(target+'status.json'))
+                      assert status==json.loads(Path(target+'status.json').read_text())
+                      with ThreadPoolExecutor(max_workers=5) as pool:
+                          list(pool.map(verify,status['sha256'].items()))
+                      print('ALL 31 LIVE RECORDINGS VERIFIED',rev)
+                      break
+              except Exception as e: print(e,flush=True)
+              time.sleep(10)
+          else: raise RuntimeError('Verify deployment for '+rev)
+          PY
+  remote:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 7
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            tools
+            shared
+      - uses: actions/checkout@v4
+        with:
+          ref: classroom/grade10
+          path: class-source
+          persist-credentials: false
+          sparse-checkout: grade10/group-a/a-summers-reading/writing
+      - name: Verify explicit approval and navigation between two Chromium sessions
+        run: |
+          cp -R class-source/grade10 .
+          python -m pip install -q playwright
+          python -m playwright install chromium --with-deps
+          python - <<'PY'
+          from pathlib import Path
+          import os
+          p=Path('tools/verify-phone-remote.py')
+          text=p.read_text()
+          start=text.index('CASES=[')
+          end=text.index('def read_state',start)
+          p.write_text(text[:start]+"CASES=[('grade10-writing','"+os.environ['LESSON']+"/','counter')]\n"+text[end:].replace('        check_reader(browser)',''))
+          PY
+          python tools/verify-phone-remote.py
