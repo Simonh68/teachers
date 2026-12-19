@@ -2,7 +2,12 @@
   'use strict';
   const $=id=>document.getElementById(id);
   if(new URLSearchParams(location.search).has('teacherRemote')){$('lesson').hidden=true;return;}
-  const slides=window.WRITING_LESSON, key='teachers.writing-better-sentences.v1';
+  // Keep the published exercise and recording IDs stable when adding a teaching slide.
+  const slides=window.WRITING_LESSON.slice(), key='teachers.writing-better-sentences.v2';
+  slides.splice(6,0,{
+    phase:'policy',level:1,cue:'What does Harrison explain in lines 31–33?',
+    notes:'שאלון G, חורף 2026, שאלה 7. הריסון מסביר מדוע בינה מלאכותית לא תחליף את הרופאים. קראו את תחילת המשפט יחד עם כל השלמה. בשורה הראשונה חסר will והמחוון פוסל את ההשלמה. בשנייה חסר is לפני going to והמחוון מפחית שלוש נקודות על לשון. בשורה האחרונה מופיעה השלמה שהמחוון מקבל במלואה.\n\nאפשר להבין את הכוונה גם כשמשפט אינו תקין. הניקוד נקבע לפי מחוון הסעיף. בחיבור בודקים את הטקסט כולו. השמטה אחת של פועל עזר אינה מאפסת חיבור.'
+  });
   const board=$('board'), player=new Audio(), replay=$('play'), guide=$('teacher');
   let i=0, timer, epoch=0, shown=0, toastTimer, busy=false, ready=false, readyCheck=0;
   let primed=false, pointer, refreshTimer;
@@ -19,23 +24,52 @@
       board.style.fontSize=(size-=.5)+'px';
     }
   }
+  // Only the seven corrections that supply a missing "is" get this note.
+  const missingBe=new Map([[1,'aux'],[2,'aux'],[4,'aux'],[5,'aux'],[7,'link'],[8,'link'],[20,'aux']]);
+  function question(s){
+    return '<p class="cue" lang="en" dir="ltr">'+esc(s.cue)+'</p>';
+  }
+  function policy(s){
+    return '<div class="kicker">שאלון <bdi>G</bdi> · חורף 2026 · שאלה 7</div>'+
+      '<h1>מתי פועל עזר חסר עולה בכל הנקודות?</h1>'+
+      question(s)+'<p class="stem" lang="en" dir="ltr">Why AI …</p>'+
+      '<div class="grading">'+
+      '<div class="example zero"><strong dir="ltr">0/8</strong><p lang="en" dir="ltr">not replace doctors</p><span>חסר <bdi>will</bdi></span></div>'+
+      '<div class="example partial"><strong dir="ltr">5/8</strong><p lang="en" dir="ltr">not going to take over everything that doctors do</p><span>חסר <bdi>is</bdi></span></div>'+
+      '<div class="example full"><strong dir="ltr">8/8</strong><p lang="en" dir="ltr"><mark class="learning-highlight">will</mark> not replace doctors</p><span>תקין</span></div></div>'+
+      '<p class="takeaway">קראו את תחילת המשפט יחד עם ההשלמה. בשתי התשובות הראשונות חסר פועל עזר. לפי המחוון כאן, הראשונה נפסלת ובשנייה יורדות 3 נקודות על דקדוק.</p>';
+  }
   function render(s){
     const praise=s.phase==='praise';
     board.className=praise?'praise':s.phase;
-    if(praise){
-      board.innerHTML='<div class="kicker">כתבתם היטב</div>'+line(s.good,true)+
+    const be=missingBe.get(s.number);
+    if(s.phase==='policy'){
+      board.innerHTML=policy(s);
+    }else if(praise){
+      board.innerHTML='<div class="kicker">כתבתם היטב</div>'+question(s)+line(s.good,true)+
         '<p class="gloss">'+esc(s.translation)+'</p><p class="feedback">'+esc(s.feedback)+'</p>';
     }else{
-      const en=/^[A-Za-z]/.test(s.cue), label=s.meanings?'מה מתאים להקשר?':'תקנו את המשפט';
-      let content='<div class="kicker">'+label+'</div><p class="cue" '+(en?'lang="en" dir="ltr"':'dir="rtl"')+'>'+esc(s.cue)+'</p>';
+      const label=s.meanings?'מה מתאים להקשר?  ·  '+s.context:'תקנו את המשפט';
+      let content='<div class="kicker">'+esc(label)+'</div>'+question(s);
       content+='<div class="pair">'+line(s.bad,false)+line(s.good,true,s.phase==='try')+'</div>';
       if(s.meanings){
         const visible=s.phase==='translate';
         content+='<div class="translations'+(visible?'':' hidden-row')+'" aria-hidden="'+!visible+'">'+s.meanings.map((he,n)=>'<p class="translation">'+icon(n?'right':'wrong')+esc(he)+'</p>').join('')+'</div>';
       }
+      if(be){
+        const visible=s.phase==='fix';
+        const note=be==='aux'
+          ? 'חסר פועל העזר <bdi dir="ltr" lang="en">is</bdi>. בשאלות השלמה מסוימות בבגרות, טעות כזאת עלולה להביא ל־0 בסעיף.'
+          : 'כאן <bdi dir="ltr" lang="en">is</bdi> מקשר בין הנושא לתואר. בלעדיו אין במשפט פועל, ובשאלות השלמה מסוימות אפשר לקבל 0 בסעיף.';
+        content+='<p class="grammar-note" aria-hidden="'+!visible+'">'+note+'</p>';
+      }
       board.innerHTML=content;
     }
-    $('teacher-text').textContent=s.notes;
+    const provenance=s.phase==='policy'?'':s.fromExam?'השאלה מתוך המבחן.':'שאלה מותאמת לתרגול.';
+    const note=be==='link'
+      ? 'בשאלון G בקיץ 2024, שאלה 2, ההשלמה cheaper נפסלה כי חסר בה פועל. ההשלמה are cheaper התקבלה.'
+      : 'בשאלון G במועד ב׳ 2018, שאלה 2, נפסלה ההשלמה growing בלי פועל עזר. בשאלון G בחורף 2026, שאלה 7, הופחתו שלוש נקודות על מבנה עם going to שחסרה בו המילה is. המחוון של כל שאלה קובע את הניקוד.';
+    $('teacher-text').textContent=[s.notes,be && s.phase==='fix'?note:'',provenance].filter(Boolean).join('\n\n');
     $('counter').textContent=(i+1)+' / '+slides.length;
     $('meter').firstElementChild.style.width=(i+1)*100/slides.length+'%';
     $('signal').dataset.level=s.level;
@@ -45,7 +79,7 @@
   }
   function toast(msg){clearTimeout(toastTimer);$('notice').textContent=msg;$('notice').hidden=false;toastTimer=setTimeout(()=>$('notice').hidden=true,2200);}
   function audioUI(state){
-    const s=slides[i], title=!s.audio?'זמן לתיקון עצמאי':!ready?'ההקלטות בהכנה':state==='playing'?'עצירת הקראה':'השמעה';
+    const s=slides[i], title=s.phase==='policy'?'הסבר על הניקוד':!s.audio?'זמן לתיקון עצמאי':!ready?'ההקלטות בהכנה':state==='playing'?'עצירת הקראה':'השמעה';
     replay.disabled=!s.audio || !ready;
     replay.title=title;
     replay.setAttribute('aria-label',title);
@@ -137,6 +171,10 @@
     if(q)new MutationObserver(()=>{stop();if(q.hidden){shown=performance.now();schedule();}}).observe(q,{attributes:true,attributeFilter:['hidden']});
   });
   let start=fromHash();
-  if(start<0)try{start=Number(localStorage.getItem(key));}catch{}
+  if(start<0)try{
+    const saved=localStorage.getItem(key);
+    const old=Number(localStorage.getItem('teachers.writing-better-sentences.v1'));
+    start=saved===null?(old>=6?old+1:old):Number(saved);
+  }catch{}
   go(Number.isInteger(start)&&start>=0&&start<slides.length?start:0);checkRelease();
 })();
