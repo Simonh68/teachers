@@ -1,0 +1,330 @@
+{
+  "voice": "am_michael",
+  "speed": 0.85,
+  "rate": 1,
+  "delay": 4000,
+  "clips": [
+    {
+      "slide": 1,
+      "file": "01.mp3",
+      "text": [
+        "Mr. C was the change maker in the story."
+      ],
+      "speech": [
+        "Mister See was the change maker in the story."
+      ]
+    },
+    {
+      "slide": 2,
+      "file": "02.mp3",
+      "text": [
+        "He felt bad because he left school when he was 16."
+      ],
+      "speech": [
+        "He felt bad because he left school when he was sixteen."
+      ]
+    },
+    {
+      "slide": 3,
+      "file": "03.mp3",
+      "text": [
+        "We do not know if he finished them, but he began."
+      ],
+      "speech": [
+        "We do not know if he finished them, but he began."
+      ]
+    },
+    {
+      "slide": 4,
+      "file": "04.mp3",
+      "text": [
+        "At the end, George finally sits and starts reading a book."
+      ],
+      "speech": [
+        "At the end, George finally sits and starts reading a book."
+      ]
+    },
+    {
+      "slide": 6,
+      "file": "06.mp3",
+      "text": [
+        "He is going to read 100 books."
+      ],
+      "speech": [
+        "He is going to reed one hundred books."
+      ]
+    },
+    {
+      "slide": 8,
+      "file": "08.mp3",
+      "text": [
+        "George says he is going to read 100 books."
+      ],
+      "speech": [
+        "George says he is going to reed one hundred books."
+      ]
+    },
+    {
+      "slide": 10,
+      "file": "10.mp3",
+      "text": [
+        "He is going to read 100 books."
+      ],
+      "speech": [
+        "He is going to reed one hundred books."
+      ]
+    },
+    {
+      "slide": 11,
+      "file": "11.mp3",
+      "text": [
+        "He was going to read 100 books.",
+        "He is going to read 100 books."
+      ],
+      "speech": [
+        "He was going to reed one hundred books.",
+        "He is going to reed one hundred books."
+      ]
+    },
+    {
+      "slide": 13,
+      "file": "13.mp3",
+      "text": [
+        "George is reading a book."
+      ],
+      "speech": [
+        "George is reading a book."
+      ]
+    },
+    {
+      "slide": 15,
+      "file": "15.mp3",
+      "text": [
+        "He is sitting in the library."
+      ],
+      "speech": [
+        "He is sitting in the library."
+      ]
+    },
+    {
+      "slide": 17,
+      "file": "17.mp3",
+      "text": [
+        "He is reading a book."
+      ],
+      "speech": [
+        "He is reading a book."
+      ]
+    },
+    {
+      "slide": 18,
+      "file": "18.mp3",
+      "text": [
+        "He is going to read a book.",
+        "He is reading a book."
+      ],
+      "speech": [
+        "He is going to reed a book.",
+        "He is reading a book."
+      ]
+    },
+    {
+      "slide": 20,
+      "file": "20.mp3",
+      "text": [
+        "He is afraid to tell the truth."
+      ],
+      "speech": [
+        "He is afraid to tell the truth."
+      ]
+    },
+    {
+      "slide": 22,
+      "file": "22.mp3",
+      "text": [
+        "George is ashamed of his lie."
+      ],
+      "speech": [
+        "George is ashamed of his lie."
+      ]
+    },
+    {
+      "slide": 24,
+      "file": "24.mp3",
+      "text": [
+        "He is afraid."
+      ],
+      "speech": [
+        "He is afraid."
+      ]
+    },
+    {
+      "slide": 25,
+      "file": "25.mp3",
+      "text": [
+        "He was afraid.",
+        "He is afraid."
+      ],
+      "speech": [
+        "He was afraid.",
+        "He is afraid."
+      ]
+    },
+    {
+      "slide": 27,
+      "file": "27.mp3",
+      "text": [
+        "He wants a good job."
+      ],
+      "speech": [
+        "He wants a good job."
+      ]
+    },
+    {
+      "slide": 29,
+      "file": "29.mp3",
+      "text": [
+        "George feels ashamed."
+      ],
+      "speech": [
+        "George feels ashamed."
+      ]
+    },
+    {
+      "slide": 31,
+      "file": "31.mp3",
+      "text": [
+        "He tells Mr. Cattanzara a lie."
+      ],
+      "speech": [
+        "He tells Mister Cattanzara a lie."
+      ]
+    },
+    {
+      "slide": 33,
+      "file": "33.mp3",
+      "text": [
+        "George avoids Mr. Cattanzara."
+      ],
+      "speech": [
+        "George avoids Mister Cattanzara."
+      ]
+    },
+    {
+      "slide": 35,
+      "file": "35.mp3",
+      "text": [
+        "George begins to read."
+      ],
+      "speech": [
+        "George begins to reed."
+      ]
+    },
+    {
+      "slide": 37,
+      "file": "37.mp3",
+      "text": [
+        "He wants to read books."
+      ],
+      "speech": [
+        "He wants to reed books."
+      ]
+    },
+    {
+      "slide": 39,
+      "file": "39.mp3",
+      "text": [
+        "He reads."
+      ],
+      "speech": [
+        "He reeds."
+      ]
+    },
+    {
+      "slide": 40,
+      "file": "40.mp3",
+      "text": [
+        "He read.",
+        "He reads."
+      ],
+      "speech": [
+        "He red.",
+        "He reeds."
+      ]
+    },
+    {
+      "slide": 42,
+      "file": "42.mp3",
+      "text": [
+        "George reads a book every week."
+      ],
+      "speech": [
+        "George reeds a book every week."
+      ]
+    },
+    {
+      "slide": 43,
+      "file": "43.mp3",
+      "text": [
+        "George read a book every week.",
+        "George reads a book every week."
+      ],
+      "speech": [
+        "George red a book every week.",
+        "George reeds a book every week."
+      ]
+    },
+    {
+      "slide": 45,
+      "file": "45.mp3",
+      "text": [
+        "He puts the book on the table."
+      ],
+      "speech": [
+        "He puts the book on the table."
+      ]
+    },
+    {
+      "slide": 46,
+      "file": "46.mp3",
+      "text": [
+        "He put the book on the table.",
+        "He puts the book on the table."
+      ],
+      "speech": [
+        "He put the book on the table.",
+        "He puts the book on the table."
+      ]
+    },
+    {
+      "slide": 48,
+      "file": "48.mp3",
+      "text": [
+        "He wants a better life."
+      ],
+      "speech": [
+        "He wants a better life."
+      ]
+    },
+    {
+      "slide": 50,
+      "file": "50.mp3",
+      "text": [
+        "He is reading in the library."
+      ],
+      "speech": [
+        "He is reading in the library."
+      ]
+    },
+    {
+      "slide": 52,
+      "file": "52.mp3",
+      "text": [
+        "George says he is going to read 100 books."
+      ],
+      "speech": [
+        "George says he is going to reed one hundred books."
+      ]
+    }
+  ]
+}

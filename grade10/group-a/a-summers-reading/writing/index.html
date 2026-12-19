@@ -1,0 +1,46 @@
+<!doctype html>
+<html dir="rtl" lang="he">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#07111f">
+<title>A Summer’s Reading · Writing Better Sentences | כיתה י׳</title>
+<link rel="stylesheet" href="../../../../shared/deck/standard.css">
+<link rel="stylesheet" href="../../../../shared/deck/grade-marker.css">
+<link rel="stylesheet" href="writing.css">
+<script src="lesson.js" defer></script>
+<script src="writing.js" defer></script>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+ <symbol id="house" viewBox="0 0 24 24"><path d="M3 11 12 3l9 8v9h-6v-6H9v6H3z"/></symbol>
+ <symbol id="notes" viewBox="0 0 24 24"><path d="M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14"/></symbol>
+ <symbol id="chain" viewBox="0 0 24 24"><path d="M10 14l4-4m-6 1 1-1m4-4 2-2a4.3 4.3 0 0 1 6 6l-4 4a4.3 4.3 0 0 1-6 0m0 4-2 2a4.3 4.3 0 0 1-6-6l4-4a4.3 4.3 0 0 1 6 0"/></symbol>
+ <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v18M4 13l8 8 8-8"/></symbol>
+ <symbol id="start" viewBox="0 0 24 24"><path fill="currentColor" d="M6 4v16l14-8z"/></symbol>
+ <symbol id="stop" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="4"/></symbol>
+ <symbol id="right" viewBox="0 0 24 24"><path d="M3 12l6 6 12-13" stroke-width="3"/></symbol>
+ <symbol id="wrong" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19" stroke-width="3"/></symbol>
+</svg>
+<div id="lesson">
+<header dir="ltr">
+ <div class="grade-identity"><span class="grade-marker" aria-label="כיתה י׳">10TH</span><span class="difficulty-signal" id="signal" role="img"><i></i><i></i><i></i></span></div>
+ <div class="story" lang="en">A Summer’s Reading</div>
+ <a href="../../library/" aria-label="חומרי הלמידה לכיתה י׳" title="חומרי הלמידה לכיתה י׳"><svg><use href="#house"/></svg></a>
+ <button id="guide" title="הערות למורה" aria-label="הערות למורה"><svg><use href="#notes"/></svg></button>
+ <button id="copy" title="העתקת קישור לשקף" aria-label="העתקת קישור לשקף"><svg><use href="#chain"/></svg></button>
+</header>
+<main id="stage"><div id="board" aria-live="polite" aria-atomic="true"></div></main>
+<footer dir="ltr">
+ <button id="prev" aria-label="השקף הקודם" data-step="-1"><svg><use href="#down"/></svg></button>
+ <output id="counter" aria-label="שקף"></output>
+ <button id="next" aria-label="השקף הבא" data-step="1"><svg><use href="#down"/></svg></button>
+ <button id="play" aria-label="השמעה" title="השמעה" disabled><svg><use id="audio-icon" href="#start"/></svg></button>
+ <div id="meter"><div></div></div>
+</footer>
+<div id="notice" role="status" hidden></div>
+<dialog id="teacher"><button aria-label="סגירה" id="dismiss"><svg><use href="#wrong"/></svg></button><h2>הערות למורה</h2><p id="teacher-text"></p></dialog>
+</div>
+<!-- Teachers QR remote · shared · auto-attached --><script defer src="../../../../shared/phone-remote/remote.js?v=20261102-qrfix3"></script>
+</body>
+</html>

@@ -1,0 +1,56 @@
+:root{color-scheme:dark;--cyan:#58e4f8;--paper:#f8faff;--lime:#a3e635;--edge:clamp(14px,4.5vw,76px)}
+body{background:radial-gradient(ellipse at center top,#102a42 0,#07111f 60%,#050c16);color:var(--paper)}
+body:before,body:after{display:none}
+#lesson{position:relative;display:grid;grid-template-rows:auto minmax(0,1fr) auto;height:100%;height:100dvh;isolation:isolate}
+#lesson[hidden]{display:none}
+svg{fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;width:1.33em;height:1.33em;pointer-events:none}
+header,footer{display:flex;align-items:center;gap:clamp(5px,1vw,14px);padding-inline:var(--edge)}
+header{min-height:70px;padding-right:max(143px,calc(env(safe-area-inset-right) + 132px));padding-top:env(safe-area-inset-top)}
+.story{font:800 clamp(15px,1.4vw,22px)/1.15 Nunito,Arial,sans-serif;color:#abc1d7;letter-spacing:.01em;margin-left:1.5vw}
+header a{margin-left:auto}
+#lesson button,header a{color:var(--cyan);border-radius:12px;display:grid;place-items:center;border:1px solid #304c65;background:#0b2035;flex:none;min-width:42px;min-height:42px;padding:0;touch-action:manipulation}
+#lesson :is(button,a):focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
+#lesson :is(button,a):not(:disabled):hover{background:#13334b;border-color:#72d8ed}
+#lesson button:disabled{opacity:.28}
+#stage{align-items:center;display:flex;justify-content:center;touch-action:pan-x;min-height:0;padding:0 var(--edge);overflow:hidden;position:relative}
+#board{position:relative;width:min(100%,1360px);font-size:clamp(32px,4.7vw,78px);--size:1em}
+#board.praise{max-width:1170px}
+.kicker{font-weight:700;color:var(--cyan);font-size:clamp(15px,.4em,30px);line-height:1.4;display:flex;align-items:center;gap:.65em;justify-content:center;margin-bottom:.64em}
+.kicker:before,.kicker:after{content:"";width:1.75em;height:2px;border-radius:8px;background:#397287}
+.cue{font-weight:700;text-align:center;font-size:.63em;line-height:1.28;margin:0 auto .85em;max-width:98%;text-wrap:balance}
+.cue[lang=en]{font-family:Nunito,Arial,sans-serif;font-weight:800;font-size:.69em}
+.pair{display:grid;gap:.16em}
+.line{display:grid;grid-template-columns:.82em minmax(0,1fr);align-items:start;gap:.12em;direction:ltr;line-height:1.16}
+.line svg{width:.6em;height:.6em;margin-top:.27em;justify-self:start}
+.line.bad svg{color:#ff8889}
+.line.good svg{color:var(--lime)}
+.line .sentence{direction:ltr;unicode-bidi:isolate;font:800 1em/1.16 Nunito,"Trebuchet MS",Arial,sans-serif;letter-spacing:-.012em;text-align:left;overflow-wrap:normal}
+.learning-highlight{color:#ffe000}
+.line.hidden-row,.translations.hidden-row{visibility:hidden}
+.translations{margin-top:.47em;border-top:1px solid #34516b;padding-top:.36em;display:grid;gap:.12em}
+.translation{display:flex;align-items:center;gap:.45em;line-height:1.27;font-size:.66em;font-weight:700;direction:rtl}
+.translation svg{width:.76em;height:.76em;color:var(--lime);flex:none}
+.translation:first-child svg{color:#ff8889}
+.praise .line{margin-block:.3em}
+.gloss{font-size:.63em;font-weight:600;text-align:right;line-height:1.32;margin-top:.64em;unicode-bidi:isolate}
+.feedback{border-inline-start:3px solid var(--cyan);padding:.22em .62em;color:#b3deed;font-size:.45em;line-height:1.4;margin-top:1em;font-weight:600}
+footer{position:relative;justify-content:center;gap:clamp(12px,2vw,29px);padding-block:8px max(16px,env(safe-area-inset-bottom))}
+#lesson footer button{min-width:56px;min-height:50px;font-size:22px}
+#prev svg{transform:rotate(180deg)}
+#counter{font:800 clamp(16px,1.55vw,23px)/1.2 Nunito,Arial,sans-serif;color:#bdcfe2;min-width:4.2em;text-align:center;font-variant-numeric:tabular-nums}
+#lesson #play{position:absolute;left:var(--edge);min-width:47px;min-height:46px;font-size:17px}
+#play[data-status=blocked]{outline:2px solid var(--cyan);outline-offset:3px}
+#meter{position:absolute;bottom:0;height:4px;width:100%;inset-inline:0;background:#1d344c}
+#meter div{height:100%;background:var(--lime)}
+#notice{position:fixed;bottom:80px;left:50%;transform:translateX(-50%);background:#122c41;border:1px solid #49718e;border-radius:12px;padding:.5em 1em;z-index:4;font-size:16px;max-width:92vw;width:max-content}
+dialog{width:min(610px,91vw);background:#10243a;color:white;padding:clamp(18px,3vw,32px);border:1px solid #436681;border-radius:18px}
+dialog::backdrop{background:#000b}
+dialog h2{color:var(--cyan);font-size:1.25rem;margin:4px 0 1em}
+#teacher-text{white-space:pre-line;font:600 clamp(18px,2.1vw,26px)/1.48 Heebo,Arial,sans-serif}
+#dismiss{float:left}
+@media(max-width:760px){.story{display:none}header{padding-right:136px;min-height:67px}#board{font-size:clamp(26px,6.9vw,43px)}.cue,.cue[lang=en]{font-size:.77em}.pair{gap:.28em}.kicker{font-size:.58em}.translation{font-size:.73em}.gloss{font-size:.79em}.feedback{font-size:.64em}.line .sentence{line-height:1.22}#lesson footer button{min-width:47px;min-height:45px}#lesson #play{min-width:41px;min-height:41px}}
+@media(max-width:405px){header{padding-left:10px;gap:6px}.grade-identity{gap:4px}#lesson header :is(a,button){min-height:37px;min-width:37px}#lesson footer{gap:11px;padding-left:45px}}
+@media(max-width:340px){#copy{display:none!important}#lesson header{padding-right:132px}}
+@media(max-height:500px){header{min-height:48px}.story{display:none}#lesson header :is(button,a){min-width:37px;min-height:36px}#lesson footer button,#lesson #play{min-width:42px;min-height:35px;font-size:17px}footer{padding-block:3px max(8px,env(safe-area-inset-bottom))}#board{font-size:clamp(21px,4.2vw,42px)}.kicker{font-size:15px;margin-bottom:4px}.feedback{font-size:.52em;margin-top:.55em}.cue{font-size:.7em;margin-bottom:.28em}.gloss{margin-top:.27em}.pair{gap:.13em}.translations{margin-top:.18em;padding-top:.15em}}
+
+.praise .sentence,.praise .gloss,.feedback{text-wrap:balance}

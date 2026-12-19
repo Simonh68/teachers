@@ -3,6 +3,13 @@
   "grade": 10,
   "materials": [
     {
+      "id": "a-summers-reading-writing",
+      "title": "A Summer’s Reading · Writing Better Sentences",
+      "url": "grade10/group-a/a-summers-reading/writing/",
+      "unit": "כיתה י׳ · ספרות · כתיבת תשובות",
+      "description": "52 שקפים עם דוגמאות מוצלחות מהמבחן ו־21 משימות תיקון. מתי מוסיפים is, מתי מוסיפים s ואיך משתנה המשמעות?"
+    },
+    {
       "id": "learning-how-to-think",
       "title": "Learning How to Think — First Steps",
       "url": "grade10/group-a/learning-how-to-think/",
