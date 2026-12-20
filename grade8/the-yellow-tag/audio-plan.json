@@ -323,6 +323,38 @@
   {
    "file": "080.mp3",
    "text": "Ben did not find it on the chair."
+  },
+  {
+   "file": "081.mp3",
+   "text": "The bag is by the gate."
+  },
+  {
+   "file": "082.mp3",
+   "text": "The bag will be by the gate."
+  },
+  {
+   "file": "083.mp3",
+   "text": "The key is in a small pocket."
+  },
+  {
+   "file": "084.mp3",
+   "text": "The key will be in a small pocket."
+  },
+  {
+   "file": "085.mp3",
+   "text": "The door is locked."
+  },
+  {
+   "file": "086.mp3",
+   "text": "The door will be locked."
+  },
+  {
+   "file": "087.mp3",
+   "text": "The tickets are inside."
+  },
+  {
+   "file": "088.mp3",
+   "text": "The tickets will be inside."
   }
  ]
 }
