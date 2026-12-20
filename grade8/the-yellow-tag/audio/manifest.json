@@ -3,7 +3,7 @@
   "voice": "am_michael",
   "speed": 0.85,
   "rate": 1,
-  "delay": 4000,
+  "delay": 2500,
   "files": [
     "001.mp3",
     "002.mp3",

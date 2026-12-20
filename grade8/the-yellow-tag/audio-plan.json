@@ -2,7 +2,7 @@
  "voice": "am_michael",
  "speed": 0.85,
  "rate": 1,
- "delay": 4000,
+ "delay": 2500,
  "clips": [
   {
    "file": "001.mp3",

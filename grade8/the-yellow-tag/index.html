@@ -189,7 +189,7 @@ button,a,select{touch-action:manipulation}
  {
   "en": "Where was the bag?",
   "he": "איפה היה התיק?",
-  "focus": "[Where] was the bag?",
+  "focus": "[Where] [was] the bag?",
   "level": 2,
   "fromLang": "en",
   "stack": "a"
@@ -227,7 +227,7 @@ button,a,select{touch-action:manipulation}
  {
   "en": "Where were the boys?",
   "he": "איפה היו הבנים?",
-  "focus": "[Where] were the boys?",
+  "focus": "[Where] [were] the boys?",
   "level": 2,
   "fromLang": "en",
   "stack": "b"
@@ -265,7 +265,7 @@ button,a,select{touch-action:manipulation}
  {
   "en": "What did Alex have?",
   "he": "מה היה לאלכס?",
-  "focus": "[What] did Alex have?",
+  "focus": "[What] [did] Alex [have]?",
   "level": 3,
   "fromLang": "en",
   "stack": "c"
@@ -338,7 +338,7 @@ button,a,select{touch-action:manipulation}
  {
   "en": "Where did Maya find a key?",
   "he": "איפה מאיה מצאה מפתח?",
-  "focus": "[Where] did Maya find a key?",
+  "focus": "[Where] [did] Maya [find] a key?",
   "level": 3,
   "fromLang": "en",
   "stack": "d"
@@ -411,7 +411,7 @@ button,a,select{touch-action:manipulation}
  {
   "en": "When did Alex see the tag?",
   "he": "מתי אלכס ראה את התג?",
-  "focus": "[When] did Alex see the tag?",
+  "focus": "[When] [did] Alex [see] the tag?",
   "level": 3,
   "fromLang": "en",
   "stack": "e"
@@ -484,7 +484,7 @@ button,a,select{touch-action:manipulation}
  {
   "en": "What did Maya open?",
   "he": "מה מאיה פתחה?",
-  "focus": "[What] did Maya open?",
+  "focus": "[What] [did] Maya [open]?",
   "level": 3,
   "fromLang": "en",
   "stack": "f"
@@ -557,7 +557,7 @@ button,a,select{touch-action:manipulation}
  {
   "en": "Where did Alex try the key?",
   "he": "איפה אלכס ניסה את המפתח?",
-  "focus": "[Where] did Alex try the key?",
+  "focus": "[Where] [did] Alex [try] the key?",
   "level": 3,
   "fromLang": "en",
   "stack": "g"
@@ -751,10 +751,11 @@ function element(tag,cls,txt){
  const node=document.createElement(tag);node.className=cls;
  if(txt!=null)node.textContent=txt;return node;
 }
-function phrase(row,lang,mark,cls='sentence'){
+// Keep the same marked words whenever an English line is visible, including prior rows.
+function phrase(row,lang,cls='sentence'){
  const node=element('p',cls);
  node.lang=lang;node.dir=lang==='he'?'rtl':'ltr';
- if(lang==='he'||!mark)node.textContent=row[lang];
+ if(lang==='he')node.textContent=row[lang];
  else for(const bit of row.focus.split(/(\[[^\]]+\])/)){
    if(bit.startsWith('['))node.append(element('mark','learning-highlight',bit.slice(1,-1)));
    else node.append(bit);
@@ -775,16 +776,16 @@ for(const [i,row] of rows.entries()){
      const stack=element('div','question-build compact-question');
      for(const [j,entry] of group.entries()){
        const line=element('div','question-build-line');
-       const content=phrase(entry,'en',row===entry,'stack-text');
+       const content=phrase(entry,'en','stack-text');
        if(j>group.indexOf(row))line.setAttribute('aria-hidden','true');
        else if(row!==entry)line.classList.add('prior');
        line.append(content);stack.append(line);
      }
      frame.append(stack);
-   }else frame.append(phrase(row,row.fromLang,reveal));
+   }else frame.append(phrase(row,row.fromLang));
    const slot=element('div','answer-slot');
    if(reveal){
-     slot.append(phrase(row,dest,true));
+     slot.append(phrase(row,dest));
      if(guides[i+1])slot.append(element('p','tip',guides[i+1]));
    }else slot.setAttribute('aria-hidden','true');
    frame.append(slot);
@@ -869,7 +870,7 @@ function sync(force=false){
  if(canRead&&!play.disabled&&!document.hidden){
   track='audio/'+String(s.dataset.task).padStart(3,'0')+'.mp3';
   if(player.getAttribute('src')!==track){player.src=track;player.load()}
-  timer=setTimeout(speak,4000);
+  timer=setTimeout(speak,2500);
  }
 }
 new MutationObserver(()=>sync()).observe(stage,{attributes:true,attributeFilter:['class'],subtree:true});
