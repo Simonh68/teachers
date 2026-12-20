@@ -56,6 +56,10 @@ button,a,select{touch-action:manipulation}
  :root{--top-height:58px;--nav-height:56px;--edge:14px}.intro h1{font-size:min(8vw,15vh)}.intro .sub{font-size:min(4vw,7.7vh)}.intro .heTitle{font-size:19px;margin-top:3.5vh}.intro .how{font-size:15px}
  header{padding-top:7px}.tool{height:38px;width:39px}.tools #qrLaunch{top:7px}.nav{bottom:8px}.nav button{height:38px;width:42px}#cycleBox{position:fixed;top:auto;left:16px;bottom:16px;transform:none}.prompt{font-size:16px;margin-bottom:8px}.answer-slot{margin-top:8px}.sentence[lang=en]{font-size:min(5vw,9.1vh)}.sentence[lang=he]{font-size:min(4.6vw,8.1vh)}.answer-slot .sentence[lang=en]{font-size:min(4.8vw,8.9vh)}.answer-slot .sentence[lang=he]{font-size:min(4.4vw,7.8vh)}#repeat{font-size:13px;left:auto;right:12px;bottom:16px;transform:none}
 }
+#play[data-attention]{background:var(--cyan);color:#07111f;border-color:var(--cyan)}
+#play[data-attention]:hover{background:#99f6ff}
+.intro .soundHint{color:var(--cyan);font:700 clamp(15px,1.35vw,22px)/1.5 Heebo,Arial,sans-serif;margin-top:10px}
+@media(max-height:510px) and (orientation:landscape){.intro .soundHint{margin-top:4px;font-size:14px}}
 </style>
 </head>
 <body>
@@ -76,6 +80,7 @@ button,a,select{touch-action:manipulation}
    <p class="sub" lang="en">at Home and at School</p>
    <p class="heTitle" dir="rtl">יום חורפי בבית ובבית הספר</p>
    <p class="how" dir="rtl">תרגמו בקול. בשקף הבא בדקו את התרגום שלכם.</p>
+   <p class="soundHint" dir="rtl">לחצו על <bdi dir="ltr">▶</bdi> כדי להתחיל עם הקראה.</p>
   </div>
  </section>
 </main>
@@ -687,24 +692,45 @@ stage.addEventListener('wheel',e=>{if(Math.abs(e.deltaX)>Math.abs(e.deltaY))e.st
 <script>
 const player=byId('speech'),play=byId('play'),statusBox=byId('status');
 let timer,noticeTimer,active=null,track='',serial=0;
-function notice(text){
+function notice(text,keep=false){
  clearTimeout(noticeTimer);statusBox.textContent=text;statusBox.hidden=false;
- noticeTimer=setTimeout(()=>statusBox.hidden=true,3200);
+ if(!keep)noticeTimer=setTimeout(()=>statusBox.hidden=true,3200);
 }
 function halt(){
  ++serial;clearTimeout(timer);player.pause();play.dataset.playing='no';play.textContent='▶';
  if(player.readyState)player.currentTime=0;
 }
+// Only the explicit start button activates this same media element on the cover.
+// The 50 ms silent WAV contains no teaching content. The lesson timer begins on slide 2.
+const readySound='data:audio/wav;base64,UklGRrQBAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YZABAACAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICA';
+function startWithAudio(){
+ if(controller||!recorded||document.hidden||active?.id!=='slide-1')return;
+ const token=serial;
+ player.src=readySound;
+ const begin=()=>{
+  if(!document.hidden&&serial===token&&active?.id==='slide-1')byId('down').click();
+ };
+ try{Promise.resolve(player.play()).then(begin,begin)}catch{begin()}
+}
 async function speak(){
  if(!track||controller||document.hidden)return;
  clearTimeout(timer);const n=serial;
  try{
-  player.currentTime=0;player.playbackRate=1;await player.play();
-  if(n===serial){play.dataset.playing='yes';play.textContent='Ⅱ'}
- }catch(err){if(n===serial&&err.name!=='AbortError')notice(err.name==='NotAllowedError'?'להפעלת השמע לחצו על ▶':'השמע לא נטען. לחצו שוב על ▶')}
+  if(player.error||player.getAttribute('src')!==track){player.src=track;player.load()}
+  if(player.readyState)player.currentTime=0;
+  player.playbackRate=1;await player.play();
+  if(n===serial){statusBox.hidden=true;play.removeAttribute('data-attention');play.dataset.playing='yes';play.textContent='Ⅱ'}
+ }catch(err){
+  if(n!==serial)return;
+  play.setAttribute('data-attention','');
+  notice(err.name==='NotAllowedError'?'להפעלת ההקראה לחצו על ▶':'השמע לא נטען. לחצו על ▶ כדי לנסות שוב.',true);
+ }
 }
 player.onended=()=>{play.dataset.playing='no';play.textContent='▶'};
-play.onclick=()=>player.paused?speak():halt();
+play.onclick=()=>{
+ if(active?.id==='slide-1'){startWithAudio();return}
+ if(player.paused)speak();else halt();
+};
 function sync(force=false){
  const s=document.querySelector('.slide.active');
  if(!s||(!force&&active===s))return;
@@ -717,10 +743,12 @@ function sync(force=false){
  jump.value=row?row.cycle:0;byId('repeat').hidden=index!==121;
  if(!controller)try{localStorage.setItem(memoryKey,String(index))}catch{}
  const canRead=row&&(row.fromLang==='en'||s.dataset.state==='answer');
- play.disabled=!recorded||!canRead||controller;
- play.title=!recorded?'ההקלטות בהכנה':canRead?'השמעת המשפט באנגלית':'ההקראה זמינה כשהמשפט באנגלית מוצג';
+ const cover=index===1;
+ play.disabled=!recorded||(!canRead&&!cover)||controller;
+ play.toggleAttribute('data-attention',cover&&!play.disabled);
+ play.title=!recorded?'ההקלטות בהכנה':cover?'התחלה עם הקראה':canRead?'השמעת המשפט באנגלית':'ההקראה זמינה כשהמשפט באנגלית מוצג';
  play.setAttribute('aria-label',play.title);
- if(!play.disabled&&!document.hidden){
+ if(canRead&&!play.disabled&&!document.hidden){
   track='audio/'+String(s.dataset.pair).padStart(3,'0')+'.mp3';
   if(player.getAttribute('src')!==track){player.src=track;player.load()}
   timer=setTimeout(speak,4000);
