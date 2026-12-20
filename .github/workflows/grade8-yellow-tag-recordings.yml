@@ -29,7 +29,8 @@ jobs:
             grade8/manifest.json
             grade8/the-yellow-tag/
           sparse-checkout-cone-mode: false
-      - name: Check published class links, lesson, and all 80 English prompts before recording
+      - name: Check published class links, lesson, and all 80 English prompts
+        id: preflight
         run: |
           set -euo pipefail
           python - <<'PY'
@@ -62,7 +63,8 @@ jobs:
           cards.feed(page.decode())
           assert cards.first and urlsplit(cards.first).path==root.name+'/', 'The first class card must open this lesson'
           source=(root/'index.html').read_text()
-          assert source.count('const recorded=false;')==1 and 'const recorded=true;' not in source
+          recorded=source.count('const recorded=true;')==1
+          assert source.count('const recorded=false;') + source.count('const recorded=true;') == 1
           # Pages adds one standard anonymous visit counter to catalogued lessons.
           tag=f'<script defer src="https://englishfornoar.co.il/teacher-visits.js" data-material="/teachers/{target}"></script>'
           assert get(target).decode().replace(tag,'',1)==source, 'Unexpected change in the live lesson'
@@ -72,19 +74,29 @@ jobs:
           raw=get(target+'audio-plan.json')
           assert raw==(root/'audio-plan.json').read_bytes(), 'Audio plan mismatch'
           plan=json.loads(raw)
-          assert plan['voice']=='am_michael' and plan['speed']==0.85 and plan['rate']==1 and plan['delay']==4000
+          assert plan['voice']=='am_michael' and plan['speed']==0.85 and plan['rate']==1 and plan['delay']==2500
           assert len(plan['clips'])==len(deck)==80
           for i,(item,clip) in enumerate(zip(deck,plan['clips']),1):
               assert clip['file']==f'{i:03d}.mp3' and clip['text']==item['en'], i
               assert re.search('[A-Za-z]',clip['text']) and not re.search(r'[\u0590-\u05ff<>]',clip['text']), i
-          assert not list((root/'audio').glob('*.mp3')), 'Refusing to replace existing recordings'
           assert not (root/'audio').is_symlink()
+          if recorded:
+              audio=json.loads((root/'audio/manifest.json').read_text())
+              assert audio['ready'] and audio['delay']==plan['delay']
+              assert audio['files']==[c['file'] for c in plan['clips']]
+              assert (root/'audio/manifest.json').is_file()
+              print('Reusing the verified tracks for this timing and highlighting update')
+          else:
+              assert not list((root/'audio').glob('*.mp3')), 'Refusing to replace existing recordings'
+          with open(os.environ['GITHUB_OUTPUT'],'a') as output:
+              print('synthesize='+str(not recorded).lower(),file=output)
           print('Verified live lesson, class and all 80 prompts at',rev)
           PY
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
       - name: Install Kokoro, encoder and browser
+        if: steps.preflight.outputs.synthesize == 'true'
         run: |
           set -euo pipefail
           sudo apt-get update -qq
@@ -93,6 +105,7 @@ jobs:
           python -m pip install --quiet 'kokoro==0.9.4' 'soundfile==0.13.1' 'numpy<3' 'transformers<5' 'huggingface-hub<1' playwright
           python -m playwright install chromium --with-deps
       - name: Synthesize the English lines and verify every decoded MP3
+        if: steps.preflight.outputs.synthesize == 'true'
         env:
           HF_HUB_DISABLE_XET: '1'
           TOKENIZERS_PARALLELISM: 'false'
@@ -138,6 +151,7 @@ jobs:
           index.write_bytes(old.replace(b'const recorded=false;',b'const recorded=true;',1))
           PY
       - name: Commit only the verified recordings, manifest and enable flag, then deploy
+        if: steps.preflight.outputs.synthesize == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -191,6 +205,11 @@ jobs:
               time.sleep(10)
           else: raise RuntimeError('Could not verify the audio release for '+rev)
           PY
+      - name: Install Chromium to test existing audio
+        if: steps.preflight.outputs.synthesize == 'false'
+        run: |
+          python -m pip install --quiet playwright
+          python -m playwright install chromium --with-deps
       - name: Test real Chromium playback, delay, hidden answers, interruption and replay on the live page
         run: |
           set -euo pipefail
@@ -229,7 +248,7 @@ jobs:
                   event=starts()[index-1]
                   print('Real playback:',event,flush=True)
                   assert event['number']==f'{position}/80' and event['file']==name
-                  assert 3900<=event['at']<=6500 and event['rate']==1 and not event['muted'] and event['volume']>0
+                  assert 2440<=event['at']<=3300 and event['rate']==1 and not event['muted'] and event['volume']>0
                   page.wait_for_function("document.querySelector('#speech').currentTime>0.03 && !document.querySelector('#speech').paused",timeout=3000)
               def paused():
                   page.wait_for_function("document.querySelector('#speech').paused",timeout=600)
@@ -242,7 +261,7 @@ jobs:
               page.locator('#down').click()
               number(3)
               paused()
-              page.wait_for_timeout(4400)
+              page.wait_for_timeout(3200)
               assert len(starts())==1, 'Slide 2 timer escaped or the Hebrew prompt exposed its answer'
               number(3)
               page.locator('#down').click()
@@ -257,6 +276,10 @@ jobs:
               page.wait_for_function('window.qa.starts.length>=3',timeout=3000)
               assert starts()[2]['file']=='002.mp3'
               number(4)
+              page.evaluate("location.hash='slide-13'")
+              number(13)
+              playing(4,13,'007.mp3')
+              assert page.locator('.active .question-build-line:not([aria-hidden]) mark').all_text_contents()==['was','Was']
               browser.close()
               print('Playback, delay, navigation cancellation, hidden answer and replay verified')
           PY
@@ -354,7 +377,21 @@ jobs:
                }
                const e=s.querySelector('.question-build-line:not(.prior):not([aria-hidden]) .stack-text,.frame>.sentence');
                if(n%2)source=rect(e);else if(!close(source,rect(e)))bugs.push([n,'shift',e.innerText,source.top,rect(e).top]);
+               // All visible English lines retain their own focus words, even during translation.
+               const visible=Array.from(s.querySelectorAll('p[lang="en"]')).filter(el=>getComputedStyle(el).visibility!=='hidden');
+               const wanted=r.stack?rows.slice(0,Math.ceil(n/2)).filter(t=>t.stack===r.stack):((r.fromLang==='en'||n%2===0)?[r]:[]);
+               if(visible.length!==wanted.length)bugs.push([n,'English row count']);
+               for(const [k,el] of visible.entries()){
+                 const marks=Array.from(el.querySelectorAll('mark.learning-highlight'));
+                 const expected=Array.from(wanted[k].focus.matchAll(/\\[([^\\]]+)\\]/g),m=>m[1]);
+                 if(!marks.length||JSON.stringify(marks.map(m=>m.textContent))!==JSON.stringify(expected)||marks.some(m=>getComputedStyle(m).color!=='rgb(255, 224, 0)'))bugs.push([n,'highlight',el.textContent]);
+               }
                if(r.stack){
+                 const forms={a:['was','was','was'],b:['were','were','were'],c:['had','did have','did have'],d:['found','did find','did find'],e:['saw','did see','did see'],f:['opened','did open','did open'],g:['tried','did try','did try']};
+                 for(const [k,el] of visible.entries()){
+                   const marked=Array.from(el.querySelectorAll('mark'),m=>m.textContent.toLowerCase()).join(' ');
+                   if(!marked.endsWith(forms[r.stack][k]))bugs.push([n,'verb movement',marked]);
+                 }
                  let a=Array.from(s.querySelectorAll('.stack-text')).map(rect);
                  if(lastGroup===r.stack&&a.some((v,j)=>!close(v,lineAt[j])))bugs.push([n,'stackshift',Math.abs(a[0].top-lineAt[0].top)]);
                  lastGroup=r.stack;lineAt=a;
@@ -382,5 +419,5 @@ jobs:
            browser.close()
            for issue in bad: print('::error::'+str(issue))
            assert not bad, bad
-           print('All 160 slides passed on 8 screens. Navigation, swipe, pause and resume passed.')
+           print('All 160 slides and seven movement sequences passed on 8 screens. Navigation, swipe, pause and resume passed.')
           PY
