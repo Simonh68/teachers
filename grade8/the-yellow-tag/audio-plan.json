@@ -1,0 +1,328 @@
+{
+ "voice": "am_michael",
+ "speed": 0.85,
+ "rate": 1,
+ "delay": 4000,
+ "clips": [
+  {
+   "file": "001.mp3",
+   "text": "What did the key open?"
+  },
+  {
+   "file": "002.mp3",
+   "text": "Alex had a blue bag."
+  },
+  {
+   "file": "003.mp3",
+   "text": "Maya found the bag near the gate."
+  },
+  {
+   "file": "004.mp3",
+   "text": "When did Maya find the bag?"
+  },
+  {
+   "file": "005.mp3",
+   "text": "She found it after school."
+  },
+  {
+   "file": "006.mp3",
+   "text": "The bag was by the gate."
+  },
+  {
+   "file": "007.mp3",
+   "text": "Was the bag by the gate?"
+  },
+  {
+   "file": "008.mp3",
+   "text": "Where was the bag?"
+  },
+  {
+   "file": "009.mp3",
+   "text": "The bag was open."
+  },
+  {
+   "file": "010.mp3",
+   "text": "Was the front pocket open?"
+  },
+  {
+   "file": "011.mp3",
+   "text": "The boys were in the yard."
+  },
+  {
+   "file": "012.mp3",
+   "text": "Were the boys in the yard?"
+  },
+  {
+   "file": "013.mp3",
+   "text": "Where were the boys?"
+  },
+  {
+   "file": "014.mp3",
+   "text": "The girls were near the gate."
+  },
+  {
+   "file": "015.mp3",
+   "text": "Where were Alex and Maya?"
+  },
+  {
+   "file": "016.mp3",
+   "text": "Alex had two tickets."
+  },
+  {
+   "file": "017.mp3",
+   "text": "Did Alex have two tickets?"
+  },
+  {
+   "file": "018.mp3",
+   "text": "What did Alex have?"
+  },
+  {
+   "file": "019.mp3",
+   "text": "The tickets were for the school show."
+  },
+  {
+   "file": "020.mp3",
+   "text": "Were the tickets in the bag?"
+  },
+  {
+   "file": "021.mp3",
+   "text": "The tickets were not in the bag."
+  },
+  {
+   "file": "022.mp3",
+   "text": "The big pocket was empty."
+  },
+  {
+   "file": "023.mp3",
+   "text": "Did Maya have tickets?"
+  },
+  {
+   "file": "024.mp3",
+   "text": "Maya did not have tickets."
+  },
+  {
+   "file": "025.mp3",
+   "text": "Where were the tickets before the show?"
+  },
+  {
+   "file": "026.mp3",
+   "text": "Maya found a key in the bag."
+  },
+  {
+   "file": "027.mp3",
+   "text": "Did Maya find a key in the bag?"
+  },
+  {
+   "file": "028.mp3",
+   "text": "Where did Maya find a key?"
+  },
+  {
+   "file": "029.mp3",
+   "text": "The key was in a small pocket."
+  },
+  {
+   "file": "030.mp3",
+   "text": "Where was the key?"
+  },
+  {
+   "file": "031.mp3",
+   "text": "Maya found the key."
+  },
+  {
+   "file": "032.mp3",
+   "text": "Where did Maya find the key?"
+  },
+  {
+   "file": "033.mp3",
+   "text": "She did not find the tickets."
+  },
+  {
+   "file": "034.mp3",
+   "text": "Did she find a clue?"
+  },
+  {
+   "file": "035.mp3",
+   "text": "She found a yellow tag."
+  },
+  {
+   "file": "036.mp3",
+   "text": "Alex saw the tag after school."
+  },
+  {
+   "file": "037.mp3",
+   "text": "Did Alex see the tag after school?"
+  },
+  {
+   "file": "038.mp3",
+   "text": "When did Alex see the tag?"
+  },
+  {
+   "file": "039.mp3",
+   "text": "The key had a yellow tag."
+  },
+  {
+   "file": "040.mp3",
+   "text": "What did Alex see on the tag?"
+  },
+  {
+   "file": "041.mp3",
+   "text": "One side of the tag was blank."
+  },
+  {
+   "file": "042.mp3",
+   "text": "Alex saw a blue star."
+  },
+  {
+   "file": "043.mp3",
+   "text": "The star was on the other side."
+  },
+  {
+   "file": "044.mp3",
+   "text": "Did Maya see the star too?"
+  },
+  {
+   "file": "045.mp3",
+   "text": "She did not see it at first."
+  },
+  {
+   "file": "046.mp3",
+   "text": "Maya opened her notebook."
+  },
+  {
+   "file": "047.mp3",
+   "text": "Did Maya open her notebook?"
+  },
+  {
+   "file": "048.mp3",
+   "text": "What did Maya open?"
+  },
+  {
+   "file": "049.mp3",
+   "text": "She found a map in her notebook."
+  },
+  {
+   "file": "050.mp3",
+   "text": "Where did she find the map?"
+  },
+  {
+   "file": "051.mp3",
+   "text": "The map showed two rooms."
+  },
+  {
+   "file": "052.mp3",
+   "text": "One room was the library."
+  },
+  {
+   "file": "053.mp3",
+   "text": "The other room was the music room."
+  },
+  {
+   "file": "054.mp3",
+   "text": "Where was the blue star on the map?"
+  },
+  {
+   "file": "055.mp3",
+   "text": "It was next to the music room."
+  },
+  {
+   "file": "056.mp3",
+   "text": "Alex tried the key in the lock."
+  },
+  {
+   "file": "057.mp3",
+   "text": "Did Alex try the key in the lock?"
+  },
+  {
+   "file": "058.mp3",
+   "text": "Where did Alex try the key?"
+  },
+  {
+   "file": "059.mp3",
+   "text": "The door was locked."
+  },
+  {
+   "file": "060.mp3",
+   "text": "Did the key open the door?"
+  },
+  {
+   "file": "061.mp3",
+   "text": "The key did not open the door."
+  },
+  {
+   "file": "062.mp3",
+   "text": "The teacher had another key."
+  },
+  {
+   "file": "063.mp3",
+   "text": "Did the teacher open the door?"
+  },
+  {
+   "file": "064.mp3",
+   "text": "He opened it for them."
+  },
+  {
+   "file": "065.mp3",
+   "text": "What did they see inside the room?"
+  },
+  {
+   "file": "066.mp3",
+   "text": "Two boxes were on the piano."
+  },
+  {
+   "file": "067.mp3",
+   "text": "One box had a red star on it."
+  },
+  {
+   "file": "068.mp3",
+   "text": "What color was the other star?"
+  },
+  {
+   "file": "069.mp3",
+   "text": "It was blue."
+  },
+  {
+   "file": "070.mp3",
+   "text": "Which box did the key open?"
+  },
+  {
+   "file": "071.mp3",
+   "text": "The key opened the box with the blue star."
+  },
+  {
+   "file": "072.mp3",
+   "text": "The tickets were inside."
+  },
+  {
+   "file": "073.mp3",
+   "text": "Where did they find the tickets?"
+  },
+  {
+   "file": "074.mp3",
+   "text": "Alex left them there that morning."
+  },
+  {
+   "file": "075.mp3",
+   "text": "They found the tickets just in time for the show."
+  },
+  {
+   "file": "076.mp3",
+   "text": "Ben found a scarf after the show."
+  },
+  {
+   "file": "077.mp3",
+   "text": "Where was the scarf?"
+  },
+  {
+   "file": "078.mp3",
+   "text": "It was under a chair."
+  },
+  {
+   "file": "079.mp3",
+   "text": "Where did Ben find the scarf?"
+  },
+  {
+   "file": "080.mp3",
+   "text": "Ben did not find it on the chair."
+  }
+ ]
+}

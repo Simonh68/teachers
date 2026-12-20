@@ -1,0 +1,899 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#07111f">
+<title>What Did the Key Open? · Grade 8 · כיתה ח׳</title>
+<link rel="stylesheet" href="../../shared/deck/standard.css?v=20261217">
+<link rel="stylesheet" href="../../shared/deck/grade-marker.css?v=20261217">
+<style>
+:root{color-scheme:dark;--paper:#f8fafc;--cyan:#55e5f5;--lime:#a3e635;--top-height:84px;--nav-height:90px;--edge:clamp(16px,3vw,60px)}
+body{background:radial-gradient(ellipse at 50% 15%,#15283f 0%,#081626 43%,#050a13 100%);color:var(--paper)}
+body:before,body:after{content:none}.stage:before{background-image:linear-gradient(#46b7dd07 1px,transparent 1px),linear-gradient(90deg,#46b7dd07 1px,transparent 1px);background-size:36px 36px}
+[hidden]{display:none!important}
+header{position:fixed;inset:0 0 auto;z-index:15;display:flex;align-items:center;justify-content:space-between;direction:ltr;padding:max(12px,env(safe-area-inset-top)) var(--edge) 0;pointer-events:none}
+.tools,header label,.grade-identity{display:flex;align-items:center;gap:9px;pointer-events:auto}
+.grade-identity{gap:8px}.grade-marker{color:#b7cadd}.grade-identity b{font:800 clamp(13px,1.65vw,19px) Nunito,Arial,sans-serif;color:var(--paper)}
+button,a,select{touch-action:manipulation}
+.tool,.nav button{display:grid;place-items:center;color:var(--cyan);background:#0e2035e8;border:1px solid #31536a;border-radius:13px;width:44px;height:44px;padding:0;cursor:pointer;font:800 18px/1 Nunito,Arial,sans-serif;text-decoration:none}
+.tool:hover,.nav button:hover:not(:disabled){background:#18364e;border-color:var(--cyan)}
+.tool svg,.nav svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tool[disabled]{opacity:.3}.tool[data-playing="yes"]{color:#07111f;background:var(--cyan)}.tools{margin-right:112px}.tools #qrLaunch{position:fixed;right:13px;top:max(12px,env(safe-area-inset-top));width:98px;font:700 14px Heebo,Arial,sans-serif}
+#cycleBox{position:absolute;left:50%;transform:translateX(-50%);direction:rtl;font-weight:700;font-size:clamp(15px,1.5vw,21px);color:#bad1e4;cursor:pointer;gap:7px}
+#cycleBox bdi{font:800 1em Nunito,Arial,sans-serif}#jump{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
+#cycleBox:focus-within{outline:2px solid var(--cyan);outline-offset:5px}#cycleBox:after{content:"⌄";color:var(--cyan);line-height:1;transform:translateY(-.13em)}
+.slide{padding-inline:clamp(18px,4vw,80px)}.slide.active .frame{animation:none}.frame{width:min(1330px,100%);text-align:center}
+.prompt{color:var(--cyan);font:800 clamp(17px,min(2.3vw,3.5vh),30px)/1.45 Heebo,Arial,sans-serif;margin:0 auto clamp(12px,3.3vh,34px)}
+.sentence{margin:0 auto;text-align:center;unicode-bidi:isolate;text-wrap:balance;word-break:normal}
+.sentence[lang=en]{font:800 clamp(32px,min(6.35vw,10.5vh),95px)/1.2 Nunito,Arial,sans-serif;letter-spacing:-.012em}
+.sentence[lang=he]{font:800 clamp(29px,min(5.1vw,8.5vh),74px)/1.28 Heebo,Arial,sans-serif}
+.answer-slot{margin-top:clamp(15px,3.2vh,34px);min-height:0;padding:0;border:0}
+.answer-slot .sentence[lang=he]{font-size:clamp(26px,min(4.65vw,7.7vh),63px)}
+.answer-slot .sentence[lang=en]{font-size:clamp(31px,min(5.9vw,9.65vh),88px)}
+#repeat{position:fixed;bottom:calc(var(--nav-height) + 8px);z-index:15;left:50%;transform:translateX(-50%);white-space:nowrap;font:700 16px Heebo,Arial,sans-serif;color:var(--cyan);text-decoration:underline;text-underline-offset:5px}
+.nav{justify-content:center;gap:10px;bottom:max(15px,env(safe-area-inset-bottom));pointer-events:none}.nav>*{pointer-events:auto}.nav button{width:51px;height:48px;font-size:26px}.nav button:disabled{opacity:.32}
+#counter{font:800 clamp(15px,1.65vw,21px)/1.4 Nunito,Arial,sans-serif;color:#bdd3e5;min-width:105px;text-align:center;font-variant-numeric:tabular-nums}
+.progress-track{height:4px;direction:ltr}.progress-fill{background:var(--lime)}
+#status{position:fixed;z-index:15;bottom:22px;right:var(--edge);font:700 15px Heebo,Arial,sans-serif;color:var(--cyan);background:#07111f;border-radius:6px;padding:5px 10px;max-width:36vw}
+@media(max-width:850px){.tools{gap:6px;margin-right:116px}#cycleBox{top:70px}.grade-identity{gap:6px}:root{--top-height:105px}#status{bottom:78px;max-width:90vw}}
+@media(max-width:560px){
+ :root{--edge:12px;--top-height:112px;--nav-height:88px}
+ .tool{width:39px;height:40px;border-radius:11px}.tools{gap:5px;margin-right:110px}.tools #qrLaunch{font-size:13px}
+ .tools #share{position:fixed;left:12px;bottom:max(19px,env(safe-area-inset-bottom))}
+ #cycleBox{top:72px}.nav{gap:6px;left:3px;right:3px}.nav button{width:45px;height:45px}#counter{min-width:83px}
+ .sentence[lang=en]{font-size:clamp(31px,8.6vw,46px)}.sentence[lang=he]{font-size:clamp(29px,7.6vw,42px)}.answer-slot .sentence[lang=he]{font-size:clamp(26px,7vw,39px)}.answer-slot .sentence[lang=en]{font-size:clamp(29px,8vw,42px)}
+}
+@media(max-height:510px) and (orientation:landscape){
+ :root{--top-height:58px;--nav-height:56px;--edge:14px}
+ header{padding-top:7px}.tool{height:38px;width:39px}.tools #qrLaunch{top:7px}.nav{bottom:8px}.nav button{height:38px;width:42px}#cycleBox{position:fixed;top:auto;left:16px;bottom:16px;transform:none}.prompt{font-size:16px;margin-bottom:8px}.answer-slot{margin-top:8px}.sentence[lang=en]{font-size:min(5vw,9.1vh)}.sentence[lang=he]{font-size:min(4.6vw,8.1vh)}.answer-slot .sentence[lang=en]{font-size:min(4.8vw,8.9vh)}.answer-slot .sentence[lang=he]{font-size:min(4.4vw,7.8vh)}#repeat{font-size:13px;left:auto;right:12px;bottom:16px;transform:none}
+}
+#play[data-attention]{background:var(--cyan);color:#07111f;border-color:var(--cyan)}
+#play[data-attention]:hover{background:#99f6ff}
+/* A single photograph introduces the mystery, on the two slides of its opening question. */
+.cover{background:linear-gradient(90deg,#030d1b94,transparent 72%),url(key.webp) center center / cover no-repeat;justify-content:flex-start;direction:ltr;padding-inline:6vw}
+.cover .frame{width:48%;text-align:left}
+.cover .sentence,.cover .prompt{text-align:left;margin-inline:0;text-wrap:balance}
+.cover .sentence[lang=en]{font-size:clamp(42px,min(6.3vw,11vh),108px);line-height:1.09;font-weight:900;letter-spacing:-.024em}
+.cover .answer-slot .sentence[lang=he]{font-size:clamp(29px,min(4.1vw,7.8vh),72px)}
+.prompt,.tip{direction:rtl;unicode-bidi:isolate}
+.tip{font:600 clamp(18px,min(2vw,3.3vh),29px)/1.4 Heebo,Arial,sans-serif;color:#b5cbe0;max-width:92%;margin:clamp(12px,2.5vh,30px) auto 0;text-wrap:balance}
+.answer-slot{display:block!important;visibility:visible;opacity:1!important;min-height:0!important;box-sizing:border-box}
+.answer-slot[aria-hidden]{visibility:hidden}
+.answer-slot .sentence[lang=he]{color:#e2edf9}
+.sentence,.stack-text{font-synthesis:weight;overflow-wrap:normal}
+.sentence mark,.stack-text mark{font-weight:inherit}
+.question-build.compact-question{max-width:94%}
+.question-build-line.prior{color:#c2d1e2}
+.question-build-line .stack-text{line-height:inherit;letter-spacing:-.01em}
+.cumulative .answer-slot .sentence[lang=he]{font-size:clamp(27px,min(3.35vw,6.1vh),53px)}
+#cycleBox{white-space:nowrap}#cycleBox option{background:#07111f;color:white}
+#play:disabled{cursor:default}
+.progress-track{display:block}
+#status{max-width:min(30vw,370px);line-height:1.2;pointer-events:none}
+@media(max-width:960px){#cycleBox{left:42%}}
+@media(max-width:850px){#cycleBox{left:50%}}
+@media(max-width:680px) and (orientation:portrait){
+ .cover{background:linear-gradient(to top,#041021 3%,#041021f0 24%,#041021d6 41%,#05132120 65%,#051321aa),url(key.webp) 77% 50% / cover no-repeat;align-items:flex-end!important}
+ .cover .frame{width:100%;padding-bottom:2.5vh}
+ .cover .sentence[lang=en]{font-size:clamp(35px,10.5vw,64px)}
+ .cover .answer-slot .sentence[lang=he]{font-size:clamp(25px,7.6vw,40px)}
+ .tip{font-size:clamp(16px,4.7vw,22px);max-width:100%;margin-top:16px}
+ .question-build.compact-question{max-width:100%}
+ .cumulative .answer-slot .sentence[lang=he]{font-size:clamp(23px,6.5vw,32px)}
+ #status{bottom:73px;max-width:95vw}
+ #repeat{bottom:68px}
+}
+@media(max-width:480px){
+ .tools #qrLaunch{width:82px;right:9px}
+ .tools{margin-right:89px;gap:4px}
+ .grade-identity{gap:5px}
+ header{padding-inline:9px}
+ .tool{width:36px;height:38px}
+}
+@media(max-width:365px){
+ .tools a{position:fixed;right:10px;bottom:19px}
+ .grade-identity{gap:4px}
+}
+@media(max-height:510px) and (orientation:landscape){
+ #cycleBox{left:12px;font-size:14px}
+ #cycleBox span{max-width:115px;white-space:normal}
+ .cover .sentence[lang=en]{font-size:min(5.4vw,10.5vh)}
+ .cover .answer-slot .sentence[lang=he]{font-size:min(4vw,7.2vh)}
+ .cumulative .answer-slot .sentence[lang=he]{font-size:min(3.1vw,6.2vh)}
+ .question-build.compact-question{gap:1px}
+ .question-build.compact-question .question-build-line{font-size:clamp(17px,min(3.3vw,6.9vh),30px);padding-block:1px}
+ .tip{font-size:15px;margin-top:5px}
+ #status{right:9px;bottom:6px;font-size:12px;max-width:27vw}
+ .tools #share{position:static}
+}
+
+.cover:after{content:none}
+.answer-slot{display:flow-root!important}
+</style>
+</head>
+<body>
+<header>
+ <div class="grade-identity" aria-label="כיתה ח׳"><span class="grade-marker" lang="en" aria-label="Grade 8">8TH</span><span id="signal" class="difficulty-signal" data-level="0" role="img"><i></i><i></i><i></i></span><b id="level"></b></div>
+ <label id="cycleBox" hidden><span>חלק</span><bdi dir="ltr" id="cycleNum"></bdi><select id="jump" aria-label="מעבר לחלק אחר"></select></label>
+ <div class="tools">
+  <button class="tool" id="play" aria-label="השמעה" disabled>▶</button>
+  <button class="tool" id="share" title="העתקת קישור לשקף" aria-label="העתקת קישור לשקף"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.8 1.8M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.8-1.8"/></svg></button>
+  <a class="tool" href="../" aria-label="חזרה לחומרי הלמידה של כיתה ח׳" title="חומרי למידה"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10l9-7 9 7v10H15v-7H9v7H3Z"/></svg></a>
+  <button class="tool" id="qrLaunch" dir="rtl" aria-label="חיבור שלט טלפון" title="שלט טלפון">שלט QR</button>
+ </div>
+</header>
+<main class="stage" aria-live="polite" aria-atomic="false">
+</main>
+<nav class="nav" aria-label="ניווט בשקפים">
+ <button id="up" data-step="-1" aria-label="השקף הקודם" title="השקף הקודם"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21V3M4 11l8-8 8 8"/></svg></button>
+ <output id="counter" dir="ltr"></output>
+ <button id="down" data-step="1" aria-label="השקף הבא" title="השקף הבא"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M4 13l8 8 8-8"/></svg></button>
+</nav>
+<a id="repeat" href="#slide-1" hidden>חזרה להתחלה</a>
+<div class="progress-track"><div class="progress-fill"></div></div>
+<div id="status" role="status" hidden></div>
+<audio preload="auto" playsinline id="speech"></audio>
+<script type="application/json" id="items">[
+ {
+  "en": "What did the key open?",
+  "he": "מה המפתח פתח?",
+  "focus": "[What] [did] the key [open]?",
+  "level": 2,
+  "fromLang": "en"
+ },
+ {
+  "en": "Alex had a blue bag.",
+  "he": "לאלכס היה תיק כחול.",
+  "focus": "Alex [had] a blue bag.",
+  "level": 1,
+  "fromLang": "he"
+ },
+ {
+  "en": "Maya found the bag near the gate.",
+  "he": "מאיה מצאה את התיק ליד השער.",
+  "focus": "Maya [found] the bag near the gate.",
+  "level": 1,
+  "fromLang": "en"
+ },
+ {
+  "en": "When did Maya find the bag?",
+  "he": "מתי מאיה מצאה את התיק?",
+  "focus": "[When] [did] Maya [find] the bag?",
+  "level": 2,
+  "fromLang": "en"
+ },
+ {
+  "en": "She found it after school.",
+  "he": "היא מצאה אותו אחרי הלימודים.",
+  "focus": "She [found] it after school.",
+  "level": 1,
+  "fromLang": "he"
+ },
+ {
+  "en": "The bag was by the gate.",
+  "he": "התיק היה ליד השער.",
+  "focus": "The bag [was] by the gate.",
+  "level": 1,
+  "fromLang": "en",
+  "stack": "a"
+ },
+ {
+  "en": "Was the bag by the gate?",
+  "he": "האם התיק היה ליד השער?",
+  "focus": "[Was] the bag by the gate?",
+  "level": 2,
+  "fromLang": "en",
+  "stack": "a"
+ },
+ {
+  "en": "Where was the bag?",
+  "he": "איפה היה התיק?",
+  "focus": "[Where] was the bag?",
+  "level": 2,
+  "fromLang": "en",
+  "stack": "a"
+ },
+ {
+  "en": "The bag was open.",
+  "he": "התיק היה פתוח.",
+  "focus": "The bag [was] open.",
+  "level": 1,
+  "fromLang": "he"
+ },
+ {
+  "en": "Was the front pocket open?",
+  "he": "האם הכיס הקדמי היה פתוח?",
+  "focus": "[Was] the front pocket open?",
+  "level": 2,
+  "fromLang": "he"
+ },
+ {
+  "en": "The boys were in the yard.",
+  "he": "הבנים היו בחצר.",
+  "focus": "The boys [were] in the yard.",
+  "level": 1,
+  "fromLang": "en",
+  "stack": "b"
+ },
+ {
+  "en": "Were the boys in the yard?",
+  "he": "האם הבנים היו בחצר?",
+  "focus": "[Were] the boys in the yard?",
+  "level": 2,
+  "fromLang": "en",
+  "stack": "b"
+ },
+ {
+  "en": "Where were the boys?",
+  "he": "איפה היו הבנים?",
+  "focus": "[Where] were the boys?",
+  "level": 2,
+  "fromLang": "en",
+  "stack": "b"
+ },
+ {
+  "en": "The girls were near the gate.",
+  "he": "הבנות היו ליד השער.",
+  "focus": "The girls [were] near the gate.",
+  "level": 1,
+  "fromLang": "he"
+ },
+ {
+  "en": "Where were Alex and Maya?",
+  "he": "איפה היו אלכס ומאיה?",
+  "focus": "[Where] [were] Alex and Maya?",
+  "level": 2,
+  "fromLang": "he"
+ },
+ {
+  "en": "Alex had two tickets.",
+  "he": "לאלכס היו שני כרטיסים.",
+  "focus": "Alex [had] two tickets.",
+  "level": 1,
+  "fromLang": "en",
+  "stack": "c"
+ },
+ {
+  "en": "Did Alex have two tickets?",
+  "he": "האם היו לאלכס שני כרטיסים?",
+  "focus": "[Did] Alex [have] two tickets?",
+  "level": 2,
+  "fromLang": "en",
+  "stack": "c"
+ },
+ {
+  "en": "What did Alex have?",
+  "he": "מה היה לאלכס?",
+  "focus": "[What] did Alex have?",
+  "level": 3,
+  "fromLang": "en",
+  "stack": "c"
+ },
+ {
+  "en": "The tickets were for the school show.",
+  "he": "הכרטיסים היו למופע של בית הספר.",
+  "focus": "The tickets [were] for the school show.",
+  "level": 1,
+  "fromLang": "he"
+ },
+ {
+  "en": "Were the tickets in the bag?",
+  "he": "האם הכרטיסים היו בתיק?",
+  "focus": "[Were] the tickets in the bag?",
+  "level": 2,
+  "fromLang": "he"
+ },
+ {
+  "en": "The tickets were not in the bag.",
+  "he": "הכרטיסים לא היו בתיק.",
+  "focus": "The tickets [were not] in the bag.",
+  "level": 1,
+  "fromLang": "he"
+ },
+ {
+  "en": "The big pocket was empty.",
+  "he": "הכיס הגדול היה ריק.",
+  "focus": "The big pocket [was] empty.",
+  "level": 1,
+  "fromLang": "he"
+ },
+ {
+  "en": "Did Maya have tickets?",
+  "he": "האם היו למאיה כרטיסים?",
+  "focus": "[Did] Maya [have] tickets?",
+  "level": 2,
+  "fromLang": "he"
+ },
+ {
+  "en": "Maya did not have tickets.",
+  "he": "למאיה לא היו כרטיסים.",
+  "focus": "Maya [did not have] tickets.",
+  "level": 2,
+  "fromLang": "he"
+ },
+ {
+  "en": "Where were the tickets before the show?",
+  "he": "איפה היו הכרטיסים לפני המופע?",
+  "focus": "[Where] [were] the tickets before the show?",
+  "level": 3,
+  "fromLang": "he"
+ },
+ {
+  "en": "Maya found a key in the bag.",
+  "he": "מאיה מצאה מפתח בתיק.",
+  "focus": "Maya [found] a key in the bag.",
+  "level": 1,
+  "fromLang": "en",
+  "stack": "d"
+ },
+ {
+  "en": "Did Maya find a key in the bag?",
+  "he": "האם מאיה מצאה מפתח בתיק?",
+  "focus": "[Did] Maya [find] a key in the bag?",
+  "level": 2,
+  "fromLang": "en",
+  "stack": "d"
+ },
+ {
+  "en": "Where did Maya find a key?",
+  "he": "איפה מאיה מצאה מפתח?",
+  "focus": "[Where] did Maya find a key?",
+  "level": 3,
+  "fromLang": "en",
+  "stack": "d"
+ },
+ {
+  "en": "The key was in a small pocket.",
+  "he": "המפתח היה בכיס קטן.",
+  "focus": "The key [was] in a small pocket.",
+  "level": 1,
+  "fromLang": "he"
+ },
+ {
+  "en": "Where was the key?",
+  "he": "איפה היה המפתח?",
+  "focus": "[Where] [was] the key?",
+  "level": 2,
+  "fromLang": "he"
+ },
+ {
+  "en": "Maya found the key.",
+  "he": "מאיה מצאה את המפתח.",
+  "focus": "Maya [found] the key.",
+  "level": 1,
+  "fromLang": "he"
+ },
+ {
+  "en": "Where did Maya find the key?",
+  "he": "איפה מאיה מצאה את המפתח?",
+  "focus": "[Where] [did] Maya [find] the key?",
+  "level": 2,
+  "fromLang": "he"
+ },
+ {
+  "en": "She did not find the tickets.",
+  "he": "היא לא מצאה את הכרטיסים.",
+  "focus": "She [did not find] the tickets.",
+  "level": 1,
+  "fromLang": "en"
+ },
+ {
+  "en": "Did she find a clue?",
+  "he": "האם היא מצאה רמז?",
+  "focus": "[Did] she [find] a clue?",
+  "level": 2,
+  "fromLang": "he"
+ },
+ {
+  "en": "She found a yellow tag.",
+  "he": "היא מצאה תג צהוב.",
+  "focus": "She [found] a yellow tag.",
+  "level": 1,
+  "fromLang": "he"
+ },
+ {
+  "en": "Alex saw the tag after school.",
+  "he": "אלכס ראה את התג אחרי הלימודים.",
+  "focus": "Alex [saw] the tag after school.",
+  "level": 1,
+  "fromLang": "en",
+  "stack": "e"
+ },
+ {
+  "en": "Did Alex see the tag after school?",
+  "he": "האם אלכס ראה את התג אחרי הלימודים?",
+  "focus": "[Did] Alex [see] the tag after school?",
+  "level": 2,
+  "fromLang": "en",
+  "stack": "e"
+ },
+ {
+  "en": "When did Alex see the tag?",
+  "he": "מתי אלכס ראה את התג?",
+  "focus": "[When] did Alex see the tag?",
+  "level": 3,
+  "fromLang": "en",
+  "stack": "e"
+ },
+ {
+  "en": "The key had a yellow tag.",
+  "he": "למפתח היה תג צהוב.",
+  "focus": "The key [had] a yellow tag.",
+  "level": 1,
+  "fromLang": "he"
+ },
+ {
+  "en": "What did Alex see on the tag?",
+  "he": "מה אלכס ראה על התג?",
+  "focus": "[What] [did] Alex [see] on the tag?",
+  "level": 2,
+  "fromLang": "he"
+ },
+ {
+  "en": "One side of the tag was blank.",
+  "he": "צד אחד של התג היה ריק.",
+  "focus": "One side of the tag [was blank].",
+  "level": 1,
+  "fromLang": "en"
+ },
+ {
+  "en": "Alex saw a blue star.",
+  "he": "אלכס ראה כוכב כחול.",
+  "focus": "Alex [saw] a blue star.",
+  "level": 1,
+  "fromLang": "he"
+ },
+ {
+  "en": "The star was on the other side.",
+  "he": "הכוכב היה בצד השני.",
+  "focus": "The star [was] on the other side.",
+  "level": 2,
+  "fromLang": "he"
+ },
+ {
+  "en": "Did Maya see the star too?",
+  "he": "האם גם מאיה ראתה את הכוכב?",
+  "focus": "[Did] Maya [see] the star too?",
+  "level": 2,
+  "fromLang": "he"
+ },
+ {
+  "en": "She did not see it at first.",
+  "he": "בהתחלה היא לא ראתה אותו.",
+  "focus": "She [did not see] it at first.",
+  "level": 3,
+  "fromLang": "he"
+ },
+ {
+  "en": "Maya opened her notebook.",
+  "he": "מאיה פתחה את המחברת שלה.",
+  "focus": "Maya [opened] her notebook.",
+  "level": 1,
+  "fromLang": "en",
+  "stack": "f"
+ },
+ {
+  "en": "Did Maya open her notebook?",
+  "he": "האם מאיה פתחה את המחברת שלה?",
+  "focus": "[Did] Maya [open] her notebook?",
+  "level": 2,
+  "fromLang": "en",
+  "stack": "f"
+ },
+ {
+  "en": "What did Maya open?",
+  "he": "מה מאיה פתחה?",
+  "focus": "[What] did Maya open?",
+  "level": 3,
+  "fromLang": "en",
+  "stack": "f"
+ },
+ {
+  "en": "She found a map in her notebook.",
+  "he": "היא מצאה מפה במחברת שלה.",
+  "focus": "She [found] a map in her notebook.",
+  "level": 1,
+  "fromLang": "he"
+ },
+ {
+  "en": "Where did she find the map?",
+  "he": "איפה היא מצאה את המפה?",
+  "focus": "[Where] [did] she [find] the map?",
+  "level": 2,
+  "fromLang": "he"
+ },
+ {
+  "en": "The map showed two rooms.",
+  "he": "במפה הופיעו שני חדרים.",
+  "focus": "The map [showed] two rooms.",
+  "level": 1,
+  "fromLang": "en"
+ },
+ {
+  "en": "One room was the library.",
+  "he": "חדר אחד היה הספרייה.",
+  "focus": "One room [was] the library.",
+  "level": 1,
+  "fromLang": "he"
+ },
+ {
+  "en": "The other room was the music room.",
+  "he": "החדר השני היה חדר המוזיקה.",
+  "focus": "The other room [was] the music room.",
+  "level": 2,
+  "fromLang": "he"
+ },
+ {
+  "en": "Where was the blue star on the map?",
+  "he": "איפה היה הכוכב הכחול במפה?",
+  "focus": "[Where] [was] the blue star on the map?",
+  "level": 2,
+  "fromLang": "he"
+ },
+ {
+  "en": "It was next to the music room.",
+  "he": "הוא היה ליד חדר המוזיקה.",
+  "focus": "It [was] next to the music room.",
+  "level": 1,
+  "fromLang": "he"
+ },
+ {
+  "en": "Alex tried the key in the lock.",
+  "he": "אלכס ניסה את המפתח במנעול.",
+  "focus": "Alex [tried] the key in the lock.",
+  "level": 1,
+  "fromLang": "en",
+  "stack": "g"
+ },
+ {
+  "en": "Did Alex try the key in the lock?",
+  "he": "האם אלכס ניסה את המפתח במנעול?",
+  "focus": "[Did] Alex [try] the key in the lock?",
+  "level": 2,
+  "fromLang": "en",
+  "stack": "g"
+ },
+ {
+  "en": "Where did Alex try the key?",
+  "he": "איפה אלכס ניסה את המפתח?",
+  "focus": "[Where] did Alex try the key?",
+  "level": 3,
+  "fromLang": "en",
+  "stack": "g"
+ },
+ {
+  "en": "The door was locked.",
+  "he": "הדלת הייתה נעולה.",
+  "focus": "The door [was] locked.",
+  "level": 1,
+  "fromLang": "he"
+ },
+ {
+  "en": "Did the key open the door?",
+  "he": "האם המפתח פתח את הדלת?",
+  "focus": "[Did] the key [open] the door?",
+  "level": 2,
+  "fromLang": "he"
+ },
+ {
+  "en": "The key did not open the door.",
+  "he": "המפתח לא פתח את הדלת.",
+  "focus": "The key [did not open] the door.",
+  "level": 2,
+  "fromLang": "he"
+ },
+ {
+  "en": "The teacher had another key.",
+  "he": "למורה היה מפתח אחר.",
+  "focus": "The teacher [had] another key.",
+  "level": 1,
+  "fromLang": "he"
+ },
+ {
+  "en": "Did the teacher open the door?",
+  "he": "האם המורה פתח את הדלת?",
+  "focus": "[Did] the teacher [open] the door?",
+  "level": 2,
+  "fromLang": "he"
+ },
+ {
+  "en": "He opened it for them.",
+  "he": "הוא פתח אותה בשבילם.",
+  "focus": "He [opened] it for them.",
+  "level": 1,
+  "fromLang": "he"
+ },
+ {
+  "en": "What did they see inside the room?",
+  "he": "מה הם ראו בתוך החדר?",
+  "focus": "[What] [did] they [see] inside the room?",
+  "level": 3,
+  "fromLang": "he"
+ },
+ {
+  "en": "Two boxes were on the piano.",
+  "he": "שתי קופסאות היו על הפסנתר.",
+  "focus": "Two boxes [were] on the piano.",
+  "level": 1,
+  "fromLang": "en"
+ },
+ {
+  "en": "One box had a red star on it.",
+  "he": "על קופסה אחת היה כוכב אדום.",
+  "focus": "One box [had] a red star on it.",
+  "level": 1,
+  "fromLang": "he"
+ },
+ {
+  "en": "What color was the other star?",
+  "he": "באיזה צבע היה הכוכב השני?",
+  "focus": "[What color] [was] the other star?",
+  "level": 2,
+  "fromLang": "he"
+ },
+ {
+  "en": "It was blue.",
+  "he": "הוא היה כחול.",
+  "focus": "It [was] blue.",
+  "level": 1,
+  "fromLang": "he"
+ },
+ {
+  "en": "Which box did the key open?",
+  "he": "איזו קופסה המפתח פתח?",
+  "focus": "[Which box] [did] the key [open]?",
+  "level": 3,
+  "fromLang": "he"
+ },
+ {
+  "en": "The key opened the box with the blue star.",
+  "he": "המפתח פתח את הקופסה עם הכוכב הכחול.",
+  "focus": "The key [opened] the box with the blue star.",
+  "level": 2,
+  "fromLang": "he"
+ },
+ {
+  "en": "The tickets were inside.",
+  "he": "הכרטיסים היו בפנים.",
+  "focus": "The tickets [were] inside.",
+  "level": 1,
+  "fromLang": "he"
+ },
+ {
+  "en": "Where did they find the tickets?",
+  "he": "איפה הם מצאו את הכרטיסים?",
+  "focus": "[Where] [did] they [find] the tickets?",
+  "level": 2,
+  "fromLang": "he"
+ },
+ {
+  "en": "Alex left them there that morning.",
+  "he": "אלכס השאיר אותם שם באותו בוקר.",
+  "focus": "Alex [left] them there that morning.",
+  "level": 2,
+  "fromLang": "en"
+ },
+ {
+  "en": "They found the tickets just in time for the show.",
+  "he": "הם מצאו את הכרטיסים בדיוק בזמן למופע.",
+  "focus": "They [found] the tickets just in time for the show.",
+  "level": 3,
+  "fromLang": "he"
+ },
+ {
+  "en": "Ben found a scarf after the show.",
+  "he": "בן מצא צעיף אחרי המופע.",
+  "focus": "Ben [found] a scarf after the show.",
+  "level": 1,
+  "fromLang": "en"
+ },
+ {
+  "en": "Where was the scarf?",
+  "he": "איפה היה הצעיף?",
+  "focus": "[Where] [was] the scarf?",
+  "level": 2,
+  "fromLang": "he"
+ },
+ {
+  "en": "It was under a chair.",
+  "he": "הוא היה מתחת לכיסא.",
+  "focus": "It [was] under a chair.",
+  "level": 1,
+  "fromLang": "he"
+ },
+ {
+  "en": "Where did Ben find the scarf?",
+  "he": "איפה בן מצא את הצעיף?",
+  "focus": "[Where] [did] Ben [find] the scarf?",
+  "level": 2,
+  "fromLang": "he"
+ },
+ {
+  "en": "Ben did not find it on the chair.",
+  "he": "בן לא מצא אותו על הכיסא.",
+  "focus": "Ben [did not find] it on the chair.",
+  "level": 3,
+  "fromLang": "he"
+ }
+]</script>
+<script>
+'use strict';
+const recorded=false;
+const byId=id=>document.getElementById(id);
+const rows=JSON.parse(byId('items').textContent);
+const stage=document.querySelector('.stage');
+const controller=new URLSearchParams(location.search).has('teacherRemote');
+const memoryKey='teachers:8:yellow-tag:v1';
+const parts=[
+ {start:1,last:80,label:'A',name:'התיק שנמצא'},
+ {start:81,last:130,label:'B',name:'בעקבות הרמזים'},
+ {start:131,last:160,label:'C',name:'פתרון התעלומה'}
+];
+const levels=['','A1.3','A2.1','A2.2'];
+const guides={
+ 8:'בשאלת מקום משמיטים את המקום שכבר ידוע.',
+ 12:'כששואלים על כמה אנשים, פועל העזר נשאר ברבים.',
+ 17:'פועל העזר מסמן את העבר. הפועל שאחריו חוזר לצורת הבסיס.',
+ 27:'מי ביצע את הפעולה? חפשו את השם בין שני הפעלים.',
+ 28:'שואלים איפה, ולכן משמיטים את המקום מהשאלה.',
+ 30:'כאן שואלים על המיקום של המפתח.',
+ 32:'כאן שואלים על פעולת המציאה.',
+ 33:'גם בשלילה הפועל שאחרי פועל העזר חוזר לצורת הבסיס.',
+ 38:'כשהשאלה היא מתי, משמיטים את הזמן מהשאלה.',
+ 47:'פועל העזר כבר מסמן עבר. שימו לב לסיומת שנעלמה.',
+ 57:'מה השתנה בסוף הפועל כשהמשפט הפך לשאלה?',
+ 70:'לפני שממשיכים, נחשו באנגלית איזו קופסה נפתחה. מה הרמז?',
+ 75:'נשאר זמן? עברו לחידה קצרה על חפץ אחר.',
+ 80:'עכשיו שאלו בן זוג איפה הוא מצא חפץ אחר.'
+};
+function element(tag,cls,txt){
+ const node=document.createElement(tag);node.className=cls;
+ if(txt!=null)node.textContent=txt;return node;
+}
+function phrase(row,lang,mark,cls='sentence'){
+ const node=element('p',cls);
+ node.lang=lang;node.dir=lang==='he'?'rtl':'ltr';
+ if(lang==='he'||!mark)node.textContent=row[lang];
+ else for(const bit of row.focus.split(/(\[[^\]]+\])/)){
+   if(bit.startsWith('['))node.append(element('mark','learning-highlight',bit.slice(1,-1)));
+   else node.append(bit);
+ }
+ return node;
+}
+for(const [i,row] of rows.entries()){
+ const dest=row.fromLang==='he'?'en':'he';
+ const group=row.stack?rows.filter(r=>r.stack===row.stack):null;
+ for(const reveal of [false,true]){
+   const slide=element('section','slide exercise'+(i===0?' cover':'')+(group?' cumulative':''));
+   slide.hidden=true;slide.id='slide-'+(2*i+1+Number(reveal));
+   slide.dataset.task=String(i+1);slide.dataset.pair=row.stack||slide.dataset.task;slide.dataset.state=reveal?'answer':'prompt';
+   const frame=element('div','frame');
+   const prompt=element('p','prompt',group?'תרגמו לעברית את השורה האחרונה':dest==='he'?'תרגמו לעברית':'תרגמו לאנגלית');
+   frame.append(prompt);
+   if(group){
+     const stack=element('div','question-build compact-question');
+     for(const [j,entry] of group.entries()){
+       const line=element('div','question-build-line');
+       const content=phrase(entry,'en',row===entry,'stack-text');
+       if(j>group.indexOf(row))line.setAttribute('aria-hidden','true');
+       else if(row!==entry)line.classList.add('prior');
+       line.append(content);stack.append(line);
+     }
+     frame.append(stack);
+   }else frame.append(phrase(row,row.fromLang,reveal));
+   const slot=element('div','answer-slot');
+   if(reveal){
+     slot.append(phrase(row,dest,true));
+     if(guides[i+1])slot.append(element('p','tip',guides[i+1]));
+   }else slot.setAttribute('aria-hidden','true');
+   frame.append(slot);
+   slide.append(frame);stage.append(slide);
+ }
+}
+const jump=byId('jump');
+for(const part of parts)jump.add(new Option('חלק '+part.label+'  '+part.name,part.start));
+jump.add(new Option('חזרה – אם יהיה זמן','151'));
+jump.onchange=()=>{location.hash='slide-'+jump.value;jump.blur()};
+if(!controller&&!location.hash){
+ try{const saved=Number(localStorage.getItem(memoryKey));if(Number.isInteger(saved)&&saved>1&&saved<=160)history.replaceState(null,'','#slide-'+saved)}catch{}
+}
+document.addEventListener('keydown',e=>{
+ if(e.target.closest?.('select,input,textarea'))return;
+ if(['ArrowRight','ArrowLeft'].includes(e.key)||(e.repeat&&['ArrowDown','ArrowUp',' '].includes(e.key)))e.stopImmediatePropagation();
+},true);
+let startTouch=null;
+stage.addEventListener('touchstart',e=>{startTouch=e.touches.length===1?e.touches[0]:null},{capture:true,passive:true});
+stage.addEventListener('touchmove',e=>{if(e.touches.length!==1)startTouch=null},{passive:true});
+stage.addEventListener('touchend',e=>{
+ const end=e.changedTouches[0];
+ if(!startTouch||!end||Math.abs(end.clientX-startTouch.clientX)>Math.abs(end.clientY-startTouch.clientY))e.stopImmediatePropagation();
+ startTouch=null;
+},{capture:true,passive:true});
+stage.addEventListener('wheel',e=>{if(Math.abs(e.deltaX)>Math.abs(e.deltaY))e.stopImmediatePropagation()},{capture:true,passive:true});
+</script>
+<script src="../../shared/deck/standard.js?v=20261217"></script>
+<script>
+const player=byId('speech'),play=byId('play'),statusBox=byId('status');
+let timer,noticeTimer,active=null,track='',serial=0;
+function notice(text,keep=false){
+ clearTimeout(noticeTimer);statusBox.textContent=text;statusBox.hidden=false;
+ if(!keep)noticeTimer=setTimeout(()=>statusBox.hidden=true,3200);
+}
+function halt(){
+ ++serial;clearTimeout(timer);player.pause();play.dataset.playing='no';play.textContent='▶';
+ if(player.readyState)player.currentTime=0;
+}
+async function speak(){
+ if(!track||controller||document.hidden||!active?.classList.contains('active'))return;
+ clearTimeout(timer);const n=serial;
+ try{
+  if(player.error||player.getAttribute('src')!==track){player.src=track;player.load()}
+  if(player.readyState)player.currentTime=0;
+  player.playbackRate=1;await player.play();
+  if(n===serial){statusBox.hidden=true;play.removeAttribute('data-attention');play.dataset.playing='yes';play.textContent='Ⅱ'}
+ }catch(err){
+  if(n!==serial)return;
+  play.setAttribute('data-attention','');
+  notice(err.name==='NotAllowedError'?'להפעלת ההקראה לחצו על ▶':'השמע לא נטען. לחצו על ▶ כדי לנסות שוב.',true);
+ }
+}
+player.onended=()=>{play.dataset.playing='no';play.textContent='▶'};
+play.onclick=()=>{
+ if(player.paused)speak();else halt();
+};
+function sync(force=false){
+ const s=document.querySelector('.slide.active');
+ if(!s)return;
+ const current=Number(s.id.slice(6));
+ const part=parts.find(p=>current<=p.last);
+ byId('counter').textContent=(current-part.start+1)+' / '+(part.last-part.start+1);
+ document.querySelector('.progress-fill').style.width=(100*(current-part.start+1)/(part.last-part.start+1))+'%';
+ if(!force&&active===s)return;
+ active=s;halt();statusBox.hidden=true;track='';
+ const index=Number(s.id.slice(6)),row=rows[Number(s.dataset.task)-1];
+ byId('level').textContent=levels[row.level];
+ const signal=byId('signal');signal.dataset.level=row.level;
+ signal.setAttribute('aria-label','רמת המשימה '+levels[row.level]);
+ byId('cycleBox').hidden=false;
+ const review=current>=151;
+ byId('cycleBox').firstElementChild.textContent=review?'חזרה – אם יהיה זמן':'חלק';
+ byId('cycleNum').textContent=review?'':part.label;
+ jump.value=review?'151':part.start;byId('repeat').hidden=current!==160;
+ if(!controller)try{localStorage.setItem(memoryKey,String(index))}catch{}
+ const canRead=row.fromLang==='en'||s.dataset.state==='answer';
+ play.disabled=!recorded||!canRead||controller;
+ play.removeAttribute('data-attention');
+ play.title=!recorded?'ההקלטות בהכנה':canRead?'השמעת המשפט באנגלית':'ההקראה זמינה כשהמשפט באנגלית מוצג';
+ play.setAttribute('aria-label',play.title);
+ if(canRead&&!play.disabled&&!document.hidden){
+  track='audio/'+String(s.dataset.task).padStart(3,'0')+'.mp3';
+  if(player.getAttribute('src')!==track){player.src=track;player.load()}
+  timer=setTimeout(speak,4000);
+ }
+}
+new MutationObserver(()=>sync()).observe(stage,{attributes:true,attributeFilter:['class'],subtree:true});
+window.addEventListener('pagehide',halt);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)halt();else sync(true)});
+window.addEventListener('pageshow',e=>{if(e.persisted)sync(true)});
+byId('share').onclick=async()=>{
+ const u=new URL(location.href);u.hash=active.id;u.searchParams.delete('teacherRemote');
+ try{await navigator.clipboard.writeText(u.href);notice('הקישור לשקף הועתק')}
+ catch{window.prompt('העתקת קישור לשקף',u.href)}
+};
+function remote(){
+ const btn=byId('qrLaunch');if(btn.disabled)return;btn.disabled=true;
+ const js=document.createElement('script');js.src='../../shared/phone-remote/remote.js?v=20261217';
+ js.onload=()=>{
+   const root=byId('teachers-qr-remote-host')?.shadowRoot;
+   if(!root){btn.disabled=false;return}
+   btn.hidden=true;
+   if(!controller)root.getElementById('launch')?.click()
+ };
+ js.onerror=()=>{btn.disabled=false;notice('לא ניתן לטעון את השלט. נסו שוב.')};document.head.append(js);
+}
+byId('qrLaunch').onclick=remote;if(controller)remote();
+sync();
+</script>
+</body>
+</html>
