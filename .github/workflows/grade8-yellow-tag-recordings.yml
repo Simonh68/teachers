@@ -255,14 +255,14 @@ jobs:
               response=page.goto(url,wait_until='domcontentloaded',timeout=30000)
               assert response and response.status==200
               def number(n):
-                  page.wait_for_function('expected => window.qa.number===expected',arg=f'{n}/88',timeout=5000)
+                  page.wait_for_function('expected => window.qa.number===expected',arg=f'{n}/176',timeout=5000)
               def starts():
                   return page.evaluate('window.qa.starts')
               def playing(index,position,name):
                   page.wait_for_function('i => window.qa.starts.length>=i',arg=index,timeout=9000)
                   event=starts()[index-1]
                   print('Real playback:',event,flush=True)
-                  assert event['number']==f'{position}/88' and event['file']==name
+                  assert event['number']==f'{position}/176' and event['file']==name
                   assert 2440<=event['at']<=3300 and event['rate']==1 and not event['muted'] and event['volume']>0
                   page.wait_for_function("document.querySelector('#speech').currentTime>0.03 && !document.querySelector('#speech').paused",timeout=3000)
               def paused():
@@ -346,12 +346,12 @@ jobs:
           change('        check_reader(browser)','')
           change('        host.wait_for_function("Boolean(window.teachersPhoneRemote',"""        host.locator('#qrLaunch').click(timeout=12000)
                   host.wait_for_function("Boolean(window.teachersPhoneRemote""")
-          change('        print("NEXT SYNC"',"""        assert ''.join(original.split())=='1/88' and ''.join(after.split())=='2/88',(original,after)
+          change('        print("NEXT SYNC"',"""        assert ''.join(original.split())=='1/176' and ''.join(after.split())=='2/176',(original,after)
                   print("NEXT SYNC" """.rstrip())
-          change('        print("PREVIOUS SYNC PASS"',"""        assert ''.join(host.evaluate("document.getElementById('counter').textContent").split())=='1/88'
+          change('        print("PREVIOUS SYNC PASS"',"""        assert ''.join(host.evaluate("document.getElementById('counter').textContent").split())=='1/176'
                   print("PREVIOUS SYNC PASS" """.rstrip())
           change('#next,#v-next,','#down,#next,#v-next,')
-          change('        print("PRESENTER TO PHONE SYNC PASS"',"""        assert ''.join(current.split())=='2/88'
+          change('        print("PRESENTER TO PHONE SYNC PASS"',"""        assert ''.join(current.split())=='2/176'
                   print("PRESENTER TO PHONE SYNC PASS" """.rstrip())
           p.write_text(script)
           PY
@@ -390,11 +390,15 @@ jobs:
                if(n!==1)document.querySelector('#down').click();
                await Promise.resolve();
                let s=now(),r=rows[Math.floor((n-1)/2)],i=r.fromLang==='en'?'he':'en';
-               let btns=Array.from(document.querySelectorAll('.grade-identity,#cycleBox,.tool,.nav button,#repeat,#counter')).filter(c=>rect(c).width>0);
+               let btns=Array.from(document.querySelectorAll('.grade-identity,#cycleBox,.tool,.nav button,#repeat,#slideMeter')).filter(c=>rect(c).width>0);
                for(let j=0;j<btns.length;j++)for(let k=j+1;k<btns.length;k++)if(intersects(rect(btns[j]),rect(btns[k])))bugs.push([n,'control',btns[j].id,btns[k].id]);
                if(s.id!=='slide-'+n||!s.innerText.includes(r[r.fromLang])||(!s.innerText.includes(r[i]))!==(n%2===1))bugs.push([n,'wrong',s.innerText]);
                if(s.scrollWidth>s.clientWidth+1||s.scrollHeight>s.clientHeight+1)bugs.push([n,'overflow',s.scrollWidth,s.scrollHeight]);
-               if(document.querySelector('#counter').innerText!==(n<=88?n+' / 88':n<=142?(n-88)+' / 54':(n-142)+' / 34'))bugs.push([n,'counter']);
+               if(document.querySelector('#counter').innerText!==n+' / 176')bugs.push([n,'slide counter']);
+               if(document.querySelector('#exerciseNumber').innerText!==Math.ceil(n/2)+' / 88')bugs.push([n,'exercise counter']);
+               if(Math.abs(parseFloat(document.querySelector('.progress-fill').style.width)-100*n/176)>.002)bugs.push([n,'progress']);
+               if(document.querySelector('#down').disabled!==(n===176)||document.querySelector('#up').disabled!==(n===1))bugs.push([n,'navigation limits']);
+               if(document.querySelector('#jump').value!==(n>=167?'167':n>=143?'143':n>=89?'89':'1'))bugs.push([n,'section']);
                for(const el of s.querySelectorAll('.sentence,.stack-text,.prompt,.tip,.time-label')){
                 if(getComputedStyle(el).visibility==='hidden') continue;
                 let b=rect(el);
@@ -455,6 +459,18 @@ jobs:
            for key,n in [('ArrowDown',54),('ArrowUp',53),('ArrowLeft',53),('ArrowRight',53),('PageDown',54),('PageUp',53),('End',176),('Home',1)]:
             page.keyboard.press(key)
             page.wait_for_selector(f'#slide-{n}.active')
+           for n in (88,142,166,175):
+            page.goto(url(n))
+            page.wait_for_selector(f'#slide-{n}.active')
+            page.locator('#down').click()
+            page.wait_for_selector(f'#slide-{n+1}.active')
+            assert page.locator('#counter').inner_text()==f'{n+1} / 176'
+            assert page.locator('#exerciseNumber').inner_text()==f'{(n+2)//2} / 88'
+            page.locator('#up').click()
+            page.wait_for_selector(f'#slide-{n}.active')
+            assert page.locator('#counter').inner_text()==f'{n} / 176'
+            print('Verified continuous navigation across',n,'and',n+1)
+           page.keyboard.press('Home')
            for part in ('89','143','167','1'):
             page.select_option('#jump',part,force=True)
             page.wait_for_selector(f'#slide-{part}.active')
