@@ -29,7 +29,7 @@ jobs:
             grade8/manifest.json
             grade8/the-yellow-tag/
           sparse-checkout-cone-mode: false
-      - name: Check published class links, lesson, and all 80 English prompts
+      - name: Check published class links, all 88 prompts and the existing recordings
         id: preflight
         run: |
           set -euo pipefail
@@ -37,7 +37,7 @@ jobs:
           from pathlib import Path
           from html.parser import HTMLParser
           from urllib.parse import urlsplit
-          import json, os, re, subprocess, urllib.request
+          import hashlib, json, os, re, subprocess, urllib.request
           root=Path(os.environ['LESSON'])
           target=root.as_posix()+'/'
           rev=subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip()
@@ -63,8 +63,10 @@ jobs:
           cards.feed(page.decode())
           assert cards.first and urlsplit(cards.first).path==root.name+'/', 'The first class card must open this lesson'
           source=(root/'index.html').read_text()
-          recorded=source.count('const recorded=true;')==1
-          assert source.count('const recorded=false;') + source.count('const recorded=true;') == 1
+          assert source.count('const recorded=true;')==1
+          limits=re.findall(r'const recordedThrough=(80|88);',source)
+          assert len(limits)==1, 'Expected the original 80 clips or the completed 88'
+          through=int(limits[0])
           # Pages adds one standard anonymous visit counter to catalogued lessons.
           tag=f'<script defer src="https://englishfornoar.co.il/teacher-visits.js" data-material="/teachers/{target}"></script>'
           assert get(target).decode().replace(tag,'',1)==source, 'Unexpected change in the live lesson'
@@ -75,22 +77,29 @@ jobs:
           assert raw==(root/'audio-plan.json').read_bytes(), 'Audio plan mismatch'
           plan=json.loads(raw)
           assert plan['voice']=='am_michael' and plan['speed']==0.85 and plan['rate']==1 and plan['delay']==2500
-          assert len(plan['clips'])==len(deck)==80
-          for i,(item,clip) in enumerate(zip(deck,plan['clips']),1):
+          assert len(plan['clips'])==len(deck)==88
+          assert all(type(item['clip'])==int for item in deck)
+          assert sorted(item['clip'] for item in deck)==list(range(1,89)), 'Each clip must occur exactly once'
+          for item in deck:
+              i=item['clip']
+              clip=plan['clips'][i-1]
               assert clip['file']==f'{i:03d}.mp3' and clip['text']==item['en'], i
               assert re.search('[A-Za-z]',clip['text']) and not re.search(r'[\u0590-\u05ff<>]',clip['text']), i
-          assert not (root/'audio').is_symlink()
-          if recorded:
-              audio=json.loads((root/'audio/manifest.json').read_text())
-              assert audio['ready'] and audio['delay']==plan['delay']
-              assert audio['files']==[c['file'] for c in plan['clips']]
-              assert (root/'audio/manifest.json').is_file()
-              print('Reusing the verified tracks for this timing and highlighting update')
-          else:
-              assert not list((root/'audio').glob('*.mp3')), 'Refusing to replace existing recordings'
+          out=root/'audio'
+          assert not out.is_symlink() and not (out/'manifest.json').is_symlink()
+          audio=json.loads((out/'manifest.json').read_text())
+          assert audio['ready'] and all(audio[k]==plan[k] for k in ('voice','speed','rate','delay'))
+          assert audio['files']==[c['file'] for c in plan['clips'][:through]]
+          names=set(audio['files'])
+          assert names==set(audio['sha256'])==set(audio['seconds'])=={p.name for p in out.glob('*.mp3')}
+          for name in audio['files']:
+              track=out/name
+              assert not track.is_symlink() and track.is_file() and audio['seconds'][name]>0
+              assert hashlib.sha256(track.read_bytes()).hexdigest()==audio['sha256'][name], name
+          print('Reusing',through,'verified English recordings')
           with open(os.environ['GITHUB_OUTPUT'],'a') as output:
-              print('synthesize='+str(not recorded).lower(),file=output)
-          print('Verified live lesson, class and all 80 prompts at',rev)
+              print('synthesize='+str(through==80).lower(),file=output)
+          print('Verified live lesson, class and all 88 prompts at',rev)
           PY
       - uses: actions/setup-python@v5
         with:
@@ -104,7 +113,7 @@ jobs:
           python -m pip install --quiet torch==2.6.0 --index-url https://download.pytorch.org/whl/cpu
           python -m pip install --quiet 'kokoro==0.9.4' 'soundfile==0.13.1' 'numpy<3' 'transformers<5' 'huggingface-hub<1' playwright
           python -m playwright install chromium --with-deps
-      - name: Synthesize the English lines and verify every decoded MP3
+      - name: Synthesize only the eight new tense examples and verify their decoded audio
         if: steps.preflight.outputs.synthesize == 'true'
         env:
           HF_HUB_DISABLE_XET: '1'
@@ -122,14 +131,15 @@ jobs:
           root=Path(os.environ['LESSON'])
           plan=json.loads((root/'audio-plan.json').read_text())
           out=root/'audio'
-          out.mkdir(exist_ok=True)
+          manifest=json.loads((out/'manifest.json').read_text())
+          assert len(manifest['files'])==80
           pipe=KPipeline(lang_code='a',device='cpu')
-          hashes={}
-          durations={}
+          hashes=manifest['sha256']
+          durations=manifest['seconds']
           with tempfile.TemporaryDirectory() as tmp:
               wave=Path(tmp)/'clip.wav'
-              for i,clip in enumerate(plan['clips'],1):
-                  assert clip['file']==f'{i:03d}.mp3'
+              for i,clip in enumerate(plan['clips'][80:],81):
+                  assert clip['file']==f'{i:03d}.mp3' and clip['file'] not in hashes
                   data=np.concatenate([np.asarray(r.audio,dtype=np.float32) for r in pipe(clip['text'],voice=plan['voice'],speed=plan['speed'])])
                   assert len(data)>9600 and np.isfinite(data).all() and abs(data).max()>0.025, i
                   data*=min(1.0,0.96/np.max(abs(data)))
@@ -139,18 +149,21 @@ jobs:
                   pcm=subprocess.check_output(['ffmpeg','-v','error','-xerror','-i',str(mp3),'-f','f32le','-'])
                   decoded=np.frombuffer(pcm,dtype='float32')
                   assert len(decoded)>9600 and abs(len(data)-len(decoded))<2400 and np.mean(decoded**2)>1e-6, i
+                  manifest['files'].append(mp3.name)
                   hashes[mp3.name]=hashlib.sha256(mp3.read_bytes()).hexdigest()
                   durations[mp3.name]=round(len(decoded)/24000,3)
                   print(mp3.name,durations[mp3.name],'seconds',flush=True)
-          assert len(hashes)==len(list(out.glob('*.mp3')))==80
-          manifest=dict(ready=True,voice=plan['voice'],speed=plan['speed'],rate=plan['rate'],delay=plan['delay'],files=list(hashes),sha256=hashes,seconds=durations)
+          assert manifest['files']==[clip['file'] for clip in plan['clips']]
+          assert len(hashes)==len(durations)==len(list(out.glob('*.mp3')))==88
+          for name in manifest['files']:
+              assert hashlib.sha256((out/name).read_bytes()).hexdigest()==hashes[name], name
           (out/'manifest.json').write_text(json.dumps(manifest,indent=2)+'\n')
           index=root/'index.html'
           old=index.read_bytes()
-          assert old.count(b'const recorded=false;')==1
-          index.write_bytes(old.replace(b'const recorded=false;',b'const recorded=true;',1))
+          assert old.count(b'const recordedThrough=80;')==1
+          index.write_bytes(old.replace(b'const recordedThrough=80;',b'const recordedThrough=88;',1))
           PY
-      - name: Commit only the verified recordings, manifest and enable flag, then deploy
+      - name: Commit only the eight verified clips, updated manifest and playback limit, then deploy
         if: steps.preflight.outputs.synthesize == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
@@ -163,15 +176,15 @@ jobs:
           import os, subprocess
           root=os.environ['LESSON']
           paths=set(subprocess.check_output(['git','diff','--cached','--name-only'],text=True).splitlines())
-          allowed={root+'/index.html',root+'/audio/manifest.json'} | {f'{root}/audio/{n:03d}.mp3' for n in range(1,81)}
+          allowed={root+'/index.html',root+'/audio/manifest.json'} | {f'{root}/audio/{n:03d}.mp3' for n in range(81,89)}
           assert paths==allowed, paths^allowed
           PY
-          git commit -m 'Enable verified Michael narration for Grade 8 The Yellow Tag (2/2)'
+          git commit -m 'Enable eight Grade 8 tense recordings and retain the first 80 tracks'
           gh auth setup-git --hostname github.com
           git push origin HEAD:classroom/grade8
           echo "Recorded Grade 8 revision $(git rev-parse HEAD)" >> "$GITHUB_STEP_SUMMARY"
           gh workflow run publish-classrooms.yml --ref main --repo "$GITHUB_REPOSITORY"
-      - name: Require the new Pages revision and verify the hashes of all 80 live recordings
+      - name: Require the new Pages revision and verify the hashes of all 88 live recordings
         run: |
           set -euo pipefail
           python - <<'PY'
@@ -181,7 +194,7 @@ jobs:
           rev=subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip()
           root=Path(os.environ['LESSON'])
           manifest=json.loads((root/'audio/manifest.json').read_text())
-          assert len(manifest['sha256'])==80 and manifest['ready']
+          assert len(manifest['sha256'])==88 and manifest['ready'] and manifest['delay']==2500
           target=root.as_posix()+'/'
           def get(path):
               with urllib.request.urlopen(os.environ['SITE']+path+f'?v={rev}&try={n}',timeout=20) as response:
@@ -194,11 +207,13 @@ jobs:
               try:
                   live=re.search(r'grade8,([a-f0-9]{40})',get('classroom-revisions.csv').decode())
                   if live and rev==live[1]:
-                      assert b'const recorded=true;' in get(target)
+                      html=get(target)
+                      assert b'const recorded=true;' in html and b'const recordedThrough=88;' in html
+                      assert get(target+'audio-plan.json')==(root/'audio-plan.json').read_bytes()
                       assert json.loads(get(target+'audio/manifest.json'))==manifest
                       with ThreadPoolExecutor(max_workers=5) as pool:
                           list(pool.map(verify,manifest['sha256'].items()))
-                      print('All 80 live recordings verified',rev,flush=True)
+                      print('All 88 live recordings verified',rev,flush=True)
                       break
               except Exception as exc:
                   print('Live check',n,repr(exc),flush=True)
@@ -240,14 +255,14 @@ jobs:
               response=page.goto(url,wait_until='domcontentloaded',timeout=30000)
               assert response and response.status==200
               def number(n):
-                  page.wait_for_function('expected => window.qa.number===expected',arg=f'{n}/80',timeout=5000)
+                  page.wait_for_function('expected => window.qa.number===expected',arg=f'{n}/88',timeout=5000)
               def starts():
                   return page.evaluate('window.qa.starts')
               def playing(index,position,name):
                   page.wait_for_function('i => window.qa.starts.length>=i',arg=index,timeout=9000)
                   event=starts()[index-1]
                   print('Real playback:',event,flush=True)
-                  assert event['number']==f'{position}/80' and event['file']==name
+                  assert event['number']==f'{position}/88' and event['file']==name
                   assert 2440<=event['at']<=3300 and event['rate']==1 and not event['muted'] and event['volume']>0
                   page.wait_for_function("document.querySelector('#speech').currentTime>0.03 && !document.querySelector('#speech').paused",timeout=3000)
               def paused():
@@ -280,6 +295,17 @@ jobs:
               number(13)
               playing(4,13,'007.mp3')
               assert page.locator('.active .question-build-line:not([aria-hidden]) mark').all_text_contents()==['was','Was']
+              page.evaluate("location.hash='slide-19'")
+              number(19)
+              playing(5,19,'082.mp3')
+              page.evaluate("location.hash='slide-65'")
+              number(65)
+              paused()
+              page.wait_for_timeout(2900)
+              assert len(starts())==5 and page.locator('#play').is_disabled()
+              page.locator('#down').click()
+              number(66)
+              playing(6,66,'084.mp3')
               browser.close()
               print('Playback, delay, navigation cancellation, hidden answer and replay verified')
           PY
@@ -320,17 +346,17 @@ jobs:
           change('        check_reader(browser)','')
           change('        host.wait_for_function("Boolean(window.teachersPhoneRemote',"""        host.locator('#qrLaunch').click(timeout=12000)
                   host.wait_for_function("Boolean(window.teachersPhoneRemote""")
-          change('        print("NEXT SYNC"',"""        assert ''.join(original.split())=='1/80' and ''.join(after.split())=='2/80',(original,after)
+          change('        print("NEXT SYNC"',"""        assert ''.join(original.split())=='1/88' and ''.join(after.split())=='2/88',(original,after)
                   print("NEXT SYNC" """.rstrip())
-          change('        print("PREVIOUS SYNC PASS"',"""        assert ''.join(host.evaluate("document.getElementById('counter').textContent").split())=='1/80'
+          change('        print("PREVIOUS SYNC PASS"',"""        assert ''.join(host.evaluate("document.getElementById('counter').textContent").split())=='1/88'
                   print("PREVIOUS SYNC PASS" """.rstrip())
           change('#next,#v-next,','#down,#next,#v-next,')
-          change('        print("PRESENTER TO PHONE SYNC PASS"',"""        assert ''.join(current.split())=='2/80'
+          change('        print("PRESENTER TO PHONE SYNC PASS"',"""        assert ''.join(current.split())=='2/88'
                   print("PRESENTER TO PHONE SYNC PASS" """.rstrip())
           p.write_text(script)
           PY
           python tools/verify-phone-remote.py
-      - name: Verify question stability, translation reveals and mobile navigation across all 160 slides
+      - name: Verify question stability, translation reveals and mobile navigation across all 176 slides
         if: always()
         run: |
           python - <<'PY'
@@ -360,7 +386,7 @@ jobs:
               let intersects=(x,y)=>x.left<y.right&&x.right>y.left&&x.top<y.bottom&&x.bottom>y.top;
               const now=()=>document.querySelector('.slide.active');
               const close=(a,b)=>Math.max(Math.abs(a.top-b.top),Math.abs(a.left-b.left),Math.abs(a.width-b.width),Math.abs(a.height-b.height))<1.1;
-              for(let n=1;n<=160;n++){
+              for(let n=1;n<=176;n++){
                if(n!==1)document.querySelector('#down').click();
                await Promise.resolve();
                let s=now(),r=rows[Math.floor((n-1)/2)],i=r.fromLang==='en'?'he':'en';
@@ -368,18 +394,37 @@ jobs:
                for(let j=0;j<btns.length;j++)for(let k=j+1;k<btns.length;k++)if(intersects(rect(btns[j]),rect(btns[k])))bugs.push([n,'control',btns[j].id,btns[k].id]);
                if(s.id!=='slide-'+n||!s.innerText.includes(r[r.fromLang])||(!s.innerText.includes(r[i]))!==(n%2===1))bugs.push([n,'wrong',s.innerText]);
                if(s.scrollWidth>s.clientWidth+1||s.scrollHeight>s.clientHeight+1)bugs.push([n,'overflow',s.scrollWidth,s.scrollHeight]);
-               if(document.querySelector('#counter').innerText!==(n<=80?n+' / 80':n<=130?(n-80)+' / 50':(n-130)+' / 30'))bugs.push([n,'counter']);
-               for(const el of s.querySelectorAll('.sentence,.stack-text,.prompt,.tip')){
+               if(document.querySelector('#counter').innerText!==(n<=88?n+' / 88':n<=142?(n-88)+' / 54':(n-142)+' / 34'))bugs.push([n,'counter']);
+               for(const el of s.querySelectorAll('.sentence,.stack-text,.prompt,.tip,.time-label')){
                 if(getComputedStyle(el).visibility==='hidden') continue;
                 let b=rect(el);
                 if(!b.height||b.left<0||b.top<0||b.right>innerWidth+1||b.bottom>innerHeight+1)bugs.push([n,'bounds',el.innerText]);
                 for(let b1 of btns)if(intersects(b,rect(b1)))bugs.push([n,'overlap',el.innerText,b1.id]);
                }
-               const e=s.querySelector('.question-build-line:not(.prior):not([aria-hidden]) .stack-text,.frame>.sentence');
+               const e=r.timeGroup&&r.fromLang==='he'?s.querySelector('.time-translation .sentence'):s.querySelector('.question-build-line:not(.prior):not([aria-hidden]) .stack-text,.frame>.sentence');
                if(n%2)source=rect(e);else if(!close(source,rect(e)))bugs.push([n,'shift',e.innerText,source.top,rect(e).top]);
                // All visible English lines retain their own focus words, even during translation.
                const visible=Array.from(s.querySelectorAll('p[lang="en"]')).filter(el=>getComputedStyle(el).visibility!=='hidden');
-               const wanted=r.stack?rows.slice(0,Math.ceil(n/2)).filter(t=>t.stack===r.stack):((r.fromLang==='en'||n%2===0)?[r]:[]);
+               let wanted=r.stack?rows.slice(0,Math.ceil(n/2)).filter(t=>t.stack===r.stack):((r.fromLang==='en'||n%2===0)?[r]:[]);
+               if(r.timeGroup){
+                 const sets={bag:[6,81,82],key:[29,83,84],door:[59,85,86],tickets:[72,87,88]};
+                 const nums=sets[r.timeGroup], paired=nums.map(k=>rows.find(t=>t.clip===k));
+                 const count=nums.indexOf(r.clip)+(r.fromLang==='he'&&n%2?0:1);
+                 wanted=paired.slice(0,count);
+                 const forms=r.timeGroup==='tickets'?['were','are','will be']:['was','is','will be'];
+                 const lines=[...s.querySelectorAll('.question-build-line')];
+                 const labels=['עבר','הווה','עתיד'];
+                 let positions=[];
+                 for(const [k,line] of lines.entries()){
+                   const content=line.querySelector('.stack-text'), label=line.querySelector('.time-label');
+                   positions.push(rect(content));
+                   if((getComputedStyle(line).visibility!=='hidden')!==(k<count))bugs.push([n,'early reveal']);
+                   if(label.textContent!==labels[k]||content.textContent!==paired[k].en||content.querySelector('mark').textContent!==forms[k])bugs.push([n,'tense form']);
+                   if(rect(content).right>rect(label).left+1)bugs.push([n,'label overlap']);
+                 }
+                 if(lastGroup===r.timeGroup&&positions.some((v,j)=>!close(v,lineAt[j])))bugs.push([n,'tense movement']);
+                 lastGroup=r.timeGroup;lineAt=positions;
+               }
                if(visible.length!==wanted.length)bugs.push([n,'English row count']);
                for(const [k,el] of visible.entries()){
                  const marks=Array.from(el.querySelectorAll('mark.learning-highlight'));
@@ -407,10 +452,10 @@ jobs:
            page.wait_for_selector('#slide-53.active')
            page.goto(url(1).split('#')[0])
            page.wait_for_selector('#slide-53.active')
-           for key,n in [('ArrowDown',54),('ArrowUp',53),('ArrowLeft',53),('ArrowRight',53),('PageDown',54),('PageUp',53),('End',160),('Home',1)]:
+           for key,n in [('ArrowDown',54),('ArrowUp',53),('ArrowLeft',53),('ArrowRight',53),('PageDown',54),('PageUp',53),('End',176),('Home',1)]:
             page.keyboard.press(key)
             page.wait_for_selector(f'#slide-{n}.active')
-           for part in ('81','131','151','1'):
+           for part in ('89','143','167','1'):
             page.select_option('#jump',part,force=True)
             page.wait_for_selector(f'#slide-{part}.active')
            for y0,y1,expect in [(460,200,2),(200,460,1)]:
@@ -419,5 +464,5 @@ jobs:
            browser.close()
            for issue in bad: print('::error::'+str(issue))
            assert not bad, bad
-           print('All 160 slides and seven movement sequences passed on 8 screens. Navigation, swipe, pause and resume passed.')
+           print('All 176 slides, seven movement sequences and four tense comparisons passed on 8 screens. Navigation, swipe, pause and resume passed.')
           PY
