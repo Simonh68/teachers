@@ -1,0 +1,369 @@
+{
+ "voice": "Kokoro am_michael",
+ "speed": 0.85,
+ "playbackRate": 1,
+ "delayMs": 4000,
+ "language": "en-US",
+ "tracks": [
+  {
+   "file": "001.mp3",
+   "text": "I wake up.",
+   "seconds": 1.471,
+   "sha256": "41f45ffc90c8ad76712611b190f2d743b9b92bf4547c50eecd7a2af2b726c188"
+  },
+  {
+   "file": "002.mp3",
+   "text": "It is still dark.",
+   "seconds": 1.813,
+   "sha256": "d21ca38a037e4d8fdd27f25bbba50f3672fd48aa8338161bfe728726e347adf8"
+  },
+  {
+   "file": "003.mp3",
+   "text": "I can hear the rain from my bed.",
+   "seconds": 2.517,
+   "sha256": "9023d8ddb0442d5f13aa47028ac5b0fe8be5172e0d08fcb4148255a25ab760c0"
+  },
+  {
+   "file": "004.mp3",
+   "text": "It is cold.",
+   "seconds": 1.578,
+   "sha256": "b8a22a00cd0dc751d1eda22d52b20b75d6ce992f0501a7563d3e2f6d61eff1c0"
+  },
+  {
+   "file": "005.mp3",
+   "text": "My room is warm.",
+   "seconds": 1.791,
+   "sha256": "ccd63f7c9da54cb95de0cfc7e8dc07de25509005bc3dbc9419c02085832b9755"
+  },
+  {
+   "file": "006.mp3",
+   "text": "It is warm inside but cold outside.",
+   "seconds": 3.221,
+   "sha256": "97876f480ad196db1566c2ced4d349aa408194bdfbf9322c3654a5794320e0f0"
+  },
+  {
+   "file": "007.mp3",
+   "text": "The window is wet.",
+   "seconds": 1.813,
+   "sha256": "3d4b637a4b68b20f1de3620aa1c16a6b07c6eec48db9aa4b98f75ab0ed3c0996"
+  },
+  {
+   "file": "008.mp3",
+   "text": "I see a cat outside.",
+   "seconds": 2.154,
+   "sha256": "3982257d7b1a68e5c08516e2242e7d15029c11721ef9d05f662c9427b12a8e3f"
+  },
+  {
+   "file": "009.mp3",
+   "text": "The cat is hiding under a car.",
+   "seconds": 2.602,
+   "sha256": "89df860865a0dc7e86a9114ce390b017afb9e11302c2751b8f08bfa8993ebe13"
+  },
+  {
+   "file": "010.mp3",
+   "text": "Where is my coat?",
+   "seconds": 1.791,
+   "sha256": "9da04832435ef2d5881a12c4b67a6820463a5a5ad5a8c46bcc0e0581be7e5c9d"
+  },
+  {
+   "file": "011.mp3",
+   "text": "It is on the chair.",
+   "seconds": 1.834,
+   "sha256": "7709dc443d006ef9eed8805a1acbea4c543560b72b0ce528fcb15ae92356a635"
+  },
+  {
+   "file": "012.mp3",
+   "text": "I put on my coat before I go out.",
+   "seconds": 2.986,
+   "sha256": "18beb860592dd5c9d021c1fcb8e3be7d33c9265e159ac10458ce5e0374bd74e8"
+  },
+  {
+   "file": "013.mp3",
+   "text": "I have one glove.",
+   "seconds": 1.855,
+   "sha256": "831bc7104c22538dc8fe6881f30f3a6aa3f6148f52c28ecba2afade302c8808e"
+  },
+  {
+   "file": "014.mp3",
+   "text": "Where is the other glove?",
+   "seconds": 2.047,
+   "sha256": "c01c8729638d3c474245cd25288ceaf00818146856763c3e07fa37e6d6f830cb"
+  },
+  {
+   "file": "015.mp3",
+   "text": "It is in the pocket of my coat.",
+   "seconds": 2.495,
+   "sha256": "cc0e9c635d13805663146fecdd30e6b600a2d5a322ce629241c63b81badbe459"
+  },
+  {
+   "file": "016.mp3",
+   "text": "My bag is ready.",
+   "seconds": 1.855,
+   "sha256": "2dfa0b5e499e3261549beec9b44fd1003243e4454c027bb285fdabe3c1691a52"
+  },
+  {
+   "file": "017.mp3",
+   "text": "My books are in my bag.",
+   "seconds": 1.898,
+   "sha256": "2552fcfa4d69a1b80ec47e094c0eff7613fda89939ca29462bd46d70ad8b357c"
+  },
+  {
+   "file": "018.mp3",
+   "text": "My umbrella has a yellow star on it.",
+   "seconds": 3.135,
+   "sha256": "7e2876e938f9749c2d0fddf496fac8bd34c47d3b337fa99da311e82ae384d1ad"
+  },
+  {
+   "file": "019.mp3",
+   "text": "It is raining.",
+   "seconds": 1.599,
+   "sha256": "d17bdd4ffc1e8a71d0ad53ba897da27ee496008f5ba724773c2063a6d2e92551"
+  },
+  {
+   "file": "020.mp3",
+   "text": "I open my umbrella.",
+   "seconds": 2.005,
+   "sha256": "331044ef486b2742d23cbef015aab61864bb901b9e0475aa938e4333df1d0cc3"
+  },
+  {
+   "file": "021.mp3",
+   "text": "My brother and I share one umbrella.",
+   "seconds": 2.517,
+   "sha256": "5831f6bb143a582c22fa9782e207360165ebdfd053cdcd7e17f9ae0596751425"
+  },
+  {
+   "file": "022.mp3",
+   "text": "Look at the puddle!",
+   "seconds": 1.557,
+   "sha256": "f46dbe867c85d465b4df6b9edede5cf4567196f786fa6510c33590e2136af6ad"
+  },
+  {
+   "file": "023.mp3",
+   "text": "I jump over the puddle.",
+   "seconds": 2.069,
+   "sha256": "5eff4c04167017819dff1b7e7de16cab237199645bacad4919f99e52b84abbcb"
+  },
+  {
+   "file": "024.mp3",
+   "text": "My brother jumps right into it!",
+   "seconds": 2.41,
+   "sha256": "092e140ca4cd0f9ea32d181172230d9c5da56f5d038d8678faab981ef5cb8378"
+  },
+  {
+   "file": "025.mp3",
+   "text": "His shoes are wet.",
+   "seconds": 1.813,
+   "sha256": "642be8f8f9ee364e148505df8ac21b645f8e06e8bce213f8de57ae2593f77d3c"
+  },
+  {
+   "file": "026.mp3",
+   "text": "My socks are dry.",
+   "seconds": 1.919,
+   "sha256": "6938f5cadfbaf3cca5da134ae5569723a62d3c9fa449479a44cd7ce970f186cb"
+  },
+  {
+   "file": "027.mp3",
+   "text": "Are your socks dry too?",
+   "seconds": 2.111,
+   "sha256": "78e8a889b5a1529b2d342ef728742527380db272dee4610c440732d474c2915f"
+  },
+  {
+   "file": "028.mp3",
+   "text": "We are at school.",
+   "seconds": 1.663,
+   "sha256": "9d575506ba003d5633972df393bbb789b4d429b32fa22b7414f59b09e5c93b29"
+  },
+  {
+   "file": "029.mp3",
+   "text": "We close our umbrella.",
+   "seconds": 1.941,
+   "sha256": "72d6f95187a8bcdf4b6d15c928099815155dbbb8b07a28d2c2c477c32ad05ba6"
+  },
+  {
+   "file": "030.mp3",
+   "text": "We leave it by the door.",
+   "seconds": 2.09,
+   "sha256": "7a3fa2e298ac40318177f000c4bb9967e593664749757ff8fb6db082fb2cf13b"
+  },
+  {
+   "file": "031.mp3",
+   "text": "The bell rings.",
+   "seconds": 1.471,
+   "sha256": "6b859a0b687fb3298a12582b8b92f43a0ed89b92f8ac2e3c3d87e96b01da2232"
+  },
+  {
+   "file": "032.mp3",
+   "text": "I sit near the window.",
+   "seconds": 2.069,
+   "sha256": "65a66af207d4aa11317ac4f6fd173bacddb64a45265d99a77f79ec137c10b2a6"
+  },
+  {
+   "file": "033.mp3",
+   "text": "Can you close the window, please?",
+   "seconds": 2.303,
+   "sha256": "472a4cba9c4db18dc6388e618792ad04395ba4d6d066eb5010d89fc2beeb81b5"
+  },
+  {
+   "file": "034.mp3",
+   "text": "It is Sunday.",
+   "seconds": 1.621,
+   "sha256": "4cc89b16b4d34decae6e48afcb82df31bc11c7e2772a607b53ab3e609e7370f8"
+  },
+  {
+   "file": "035.mp3",
+   "text": "What is the date today?",
+   "seconds": 1.834,
+   "sha256": "ef2a072b0dfc548044c8e1ff7a384cc1f390e5be6dec1047e54ff624e087e5c3"
+  },
+  {
+   "file": "036.mp3",
+   "text": "Today is the tenth of Tevet.",
+   "seconds": 2.303,
+   "sha256": "94784311db797c21f31ecefa829840aeeb2579cdfc063c7afaa1241b6bba839c"
+  },
+  {
+   "file": "037.mp3",
+   "text": "I need a pencil.",
+   "seconds": 1.77,
+   "sha256": "f820179ad234ec5d48834210a32c9260185a91dd327dc8444cb8f32ee1409eab"
+  },
+  {
+   "file": "038.mp3",
+   "text": "My friend has two pencils.",
+   "seconds": 2.261,
+   "sha256": "c1b4b5eac239e0273531f714a2c969cec97bfbc8223d8c1592d88dcd4315c58f"
+  },
+  {
+   "file": "039.mp3",
+   "text": "Can I use one of your pencils?",
+   "seconds": 2.517,
+   "sha256": "fd71d4db45906fbe7c57329a73a50b467b276d84734a8700db0d844c3bd6bf53"
+  },
+  {
+   "file": "040.mp3",
+   "text": "The teacher writes.",
+   "seconds": 1.706,
+   "sha256": "edfa72ec40389d7792985b8e03038d3ce12f69e371a1891c8d3ce6b3e5ddb2bc"
+  },
+  {
+   "file": "041.mp3",
+   "text": "He writes on the board.",
+   "seconds": 1.898,
+   "sha256": "bb1917a55f3f461bea0811d40e7109c04a407ff3aefbd797b74b3c743ecd6001"
+  },
+  {
+   "file": "042.mp3",
+   "text": "I copy the words into my notebook.",
+   "seconds": 2.773,
+   "sha256": "f65e7dd8973c6b8b4dd42cae6216c6c7c83ff925a34360f6bbdcfe8f80c9e4d6"
+  },
+  {
+   "file": "043.mp3",
+   "text": "It is break time.",
+   "seconds": 1.813,
+   "sha256": "90b9acb5d6f48cd6f1099e9bffb65814ed517a2cf27ad5f113bb03e72c370da9"
+  },
+  {
+   "file": "044.mp3",
+   "text": "The schoolyard is wet.",
+   "seconds": 1.898,
+   "sha256": "02d3268c43271346445c6bd57631c66bbe28a411b40a0de6a06ad5b766e8eec8"
+  },
+  {
+   "file": "045.mp3",
+   "text": "We stay inside because it is raining.",
+   "seconds": 2.901,
+   "sha256": "50d26be84497d10f03c5c5d8c1bd53cc141ca92cac76632485a1e64f1b28af49"
+  },
+  {
+   "file": "046.mp3",
+   "text": "I have a ball.",
+   "seconds": 1.621,
+   "sha256": "9695895b8e67434f9b90523f29f1d3459347edffadf6398a2f62a9eae01aef26"
+  },
+  {
+   "file": "047.mp3",
+   "text": "Can we play outside?",
+   "seconds": 1.983,
+   "sha256": "f900d816b3c144794568c7a2cb3d1d5779b659454711275ee61aeba05ed979bb"
+  },
+  {
+   "file": "048.mp3",
+   "text": "We can play when the rain stops.",
+   "seconds": 2.495,
+   "sha256": "b245897468d90de294bea08f704b332ea2193956a70ff5b36d99c18339bb36b5"
+  },
+  {
+   "file": "049.mp3",
+   "text": "The sun is out.",
+   "seconds": 1.663,
+   "sha256": "60cab3cfe30a9b3440574527ed8e23b18f4505a57aab491369623afc120e0fc7"
+  },
+  {
+   "file": "050.mp3",
+   "text": "We run to the schoolyard.",
+   "seconds": 1.962,
+   "sha256": "2a5ee779f64e34041cd9ebabd2da1b68dd5d83fcbc192bd6f079045be1517c45"
+  },
+  {
+   "file": "051.mp3",
+   "text": "Our ball lands in a puddle.",
+   "seconds": 2.261,
+   "sha256": "5fd0ee993d30b0d9de7c0e40f4763d7d981f72babf0fdd39a308a0d7f2096039"
+  },
+  {
+   "file": "052.mp3",
+   "text": "School is over.",
+   "seconds": 1.599,
+   "sha256": "ff18ce22299b0174d796223e79130de6894a9f59f2e15555d894580b96de7c07"
+  },
+  {
+   "file": "053.mp3",
+   "text": "Where is our umbrella?",
+   "seconds": 2.047,
+   "sha256": "cc5b202838db71d9fb6b6da088abf8e7d6cbbe7469f044280e4d043bde242c4a"
+  },
+  {
+   "file": "054.mp3",
+   "text": "There are three umbrellas by the door.",
+   "seconds": 2.794,
+   "sha256": "e48c6831a695758e4d466656e72aac3e63d7ee6d0818b2b8fcfb0bff380cb39b"
+  },
+  {
+   "file": "055.mp3",
+   "text": "Our umbrella is blue.",
+   "seconds": 2.005,
+   "sha256": "cee7084a6deb780a2326e079129441bc5ca35393bd57e773820852a4284d5957"
+  },
+  {
+   "file": "056.mp3",
+   "text": "There are two blue ones.",
+   "seconds": 1.962,
+   "sha256": "00901873a6e063b760ce20a4e53691b2d8c41cd7b8d11c8e11170cbb82abaf30"
+  },
+  {
+   "file": "057.mp3",
+   "text": "The one with the yellow star is ours.",
+   "seconds": 2.858,
+   "sha256": "bbed0469570134c9eda70ab8b2a228e8e15d29d5ebd4ffc0b91a89d3c46c43b2"
+  },
+  {
+   "file": "058.mp3",
+   "text": "We are home.",
+   "seconds": 1.535,
+   "sha256": "132bec0e030eee57838b76f55d4be5387a0bf9d010610d99c1ea4d1bf9f12c1c"
+  },
+  {
+   "file": "059.mp3",
+   "text": "I take off my coat.",
+   "seconds": 2.005,
+   "sha256": "d79d20b110e3e3289976ffabeff9481be3179584f21c2fc0e998c0885ae12962"
+  },
+  {
+   "file": "060.mp3",
+   "text": "I put both gloves in my pocket.",
+   "seconds": 2.623,
+   "sha256": "5e95ada1334887749146734a66fa4b03b939dd6b1ec188472fbe2d7d183b0a3b"
+  }
+ ]
+}
