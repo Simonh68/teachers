@@ -1,0 +1,748 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#07111f">
+<title>A Winter Day at Home and at School | כיתה ז׳</title>
+<link rel="stylesheet" href="../../shared/deck/standard.css?v=20261217">
+<link rel="stylesheet" href="../../shared/deck/grade-marker.css?v=20261217">
+<style>
+:root{color-scheme:dark;--paper:#f8fafc;--cyan:#55e5f5;--lime:#a3e635;--top-height:84px;--nav-height:90px;--edge:clamp(16px,3vw,60px)}
+body{background:radial-gradient(ellipse at 50% 15%,#15283f 0%,#081626 43%,#050a13 100%);color:var(--paper)}
+body:before,body:after{content:none}.stage:before{background-image:linear-gradient(#46b7dd07 1px,transparent 1px),linear-gradient(90deg,#46b7dd07 1px,transparent 1px);background-size:36px 36px}
+[hidden]{display:none!important}
+header{position:fixed;inset:0 0 auto;z-index:15;display:flex;align-items:center;justify-content:space-between;direction:ltr;padding:max(12px,env(safe-area-inset-top)) var(--edge) 0;pointer-events:none}
+.tools,header label,.grade-identity{display:flex;align-items:center;gap:9px;pointer-events:auto}
+.grade-identity{gap:8px}.grade-marker{color:#b7cadd}.grade-identity b{font:800 clamp(13px,1.65vw,19px) Nunito,Arial,sans-serif;color:var(--paper)}
+button,a,select{touch-action:manipulation}
+.tool,.nav button{display:grid;place-items:center;color:var(--cyan);background:#0e2035e8;border:1px solid #31536a;border-radius:13px;width:44px;height:44px;padding:0;cursor:pointer;font:800 18px/1 Nunito,Arial,sans-serif;text-decoration:none}
+.tool:hover,.nav button:hover:not(:disabled){background:#18364e;border-color:var(--cyan)}
+.tool svg,.nav svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tool[disabled]{opacity:.3}.tool[data-playing="yes"]{color:#07111f;background:var(--cyan)}.tools{margin-right:112px}.tools #qrLaunch{position:fixed;right:13px;top:max(12px,env(safe-area-inset-top));width:98px;font:700 14px Heebo,Arial,sans-serif}
+#cycleBox{position:absolute;left:50%;transform:translateX(-50%);direction:rtl;font-weight:700;font-size:clamp(15px,1.5vw,21px);color:#bad1e4;cursor:pointer;gap:7px}
+#cycleBox bdi{font:800 1em Nunito,Arial,sans-serif}#jump{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
+#cycleBox:focus-within{outline:2px solid var(--cyan);outline-offset:5px}#cycleBox:after{content:"⌄";color:var(--cyan);line-height:1;transform:translateY(-.13em)}
+.slide{padding-inline:clamp(18px,4vw,80px)}.slide.active .frame{animation:none}.frame{width:min(1330px,100%);text-align:center}
+.slide.intro{direction:ltr;background-color:#07111f;background-image:linear-gradient(90deg,#041122d9 0%,#04112282 44%,transparent 77%),linear-gradient(0deg,#031022a0,transparent 24%,transparent 80%,#04102088),url('winter.webp');background-size:cover;background-position:50% 53%;padding-inline:clamp(24px,7vw,145px);justify-content:flex-start}
+.intro .frame{width:63%;text-align:left}.intro h1{font:900 clamp(52px,7.8vw,132px)/1.03 Nunito,Arial,sans-serif;letter-spacing:-.04em;text-wrap:balance}
+.intro .sub{font:800 clamp(23px,3.35vw,58px)/1.24 Nunito,Arial,sans-serif;color:var(--cyan);text-wrap:balance}
+.intro .heTitle{margin-top:clamp(20px,5vh,54px);font:800 clamp(21px,2.35vw,41px)/1.4 Heebo,Arial,sans-serif;text-wrap:balance}
+.intro .how{margin-top:8px;color:#c3d9ea;font:600 clamp(16px,1.6vw,25px)/1.55 Heebo,Arial,sans-serif;text-wrap:balance}
+.prompt{color:var(--cyan);font:800 clamp(17px,min(2.3vw,3.5vh),30px)/1.45 Heebo,Arial,sans-serif;margin:0 auto clamp(12px,3.3vh,34px)}
+.sentence{margin:0 auto;text-align:center;unicode-bidi:isolate;text-wrap:balance;word-break:normal}
+.sentence[lang=en]{font:800 clamp(32px,min(6.35vw,10.5vh),95px)/1.2 Nunito,Arial,sans-serif;letter-spacing:-.012em}
+.sentence[lang=he]{font:800 clamp(29px,min(5.1vw,8.5vh),74px)/1.28 Heebo,Arial,sans-serif}
+.answer-slot{margin-top:clamp(15px,3.2vh,34px);min-height:0;padding:0;border:0}
+.answer-slot .sentence[lang=he]{font-size:clamp(26px,min(4.65vw,7.7vh),63px)}
+.answer-slot .sentence[lang=en]{font-size:clamp(31px,min(5.9vw,9.65vh),88px)}
+#repeat{position:fixed;bottom:calc(var(--nav-height) + 8px);z-index:15;left:50%;transform:translateX(-50%);white-space:nowrap;font:700 16px Heebo,Arial,sans-serif;color:var(--cyan);text-decoration:underline;text-underline-offset:5px}
+.nav{justify-content:center;gap:10px;bottom:max(15px,env(safe-area-inset-bottom));pointer-events:none}.nav>*{pointer-events:auto}.nav button{width:51px;height:48px;font-size:26px}.nav button:disabled{opacity:.32}
+#counter{font:800 clamp(15px,1.65vw,21px)/1.4 Nunito,Arial,sans-serif;color:#bdd3e5;min-width:105px;text-align:center;font-variant-numeric:tabular-nums}
+.progress-track{height:4px;direction:ltr}.progress-fill{background:var(--lime)}
+#status{position:fixed;z-index:15;bottom:22px;right:var(--edge);font:700 15px Heebo,Arial,sans-serif;color:var(--cyan);background:#07111f;border-radius:6px;padding:5px 10px;max-width:36vw}
+@media(max-width:850px){.tools{gap:6px;margin-right:116px}#cycleBox{top:70px}.grade-identity{gap:6px}:root{--top-height:105px}.intro .frame{width:68%}#status{bottom:78px;max-width:90vw}}
+@media(max-width:560px){
+ :root{--edge:12px;--top-height:112px;--nav-height:88px}
+ .slide.intro{padding-inline:22px;background-position:74% 50%;background-image:linear-gradient(0deg,#041123fa 5%,#041123ee 26%,#04112396 48%,transparent 76%,#04112399),url('winter.webp')}
+ .intro .frame{width:100%;align-self:flex-end;text-align:left;padding-bottom:3vh}
+ .intro h1{font-size:clamp(37px,10.9vw,58px)}.intro .sub{font-size:clamp(19px,5.6vw,28px)}.intro .heTitle{font-size:clamp(18px,5vw,24px);margin-top:2.5vh}.intro .how{font-size:16px}
+ .tool{width:39px;height:40px;border-radius:11px}.tools{gap:5px;margin-right:110px}.tools #qrLaunch{font-size:13px}
+ .tools #share{position:fixed;left:12px;bottom:max(19px,env(safe-area-inset-bottom))}
+ #cycleBox{top:72px}.nav{gap:6px;left:3px;right:3px}.nav button{width:45px;height:45px}#counter{min-width:83px}
+ .sentence[lang=en]{font-size:clamp(31px,8.6vw,46px)}.sentence[lang=he]{font-size:clamp(29px,7.6vw,42px)}.answer-slot .sentence[lang=he]{font-size:clamp(26px,7vw,39px)}.answer-slot .sentence[lang=en]{font-size:clamp(29px,8vw,42px)}
+}
+@media(max-height:510px) and (orientation:landscape){
+ :root{--top-height:58px;--nav-height:56px;--edge:14px}.intro h1{font-size:min(8vw,15vh)}.intro .sub{font-size:min(4vw,7.7vh)}.intro .heTitle{font-size:19px;margin-top:3.5vh}.intro .how{font-size:15px}
+ header{padding-top:7px}.tool{height:38px;width:39px}.tools #qrLaunch{top:7px}.nav{bottom:8px}.nav button{height:38px;width:42px}#cycleBox{position:fixed;top:auto;left:16px;bottom:16px;transform:none}.prompt{font-size:16px;margin-bottom:8px}.answer-slot{margin-top:8px}.sentence[lang=en]{font-size:min(5vw,9.1vh)}.sentence[lang=he]{font-size:min(4.6vw,8.1vh)}.answer-slot .sentence[lang=en]{font-size:min(4.8vw,8.9vh)}.answer-slot .sentence[lang=he]{font-size:min(4.4vw,7.8vh)}#repeat{font-size:13px;left:auto;right:12px;bottom:16px;transform:none}
+}
+</style>
+</head>
+<body>
+<header>
+ <div class="grade-identity" aria-label="כיתה ז׳"><span class="grade-marker" lang="en" aria-label="Grade 7">7TH</span><span id="signal" class="difficulty-signal" data-level="0" role="img"><i></i><i></i><i></i></span><b id="level"></b></div>
+ <label id="cycleBox" hidden><span>מחזור</span><bdi dir="ltr" id="cycleNum"></bdi><select id="jump" aria-label="מעבר למחזור"></select></label>
+ <div class="tools">
+  <button class="tool" id="play" aria-label="השמעה" disabled>▶</button>
+  <button class="tool" id="share" title="העתקת קישור לשקף" aria-label="העתקת קישור לשקף"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.8 1.8M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.8-1.8"/></svg></button>
+  <a class="tool" href="../" aria-label="חזרה לחומרי הלמידה של כיתה ז׳" title="חומרי למידה"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10l9-7 9 7v10H15v-7H9v7H3Z"/></svg></a>
+  <button class="tool" id="qrLaunch" dir="rtl" aria-label="חיבור שלט טלפון" title="שלט טלפון">שלט QR</button>
+ </div>
+</header>
+<main class="stage" aria-live="polite" aria-atomic="false">
+ <section class="slide intro" id="slide-1" hidden>
+  <div class="frame">
+   <h1 lang="en">A Winter Day</h1>
+   <p class="sub" lang="en">at Home and at School</p>
+   <p class="heTitle" dir="rtl">יום חורפי בבית ובבית הספר</p>
+   <p class="how" dir="rtl">תרגמו בקול. בשקף הבא בדקו את התרגום שלכם.</p>
+  </div>
+ </section>
+</main>
+<nav class="nav" aria-label="ניווט בשקפים">
+ <button id="up" data-step="-1" aria-label="השקף הקודם" title="השקף הקודם"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21V3M4 11l8-8 8 8"/></svg></button>
+ <output id="counter" dir="ltr"></output>
+ <button id="down" data-step="1" aria-label="השקף הבא" title="השקף הבא"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M4 13l8 8 8-8"/></svg></button>
+</nav>
+<a id="repeat" href="#slide-2" hidden>חזרה – אם יהיה זמן</a>
+<div class="progress-track"><div class="progress-fill"></div></div>
+<div id="status" role="status" hidden></div>
+<audio preload="auto" playsinline id="speech"></audio>
+<script>
+'use strict';
+const rows=[
+ {
+  "en": "I wake up.",
+  "he": "אני מתעורר.",
+  "enFocus": "wake up",
+  "heFocus": "מתעורר",
+  "cycle": 1,
+  "level": 1,
+  "fromLang": "en"
+ },
+ {
+  "en": "It is still dark.",
+  "he": "עדיין חשוך.",
+  "enFocus": "still",
+  "heFocus": "עדיין",
+  "cycle": 1,
+  "level": 2,
+  "fromLang": "he"
+ },
+ {
+  "en": "I can hear the rain from my bed.",
+  "he": "אני יכול לשמוע את הגשם מהמיטה שלי.",
+  "enFocus": "hear the rain",
+  "heFocus": "לשמוע את הגשם",
+  "cycle": 1,
+  "level": 3,
+  "fromLang": "en"
+ },
+ {
+  "en": "It is cold.",
+  "he": "קר.",
+  "enFocus": "cold",
+  "heFocus": "קר",
+  "cycle": 2,
+  "level": 1,
+  "fromLang": "he"
+ },
+ {
+  "en": "My room is warm.",
+  "he": "החדר שלי חם.",
+  "enFocus": "warm",
+  "heFocus": "חם",
+  "cycle": 2,
+  "level": 2,
+  "fromLang": "en"
+ },
+ {
+  "en": "It is warm inside but cold outside.",
+  "he": "חם בפנים אבל קר בחוץ.",
+  "enFocus": "inside",
+  "heFocus": "בפנים",
+  "cycle": 2,
+  "level": 3,
+  "fromLang": "he"
+ },
+ {
+  "en": "The window is wet.",
+  "he": "החלון רטוב.",
+  "enFocus": "wet",
+  "heFocus": "רטוב",
+  "cycle": 3,
+  "level": 1,
+  "fromLang": "en"
+ },
+ {
+  "en": "I see a cat outside.",
+  "he": "אני רואה חתול בחוץ.",
+  "enFocus": "a cat",
+  "heFocus": "חתול",
+  "cycle": 3,
+  "level": 2,
+  "fromLang": "he"
+ },
+ {
+  "en": "The cat is hiding under a car.",
+  "he": "החתול מתחבא מתחת למכונית.",
+  "enFocus": "under a car",
+  "heFocus": "מתחת למכונית",
+  "cycle": 3,
+  "level": 3,
+  "fromLang": "en"
+ },
+ {
+  "en": "Where is my coat?",
+  "he": "איפה המעיל שלי?",
+  "enFocus": "coat",
+  "heFocus": "המעיל",
+  "cycle": 4,
+  "level": 1,
+  "fromLang": "he"
+ },
+ {
+  "en": "It is on the chair.",
+  "he": "הוא על הכיסא.",
+  "enFocus": "on the chair",
+  "heFocus": "על הכיסא",
+  "cycle": 4,
+  "level": 2,
+  "fromLang": "en"
+ },
+ {
+  "en": "I put on my coat before I go out.",
+  "he": "אני לובש את המעיל שלי לפני שאני יוצא.",
+  "enFocus": "put on my coat",
+  "heFocus": "לובש את המעיל שלי",
+  "cycle": 4,
+  "level": 3,
+  "fromLang": "he"
+ },
+ {
+  "en": "I have one glove.",
+  "he": "יש לי כפפה אחת.",
+  "enFocus": "one glove",
+  "heFocus": "כפפה אחת",
+  "cycle": 5,
+  "level": 1,
+  "fromLang": "en"
+ },
+ {
+  "en": "Where is the other glove?",
+  "he": "איפה הכפפה השנייה?",
+  "enFocus": "the other glove",
+  "heFocus": "הכפפה השנייה",
+  "cycle": 5,
+  "level": 2,
+  "fromLang": "he"
+ },
+ {
+  "en": "It is in the pocket of my coat.",
+  "he": "היא בכיס של המעיל שלי.",
+  "enFocus": "in the pocket",
+  "heFocus": "בכיס",
+  "cycle": 5,
+  "level": 3,
+  "fromLang": "en"
+ },
+ {
+  "en": "My bag is ready.",
+  "he": "התיק שלי מוכן.",
+  "enFocus": "ready",
+  "heFocus": "מוכן",
+  "cycle": 6,
+  "level": 1,
+  "fromLang": "he"
+ },
+ {
+  "en": "My books are in my bag.",
+  "he": "הספרים שלי בתיק שלי.",
+  "enFocus": "in my bag",
+  "heFocus": "בתיק שלי",
+  "cycle": 6,
+  "level": 2,
+  "fromLang": "en"
+ },
+ {
+  "en": "My umbrella has a yellow star on it.",
+  "he": "על המטרייה שלי יש כוכב צהוב.",
+  "enFocus": "a yellow star",
+  "heFocus": "כוכב צהוב",
+  "cycle": 6,
+  "level": 3,
+  "fromLang": "he"
+ },
+ {
+  "en": "It is raining.",
+  "he": "יורד גשם.",
+  "enFocus": "raining",
+  "heFocus": "יורד גשם",
+  "cycle": 7,
+  "level": 1,
+  "fromLang": "en"
+ },
+ {
+  "en": "I open my umbrella.",
+  "he": "אני פותח את המטרייה שלי.",
+  "enFocus": "open",
+  "heFocus": "פותח",
+  "cycle": 7,
+  "level": 2,
+  "fromLang": "he"
+ },
+ {
+  "en": "My brother and I share one umbrella.",
+  "he": "אחי ואני חולקים מטרייה אחת.",
+  "enFocus": "share",
+  "heFocus": "חולקים",
+  "cycle": 7,
+  "level": 3,
+  "fromLang": "en"
+ },
+ {
+  "en": "Look at the puddle!",
+  "he": "תסתכל על השלולית!",
+  "enFocus": "puddle",
+  "heFocus": "השלולית",
+  "cycle": 8,
+  "level": 1,
+  "fromLang": "he"
+ },
+ {
+  "en": "I jump over the puddle.",
+  "he": "אני קופץ מעל השלולית.",
+  "enFocus": "jump over",
+  "heFocus": "קופץ מעל",
+  "cycle": 8,
+  "level": 2,
+  "fromLang": "en"
+ },
+ {
+  "en": "My brother jumps right into it!",
+  "he": "אחי קופץ ישר לתוכה!",
+  "enFocus": "into",
+  "heFocus": "לתוכה",
+  "cycle": 8,
+  "level": 3,
+  "fromLang": "he"
+ },
+ {
+  "en": "His shoes are wet.",
+  "he": "הנעליים שלו רטובות.",
+  "enFocus": "wet",
+  "heFocus": "רטובות",
+  "cycle": 9,
+  "level": 1,
+  "fromLang": "en"
+ },
+ {
+  "en": "My socks are dry.",
+  "he": "הגרביים שלי יבשים.",
+  "enFocus": "dry",
+  "heFocus": "יבשים",
+  "cycle": 9,
+  "level": 2,
+  "fromLang": "he"
+ },
+ {
+  "en": "Are your socks dry too?",
+  "he": "גם הגרביים שלך יבשים?",
+  "enFocus": "your socks",
+  "heFocus": "הגרביים שלך",
+  "cycle": 9,
+  "level": 3,
+  "fromLang": "en"
+ },
+ {
+  "en": "We are at school.",
+  "he": "אנחנו בבית הספר.",
+  "enFocus": "at school",
+  "heFocus": "בבית הספר",
+  "cycle": 10,
+  "level": 1,
+  "fromLang": "he"
+ },
+ {
+  "en": "We close our umbrella.",
+  "he": "אנחנו סוגרים את המטרייה שלנו.",
+  "enFocus": "close",
+  "heFocus": "סוגרים",
+  "cycle": 10,
+  "level": 2,
+  "fromLang": "en"
+ },
+ {
+  "en": "We leave it by the door.",
+  "he": "אנחנו משאירים אותה ליד הדלת.",
+  "enFocus": "by the door",
+  "heFocus": "ליד הדלת",
+  "cycle": 10,
+  "level": 3,
+  "fromLang": "he"
+ },
+ {
+  "en": "The bell rings.",
+  "he": "הפעמון מצלצל.",
+  "enFocus": "rings",
+  "heFocus": "מצלצל",
+  "cycle": 11,
+  "level": 1,
+  "fromLang": "en"
+ },
+ {
+  "en": "I sit near the window.",
+  "he": "אני יושב ליד החלון.",
+  "enFocus": "near the window",
+  "heFocus": "ליד החלון",
+  "cycle": 11,
+  "level": 2,
+  "fromLang": "he"
+ },
+ {
+  "en": "Can you close the window, please?",
+  "he": "אתה יכול לסגור את החלון בבקשה?",
+  "enFocus": "close the window",
+  "heFocus": "לסגור את החלון",
+  "cycle": 11,
+  "level": 3,
+  "fromLang": "en"
+ },
+ {
+  "en": "It is Sunday.",
+  "he": "היום יום ראשון.",
+  "enFocus": "Sunday",
+  "heFocus": "יום ראשון",
+  "cycle": 12,
+  "level": 1,
+  "fromLang": "he"
+ },
+ {
+  "en": "What is the date today?",
+  "he": "מה התאריך היום?",
+  "enFocus": "date",
+  "heFocus": "התאריך",
+  "cycle": 12,
+  "level": 2,
+  "fromLang": "en"
+ },
+ {
+  "en": "Today is the tenth of Tevet.",
+  "he": "היום עשרה בטבת.",
+  "enFocus": "the tenth of Tevet",
+  "heFocus": "עשרה בטבת",
+  "cycle": 12,
+  "level": 3,
+  "fromLang": "he"
+ },
+ {
+  "en": "I need a pencil.",
+  "he": "אני צריך עיפרון.",
+  "enFocus": "a pencil",
+  "heFocus": "עיפרון",
+  "cycle": 13,
+  "level": 1,
+  "fromLang": "en"
+ },
+ {
+  "en": "My friend has two pencils.",
+  "he": "לחבר שלי יש שני עפרונות.",
+  "enFocus": "two pencils",
+  "heFocus": "שני עפרונות",
+  "cycle": 13,
+  "level": 2,
+  "fromLang": "he"
+ },
+ {
+  "en": "Can I use one of your pencils?",
+  "he": "אני יכול להשתמש באחד העפרונות שלך?",
+  "enFocus": "use",
+  "heFocus": "להשתמש",
+  "cycle": 13,
+  "level": 3,
+  "fromLang": "en"
+ },
+ {
+  "en": "The teacher writes.",
+  "he": "המורה כותב.",
+  "enFocus": "writes",
+  "heFocus": "כותב",
+  "cycle": 14,
+  "level": 1,
+  "fromLang": "he"
+ },
+ {
+  "en": "He writes on the board.",
+  "he": "הוא כותב על הלוח.",
+  "enFocus": "on the board",
+  "heFocus": "על הלוח",
+  "cycle": 14,
+  "level": 2,
+  "fromLang": "en"
+ },
+ {
+  "en": "I copy the words into my notebook.",
+  "he": "אני מעתיק את המילים למחברת שלי.",
+  "enFocus": "copy",
+  "heFocus": "מעתיק",
+  "cycle": 14,
+  "level": 3,
+  "fromLang": "he"
+ },
+ {
+  "en": "It is break time.",
+  "he": "עכשיו הפסקה.",
+  "enFocus": "break time",
+  "heFocus": "הפסקה",
+  "cycle": 15,
+  "level": 1,
+  "fromLang": "en"
+ },
+ {
+  "en": "The schoolyard is wet.",
+  "he": "חצר בית הספר רטובה.",
+  "enFocus": "wet",
+  "heFocus": "רטובה",
+  "cycle": 15,
+  "level": 2,
+  "fromLang": "he"
+ },
+ {
+  "en": "We stay inside because it is raining.",
+  "he": "אנחנו נשארים בפנים כי יורד גשם.",
+  "enFocus": "inside",
+  "heFocus": "בפנים",
+  "cycle": 15,
+  "level": 3,
+  "fromLang": "en"
+ },
+ {
+  "en": "I have a ball.",
+  "he": "יש לי כדור.",
+  "enFocus": "a ball",
+  "heFocus": "כדור",
+  "cycle": 16,
+  "level": 1,
+  "fromLang": "he"
+ },
+ {
+  "en": "Can we play outside?",
+  "he": "אפשר לשחק בחוץ?",
+  "enFocus": "outside",
+  "heFocus": "בחוץ",
+  "cycle": 16,
+  "level": 2,
+  "fromLang": "en"
+ },
+ {
+  "en": "We can play when the rain stops.",
+  "he": "נוכל לשחק כשהגשם ייפסק.",
+  "enFocus": "when the rain stops",
+  "heFocus": "כשהגשם ייפסק",
+  "cycle": 16,
+  "level": 3,
+  "fromLang": "he"
+ },
+ {
+  "en": "The sun is out.",
+  "he": "השמש יצאה.",
+  "enFocus": "out",
+  "heFocus": "יצאה",
+  "cycle": 17,
+  "level": 1,
+  "fromLang": "en"
+ },
+ {
+  "en": "We run to the schoolyard.",
+  "he": "אנחנו רצים לחצר בית הספר.",
+  "enFocus": "run",
+  "heFocus": "רצים",
+  "cycle": 17,
+  "level": 2,
+  "fromLang": "he"
+ },
+ {
+  "en": "Our ball lands in a puddle.",
+  "he": "הכדור שלנו נוחת בתוך שלולית.",
+  "enFocus": "in a puddle",
+  "heFocus": "בתוך שלולית",
+  "cycle": 17,
+  "level": 3,
+  "fromLang": "en"
+ },
+ {
+  "en": "School is over.",
+  "he": "יום הלימודים נגמר.",
+  "enFocus": "over",
+  "heFocus": "נגמר",
+  "cycle": 18,
+  "level": 1,
+  "fromLang": "he"
+ },
+ {
+  "en": "Where is our umbrella?",
+  "he": "איפה המטרייה שלנו?",
+  "enFocus": "our umbrella",
+  "heFocus": "המטרייה שלנו",
+  "cycle": 18,
+  "level": 2,
+  "fromLang": "en"
+ },
+ {
+  "en": "There are three umbrellas by the door.",
+  "he": "יש שלוש מטריות ליד הדלת.",
+  "enFocus": "three umbrellas",
+  "heFocus": "שלוש מטריות",
+  "cycle": 18,
+  "level": 3,
+  "fromLang": "he"
+ },
+ {
+  "en": "Our umbrella is blue.",
+  "he": "המטרייה שלנו כחולה.",
+  "enFocus": "blue",
+  "heFocus": "כחולה",
+  "cycle": 19,
+  "level": 1,
+  "fromLang": "en"
+ },
+ {
+  "en": "There are two blue ones.",
+  "he": "יש שתיים כחולות.",
+  "enFocus": "two blue ones",
+  "heFocus": "שתיים כחולות",
+  "cycle": 19,
+  "level": 2,
+  "fromLang": "he"
+ },
+ {
+  "en": "The one with the yellow star is ours.",
+  "he": "המטרייה עם הכוכב הצהוב היא שלנו.",
+  "enFocus": "the yellow star",
+  "heFocus": "הכוכב הצהוב",
+  "cycle": 19,
+  "level": 3,
+  "fromLang": "en"
+ },
+ {
+  "en": "We are home.",
+  "he": "אנחנו בבית.",
+  "enFocus": "home",
+  "heFocus": "בבית",
+  "cycle": 20,
+  "level": 1,
+  "fromLang": "he"
+ },
+ {
+  "en": "I take off my coat.",
+  "he": "אני מוריד את המעיל שלי.",
+  "enFocus": "take off",
+  "heFocus": "מוריד",
+  "cycle": 20,
+  "level": 2,
+  "fromLang": "en"
+ },
+ {
+  "en": "I put both gloves in my pocket.",
+  "he": "אני שם את שתי הכפפות בכיס שלי.",
+  "enFocus": "both gloves",
+  "heFocus": "שתי הכפפות",
+  "cycle": 20,
+  "level": 3,
+  "fromLang": "he"
+ }
+];
+const recorded=false;
+const byId=id=>document.getElementById(id);
+const stage=document.querySelector('.stage');
+const controller=new URLSearchParams(location.search).has('teacherRemote');
+const memoryKey='teachers:7:winter:20261220';
+function phrase(row,language,mark) {
+ const p=document.createElement('p');
+ p.className='sentence';p.lang=language;p.dir=language==='he'?'rtl':'ltr';
+ const text=row[language],word=row[language+'Focus'],start=text.indexOf(word);
+ if(!mark||start<0)p.textContent=text;
+ else{
+  const part=document.createElement('mark');part.className='learning-highlight';part.textContent=word;
+  p.append(text.slice(0,start),part,text.slice(start+word.length));
+ }
+ return p;
+}
+for(const [i,row] of rows.entries()){
+ const dest=row.fromLang==='he'?'en':'he';
+ for(const reveal of [false,true]){
+  const slide=document.createElement('section');slide.className='slide exercise';
+  slide.hidden=true;slide.id='slide-'+(2+i*2+Number(reveal));
+  slide.dataset.pair=String(i+1);slide.dataset.state=reveal?'answer':'prompt';
+  const frame=document.createElement('div');frame.className='frame';
+  const prompt=document.createElement('p');prompt.className='prompt';
+  prompt.textContent=reveal?'תרגום אפשרי':(dest==='he'?'תרגמו לעברית':'תרגמו לאנגלית');
+  const slot=document.createElement('div');slot.className='answer-slot';
+  if(reveal)slot.append(phrase(row,dest,true));
+  frame.append(prompt,phrase(row,row.fromLang,reveal),slot);
+  slide.append(frame);stage.append(slide);
+ }
+}
+const jump=byId('jump');jump.add(new Option('פתיחה','0'));
+for(let i=1;i<=20;i++)jump.add(new Option('מחזור '+i,i));
+jump.onchange=()=>{location.hash='slide-'+(+jump.value===0?1:6*(+jump.value-1)+2);jump.blur()};
+if(!controller&&!location.hash){
+ try{const saved=Number(localStorage.getItem(memoryKey));if(saved>1&&saved<=121)history.replaceState(null,'','#slide-'+saved)}catch{}
+}
+document.addEventListener('keydown',e=>{
+ if(e.target.closest('select,input,textarea'))return;
+ if(['ArrowRight','ArrowLeft'].includes(e.key)||(e.repeat&&['ArrowDown','ArrowUp',' '].includes(e.key)))e.stopImmediatePropagation();
+},true);
+let startTouch=null;
+stage.addEventListener('touchstart',e=>{startTouch=e.touches.length===1?e.touches[0]:null},{capture:true,passive:true});
+stage.addEventListener('touchmove',e=>{if(e.touches.length!==1)startTouch=null},{passive:true});
+stage.addEventListener('touchend',e=>{
+ const end=e.changedTouches[0];
+ if(!startTouch||!end||Math.abs(end.clientX-startTouch.clientX)>Math.abs(end.clientY-startTouch.clientY))e.stopImmediatePropagation();
+ startTouch=null;
+},{capture:true,passive:true});
+stage.addEventListener('wheel',e=>{if(Math.abs(e.deltaX)>Math.abs(e.deltaY))e.stopImmediatePropagation()},{capture:true,passive:true});
+</script>
+<script src="../../shared/deck/standard.js?v=20261217"></script>
+<script>
+const player=byId('speech'),play=byId('play'),statusBox=byId('status');
+let timer,noticeTimer,active=null,track='',serial=0;
+function notice(text){
+ clearTimeout(noticeTimer);statusBox.textContent=text;statusBox.hidden=false;
+ noticeTimer=setTimeout(()=>statusBox.hidden=true,3200);
+}
+function halt(){
+ ++serial;clearTimeout(timer);player.pause();play.dataset.playing='no';play.textContent='▶';
+ if(player.readyState)player.currentTime=0;
+}
+async function speak(){
+ if(!track||controller||document.hidden)return;
+ clearTimeout(timer);const n=serial;
+ try{
+  player.currentTime=0;player.playbackRate=1;await player.play();
+  if(n===serial){play.dataset.playing='yes';play.textContent='Ⅱ'}
+ }catch(err){if(n===serial&&err.name!=='AbortError')notice(err.name==='NotAllowedError'?'להפעלת השמע לחצו על ▶':'השמע לא נטען. לחצו שוב על ▶')}
+}
+player.onended=()=>{play.dataset.playing='no';play.textContent='▶'};
+play.onclick=()=>player.paused?speak():halt();
+function sync(force=false){
+ const s=document.querySelector('.slide.active');
+ if(!s||(!force&&active===s))return;
+ active=s;halt();statusBox.hidden=true;track='';
+ const index=Number(s.id.slice(6)),row=rows[Number(s.dataset.pair)-1];
+ byId('level').textContent=row?'A1.'+row.level:'';
+ const signal=byId('signal');signal.dataset.level=row?row.level:0;
+ signal.setAttribute('aria-label',row?'רמת המשימה A1.'+row.level:'פתיחה');
+ byId('cycleBox').hidden=!row;byId('cycleNum').textContent=row?row.cycle+' / 20':'';
+ jump.value=row?row.cycle:0;byId('repeat').hidden=index!==121;
+ if(!controller)try{localStorage.setItem(memoryKey,String(index))}catch{}
+ const canRead=row&&(row.fromLang==='en'||s.dataset.state==='answer');
+ play.disabled=!recorded||!canRead||controller;
+ play.title=!recorded?'ההקלטות בהכנה':canRead?'השמעת המשפט באנגלית':'ההקראה זמינה כשהמשפט באנגלית מוצג';
+ play.setAttribute('aria-label',play.title);
+ if(!play.disabled&&!document.hidden){
+  track='audio/'+String(s.dataset.pair).padStart(3,'0')+'.mp3';
+  if(player.getAttribute('src')!==track){player.src=track;player.load()}
+  timer=setTimeout(speak,4000);
+ }
+}
+new MutationObserver(()=>sync()).observe(stage,{attributes:true,attributeFilter:['class'],subtree:true});
+window.addEventListener('pagehide',halt);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)halt();else sync(true)});
+window.addEventListener('pageshow',e=>{if(e.persisted)sync(true)});
+byId('share').onclick=async()=>{
+ const u=new URL(location.href);u.hash=active.id;u.searchParams.delete('teacherRemote');
+ try{await navigator.clipboard.writeText(u.href);notice('הקישור לשקף הועתק')}
+ catch{window.prompt('העתקת קישור לשקף',u.href)}
+};
+function remote(){
+ const btn=byId('qrLaunch');if(btn.disabled)return;btn.disabled=true;
+ const js=document.createElement('script');js.src='../../shared/phone-remote/remote.js?v=20261217';
+ js.onload=()=>{btn.hidden=true;const root=byId('teachers-qr-remote-host')?.shadowRoot;if(!controller)root?.getElementById('launch')?.click()};
+ js.onerror=()=>{btn.disabled=false;notice('לא ניתן לטעון את השלט. נסו שוב.')};document.head.append(js);
+}
+byId('qrLaunch').onclick=remote;if(controller)remote();
+sync();
+</script>
+</body>
+</html>
