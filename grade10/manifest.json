@@ -3,6 +3,13 @@
   "grade": 10,
   "materials": [
     {
+      "id": "the-split-cherry-tree-readalong",
+      "title": "The Split Cherry Tree · Read-Along",
+      "url": "grade10/group-a/the-split-cherry-tree/readalong/",
+      "unit": "כיתה י׳ · ספרות · הקראה דו־לשונית",
+      "description": "האזינו לסיפור בשלושה חלקים ועקבו אחר ההדגשה באנגלית ובעברית. אפשר לעצור לשאלות קצרות ולחזור למקום שבו עצרתם."
+    },
+    {
       "id": "a-summers-reading-writing",
       "title": "A Summer’s Reading · Writing Better Sentences",
       "url": "grade10/group-a/a-summers-reading/writing/",

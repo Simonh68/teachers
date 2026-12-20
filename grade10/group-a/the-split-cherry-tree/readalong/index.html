@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#061120">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>The Split Cherry Tree · Bilingual Read-Along · Grade 10</title>
+  <link rel="stylesheet" href="reader.css">
+  <script src="story.js" defer></script>
+  <script src="audio.js" defer></script>
+  <script src="reader.js" defer></script>
+</head>
+<body>
+<header>
+  <button type="button" class="primary circle" id="play" aria-label="הפעלה" title="הפעלה" disabled>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path id="playIcon" d="M6 3L21 12L6 21Z"/></svg>
+  </button>
+  <h1 lang="en" dir="ltr">The Split Cherry Tree <span>· Read-Along</span></h1>
+  <nav id="tabs" aria-label="חלקי הסיפור" dir="ltr">
+    <a href="?part=1">Part 1</a><a href="?part=2">Part 2</a><a href="?part=3">Part 3</a>
+  </nav>
+  <div class="tools">
+    <a id="home" href="../../../../#grade10" aria-label="חזרה לחומרי הלמידה של כיתה י׳" title="כיתה י׳">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-8 9 8v11h-7v-7h-4v7H3Z"/></svg><span>10TH</span>
+    </a>
+    <button id="copy" type="button" title="העתקת קישור לקטע הזה" aria-label="העתקת קישור לקטע הזה">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14a5 5 0 0 0 7.1.3l4-4a5 5 0 0 0-7.1-7.1l-2 2M15 10a5 5 0 0 0-7.1-.3l-4 4a5 5 0 0 0 7.1 7.1l2-2"/></svg>
+    </button>
+  </div>
+</header>
+<main>
+  <div class="layout" dir="ltr">
+    <aside id="visual" class="visual">
+      <div id="scene"><img id="photo" alt=""></div>
+      <div id="embed" hidden><div id="player"></div></div>
+    </aside>
+    <article id="reading" lang="en">
+      <div class="topline"><div class="kicker" id="kicker"></div><span class="muted" id="counter"></span></div>
+      <div id="passage">
+        <div class="en" dir="ltr" id="en">The Split Cherry Tree</div>
+        <div class="he" dir="rtl" lang="he" id="he">עץ הדובדבן שהתבקע</div>
+      </div>
+      <section id="prompt" hidden aria-labelledby="question">
+        <div class="kicker" id="promptTitle">QUICK CHECK</div>
+        <h2 id="question" tabindex="-1"></h2>
+        <div class="row" dir="rtl" lang="he">
+          <button type="button" id="continue" class="primary">המשך לקרוא</button>
+          <button type="button" id="skip">ללא אתנחתות נוספות</button>
+        </div>
+      </section>
+    </article>
+  </div>
+  <section class="controls" aria-label="בקרי קריאה">
+    <div class="track" dir="ltr">
+      <output id="elapsed">0:00</output>
+      <div class="slider"><input id="timeline" type="range" min="0" max="1" value="0" step=".01" aria-label="מיקום בהקראה בחלק הנוכחי"><div id="marks"></div></div>
+      <span id="total">0:00</span>
+    </div>
+    <div class="options">
+      <div class="row" id="navigation">
+        <button id="previous" type="button">מקטע קודם</button>
+        <button id="next" type="button">מקטע הבא</button>
+        <button id="repeat" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/></svg>השמע שוב</button>
+      </div>
+      <div class="row" id="preferences">
+        <label>מהירות <select id="speed" dir="ltr"><option value="0.5">0.5×</option><option value="0.75" selected>0.75×</option><option value="1">1.0×</option><option value="1.25">1.25×</option></select></label>
+        <label><input type="checkbox" id="questions" checked>אתנחתות</label>
+        <label><input type="checkbox" id="hebrew" checked>עברית</label>
+      </div>
+    </div>
+    <div id="status" role="status"></div>
+    <div class="row sources">
+      <a id="original" href="https://www.youtube.com/watch?v=9keVL5rPgi0" target="_blank" rel="noopener" dir="ltr">English Story · YouTube ↗</a>
+      <button id="alternate" type="button" hidden></button>
+    </div>
+  </section>
+  <footer><span lang="en" dir="ltr">The Split Cherry Tree · Jesse Stuart</span><span>החליקו על הטקסט למעלה או למטה למעבר בין מקטעים. לחצו על מילה כדי לחזור אליה.</span></footer>
+  <audio id="voice" preload="none" playsinline></audio>
+  <noscript>יש להפעיל JavaScript כדי לקרוא את הסיפור עם ההקלטה.</noscript>
+</main>
+</body></html>
