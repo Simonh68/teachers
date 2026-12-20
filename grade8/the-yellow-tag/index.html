@@ -128,12 +128,28 @@ button,a,select{touch-action:manipulation}
  .time-comparison.to-english .time-translation .sentence{font-size:min(4.4vw,7vh)}
  .time-comparison .question-build-line>.time-label{font-size:15px}
 }
+/* One slide counter for the lesson and one exercise number per prompt and reveal. */
+#cycleBox{width:max-content;line-height:1.3}
+#cycleBox:after{order:1}
+#exerciseMeter{order:2;display:flex;align-items:center;gap:.33em;padding-inline-start:.75em;margin-inline-start:.25em;border-inline-start:1px solid #436379;color:#d5e6f6;white-space:nowrap}
+#exerciseNumber{font-variant-numeric:tabular-nums}
+#slideMeter{display:flex;align-items:baseline;justify-content:center;min-width:124px;gap:.38em;white-space:nowrap;font:700 clamp(15px,1.55vw,20px)/1.2 Heebo,Arial,sans-serif;color:#bdd3e5}
+#counter{min-width:0;color:#edf6ff;unicode-bidi:isolate}
+@media(max-width:560px){
+ #slideMeter{min-width:102px;font-size:14px}
+}
+@media(max-height:510px) and (orientation:landscape){
+ #cycleBox{display:grid;grid-template-columns:repeat(3,auto);justify-content:center;align-items:center;column-gap:5px;row-gap:1px;bottom:9px;line-height:1.15}
+ #cycleBox>span{white-space:nowrap;max-width:none}
+ #cycleBox #exerciseMeter{grid-column:1/-1;padding:0;margin:0;border:0;justify-content:center}
+ #slideMeter{min-width:104px}
+}
 </style>
 </head>
 <body>
 <header>
  <div class="grade-identity" aria-label="כיתה ח׳"><span class="grade-marker" lang="en" aria-label="Grade 8">8TH</span><span id="signal" class="difficulty-signal" data-level="0" role="img"><i></i><i></i><i></i></span><b id="level"></b></div>
- <label id="cycleBox" hidden><span>חלק</span><bdi dir="ltr" id="cycleNum"></bdi><select id="jump" aria-label="מעבר לחלק אחר"></select></label>
+ <label id="cycleBox" hidden><span>חלק</span><bdi dir="ltr" id="cycleNum"></bdi><span id="exerciseMeter">תרגיל <bdi id="exerciseNumber" dir="ltr"></bdi></span><select id="jump" aria-label="מעבר לחלק אחר"></select></label>
  <div class="tools">
   <button class="tool" id="play" aria-label="השמעה" disabled>▶</button>
   <button class="tool" id="share" title="העתקת קישור לשקף" aria-label="העתקת קישור לשקף"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.8 1.8M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.8-1.8"/></svg></button>
@@ -145,7 +161,7 @@ button,a,select{touch-action:manipulation}
 </main>
 <nav class="nav" aria-label="ניווט בשקפים">
  <button id="up" data-step="-1" aria-label="השקף הקודם" title="השקף הקודם"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21V3M4 11l8-8 8 8"/></svg></button>
- <output id="counter" dir="ltr"></output>
+ <span id="slideMeter" dir="rtl">שקף <output id="counter" dir="ltr"></output></span>
  <button id="down" data-step="1" aria-label="השקף הבא" title="השקף הבא"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M4 13l8 8 8-8"/></svg></button>
 </nav>
 <a id="repeat" href="#slide-1" hidden>חזרה להתחלה</a>
@@ -1010,8 +1026,9 @@ for(const [i,row] of rows.entries()){
  }
 }
 const jump=byId('jump');
-for(const part of parts)jump.add(new Option('חלק '+part.label+'  '+part.name,part.start));
-jump.add(new Option('חזרה – אם יהיה זמן',String(reviewStart)));
+const range=(first,last)=>' (שקפים \u2066'+first+'–'+last+'\u2069)';
+for(const part of parts)jump.add(new Option('חלק '+part.label+'  '+part.name+range(part.start,part.last),part.start));
+jump.add(new Option('חזרה – אם יהיה זמן'+range(reviewStart,totalSlides),String(reviewStart)));
 jump.onchange=()=>{location.hash='slide-'+jump.value;jump.blur()};
 if(!controller&&!location.hash){
  try{
@@ -1074,9 +1091,9 @@ function sync(force=false){
  if(!s)return;
  const current=Number(s.id.slice(6));
  const part=parts.find(p=>current<=p.last);
- byId('counter').textContent=(current-part.start+1)+' / '+(part.last-part.start+1);
- document.querySelector('.progress-fill').style.width=(100*(current-part.start+1)/(part.last-part.start+1))+'%';
+ // The shared deck already counts and tracks every slide, across all parts.
  if(!force&&active===s)return;
+ byId('exerciseNumber').textContent=s.dataset.task+' / '+rows.length;
  active=s;halt();statusBox.hidden=true;track='';
  const index=Number(s.id.slice(6)),row=rows[Number(s.dataset.task)-1];
  byId('level').textContent=levels[row.level];
