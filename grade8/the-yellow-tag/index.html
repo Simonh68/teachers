@@ -138,6 +138,71 @@ button,a,select{touch-action:manipulation}
 @media(max-height:510px) and (orientation:landscape){
  #exerciseMeter{min-width:104px}
 }
+/* Typography stays separate from the four screen-print illustrations. */
+.slide.football-poster{padding:0;isolation:isolate;overflow:hidden;background:#07111b;color:#fff6df;--ink:#ffd122;--focus:70%;--size:min(8.9vw,15.3dvh)}
+.football-poster[data-poster=green]{--ink:#25de87;--focus:81%}
+.football-poster[data-poster=red]{--ink:#ff5047;--focus:62%;--size:min(8vw,14.7dvh)}
+.football-poster[data-poster=sakhnin]{--ink:#ffcf14;--focus:81%;--size:min(6.9vw,12.9dvh)}
+.poster-art,.football-poster:after{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.poster-art{object-fit:cover;object-position:50% 0}
+.football-poster:after{content:"";background:linear-gradient(180deg,#03091499,transparent 13%,transparent 75%,#030914a8),linear-gradient(90deg,#0309144d,transparent 48%);z-index:1}
+.football-poster .frame{width:100%;height:100%;display:flex;align-items:center;justify-content:flex-start;direction:ltr}
+.poster-copy{width:38%;text-align:center;display:flex;flex-direction:column;align-items:center;direction:rtl;text-shadow:0 3px 12px #02050c80;font-family:Heebo,Arial,sans-serif}
+.poster-crest{width:min(13.6vw,21dvh);height:min(13.6vw,21dvh);object-fit:contain;filter:drop-shadow(0 2px 6px #02050c55);margin-bottom:1.7dvh}
+.poster-club{font-size:min(2.55vw,4.2dvh);font-weight:900;line-height:1.1}
+.poster-en{margin-top:.6dvh;letter-spacing:.13em;text-transform:uppercase;font:900 min(1.16vw,2.2dvh)/1.25 Nunito,Arial,sans-serif;color:var(--ink)}
+.poster-slogan{margin:3.3dvh 0 0;font-size:var(--size);font-weight:900;letter-spacing:-.043em;line-height:.94;transform:rotate(-4deg);white-space:nowrap}
+.poster-slogan span{display:block}
+.poster-slogan span+span{color:var(--ink)}
+[data-poster=sakhnin] .poster-slogan span:first-child{font-size:.83em}
+.poster-fiction{margin-top:3.6dvh;font-size:min(2vw,3.2dvh);line-height:1.1;font-weight:800;color:#fff6df}
+.poster-mode #signal,.poster-mode #level,.poster-mode #play,.poster-mode #exerciseMeter,body:not(.poster-mode) #breakLabel{display:none}
+#breakLabel{text-align:center;font:800 clamp(15px,1.55vw,20px)/1.2 Heebo,Arial,sans-serif;color:#f9f2de;min-width:clamp(100px,12vw,124px);text-shadow:0 1px 5px #02050c}
+.poster-mode .grade-marker,.poster-mode #cycleBox{color:#fff6df;text-shadow:0 1px 5px #02050c}
+@media (min-aspect-ratio:2/1){
+ .poster-art{object-fit:contain;object-position:100% 50%;mask-image:linear-gradient(to right,transparent calc(100% - 150dvh),#000 calc(100% - 117dvh))}
+}
+@media (max-aspect-ratio:3/2){
+ .poster-art{object-position:36% 0}
+}
+/* Leave the goalkeeper’s ball and the header controls clear of one another. */
+@media(min-aspect-ratio:1201/1000){
+ [data-poster=sakhnin] .poster-art{--clear:clamp(43px,7dvh,65px);top:var(--clear);height:calc(100% - var(--clear));mask-image:linear-gradient(transparent,#000 6%),linear-gradient(to right,transparent calc(100% - 150dvh),#000 calc(100% - 117dvh));mask-composite:intersect}
+}
+@media(min-aspect-ratio:1201/1000) and (min-height:511px){
+ .poster-mode #cycleBox{left:19%;top:24px}
+}
+@media(max-height:510px) and (orientation:landscape){
+ [data-poster=green] .poster-art,[data-poster=red] .poster-art{top:34px;height:calc(100% - 34px);mask-image:linear-gradient(transparent,#000 6%),linear-gradient(to right,transparent calc(100% - 150dvh),#000 calc(100% - 117dvh));mask-composite:intersect}
+}
+@media (max-aspect-ratio:6/5) and (min-height:511px), (orientation:portrait){
+ .poster-art{object-position:var(--focus) 0;height:54%;top:48px;mask-image:linear-gradient(transparent,#000 7%,#000 56%,transparent)}
+ .football-poster:after{background:linear-gradient(#020a17ad,transparent 15%)}
+ .football-poster .frame{align-items:flex-end;justify-content:center}
+ .poster-copy{width:100%;padding-bottom:calc(max(15px,env(safe-area-inset-bottom)) + 61px);text-shadow:0 2px 8px #02050c}
+ .poster-crest{width:min(26vw,13dvh);height:min(26vw,13dvh);margin-bottom:1.2dvh}
+ .poster-club{font-size:min(7.1vw,3.8dvh)}
+ .poster-en{font-size:min(3.15vw,1.74dvh)}
+ .poster-slogan{margin-top:2dvh;font-size:min(16.4vw,9dvh)}
+ .poster-fiction{margin-top:2dvh;font-size:min(4.8vw,2.4dvh)}
+ [data-poster=sakhnin] .poster-slogan{font-size:min(13.3vw,7.25dvh)}
+ .poster-mode #cycleBox{top:25px;font-size:15px}
+}
+@media(max-width:540px) and (orientation:portrait){
+ .poster-mode #cycleBox{top:21px;left:30%}
+ .poster-art{height:54%;top:44px;mask-image:linear-gradient(transparent,#000 9%,#000 58%,transparent)}
+ .poster-mode .tools{margin-right:88px}
+}
+@media(max-width:380px) and (orientation:portrait){
+ .poster-mode #cycleBox{left:33%}
+ .poster-copy{padding-bottom:73px}
+ .poster-art{height:51%}
+}
+@media(max-height:510px) and (orientation:landscape){
+ .poster-mode #cycleBox{left:12px;top:auto}
+ .poster-copy{padding-bottom:0}
+ .poster-slogan{margin-top:2dvh}
+}
 </style>
 </head>
 <body>
@@ -156,6 +221,7 @@ button,a,select{touch-action:manipulation}
 <nav class="nav" aria-label="ניווט בשקפים">
  <button id="up" data-step="-1" aria-label="השקף הקודם" title="השקף הקודם"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21V3M4 11l8-8 8 8"/></svg></button>
  <output id="exerciseMeter" dir="rtl">תרגיל <bdi id="exerciseNumber" dir="ltr"></bdi></output>
+ <span id="breakLabel" dir="rtl">הפסקה</span>
  <!-- The shared player and teacher's paired phone track individual steps. -->
  <span id="counter" dir="ltr" hidden aria-hidden="true"></span>
  <button id="down" data-step="1" aria-label="השקף הבא" title="השקף הבא"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M4 13l8 8 8-8"/></svg></button>
@@ -1418,11 +1484,25 @@ const byId=id=>document.getElementById(id);
 const rows=JSON.parse(byId('items').textContent);
 const stage=document.querySelector('.stage');
 const controller=new URLSearchParams(location.search).has('teacherRemote');
-const memoryKey='teachers:8:yellow-tag:v3';
-const totalSlides=2*rows.length;
+const memoryKey='teachers:8:yellow-tag:v4';
+// Club crests: https://www.beitarfc.co.il/משחקים/ (2024 fixture artwork).
+// Slogans: https://www.beitarfc.co.il/news/salloi0704/ , https://www.mhaifafc.com/news/37136
+// and https://www.sport5.co.il/articles.aspx?FolderID=64&docID=515495
+// The fourth team, its badge and its slogan are inventions for this class.
+const posters=[
+ {after:25,key:'jerusalem',he:'בית״ר ירושלים',en:'Beitar Jerusalem',chant:['יאללה','בית״ר!']},
+ {after:33,key:'green',he:'מכבי חיפה',en:'Maccabi Haifa',chant:['ירוק','עולה!']},
+ {after:41,key:'red',he:'הפועל חיפה',en:'Hapoel Haifa',chant:['יותר','מאהבה!']},
+ {after:49,key:'sakhnin',he:'בית״ר סכנין',en:'Beitar Sakhnin',chant:['שני צבעים,','לב אחד!'],fiction:true}
+];
+// Insert breaks only between whole exercises. Teaching rows and clip IDs stay stable.
+const beforeTask=new Map(posters.map(p=>[rows.findIndex(r=>r.exercise>p.after),p]));
+const beforeSteps=[...beforeTask.keys()].map(i=>2*i+1);
+const toPhysical=n=>n+beforeSteps.filter(step=>step<=n).length;
+const totalSlides=2*rows.length+posters.length;
 const exerciseCount=rows[rows.length-1].exercise;
-const exerciseAt=slide=>rows[Math.floor((slide-1)/2)].exercise;
-const reviewStart=2*rows.findIndex(r=>r.clip===76)+1;
+const exerciseAt=slide=>Number(byId('slide-'+slide).dataset.exercise);
+const reviewStart=toPhysical(2*rows.findIndex(r=>r.clip===76)+1);
 const timeLabels=['עבר','הווה','עתיד'];
 const byClip=new Map(rows.map(row=>[row.clip,row]));
 const comparisons={
@@ -1430,9 +1510,9 @@ const comparisons={
  bagOpen:[95,96,97], mapTime:[107,108,109], scarfTime:[128,129,130]
 };
 const parts=[
- {start:1,last:118,label:'A',name:'התיק שנמצא'},
- {start:119,last:202,label:'B',name:'בעקבות הרמזים'},
- {start:203,last:260,label:'C',name:'פתרון התעלומה'}
+ {start:1,last:toPhysical(118),label:'A',name:'התיק שנמצא'},
+ {start:toPhysical(119),last:toPhysical(202),label:'B',name:'בעקבות הרמזים'},
+ {start:toPhysical(203),last:totalSlides,label:'C',name:'פתרון התעלומה'}
 ];
 const levels=['','A1.3','A2.1','A2.2'];
 const guides={
@@ -1498,12 +1578,31 @@ function comparison(frame,row,reveal){
    frame.append(slot);
  }
 }
+function posterSlide(p,step){
+ const slide=element('section','slide football-poster');
+ slide.hidden=true;slide.id='slide-'+step;
+ slide.dataset.poster=p.key;slide.dataset.exercise=String(p.after);
+ slide.setAttribute('aria-label','כרזת כדורגל · '+p.he);
+ const art=element('img','poster-art'),crest=element('img','poster-crest');
+ art.alt='';art.src='football/'+p.key+'.webp';
+ crest.alt='סמל '+p.he;crest.src='football/'+(p.fiction?'bsfc.webp':p.key+'.png');
+ const frame=element('div','frame'),copy=element('div','poster-copy');
+ const club=element('h2','poster-club',p.he),english=element('p','poster-en',p.en);
+ english.lang='en';english.dir='ltr';
+ const chant=element('p','poster-slogan');
+ chant.append(element('span','',p.chant[0]),' ',element('span','',p.chant[1]));
+ copy.append(crest,club,english,chant);
+ if(p.fiction)copy.append(element('p','poster-fiction','קבוצה דמיונית'));
+ frame.append(copy);slide.append(art,frame);
+ return slide;
+}
 for(const [i,row] of rows.entries()){
+ if(beforeTask.has(i))stage.append(posterSlide(beforeTask.get(i),toPhysical(2*i+1)-1));
  const dest=row.fromLang==='he'?'en':'he';
  const group=row.stack||row.timeGroup;
  for(const reveal of [false,true]){
    const slide=element('section','slide exercise'+(i===0?' cover':'')+(group?' cumulative':''));
-   slide.hidden=true;slide.id='slide-'+(2*i+1+Number(reveal));
+   slide.hidden=true;slide.id='slide-'+toPhysical(2*i+1+Number(reveal));
    slide.dataset.exercise=String(row.exercise);slide.dataset.task=String(i+1);slide.dataset.pair=row.timeGroup||row.stack||slide.dataset.task;slide.dataset.state=reveal?'answer':'prompt';
    const frame=element('div','frame');
    if(group){
@@ -1535,20 +1634,24 @@ jump.onchange=()=>{location.hash='slide-'+jump.value;jump.blur()};
 // Keep old saved positions and previously shared classroom links on their original sentence.
 function migrateStep(step,version){
  if(!Number.isInteger(step)||step<1)return 0;
+ if(version===3)return step<=2*rows.length?toPhysical(step):0;
  if(step>(version===1?160:176))return 0;
  const row=version===1?byClip.get(Math.ceil(step/2)):rows.filter(r=>r.clip<=88)[Math.floor((step-1)/2)];
- return row?2*rows.indexOf(row)+(step%2===1?1:2):0;
+ return row?toPhysical(2*rows.indexOf(row)+(step%2===1?1:2)):0;
 }
 const pageURL=new URL(location.href);
-if(['exercises-41','full-176','time-be-2500','motion-2500'].includes(pageURL.searchParams.get('v'))){
- const step=migrateStep(Number(location.hash.match(/^#slide-(\d+)$/)?.[1]),pageURL.searchParams.get('v')==='motion-2500'?1:2);
- pageURL.searchParams.set('v','exercises-55');
+const previousVersions=new Map([['motion-2500',1],['exercises-41',2],['full-176',2],['time-be-2500',2],['exercises-55',3],['22ddf09d',3]]);
+const previousVersion=previousVersions.get(pageURL.searchParams.get('v'));
+if(previousVersion){
+ const step=migrateStep(Number(location.hash.match(/^#slide-(\d+)$/)?.[1]),previousVersion);
+ pageURL.searchParams.set('v','football-55');
  if(step)pageURL.hash='slide-'+step;
  history.replaceState(null,'',pageURL);
 }
 if(!controller&&!location.hash){
  try{
    const saved=Number(localStorage.getItem(memoryKey))||
+    migrateStep(Number(localStorage.getItem('teachers:8:yellow-tag:v3')),3)||
     migrateStep(Number(localStorage.getItem('teachers:8:yellow-tag:v2')),2)||
     migrateStep(Number(localStorage.getItem('teachers:8:yellow-tag:v1')),1);
    if(Number.isInteger(saved)&&saved>1&&saved<=totalSlides)history.replaceState(null,'','#slide-'+saved);
@@ -1609,16 +1712,25 @@ function sync(force=false){
  if(!force&&active===s)return;
  if(active?.dataset.exercise!==exercise)byId('exerciseNumber').textContent=exercise+' / '+exerciseCount;
  active=s;halt();statusBox.hidden=true;track='';
- const index=Number(s.id.slice(6)),row=rows[Number(s.dataset.task)-1];
- byId('level').textContent=levels[row.level];
- const signal=byId('signal');signal.dataset.level=row.level;
- signal.setAttribute('aria-label','רמת המשימה '+levels[row.level]);
+ const poster=Boolean(s.dataset.poster);
+ document.body.classList.toggle('poster-mode',poster);
  byId('cycleBox').hidden=false;
  const review=current>=reviewStart;
  byId('cycleBox').firstElementChild.textContent=review?'חזרה – אם יהיה זמן':'חלק';
  byId('cycleNum').textContent=review?'':part.label;
  jump.value=review?reviewStart:part.start;byId('repeat').hidden=current!==totalSlides;
- if(!controller)try{localStorage.setItem(memoryKey,String(index))}catch{}
+ if(!controller)try{localStorage.setItem(memoryKey,String(current))}catch{}
+ const signal=byId('signal');
+ if(poster){
+   play.disabled=true;play.removeAttribute('data-attention');
+   byId('level').textContent='';signal.dataset.level='0';
+   signal.removeAttribute('aria-label');
+   return;
+ }
+ const row=rows[Number(s.dataset.task)-1];
+ byId('level').textContent=levels[row.level];
+ signal.dataset.level=row.level;
+ signal.setAttribute('aria-label','רמת המשימה '+levels[row.level]);
  const canRead=row.fromLang==='en'||s.dataset.state==='answer';
  const ready=recorded&&row.clip<=recordedThrough;
  play.disabled=!ready||!canRead||controller;
