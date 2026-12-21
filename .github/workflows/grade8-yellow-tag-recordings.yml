@@ -251,7 +251,7 @@ jobs:
           import os, subprocess
           from playwright.sync_api import sync_playwright
           rev=subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip()
-          url=os.environ['SITE']+os.environ['LESSON']+'/?verify='+rev
+          url=os.environ['SITE']+os.environ['LESSON']+'/?v=football-55&verify='+rev
           with sync_playwright() as pw:
               browser=pw.chromium.launch(headless=True,args=['--autoplay-policy=no-user-gesture-required'])
               page=browser.new_page(viewport={'width':1440,'height':900})
@@ -274,14 +274,14 @@ jobs:
               response=page.goto(url,wait_until='domcontentloaded',timeout=30000)
               assert response and response.status==200
               def number(n):
-                  page.wait_for_function('expected => window.qa.number===expected',arg=f'{n}/260',timeout=5000)
+                  page.wait_for_function('expected => window.qa.number===expected',arg=f'{n}/264',timeout=5000)
               def starts():
                   return page.evaluate('window.qa.starts')
               def playing(index,position,name):
                   page.wait_for_function('i => window.qa.starts.length>=i',arg=index,timeout=9000)
                   event=starts()[index-1]
                   print('Real playback:',event,flush=True)
-                  assert event['number']==f'{position}/260' and event['file']==name
+                  assert event['number']==f'{position}/264' and event['file']==name
                   assert 2440<=event['at']<=3300 and event['rate']==1 and not event['muted'] and event['volume']>0
                   page.wait_for_function("document.querySelector('#speech').currentTime>0.03 && !document.querySelector('#speech').paused",timeout=3000)
               def paused():
@@ -317,19 +317,43 @@ jobs:
               page.evaluate("location.hash='slide-19'")
               number(19)
               playing(5,19,'082.mp3')
-              page.evaluate("location.hash='slide-161'")
-              number(161)
+              page.evaluate("location.hash='slide-163'")
+              number(163)
               paused()
               page.wait_for_timeout(2900)
               assert len(starts())==5 and page.locator('#play').is_disabled()
               page.locator('#down').click()
-              number(162)
-              playing(6,162,'112.mp3')
+              number(164)
+              playing(6,164,'112.mp3')
               assert page.locator('.active .question-build-line:not([aria-hidden]) mark').all_text_contents()==['found','Did','find','What','did','find']
-              for k,(pos,track) in enumerate([(27,'090.mp3'),(44,'093.mp3'),(84,'084.mp3'),(150,'109.mp3'),(171,'115.mp3'),(232,'127.mp3'),(255,'130.mp3')],7):
+              for k,(pos,track) in enumerate([(27,'090.mp3'),(44,'093.mp3'),(84,'084.mp3'),(151,'109.mp3'),(173,'115.mp3'),(235,'127.mp3'),(259,'130.mp3')],7):
                   page.evaluate("n=>location.hash='slide-'+n",pos)
                   number(pos)
                   playing(k,pos,track)
+              # A transition must cancel any pending narration, stop playback and stay silent.
+              for pos in (111,152,197,236):
+                  page.evaluate("n=>location.hash='slide-'+n",pos-1)
+                  number(pos-1)
+                  assert page.locator('#play').is_enabled()
+                  page.locator('#down').click()
+                  number(pos)
+                  paused()
+                  count=len(starts())
+                  assert page.locator('#play').is_disabled() and page.locator('#play').is_hidden()
+                  page.wait_for_timeout(2800)
+                  assert len(starts())==count and page.locator('.active.football-poster').count()==1, pos
+                  number(pos)
+                  page.locator('#down').click()
+                  number(pos+1)
+                  assert page.locator('#exerciseMeter').is_visible()
+              page.evaluate("location.hash='slide-112'")
+              number(112)
+              playing(14,112,'101.mp3')
+              page.locator('#up').click()
+              number(111)
+              paused()
+              assert page.locator('.active.football-poster').get_attribute('data-poster')=='jerusalem'
+              print('Silent breaks, delayed narration after a break and playback interruption verified')
               browser.close()
               print('Playback, delay, navigation cancellation, hidden answer and replay verified')
           PY
@@ -370,24 +394,24 @@ jobs:
           change('        check_reader(browser)','')
           change('        host.wait_for_function("Boolean(window.teachersPhoneRemote',"""        host.locator('#qrLaunch').click(timeout=12000)
                   host.wait_for_function("Boolean(window.teachersPhoneRemote""")
-          change('        print("NEXT SYNC"',"""        assert ''.join(original.split())=='1/260' and ''.join(after.split())=='2/260',(original,after)
+          change('        print("NEXT SYNC"',"""        assert ''.join(original.split())=='1/264' and ''.join(after.split())=='2/264',(original,after)
                   print("NEXT SYNC" """.rstrip())
-          change('        print("PREVIOUS SYNC PASS"',"""        assert ''.join(host.evaluate("document.getElementById('counter').textContent").split())=='1/260'
+          change('        print("PREVIOUS SYNC PASS"',"""        assert ''.join(host.evaluate("document.getElementById('counter').textContent").split())=='1/264'
                   print("PREVIOUS SYNC PASS" """.rstrip())
           change('#next,#v-next,','#down,#next,#v-next,')
-          change('        print("PRESENTER TO PHONE SYNC PASS"',"""        assert ''.join(current.split())=='2/260'
+          change('        print("PRESENTER TO PHONE SYNC PASS"',"""        assert ''.join(current.split())=='2/264'
                   print("PRESENTER TO PHONE SYNC PASS" """.rstrip())
           p.write_text(script)
           PY
           python tools/verify-phone-remote.py
-      - name: Verify question stability, translation reveals and mobile navigation across all 260 slides
+      - name: Verify all 264 slides, including four football breaks, question stability, translation reveals and mobile navigation
         if: always()
         run: |
           python - <<'PY'
           import json,sys,os,re
           from pathlib import Path
           from playwright.sync_api import sync_playwright
-          def url(n):return os.environ['SITE']+os.environ['LESSON']+'/?layout='+os.environ['GITHUB_RUN_ID']+'#slide-'+str(n)
+          def url(n):return os.environ['SITE']+os.environ['LESSON']+'/?v=football-55&layout='+os.environ['GITHUB_RUN_ID']+'#slide-'+str(n)
           bad=[]
           with sync_playwright() as p:
            browser=p.chromium.launch(headless=True)
@@ -400,11 +424,21 @@ jobs:
            assert page.locator('#counter').is_hidden()
            assert page.locator('#exerciseMeter').is_visible()
            assert all('תרגילים' in opt and 'שקפים' not in opt for opt in page.locator('#jump option').all_text_contents())
+           posters={111:('jerusalem',25),152:('green',33),197:('red',41),236:('sakhnin',49)}
+           assert page.locator('.slide').count()==264 and page.locator('.football-poster').count()==4
            for w,h in [(1280,720),(390,844),(320,568),(844,390),(1024,768),(568,320),(768,1024),(1920,1080)]:
             page.set_viewport_size(dict(width=w,height=h))
-            page.goto(url(1).replace('?layout=',f'?w={w}&layout='))
+            page.goto(url(1).replace('&layout=',f'&w={w}&layout='))
             page.wait_for_selector('#slide-1.active')
             page.evaluate('document.fonts.ready.then(()=>true)')
+            # Fetch and decode artwork before measuring even the initially hidden slides.
+            assets=page.evaluate('''async () => {
+              const images=Array.from(document.querySelectorAll('.football-poster img.poster-art,.football-poster img.poster-crest'));
+              await Promise.all(images.map(img=>{img.loading='eager';return img.decode()}));
+              return images.map(img=>[img.currentSrc,img.naturalWidth,img.naturalHeight]);
+            }''')
+            assert len(assets)==8 and all(x>0 and y>0 for _,x,y in assets),assets
+            assert len({src for src,_,_ in assets})==8,assets
             page.wait_for_timeout(50)
             results=page.evaluate("""async () => {
               history.replaceState=()=>{};
@@ -413,23 +447,52 @@ jobs:
               let intersects=(x,y)=>x.left<y.right&&x.right>y.left&&x.top<y.bottom&&x.bottom>y.top;
               const now=()=>document.querySelector('.slide.active');
               const close=(a,b)=>Math.max(Math.abs(a.top-b.top),Math.abs(a.left-b.left),Math.abs(a.width-b.width),Math.abs(a.height-b.height))<1.1;
-              const exerciseStarts=[1,3,5,11,21,25,31,37,39,41,47,53,55,59,61,67,71,73,79,85,91,93,99,103,109,111,117,119,125,
-                                    129,135,141,145,151,157,163,167,173,179,185,189,195,201,203,207,213,217,223,227,233,239,245,247,251,257];
-              for(let n=1;n<=260;n++){
+              const exerciseStarts=[1,3,5,11,21,25,31,37,39,41,47,53,55,59,61,67,71,73,79,85,91,93,99,103,109,112,118,120,126,
+                                    130,136,142,146,153,159,165,169,175,181,187,191,198,204,206,210,216,220,226,230,237,243,249,251,255,261];
+              const breaks=new Map([[111,'jerusalem'],[152,'green'],[197,'red'],[236,'sakhnin']]);
+              const showing=el=>el&&rect(el).width>0&&rect(el).height>0&&getComputedStyle(el).visibility!=='hidden'&&getComputedStyle(el).opacity!=='0';
+              let step=0;
+              for(let n=1;n<=264;n++){
                const exercise=exerciseStarts.filter(start=>start<=n).length;
                if(n!==1)document.querySelector('#down').click();
                await Promise.resolve();
-               let s=now(),r=rows[Math.floor((n-1)/2)],i=r.fromLang==='en'?'he':'en';
-               let btns=Array.from(document.querySelectorAll('.grade-identity,#cycleBox,.tool,.nav button,#repeat,#exerciseMeter')).filter(c=>rect(c).width>0);
+               const s=now(),poster=breaks.get(n);
+               let btns=Array.from(document.querySelectorAll('.grade-identity,#cycleBox,.tool,.nav button,#repeat,#exerciseMeter,#breakLabel')).filter(showing);
                for(let j=0;j<btns.length;j++)for(let k=j+1;k<btns.length;k++)if(intersects(rect(btns[j]),rect(btns[k])))bugs.push([n,'control',btns[j].id,btns[k].id]);
-               if(s.id!=='slide-'+n||!s.innerText.includes(r[r.fromLang])||(!s.innerText.includes(r[i]))!==(n%2===1))bugs.push([n,'wrong',s.innerText]);
+               if(s.id!=='slide-'+n||s.dataset.exercise!==String(exercise))bugs.push([n,'wrong slide or exercise']);
                if(s.scrollWidth>s.clientWidth+1||s.scrollHeight>s.clientHeight+1)bugs.push([n,'overflow',s.scrollWidth,s.scrollHeight]);
-               if(document.querySelector('#counter').textContent!==n+' / 260'||rect(document.querySelector('#counter')).width)bugs.push([n,'private step index']);
-               if(!rect(document.querySelector('#exerciseMeter')).width||s.dataset.exercise!==String(exercise))bugs.push([n,'exercise hidden']);
-               if(document.querySelector('#exerciseNumber').innerText!==exercise+' / 55')bugs.push([n,'exercise counter']);
+               if(document.querySelector('#counter').textContent!==n+' / 264'||rect(document.querySelector('#counter')).width)bugs.push([n,'private step index']);
                if(Math.abs(parseFloat(document.querySelector('.progress-fill').style.width)-100*exercise/55)>.002)bugs.push([n,'progress']);
-               if(document.querySelector('#down').disabled!==(n===260)||document.querySelector('#up').disabled!==(n===1))bugs.push([n,'navigation limits']);
-               if(document.querySelector('#jump').value!==(n>=245?'245':n>=203?'203':n>=119?'119':'1'))bugs.push([n,'section']);
+               if(document.querySelector('#down').disabled!==(n===264)||document.querySelector('#up').disabled!==(n===1))bugs.push([n,'navigation limits']);
+               if(document.querySelector('#jump').value!==(n>=249?'249':n>=206?'206':n>=120?'120':'1'))bugs.push([n,'section']);
+               if(document.body.classList.contains('poster-mode')!==Boolean(poster)||s.classList.contains('football-poster')!==Boolean(poster))bugs.push([n,'poster mode']);
+               if(Boolean(showing(document.querySelector('#exerciseMeter')))===Boolean(poster)||Boolean(showing(document.querySelector('#breakLabel')))!==Boolean(poster))bugs.push([n,'exercise / break meter']);
+               if(poster){
+                 if(s.dataset.poster!==poster||document.querySelector('#breakLabel').textContent.trim()!=='הפסקה')bugs.push([n,'wrong poster or break label']);
+                 if(!document.querySelector('#play').disabled||!document.querySelector('#speech').paused)bugs.push([n,'break audio']);
+                 for(const selector of ['#play','#level','#signal'])if(showing(document.querySelector(selector)))bugs.push([n,'visible on break',selector]);
+                 for(const selector of ['.grade-marker','#share','#qrLaunch','#cycleBox','#up','#down'])if(!showing(document.querySelector(selector)))bugs.push([n,'missing on break',selector]);
+                 const fiction=poster==='sakhnin';
+                 if((s.querySelector('.poster-fiction')?.textContent??'')!==(fiction?'קבוצה דמיונית':''))bugs.push([n,'fiction label']);
+                 if(!s.querySelector('.poster-art')?.src.endsWith('/football/'+poster+'.webp')||!s.querySelector('.poster-crest')?.src.endsWith('/football/'+(fiction?'bsfc.webp':poster+'.png')))bugs.push([n,'incorrect artwork']);
+                 for(const selector of ['img.poster-art','img.poster-crest','.poster-copy','.poster-slogan','.poster-club','.poster-en',...(fiction?['.poster-fiction']:[])]){
+                   const el=s.querySelector(selector);
+                   if(!showing(el)){bugs.push([n,'missing poster content',selector]);continue}
+                   if(el.tagName==='IMG'&&(!el.complete||!el.naturalWidth||!el.naturalHeight))bugs.push([n,'image did not load',selector]);
+                   if(el.tagName!=='IMG'&&!el.innerText.trim())bugs.push([n,'empty poster copy',selector]);
+                   if(selector==='img.poster-art')continue; // Full-bleed stadium art may extend under controls.
+                   const b=rect(el);
+                   if(b.left<-1||b.top<-1||b.right>innerWidth+1||b.bottom>innerHeight+1)bugs.push([n,'poster bounds',selector]);
+                   if(selector==='.poster-copy')continue; // Its safe-area padding intentionally extends behind the controls.
+                   for(const control of btns)if(intersects(b,rect(control)))bugs.push([n,'poster control overlap',selector,control.id]);
+                 }
+                 continue;
+               }
+               // The pair index advances only for teaching slides, never for a poster.
+               step++;
+               const r=rows[Math.floor((step-1)/2)],i=r.fromLang==='en'?'he':'en';
+               if(!s.innerText.includes(r[r.fromLang])||(!s.innerText.includes(r[i]))!==(step%2===1))bugs.push([n,'wrong',s.innerText]);
+               if(document.querySelector('#exerciseNumber').innerText!==exercise+' / 55')bugs.push([n,'exercise counter']);
                for(const el of s.querySelectorAll('.sentence,.stack-text,.prompt,.tip,.time-label')){
                 if(getComputedStyle(el).visibility==='hidden') continue;
                 let b=rect(el);
@@ -437,14 +500,14 @@ jobs:
                 for(let b1 of btns)if(intersects(b,rect(b1)))bugs.push([n,'overlap',el.innerText,b1.id]);
                }
                const e=(r.timeGroup||r.stack)&&r.fromLang==='he'?s.querySelector('.time-translation .sentence'):s.querySelector('.question-build-line:not(.prior):not([aria-hidden]) .stack-text,.frame>.sentence');
-               if(n%2)source=rect(e);else if(!close(source,rect(e)))bugs.push([n,'shift',e.innerText,source.top,rect(e).top]);
+               if(step%2)source=rect(e);else if(!close(source,rect(e)))bugs.push([n,'shift',e.innerText,source.top,rect(e).top]);
                // All visible English lines retain their own focus words, even during translation.
                const visible=Array.from(s.querySelectorAll('p[lang="en"]')).filter(el=>getComputedStyle(el).visibility!=='hidden');
-               let wanted=r.stack?rows.slice(0,Math.ceil(n/2)-(r.fromLang==='he'&&n%2?1:0)).filter(t=>t.stack===r.stack):((r.fromLang==='en'||n%2===0)?[r]:[]);
+               let wanted=r.stack?rows.slice(0,Math.ceil(step/2)-(r.fromLang==='he'&&step%2?1:0)).filter(t=>t.stack===r.stack):((r.fromLang==='en'||step%2===0)?[r]:[]);
                if(r.timeGroup){
                  const sets={bag:[6,81,82],key:[29,83,84],door:[59,85,86],tickets:[72,87,88],bagOpen:[95,96,97],mapTime:[107,108,109],scarfTime:[128,129,130]};
                  const nums=sets[r.timeGroup], paired=nums.map(k=>rows.find(t=>t.clip===k));
-                 const count=nums.indexOf(r.clip)+(r.fromLang==='he'&&n%2?0:1);
+                 const count=nums.indexOf(r.clip)+(r.fromLang==='he'&&step%2?0:1);
                  wanted=paired.slice(0,count);
                  const forms=r.timeGroup==='tickets'?['were','are','will be']:['was','is','will be'];
                  const lines=[...s.querySelectorAll('.question-build-line')];
@@ -462,7 +525,7 @@ jobs:
                }
                if(visible.length!==wanted.length)bugs.push([n,'English row count']);
                if(visible.some((el,k)=>el.textContent!==wanted[k]?.en))bugs.push([n,'English row order']);
-               if((r.clip<=88||recordedThrough===130) && document.querySelector('#play').disabled!==(r.fromLang==='he'&&n%2===1))bugs.push([n,'audio timing']);
+               if((r.clip<=88||recordedThrough===130) && document.querySelector('#play').disabled!==(r.fromLang==='he'&&step%2===1))bugs.push([n,'audio timing']);
                for(const [k,el] of visible.entries()){
                  const marks=Array.from(el.querySelectorAll('mark.learning-highlight'));
                  const expected=Array.from(wanted[k].focus.matchAll(/\\[([^\\]]+)\\]/g),m=>m[1]);
@@ -484,45 +547,74 @@ jobs:
                }
 
               }
+              if(step!==260)bugs.push(['expected 130 prompt/reveal pairs',step]);
               return bugs;
             }""")
             print(w,h,'errors',len(results),results[:8],flush=True)
 
             if results: bad.append((w,h,results[:10]))
-           page.goto(url(53).replace('?layout=','?resume=1&layout='))
+           page.goto(url(53).replace('&layout=','&resume=1&layout='))
            page.wait_for_selector('#slide-53.active')
            page.goto(url(1).split('#')[0])
            page.wait_for_selector('#slide-53.active')
-           for key,n in [('ArrowDown',54),('ArrowUp',53),('ArrowLeft',53),('ArrowRight',53),('PageDown',54),('PageUp',53),('End',260),('Home',1)]:
+           for key,n in [('ArrowDown',54),('ArrowUp',53),('ArrowLeft',53),('ArrowRight',53),('PageDown',54),('PageUp',53),('End',264),('Home',1)]:
             page.keyboard.press(key)
             page.wait_for_selector(f'#slide-{n}.active')
-           for n,before,after in [(1,1,1),(10,3,4),(20,4,5),(24,5,6),(29,6,6),(30,6,7),(42,10,10),(118,27,28),(161,35,35),(162,35,36),(202,43,44),(244,51,52),(255,54,54),(259,55,55)]:
+           for n,before,after in [(1,1,1),(10,3,4),(20,4,5),(24,5,6),(29,6,6),(30,6,7),(42,10,10),(119,27,28),(163,35,35),(164,35,36),(205,43,44),(248,51,52),(259,54,54),(263,55,55)]:
             page.goto(url(n))
             page.wait_for_selector(f'#slide-{n}.active')
             assert page.locator('#exerciseNumber').inner_text()==f'{before} / 55'
             page.locator('#down').click()
             page.wait_for_selector(f'#slide-{n+1}.active')
-            assert page.locator('#counter').text_content()==f'{n+1} / 260'
+            assert page.locator('#counter').text_content()==f'{n+1} / 264'
             assert page.locator('#exerciseNumber').inner_text()==f'{after} / 55'
             page.locator('#up').click()
             page.wait_for_selector(f'#slide-{n}.active')
-            assert page.locator('#counter').text_content()==f'{n} / 260'
+            assert page.locator('#counter').text_content()==f'{n} / 264'
             assert page.locator('#exerciseNumber').inner_text()==f'{before} / 55'
             print('Verified steps',n,n+1,'with exercise numbers',before,after)
+           for n,(slug,prev) in posters.items():
+            page.goto(url(n-1))
+            page.wait_for_selector(f'#slide-{n-1}.active')
+            assert page.locator('#exerciseNumber').inner_text()==f'{prev} / 55'
+            for move,new in [('down',n),('down',n+1),('up',n),('up',n-1)]:
+             page.locator('#'+move).click()
+             page.wait_for_selector(f'#slide-{new}.active')
+             assert page.locator('#counter').text_content()==f'{new} / 264'
+             assert page.locator('#exerciseMeter').is_hidden()==(new==n)
+             if new==n:
+              assert page.locator('.active').get_attribute('data-poster')==slug
+              assert page.locator('#breakLabel').inner_text().strip()=='הפסקה'
+             else:
+              expected=prev+int(new>n)
+              assert page.locator('#exerciseNumber').inner_text()==f'{expected} / 55'
+            print('Verified break',n,slug,'between exercises',prev,prev+1)
            page.keyboard.press('Home')
-           for part in ('119','203','245','1'):
+           for part in ('120','206','249','1'):
             page.select_option('#jump',part,force=True)
             page.wait_for_selector(f'#slide-{part}.active')
            for y0,y1,expect in [(460,200,2),(200,460,1)]:
             page.evaluate('''([a,b])=>{const stage=document.querySelector('.stage');for(const [type,y] of [['touchstart',a],['touchend',b]]){const t=new Touch({identifier:1,target:stage,clientX:125,clientY:y});stage.dispatchEvent(new TouchEvent(type,{touches:type==='touchstart'?[t]:[],changedTouches:[t],bubbles:true}))}}''',[y0,y1])
             page.wait_for_selector(f'#slide-{expect}.active')
-           page.evaluate("localStorage.removeItem('teachers:8:yellow-tag:v3');localStorage.setItem('teachers:8:yellow-tag:v2','89')")
-           page.goto(url(1).split('#')[0].replace('?layout=','?migration='))
-           page.wait_for_selector('#slide-119.active',timeout=5000)
+           # Restore a break itself on this release; older releases retain the original sentence.
+           page.goto(url(197))
+           page.wait_for_selector('#slide-197.active')
+           page.goto(url(1).split('#')[0].replace('&layout=','&resumePoster='))
+           page.wait_for_selector('#slide-197.active.football-poster',timeout=5000)
+           for version,old,new in [(3,110,110),(3,111,112),(3,151,153),(3,195,198),(3,233,237),(3,260,264),(2,89,120)]:
+            page.evaluate('''([version,old])=>{
+              const k='teachers:8:yellow-tag:v';
+              for(let v=1;v<=4;v++)localStorage.removeItem(k+v);
+              localStorage.setItem(k+version,String(old));
+            }''',[version,old])
+            page.goto(url(1).split('#')[0].replace('&layout=',f'&migration={version}-{old}-'))
+            page.wait_for_selector(f'#slide-{new}.active',timeout=5000)
+            assert not page.locator('.active.football-poster').count()
+            assert page.evaluate("localStorage.getItem('teachers:8:yellow-tag:v4')")==str(new)
            assert page.locator('#exerciseNumber').inner_text()=='28 / 55'
            print('Restored the original sentence across lesson revisions')
            browser.close()
            for issue in bad: print('::error::'+str(issue))
            assert not bad, bad
-           print('All 55 exercises, 260 slides, 18 movement sequences and 7 tense comparisons passed on 8 screens. Navigation, swipe, pause and resume passed.')
+           print('All 55 exercises, 264 slides, 4 silent football breaks, 18 movement sequences and 7 tense comparisons passed on 8 screens. Navigation, swipe, pause and resume passed.')
           PY
