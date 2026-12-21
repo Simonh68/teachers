@@ -114,18 +114,18 @@ button,a,select{touch-action:manipulation}
 .time-comparison .question-build-line{display:grid;grid-template-columns:minmax(0,1fr) 3em;gap:12px;align-items:baseline}
 .time-comparison .question-build-line>.time-label{text-align:right;font:700 clamp(16px,2.05vw,28px)/1.32 Heebo,Arial,sans-serif;color:var(--cyan);white-space:nowrap}
 .time-comparison .prior>.time-label{color:#a8c2d8}
-.time-comparison .stack-text{overflow-wrap:normal}
+.cumulative .stack-text{overflow-wrap:normal}
 .time-comparison mark{white-space:nowrap}
-.time-comparison.to-english .time-translation{margin:0 auto clamp(14px,3vh,34px)}
-.time-comparison.to-english .time-translation .sentence{color:var(--paper);font-size:clamp(27px,min(4vw,6.7vh),60px)}
+.cumulative.to-english .time-translation{margin:0 auto clamp(14px,3vh,34px)}
+.cumulative.to-english .time-translation .sentence{color:var(--paper);font-size:clamp(27px,min(4vw,6.7vh),60px)}
 @media(max-width:600px){
  .time-comparison .question-build-line{grid-template-columns:minmax(0,1fr) 43px;gap:6px}
  .time-comparison .question-build-line>.time-label{font-size:16px}
- .time-comparison.to-english .time-translation .sentence{font-size:clamp(24px,7vw,35px)}
+ .cumulative.to-english .time-translation .sentence{font-size:clamp(24px,7vw,35px)}
 }
 @media(max-height:510px) and (orientation:landscape){
- .time-comparison.to-english .time-translation{margin-bottom:6px}
- .time-comparison.to-english .time-translation .sentence{font-size:min(4.4vw,7vh)}
+ .cumulative.to-english .time-translation{margin-bottom:6px}
+ .cumulative.to-english .time-translation .sentence{font-size:min(4.4vw,7vh)}
  .time-comparison .question-build-line>.time-label{font-size:15px}
 }
 /* The class follows one exercise across every example and translation. */
@@ -279,6 +279,36 @@ button,a,select{touch-action:manipulation}
   "exercise": 5
  },
  {
+  "en": "Alex had a blue bag.",
+  "he": "לאלכס היה תיק כחול.",
+  "focus": "Alex [had] a blue bag.",
+  "level": 1,
+  "fromLang": "en",
+  "stack": "bagHad",
+  "clip": 89,
+  "exercise": 6
+ },
+ {
+  "en": "Did Alex have a blue bag?",
+  "he": "האם היה לאלכס תיק כחול?",
+  "focus": "[Did] Alex [have] a blue bag?",
+  "level": 2,
+  "fromLang": "en",
+  "stack": "bagHad",
+  "clip": 90,
+  "exercise": 6
+ },
+ {
+  "en": "What did Alex have?",
+  "he": "מה היה לאלכס?",
+  "focus": "[What] [did] Alex [have]?",
+  "level": 2,
+  "fromLang": "en",
+  "stack": "bagHad",
+  "clip": 91,
+  "exercise": 6
+ },
+ {
   "en": "The boys were in the yard.",
   "he": "הבנים היו בחצר.",
   "focus": "The boys [were] in the yard.",
@@ -286,7 +316,7 @@ button,a,select{touch-action:manipulation}
   "fromLang": "en",
   "stack": "b",
   "clip": 11,
-  "exercise": 6
+  "exercise": 7
  },
  {
   "en": "Were the boys in the yard?",
@@ -296,7 +326,7 @@ button,a,select{touch-action:manipulation}
   "fromLang": "en",
   "stack": "b",
   "clip": 12,
-  "exercise": 6
+  "exercise": 7
  },
  {
   "en": "Where were the boys?",
@@ -306,7 +336,7 @@ button,a,select{touch-action:manipulation}
   "fromLang": "en",
   "stack": "b",
   "clip": 13,
-  "exercise": 6
+  "exercise": 7
  },
  {
   "en": "The girls were near the gate.",
@@ -315,7 +345,7 @@ button,a,select{touch-action:manipulation}
   "level": 1,
   "fromLang": "he",
   "clip": 14,
-  "exercise": 7
+  "exercise": 8
  },
  {
   "en": "Where were Alex and Maya?",
@@ -324,7 +354,37 @@ button,a,select{touch-action:manipulation}
   "level": 2,
   "fromLang": "he",
   "clip": 15,
-  "exercise": 8
+  "exercise": 9
+ },
+ {
+  "en": "The girls were by the gate.",
+  "he": "הבנות היו ליד השער.",
+  "focus": "The girls [were] by the gate.",
+  "level": 1,
+  "fromLang": "he",
+  "stack": "girlsPlace",
+  "clip": 92,
+  "exercise": 10
+ },
+ {
+  "en": "Were the girls by the gate?",
+  "he": "האם הבנות היו ליד השער?",
+  "focus": "[Were] the girls by the gate?",
+  "level": 2,
+  "fromLang": "he",
+  "stack": "girlsPlace",
+  "clip": 93,
+  "exercise": 10
+ },
+ {
+  "en": "Where were the girls?",
+  "he": "איפה היו הבנות?",
+  "focus": "[Where] [were] the girls?",
+  "level": 3,
+  "fromLang": "he",
+  "stack": "girlsPlace",
+  "clip": 94,
+  "exercise": 10
  },
  {
   "en": "Alex had two tickets.",
@@ -334,7 +394,7 @@ button,a,select{touch-action:manipulation}
   "fromLang": "en",
   "stack": "c",
   "clip": 16,
-  "exercise": 9
+  "exercise": 11
  },
  {
   "en": "Did Alex have two tickets?",
@@ -344,7 +404,7 @@ button,a,select{touch-action:manipulation}
   "fromLang": "en",
   "stack": "c",
   "clip": 17,
-  "exercise": 9
+  "exercise": 11
  },
  {
   "en": "What did Alex have?",
@@ -354,7 +414,7 @@ button,a,select{touch-action:manipulation}
   "fromLang": "en",
   "stack": "c",
   "clip": 18,
-  "exercise": 9
+  "exercise": 11
  },
  {
   "en": "The tickets were for the school show.",
@@ -363,7 +423,7 @@ button,a,select{touch-action:manipulation}
   "level": 1,
   "fromLang": "he",
   "clip": 19,
-  "exercise": 10
+  "exercise": 12
  },
  {
   "en": "Were the tickets in the bag?",
@@ -372,7 +432,7 @@ button,a,select{touch-action:manipulation}
   "level": 2,
   "fromLang": "he",
   "clip": 20,
-  "exercise": 11
+  "exercise": 13
  },
  {
   "en": "The tickets were not in the bag.",
@@ -381,7 +441,7 @@ button,a,select{touch-action:manipulation}
   "level": 1,
   "fromLang": "he",
   "clip": 21,
-  "exercise": 11
+  "exercise": 13
  },
  {
   "en": "The big pocket was empty.",
@@ -390,7 +450,37 @@ button,a,select{touch-action:manipulation}
   "level": 1,
   "fromLang": "he",
   "clip": 22,
-  "exercise": 12
+  "exercise": 14
+ },
+ {
+  "en": "The bag was open.",
+  "he": "התיק היה פתוח.",
+  "focus": "The bag [was] open.",
+  "level": 1,
+  "fromLang": "he",
+  "timeGroup": "bagOpen",
+  "clip": 95,
+  "exercise": 15
+ },
+ {
+  "en": "The bag is open.",
+  "he": "התיק פתוח.",
+  "focus": "The bag [is] open.",
+  "level": 2,
+  "fromLang": "he",
+  "timeGroup": "bagOpen",
+  "clip": 96,
+  "exercise": 15
+ },
+ {
+  "en": "The bag will be open.",
+  "he": "התיק יהיה פתוח.",
+  "focus": "The bag [will be] open.",
+  "level": 3,
+  "fromLang": "he",
+  "timeGroup": "bagOpen",
+  "clip": 97,
+  "exercise": 15
  },
  {
   "en": "Did Maya have tickets?",
@@ -399,7 +489,7 @@ button,a,select{touch-action:manipulation}
   "level": 2,
   "fromLang": "he",
   "clip": 23,
-  "exercise": 13
+  "exercise": 16
  },
  {
   "en": "Maya did not have tickets.",
@@ -408,7 +498,7 @@ button,a,select{touch-action:manipulation}
   "level": 2,
   "fromLang": "he",
   "clip": 24,
-  "exercise": 13
+  "exercise": 16
  },
  {
   "en": "Where were the tickets before the show?",
@@ -417,7 +507,7 @@ button,a,select{touch-action:manipulation}
   "level": 3,
   "fromLang": "he",
   "clip": 25,
-  "exercise": 14
+  "exercise": 17
  },
  {
   "en": "Maya found a key in the bag.",
@@ -427,7 +517,7 @@ button,a,select{touch-action:manipulation}
   "fromLang": "en",
   "stack": "d",
   "clip": 26,
-  "exercise": 15
+  "exercise": 18
  },
  {
   "en": "Did Maya find a key in the bag?",
@@ -437,7 +527,7 @@ button,a,select{touch-action:manipulation}
   "fromLang": "en",
   "stack": "d",
   "clip": 27,
-  "exercise": 15
+  "exercise": 18
  },
  {
   "en": "Where did Maya find a key?",
@@ -447,7 +537,7 @@ button,a,select{touch-action:manipulation}
   "fromLang": "en",
   "stack": "d",
   "clip": 28,
-  "exercise": 15
+  "exercise": 18
  },
  {
   "en": "The key was in a small pocket.",
@@ -457,7 +547,7 @@ button,a,select{touch-action:manipulation}
   "fromLang": "he",
   "clip": 29,
   "timeGroup": "key",
-  "exercise": 16
+  "exercise": 19
  },
  {
   "en": "The key is in a small pocket.",
@@ -467,7 +557,7 @@ button,a,select{touch-action:manipulation}
   "fromLang": "he",
   "clip": 83,
   "timeGroup": "key",
-  "exercise": 16
+  "exercise": 19
  },
  {
   "en": "The key will be in a small pocket.",
@@ -477,7 +567,7 @@ button,a,select{touch-action:manipulation}
   "fromLang": "he",
   "clip": 84,
   "timeGroup": "key",
-  "exercise": 16
+  "exercise": 19
  },
  {
   "en": "Where was the key?",
@@ -486,7 +576,7 @@ button,a,select{touch-action:manipulation}
   "level": 2,
   "fromLang": "he",
   "clip": 30,
-  "exercise": 17
+  "exercise": 20
  },
  {
   "en": "Maya found the key.",
@@ -495,7 +585,7 @@ button,a,select{touch-action:manipulation}
   "level": 1,
   "fromLang": "he",
   "clip": 31,
-  "exercise": 17
+  "exercise": 20
  },
  {
   "en": "Where did Maya find the key?",
@@ -504,7 +594,7 @@ button,a,select{touch-action:manipulation}
   "level": 2,
   "fromLang": "he",
   "clip": 32,
-  "exercise": 17
+  "exercise": 20
  },
  {
   "en": "She did not find the tickets.",
@@ -513,7 +603,37 @@ button,a,select{touch-action:manipulation}
   "level": 1,
   "fromLang": "en",
   "clip": 33,
-  "exercise": 18
+  "exercise": 21
+ },
+ {
+  "en": "Maya had a key.",
+  "he": "למאיה היה מפתח.",
+  "focus": "Maya [had] a key.",
+  "level": 1,
+  "fromLang": "he",
+  "stack": "mayaHad",
+  "clip": 98,
+  "exercise": 22
+ },
+ {
+  "en": "Did Maya have a key?",
+  "he": "האם היה למאיה מפתח?",
+  "focus": "[Did] Maya [have] a key?",
+  "level": 2,
+  "fromLang": "he",
+  "stack": "mayaHad",
+  "clip": 99,
+  "exercise": 22
+ },
+ {
+  "en": "What did Maya have?",
+  "he": "מה היה למאיה?",
+  "focus": "[What] [did] Maya [have]?",
+  "level": 3,
+  "fromLang": "he",
+  "stack": "mayaHad",
+  "clip": 100,
+  "exercise": 22
  },
  {
   "en": "Did she find a clue?",
@@ -522,7 +642,7 @@ button,a,select{touch-action:manipulation}
   "level": 2,
   "fromLang": "he",
   "clip": 34,
-  "exercise": 19
+  "exercise": 23
  },
  {
   "en": "She found a yellow tag.",
@@ -531,7 +651,7 @@ button,a,select{touch-action:manipulation}
   "level": 1,
   "fromLang": "he",
   "clip": 35,
-  "exercise": 19
+  "exercise": 23
  },
  {
   "en": "Alex saw the tag after school.",
@@ -541,7 +661,7 @@ button,a,select{touch-action:manipulation}
   "fromLang": "en",
   "stack": "e",
   "clip": 36,
-  "exercise": 20
+  "exercise": 24
  },
  {
   "en": "Did Alex see the tag after school?",
@@ -551,7 +671,7 @@ button,a,select{touch-action:manipulation}
   "fromLang": "en",
   "stack": "e",
   "clip": 37,
-  "exercise": 20
+  "exercise": 24
  },
  {
   "en": "When did Alex see the tag?",
@@ -561,7 +681,7 @@ button,a,select{touch-action:manipulation}
   "fromLang": "en",
   "stack": "e",
   "clip": 38,
-  "exercise": 20
+  "exercise": 24
  },
  {
   "en": "The key had a yellow tag.",
@@ -570,7 +690,37 @@ button,a,select{touch-action:manipulation}
   "level": 1,
   "fromLang": "he",
   "clip": 39,
-  "exercise": 21
+  "exercise": 25
+ },
+ {
+  "en": "The tag was on the key.",
+  "he": "התג היה על המפתח.",
+  "focus": "The tag [was] on the key.",
+  "level": 1,
+  "fromLang": "en",
+  "stack": "tagPlace",
+  "clip": 101,
+  "exercise": 26
+ },
+ {
+  "en": "Was the tag on the key?",
+  "he": "האם התג היה על המפתח?",
+  "focus": "[Was] the tag on the key?",
+  "level": 2,
+  "fromLang": "en",
+  "stack": "tagPlace",
+  "clip": 102,
+  "exercise": 26
+ },
+ {
+  "en": "Where was the tag?",
+  "he": "איפה היה התג?",
+  "focus": "[Where] [was] the tag?",
+  "level": 2,
+  "fromLang": "en",
+  "stack": "tagPlace",
+  "clip": 103,
+  "exercise": 26
  },
  {
   "en": "What did Alex see on the tag?",
@@ -579,7 +729,7 @@ button,a,select{touch-action:manipulation}
   "level": 2,
   "fromLang": "he",
   "clip": 40,
-  "exercise": 22
+  "exercise": 27
  },
  {
   "en": "One side of the tag was blank.",
@@ -588,7 +738,7 @@ button,a,select{touch-action:manipulation}
   "level": 1,
   "fromLang": "en",
   "clip": 41,
-  "exercise": 23
+  "exercise": 28
  },
  {
   "en": "Alex saw a blue star.",
@@ -597,7 +747,7 @@ button,a,select{touch-action:manipulation}
   "level": 1,
   "fromLang": "he",
   "clip": 42,
-  "exercise": 23
+  "exercise": 28
  },
  {
   "en": "The star was on the other side.",
@@ -606,7 +756,7 @@ button,a,select{touch-action:manipulation}
   "level": 2,
   "fromLang": "he",
   "clip": 43,
-  "exercise": 23
+  "exercise": 28
  },
  {
   "en": "Did Maya see the star too?",
@@ -615,7 +765,7 @@ button,a,select{touch-action:manipulation}
   "level": 2,
   "fromLang": "he",
   "clip": 44,
-  "exercise": 24
+  "exercise": 29
  },
  {
   "en": "She did not see it at first.",
@@ -624,7 +774,37 @@ button,a,select{touch-action:manipulation}
   "level": 3,
   "fromLang": "he",
   "clip": 45,
-  "exercise": 24
+  "exercise": 29
+ },
+ {
+  "en": "Alex saw a blue star.",
+  "he": "אלכס ראה כוכב כחול.",
+  "focus": "Alex [saw] a blue star.",
+  "level": 1,
+  "fromLang": "en",
+  "stack": "sawStar",
+  "clip": 104,
+  "exercise": 30
+ },
+ {
+  "en": "Did Alex see a blue star?",
+  "he": "האם אלכס ראה כוכב כחול?",
+  "focus": "[Did] Alex [see] a blue star?",
+  "level": 2,
+  "fromLang": "en",
+  "stack": "sawStar",
+  "clip": 105,
+  "exercise": 30
+ },
+ {
+  "en": "What did Alex see?",
+  "he": "מה אלכס ראה?",
+  "focus": "[What] [did] Alex [see]?",
+  "level": 3,
+  "fromLang": "en",
+  "stack": "sawStar",
+  "clip": 106,
+  "exercise": 30
  },
  {
   "en": "Maya opened her notebook.",
@@ -634,7 +814,7 @@ button,a,select{touch-action:manipulation}
   "fromLang": "en",
   "stack": "f",
   "clip": 46,
-  "exercise": 25
+  "exercise": 31
  },
  {
   "en": "Did Maya open her notebook?",
@@ -644,7 +824,7 @@ button,a,select{touch-action:manipulation}
   "fromLang": "en",
   "stack": "f",
   "clip": 47,
-  "exercise": 25
+  "exercise": 31
  },
  {
   "en": "What did Maya open?",
@@ -654,7 +834,7 @@ button,a,select{touch-action:manipulation}
   "fromLang": "en",
   "stack": "f",
   "clip": 48,
-  "exercise": 25
+  "exercise": 31
  },
  {
   "en": "She found a map in her notebook.",
@@ -663,7 +843,7 @@ button,a,select{touch-action:manipulation}
   "level": 1,
   "fromLang": "he",
   "clip": 49,
-  "exercise": 26
+  "exercise": 32
  },
  {
   "en": "Where did she find the map?",
@@ -672,7 +852,37 @@ button,a,select{touch-action:manipulation}
   "level": 2,
   "fromLang": "he",
   "clip": 50,
-  "exercise": 26
+  "exercise": 32
+ },
+ {
+  "en": "The map was in the notebook.",
+  "he": "המפה הייתה במחברת.",
+  "focus": "The map [was] in the notebook.",
+  "level": 1,
+  "fromLang": "he",
+  "timeGroup": "mapTime",
+  "clip": 107,
+  "exercise": 33
+ },
+ {
+  "en": "The map is in the notebook.",
+  "he": "המפה במחברת.",
+  "focus": "The map [is] in the notebook.",
+  "level": 2,
+  "fromLang": "he",
+  "timeGroup": "mapTime",
+  "clip": 108,
+  "exercise": 33
+ },
+ {
+  "en": "The map will be in the notebook.",
+  "he": "המפה תהיה במחברת.",
+  "focus": "The map [will be] in the notebook.",
+  "level": 3,
+  "fromLang": "he",
+  "timeGroup": "mapTime",
+  "clip": 109,
+  "exercise": 33
  },
  {
   "en": "The map showed two rooms.",
@@ -681,7 +891,7 @@ button,a,select{touch-action:manipulation}
   "level": 1,
   "fromLang": "en",
   "clip": 51,
-  "exercise": 27
+  "exercise": 34
  },
  {
   "en": "One room was the library.",
@@ -690,7 +900,7 @@ button,a,select{touch-action:manipulation}
   "level": 1,
   "fromLang": "he",
   "clip": 52,
-  "exercise": 27
+  "exercise": 34
  },
  {
   "en": "The other room was the music room.",
@@ -699,7 +909,37 @@ button,a,select{touch-action:manipulation}
   "level": 2,
   "fromLang": "he",
   "clip": 53,
-  "exercise": 27
+  "exercise": 34
+ },
+ {
+  "en": "Maya found the map.",
+  "he": "מאיה מצאה את המפה.",
+  "focus": "Maya [found] the map.",
+  "level": 1,
+  "fromLang": "he",
+  "stack": "foundMap",
+  "clip": 110,
+  "exercise": 35
+ },
+ {
+  "en": "Did Maya find the map?",
+  "he": "האם מאיה מצאה את המפה?",
+  "focus": "[Did] Maya [find] the map?",
+  "level": 2,
+  "fromLang": "he",
+  "stack": "foundMap",
+  "clip": 111,
+  "exercise": 35
+ },
+ {
+  "en": "What did Maya find?",
+  "he": "מה מאיה מצאה?",
+  "focus": "[What] [did] Maya [find]?",
+  "level": 3,
+  "fromLang": "he",
+  "stack": "foundMap",
+  "clip": 112,
+  "exercise": 35
  },
  {
   "en": "Where was the blue star on the map?",
@@ -708,7 +948,7 @@ button,a,select{touch-action:manipulation}
   "level": 2,
   "fromLang": "he",
   "clip": 54,
-  "exercise": 28
+  "exercise": 36
  },
  {
   "en": "It was next to the music room.",
@@ -717,7 +957,37 @@ button,a,select{touch-action:manipulation}
   "level": 1,
   "fromLang": "he",
   "clip": 55,
-  "exercise": 28
+  "exercise": 36
+ },
+ {
+  "en": "The map showed two rooms.",
+  "he": "במפה הופיעו שני חדרים.",
+  "focus": "The map [showed] two rooms.",
+  "level": 1,
+  "fromLang": "en",
+  "stack": "showedRooms",
+  "clip": 113,
+  "exercise": 37
+ },
+ {
+  "en": "Did the map show two rooms?",
+  "he": "האם במפה הופיעו שני חדרים?",
+  "focus": "[Did] the map [show] two rooms?",
+  "level": 2,
+  "fromLang": "en",
+  "stack": "showedRooms",
+  "clip": 114,
+  "exercise": 37
+ },
+ {
+  "en": "What did the map show?",
+  "he": "מה הופיע במפה?",
+  "focus": "[What] [did] the map [show]?",
+  "level": 3,
+  "fromLang": "en",
+  "stack": "showedRooms",
+  "clip": 115,
+  "exercise": 37
  },
  {
   "en": "Alex tried the key in the lock.",
@@ -727,7 +997,7 @@ button,a,select{touch-action:manipulation}
   "fromLang": "en",
   "stack": "g",
   "clip": 56,
-  "exercise": 29
+  "exercise": 38
  },
  {
   "en": "Did Alex try the key in the lock?",
@@ -737,7 +1007,7 @@ button,a,select{touch-action:manipulation}
   "fromLang": "en",
   "stack": "g",
   "clip": 57,
-  "exercise": 29
+  "exercise": 38
  },
  {
   "en": "Where did Alex try the key?",
@@ -747,7 +1017,7 @@ button,a,select{touch-action:manipulation}
   "fromLang": "en",
   "stack": "g",
   "clip": 58,
-  "exercise": 29
+  "exercise": 38
  },
  {
   "en": "The door was locked.",
@@ -757,7 +1027,7 @@ button,a,select{touch-action:manipulation}
   "fromLang": "he",
   "clip": 59,
   "timeGroup": "door",
-  "exercise": 30
+  "exercise": 39
  },
  {
   "en": "The door is locked.",
@@ -767,7 +1037,7 @@ button,a,select{touch-action:manipulation}
   "fromLang": "he",
   "clip": 85,
   "timeGroup": "door",
-  "exercise": 30
+  "exercise": 39
  },
  {
   "en": "The door will be locked.",
@@ -777,7 +1047,7 @@ button,a,select{touch-action:manipulation}
   "fromLang": "he",
   "clip": 86,
   "timeGroup": "door",
-  "exercise": 30
+  "exercise": 39
  },
  {
   "en": "Did the key open the door?",
@@ -786,7 +1056,7 @@ button,a,select{touch-action:manipulation}
   "level": 2,
   "fromLang": "he",
   "clip": 60,
-  "exercise": 31
+  "exercise": 40
  },
  {
   "en": "The key did not open the door.",
@@ -795,7 +1065,37 @@ button,a,select{touch-action:manipulation}
   "level": 2,
   "fromLang": "he",
   "clip": 61,
-  "exercise": 31
+  "exercise": 40
+ },
+ {
+  "en": "Alex tried the key.",
+  "he": "אלכס ניסה את המפתח.",
+  "focus": "Alex [tried] the key.",
+  "level": 1,
+  "fromLang": "he",
+  "stack": "triedKey",
+  "clip": 116,
+  "exercise": 41
+ },
+ {
+  "en": "Did Alex try the key?",
+  "he": "האם אלכס ניסה את המפתח?",
+  "focus": "[Did] Alex [try] the key?",
+  "level": 2,
+  "fromLang": "he",
+  "stack": "triedKey",
+  "clip": 117,
+  "exercise": 41
+ },
+ {
+  "en": "What did Alex try?",
+  "he": "מה אלכס ניסה?",
+  "focus": "[What] [did] Alex [try]?",
+  "level": 3,
+  "fromLang": "he",
+  "stack": "triedKey",
+  "clip": 118,
+  "exercise": 41
  },
  {
   "en": "The teacher had another key.",
@@ -804,7 +1104,7 @@ button,a,select{touch-action:manipulation}
   "level": 1,
   "fromLang": "he",
   "clip": 62,
-  "exercise": 32
+  "exercise": 42
  },
  {
   "en": "Did the teacher open the door?",
@@ -813,7 +1113,7 @@ button,a,select{touch-action:manipulation}
   "level": 2,
   "fromLang": "he",
   "clip": 63,
-  "exercise": 32
+  "exercise": 42
  },
  {
   "en": "He opened it for them.",
@@ -822,7 +1122,7 @@ button,a,select{touch-action:manipulation}
   "level": 1,
   "fromLang": "he",
   "clip": 64,
-  "exercise": 32
+  "exercise": 42
  },
  {
   "en": "What did they see inside the room?",
@@ -831,7 +1131,7 @@ button,a,select{touch-action:manipulation}
   "level": 3,
   "fromLang": "he",
   "clip": 65,
-  "exercise": 33
+  "exercise": 43
  },
  {
   "en": "Two boxes were on the piano.",
@@ -840,7 +1140,7 @@ button,a,select{touch-action:manipulation}
   "level": 1,
   "fromLang": "en",
   "clip": 66,
-  "exercise": 34
+  "exercise": 44
  },
  {
   "en": "One box had a red star on it.",
@@ -849,7 +1149,37 @@ button,a,select{touch-action:manipulation}
   "level": 1,
   "fromLang": "he",
   "clip": 67,
-  "exercise": 34
+  "exercise": 44
+ },
+ {
+  "en": "The teacher had another key.",
+  "he": "למורה היה מפתח אחר.",
+  "focus": "The teacher [had] another key.",
+  "level": 1,
+  "fromLang": "he",
+  "stack": "teacherHad",
+  "clip": 119,
+  "exercise": 45
+ },
+ {
+  "en": "Did the teacher have another key?",
+  "he": "האם היה למורה מפתח אחר?",
+  "focus": "[Did] the teacher [have] another key?",
+  "level": 2,
+  "fromLang": "he",
+  "stack": "teacherHad",
+  "clip": 120,
+  "exercise": 45
+ },
+ {
+  "en": "What did the teacher have?",
+  "he": "מה היה למורה?",
+  "focus": "[What] [did] the teacher [have]?",
+  "level": 3,
+  "fromLang": "he",
+  "stack": "teacherHad",
+  "clip": 121,
+  "exercise": 45
  },
  {
   "en": "What color was the other star?",
@@ -858,7 +1188,7 @@ button,a,select{touch-action:manipulation}
   "level": 2,
   "fromLang": "he",
   "clip": 68,
-  "exercise": 35
+  "exercise": 46
  },
  {
   "en": "It was blue.",
@@ -867,7 +1197,37 @@ button,a,select{touch-action:manipulation}
   "level": 1,
   "fromLang": "he",
   "clip": 69,
-  "exercise": 35
+  "exercise": 46
+ },
+ {
+  "en": "The boxes were on the piano.",
+  "he": "הקופסאות היו על הפסנתר.",
+  "focus": "The boxes [were] on the piano.",
+  "level": 1,
+  "fromLang": "he",
+  "stack": "boxPlace",
+  "clip": 122,
+  "exercise": 47
+ },
+ {
+  "en": "Were the boxes on the piano?",
+  "he": "האם הקופסאות היו על הפסנתר?",
+  "focus": "[Were] the boxes on the piano?",
+  "level": 2,
+  "fromLang": "he",
+  "stack": "boxPlace",
+  "clip": 123,
+  "exercise": 47
+ },
+ {
+  "en": "Where were the boxes?",
+  "he": "איפה היו הקופסאות?",
+  "focus": "[Where] [were] the boxes?",
+  "level": 3,
+  "fromLang": "he",
+  "stack": "boxPlace",
+  "clip": 124,
+  "exercise": 47
  },
  {
   "en": "Which box did the key open?",
@@ -876,7 +1236,7 @@ button,a,select{touch-action:manipulation}
   "level": 3,
   "fromLang": "he",
   "clip": 70,
-  "exercise": 36
+  "exercise": 48
  },
  {
   "en": "The key opened the box with the blue star.",
@@ -885,7 +1245,37 @@ button,a,select{touch-action:manipulation}
   "level": 2,
   "fromLang": "he",
   "clip": 71,
-  "exercise": 36
+  "exercise": 48
+ },
+ {
+  "en": "The teacher opened the door.",
+  "he": "המורה פתח את הדלת.",
+  "focus": "The teacher [opened] the door.",
+  "level": 1,
+  "fromLang": "he",
+  "stack": "openedDoor",
+  "clip": 125,
+  "exercise": 49
+ },
+ {
+  "en": "Did the teacher open the door?",
+  "he": "האם המורה פתח את הדלת?",
+  "focus": "[Did] the teacher [open] the door?",
+  "level": 2,
+  "fromLang": "he",
+  "stack": "openedDoor",
+  "clip": 126,
+  "exercise": 49
+ },
+ {
+  "en": "What did the teacher open?",
+  "he": "מה המורה פתח?",
+  "focus": "[What] [did] the teacher [open]?",
+  "level": 3,
+  "fromLang": "he",
+  "stack": "openedDoor",
+  "clip": 127,
+  "exercise": 49
  },
  {
   "en": "The tickets were inside.",
@@ -895,7 +1285,7 @@ button,a,select{touch-action:manipulation}
   "fromLang": "he",
   "clip": 72,
   "timeGroup": "tickets",
-  "exercise": 37
+  "exercise": 50
  },
  {
   "en": "The tickets are inside.",
@@ -905,7 +1295,7 @@ button,a,select{touch-action:manipulation}
   "fromLang": "he",
   "clip": 87,
   "timeGroup": "tickets",
-  "exercise": 37
+  "exercise": 50
  },
  {
   "en": "The tickets will be inside.",
@@ -915,7 +1305,7 @@ button,a,select{touch-action:manipulation}
   "fromLang": "he",
   "clip": 88,
   "timeGroup": "tickets",
-  "exercise": 37
+  "exercise": 50
  },
  {
   "en": "Where did they find the tickets?",
@@ -924,7 +1314,7 @@ button,a,select{touch-action:manipulation}
   "level": 2,
   "fromLang": "he",
   "clip": 73,
-  "exercise": 38
+  "exercise": 51
  },
  {
   "en": "Alex left them there that morning.",
@@ -933,7 +1323,7 @@ button,a,select{touch-action:manipulation}
   "level": 2,
   "fromLang": "en",
   "clip": 74,
-  "exercise": 38
+  "exercise": 51
  },
  {
   "en": "They found the tickets just in time for the show.",
@@ -942,7 +1332,7 @@ button,a,select{touch-action:manipulation}
   "level": 3,
   "fromLang": "he",
   "clip": 75,
-  "exercise": 38
+  "exercise": 51
  },
  {
   "en": "Ben found a scarf after the show.",
@@ -951,7 +1341,7 @@ button,a,select{touch-action:manipulation}
   "level": 1,
   "fromLang": "en",
   "clip": 76,
-  "exercise": 39
+  "exercise": 52
  },
  {
   "en": "Where was the scarf?",
@@ -960,7 +1350,7 @@ button,a,select{touch-action:manipulation}
   "level": 2,
   "fromLang": "he",
   "clip": 77,
-  "exercise": 40
+  "exercise": 53
  },
  {
   "en": "It was under a chair.",
@@ -969,7 +1359,37 @@ button,a,select{touch-action:manipulation}
   "level": 1,
   "fromLang": "he",
   "clip": 78,
-  "exercise": 40
+  "exercise": 53
+ },
+ {
+  "en": "The scarf was under a chair.",
+  "he": "הצעיף היה מתחת לכיסא.",
+  "focus": "The scarf [was] under a chair.",
+  "level": 1,
+  "fromLang": "en",
+  "timeGroup": "scarfTime",
+  "clip": 128,
+  "exercise": 54
+ },
+ {
+  "en": "The scarf is under a chair.",
+  "he": "הצעיף מתחת לכיסא.",
+  "focus": "The scarf [is] under a chair.",
+  "level": 2,
+  "fromLang": "en",
+  "timeGroup": "scarfTime",
+  "clip": 129,
+  "exercise": 54
+ },
+ {
+  "en": "The scarf will be under a chair.",
+  "he": "הצעיף יהיה מתחת לכיסא.",
+  "focus": "The scarf [will be] under a chair.",
+  "level": 2,
+  "fromLang": "en",
+  "timeGroup": "scarfTime",
+  "clip": 130,
+  "exercise": 54
  },
  {
   "en": "Where did Ben find the scarf?",
@@ -978,7 +1398,7 @@ button,a,select{touch-action:manipulation}
   "level": 2,
   "fromLang": "he",
   "clip": 79,
-  "exercise": 41
+  "exercise": 55
  },
  {
   "en": "Ben did not find it on the chair.",
@@ -987,7 +1407,7 @@ button,a,select{touch-action:manipulation}
   "level": 3,
   "fromLang": "he",
   "clip": 80,
-  "exercise": 41
+  "exercise": 55
  }
 ]</script>
 <script>
@@ -998,7 +1418,7 @@ const byId=id=>document.getElementById(id);
 const rows=JSON.parse(byId('items').textContent);
 const stage=document.querySelector('.stage');
 const controller=new URLSearchParams(location.search).has('teacherRemote');
-const memoryKey='teachers:8:yellow-tag:v2';
+const memoryKey='teachers:8:yellow-tag:v3';
 const totalSlides=2*rows.length;
 const exerciseCount=rows[rows.length-1].exercise;
 const exerciseAt=slide=>rows[Math.floor((slide-1)/2)].exercise;
@@ -1006,12 +1426,13 @@ const reviewStart=2*rows.findIndex(r=>r.clip===76)+1;
 const timeLabels=['עבר','הווה','עתיד'];
 const byClip=new Map(rows.map(row=>[row.clip,row]));
 const comparisons={
- bag:[6,81,82], key:[29,83,84], door:[59,85,86], tickets:[72,87,88]
+ bag:[6,81,82], key:[29,83,84], door:[59,85,86], tickets:[72,87,88],
+ bagOpen:[95,96,97], mapTime:[107,108,109], scarfTime:[128,129,130]
 };
 const parts=[
- {start:1,last:88,label:'A',name:'התיק שנמצא'},
- {start:89,last:142,label:'B',name:'בעקבות הרמזים'},
- {start:143,last:176,label:'C',name:'פתרון התעלומה'}
+ {start:1,last:118,label:'A',name:'התיק שנמצא'},
+ {start:119,last:202,label:'B',name:'בעקבות הרמזים'},
+ {start:203,last:260,label:'C',name:'פתרון התעלומה'}
 ];
 const levels=['','A1.3','A2.1','A2.2'];
 const guides={
@@ -1047,11 +1468,11 @@ function phrase(row,lang,cls='sentence'){
  }
  return node;
 }
-function timeComparison(frame,row,reveal){
- const group=comparisons[row.timeGroup].map(id=>byClip.get(id));
+function comparison(frame,row,reveal){
+ const group=row.timeGroup?comparisons[row.timeGroup].map(id=>byClip.get(id)):rows.filter(t=>t.stack===row.stack);
  const step=group.indexOf(row);
  const toEnglish=row.fromLang==='he';
- const cue=toEnglish?'תרגמו לאנגלית ב'+timeLabels[step]:'תרגמו לעברית את השורה האחרונה';
+ const cue=toEnglish?(row.timeGroup?'תרגמו לאנגלית ב'+timeLabels[step]:'תרגמו לאנגלית'):'תרגמו לעברית את השורה האחרונה';
  frame.append(element('p','prompt',cue));
  // The shared player measures this slot across all six states of a comparison.
  const slot=element('div','answer-slot time-translation');
@@ -1061,9 +1482,12 @@ function timeComparison(frame,row,reveal){
  const stack=element('div','question-build compact-question time-rows');
  for(const [j,entry] of group.entries()){
    const line=element('div','question-build-line');
-   const label=element('span','time-label',timeLabels[j]);
-   label.lang='he';label.dir='rtl';
-   line.append(phrase(entry,'en','stack-text'),label);
+   line.append(phrase(entry,'en','stack-text'));
+   if(row.timeGroup){
+     const label=element('span','time-label',timeLabels[j]);
+     label.lang='he';label.dir='rtl';
+     line.append(label);
+   }
    if(j>step||(toEnglish&&!reveal&&j===step))line.setAttribute('aria-hidden','true');
    else if(j<step)line.classList.add('prior');
    stack.append(line);
@@ -1076,32 +1500,21 @@ function timeComparison(frame,row,reveal){
 }
 for(const [i,row] of rows.entries()){
  const dest=row.fromLang==='he'?'en':'he';
- const group=row.stack?rows.filter(r=>r.stack===row.stack):null;
+ const group=row.stack||row.timeGroup;
  for(const reveal of [false,true]){
    const slide=element('section','slide exercise'+(i===0?' cover':'')+(group?' cumulative':''));
    slide.hidden=true;slide.id='slide-'+(2*i+1+Number(reveal));
    slide.dataset.exercise=String(row.exercise);slide.dataset.task=String(i+1);slide.dataset.pair=row.timeGroup||row.stack||slide.dataset.task;slide.dataset.state=reveal?'answer':'prompt';
    const frame=element('div','frame');
-   if(row.timeGroup){
-     slide.classList.add('cumulative','time-comparison');
+   if(group){
+     if(row.timeGroup)slide.classList.add('time-comparison');
      if(row.fromLang==='he')slide.classList.add('to-english');
-     timeComparison(frame,row,reveal);
+     comparison(frame,row,reveal);
      slide.append(frame);stage.append(slide);
      continue;
    }
-   const prompt=element('p','prompt',group?'תרגמו לעברית את השורה האחרונה':dest==='he'?'תרגמו לעברית':'תרגמו לאנגלית');
-   frame.append(prompt);
-   if(group){
-     const stack=element('div','question-build compact-question');
-     for(const [j,entry] of group.entries()){
-       const line=element('div','question-build-line');
-       const content=phrase(entry,'en','stack-text');
-       if(j>group.indexOf(row))line.setAttribute('aria-hidden','true');
-       else if(row!==entry)line.classList.add('prior');
-       line.append(content);stack.append(line);
-     }
-     frame.append(stack);
-   }else frame.append(phrase(row,row.fromLang));
+   frame.append(element('p','prompt',dest==='he'?'תרגמו לעברית':'תרגמו לאנגלית'));
+   frame.append(phrase(row,row.fromLang));
    const slot=element('div','answer-slot');
    if(reveal){
      slot.append(phrase(row,dest));
@@ -1119,15 +1532,25 @@ for(const part of parts){
 }
 jump.add(new Option('חזרה – אם יהיה זמן'+range(reviewStart,totalSlides),String(reviewStart)));
 jump.onchange=()=>{location.hash='slide-'+jump.value;jump.blur()};
+// Keep old saved positions and previously shared classroom links on their original sentence.
+function migrateStep(step,version){
+ if(!Number.isInteger(step)||step<1)return 0;
+ if(step>(version===1?160:176))return 0;
+ const row=version===1?byClip.get(Math.ceil(step/2)):rows.filter(r=>r.clip<=88)[Math.floor((step-1)/2)];
+ return row?2*rows.indexOf(row)+(step%2===1?1:2):0;
+}
+const pageURL=new URL(location.href);
+if(['exercises-41','full-176','time-be-2500','motion-2500'].includes(pageURL.searchParams.get('v'))){
+ const step=migrateStep(Number(location.hash.match(/^#slide-(\d+)$/)?.[1]),pageURL.searchParams.get('v')==='motion-2500'?1:2);
+ pageURL.searchParams.set('v','exercises-55');
+ if(step)pageURL.hash='slide-'+step;
+ history.replaceState(null,'',pageURL);
+}
 if(!controller&&!location.hash){
  try{
-   let saved=Number(localStorage.getItem(memoryKey));
-   if(!saved){
-     const old=Number(localStorage.getItem('teachers:8:yellow-tag:v1'));
-     if(Number.isInteger(old)&&old>=1&&old<=160){
-       saved=2*rows.indexOf(byClip.get(Math.ceil(old/2)))+(old%2===1?1:2);
-     }
-   }
+   const saved=Number(localStorage.getItem(memoryKey))||
+    migrateStep(Number(localStorage.getItem('teachers:8:yellow-tag:v2')),2)||
+    migrateStep(Number(localStorage.getItem('teachers:8:yellow-tag:v1')),1);
    if(Number.isInteger(saved)&&saved>1&&saved<=totalSlides)history.replaceState(null,'','#slide-'+saved);
  }catch{}
 }
