@@ -155,6 +155,12 @@
     .roster tr[data-person]:hover,.roster tr[data-person]:hover button{background:var(--tint)}
     .roster small{display:none}
     .foot{padding:14px 20px}
+    .rosterInfo{margin:0 18px 14px;gap:8px}
+    .rosterInfo button{padding:6px 10px;font-size:14px}
+    .archivedRow{padding:12px 0;border-top:1px solid var(--border)}
+    .archivedRow b,.personName{overflow-wrap:anywhere}
+    .archivedRow button{flex-shrink:0}
+    .teacherAction{border-top:1px solid var(--border);margin-top:18px;padding-top:16px}
     dialog{background:var(--paper);border:0;border-radius:21px;padding:0;box-shadow:0 20px 80px #041b3850;
       color:var(--ink);width:min(94vw,510px);max-width:100%;max-height:91vh;max-height:91dvh;overscroll-behavior:contain}
     dialog::backdrop{background:#05152980;backdrop-filter:blur(3px)}
@@ -493,9 +499,9 @@
     }
     const guides = {
       login: [
-        'נכנסים דרך הקישור המלא שקיבלתם מהרכז. מקלידים את ארבע הספרות האחרונות של תעודת הזהות, כולל אפס בתחילת המספר.',
+        'נכנסים דרך הקישור המלא שקיבלתם מהמנהל. מקלידים את ארבע הספרות האחרונות של תעודת הזהות, כולל אפס בתחילת המספר.',
         'במכשיר משותף מבטלים את הסימון <strong>לזכור אותי</strong>. בסיום לוחצים על <strong>החלף משתמש</strong>.',
-        'אם מופיעה בקשה למזהה נוסף, פונים לרכז לקבלת מזהה המורה. אין לשלוח מספר תעודת זהות מלא.'
+        'אם מופיעה בקשה למזהה נוסף, פונים למנהל לקבלת מזהה המורה. אין לשלוח מספר תעודת זהות מלא.'
       ],
       manager: [
         'קישור זה מיועד למנהל בלבד. מזינים את קוד הניהול האישי בן שמונה הספרות שנמסר בנפרד.',
@@ -506,12 +512,13 @@
         '<strong>בחרו חודש.</strong> אפשר לדפדף בחצים או ללחוץ על שם החודש. בחודש חדש נטענים השיבוצים האחרונים בלי ההערות ובלי אישור קודם.',
         '<strong>בדקו את השיבוצים.</strong> להחלפת תלמיד בלבד לחצו על ״החלף תלמיד״. לשינוי יום, שעה או הערה ולמחיקה לחצו על העיפרון.',
         '<strong>הוסיפו שעה</strong> לכל מפגש קבוע. כל שיבוץ נספר כשעה אחת. השתמשו בשם פרטי, באות הראשונה של שם המשפחה ובכיתה בלבד.',
-        '<strong>אשרו את המערכת.</strong> כל שמירת שינוי יוצרת טיוטה שהרכז רואה. שכפול שטרם נשמר מוצג רק לכם. אחרי עריכת דיווח שאושר יש לאשר שוב.'
+        '<strong>אשרו את המערכת.</strong> כל שמירת שינוי יוצרת טיוטה שהמנהל רואה. שכפול שטרם נשמר מוצג רק לכם. אחרי עריכת דיווח שאושר יש לאשר שוב.'
       ],
       team: [
         '<strong>בחרו חודש</strong> ובדקו את היקף הדיווח ואת מספר האישורים. הסכומים כוללים טיוטות שמורות. שיבוצים שהועתקו וטרם נשמרו אינם נספרים.',
         '<strong>סננו לפי מצב</strong> או חפשו שם. ״הושלם״ מתייחס למספר השעות. ״אושר״ מציין שהמורה אישר את הדיווח.',
-        '<strong>לחצו על שם מורה</strong> לצפייה בפירוט. לחצו על רענון כדי לקלוט שינויים חדשים.',
+        '<strong>לחצו על שם מורה</strong> לצפייה בפירוט. דיווחים לחודש הנבחר מופיעים בראש הרשימה, מהעדכני ביותר. הרשימה מתעדכנת מדי דקה כשהמסך פתוח. אפשר גם לרענן מיד.',
+        '<strong>הסרת מורה.</strong> לחצו על שם המורה, בחרו ״הסרת מורה מהרשימה״ ואשרו. הגישה תיחסם והשם יוסר מהדוחות ומהסיכומים בכל החודשים. הדיווחים יישמרו. לשחזור בחרו ״מורים שהוסרו״ מעל הרשימה.',
         '<strong>מכסה חסרה</strong> אינה נחשבת לאפס. בעל הגיליון יכול למלא את העמודה MonthlyQuota בלשונית Teachers. הפער מחושב בנפרד לכל מורה בעל מכסה.',
         '<strong>ייצוא לאקסל</strong> כולל את כל הצוות לחודש הנבחר, גם כשיש סינון. הקובץ מכיל פרטי תלמידים ויש לשמור אותו במקום מורשה בלבד.'
       ]
@@ -596,9 +603,9 @@
       $('loading').hidden=true;$('welcome').hidden=true;$('workspace').hidden=false;
       $('brandTitle').textContent='שעות פרטניות';$('school').textContent='קרית הרצוג – בני ברק';
       $('logout').hidden=false;$('toggle').hidden=u.role!=='coordinator';
-      $('toggle').innerHTML=team?icon('cal')+'הדיווח שלי':icon('group')+'תצוגת רכז';
+      $('toggle').innerHTML=team?icon('cal')+'הדיווח שלי':icon('group')+'תצוגת מנהל';
       $('greeting').textContent=team?'מעקב צוות ההוראה':'שלום, '+u.name;
-      $('introText').textContent=team?'כניסת מנהל · '+u.name:'הדיווח החודשי שלי';
+      $('introText').textContent=team?'תצוגת מנהל · '+u.name:'הדיווח החודשי שלי';
       $('prev').disabled=data.month==='2000-01';$('next').disabled=data.month==='2099-12';
       $('choose').innerHTML=icon('cal')+'<b>'+label(data.month)+'</b>';
       $('choose').setAttribute('aria-label','בחירת חודש, '+data.month);
@@ -625,7 +632,7 @@
       const sub=q===null?'טרם הוגדרה מכסה':q===0?'ללא מכסת חובה':n===q?'הגעת למכסה החודשית':n>q?hours(n-q)+' מעבר למכסה':gapText(q-n);
       const status=r.approved?tag('ok','אושר'):r.source?tag('neutral','הועתק'):r.revision?tag('warn','טיוטה'):tag('neutral','טרם דווח');
       const note=r.source?`<div class="info">${icon('refresh')}<div><b>השיבוצים נטענו מ${label(r.source)}</b>
-        <p>אפשר להחליף תלמיד או לאשר ללא שינוי. רק לאחר שמירה או אישור יופיע הדיווח אצל הרכז.</p></div></div>`:'';
+        <p>אפשר להחליף תלמיד או לאשר ללא שינוי. רק לאחר שמירה או אישור יופיע הדיווח אצל המנהל.</p></div></div>`:'';
       $('content').innerHTML=`<div class="personal">
         <aside>
           <div class="meter card">
@@ -665,7 +672,7 @@
     function save(slots,approved){
       action('saveMonth',[session,data.month,{slots,approved,revision:data.report.revision}],res=>{
         closeModal();show(res,false);
-        toast(approved?'הדיווח אושר ונשמר אצל הרכז':'הטיוטה נשמרה. בסיום יש לאשר את החודש.');
+        toast(approved?'הדיווח אושר ונשמר אצל המנהל':'הטיוטה נשמרה. בסיום יש לאשר את החודש.');
         if(approved)window.scrollTo(0,0);
       });
     }
@@ -683,7 +690,7 @@
           <small>יש להזין שם פרטי ואות ראשונה של שם המשפחה בלבד, בצירוף הכיתה.</small></label>
         ${swap?'':`<label class="field">נושא או הערה <small style="display:inline">(לא חובה)</small>
           <input id="note" maxlength="180" autocomplete="off" value="${esc(item.note)}" placeholder="למשל, הכנה לבגרות"></label>`}
-        <p class="small">${r.approved?'שמירת השינוי תחזיר את החודש לטיוטה. לאחר מכן יש לאשר שוב.':'השינוי יישמר כטיוטה אצל הרכז עד לאישור החודש.'}</p>
+        <p class="small">${r.approved?'שמירת השינוי תחזיר את החודש לטיוטה. לאחר מכן יש לאשר שוב.':'השינוי יישמר כטיוטה אצל המנהל עד לאישור החודש.'}</p>
         <div class="modalfoot"><button type="submit" class="solid" id="saveEdit">${icon('check')}שמירת שיבוץ</button>
           ${old&&!swap?`<button type="button" class="danger" id="delete">${icon('trash')}מחיקה</button>`:''}
         </div>
@@ -749,21 +756,67 @@
             <select id="filter" aria-label="סינון דיווחים"><option value="">כל הצוות</option><option value="bad">טרם דווח</option>
               <option value="warn">חסרות שעות</option><option value="ok">הושלם</option><option value="draft">טיוטות</option>
               <option value="approved">אושרו</option><option value="unset">ללא מכסה מוגדרת</option></select></div>
+          <div class="rosterInfo between wrap small"><span>המדווחים בחודש זה מופיעים ראשונים, לפי העדכון האחרון</span>
+            ${data.archived?.length?`<button class="soft" id="archivedList">${icon('group')}מורים שהוסרו (${data.archived.length})</button>`:''}</div>
           <table class="roster"><thead><tr><th>שם המורה</th><th>מכסה</th><th>דווחו</th><th>מצב המכסה</th><th>אישור</th><th aria-label="פירוט"></th></tr></thead><tbody id="rows"></tbody></table>
           <div id="foot" class="foot small"></div>
-        </section>${guide('team','איך בודקים פערים ומייצאים דוח?')}`;
+        </section>${guide('team','איך מנהלים את רשימת המורים ומייצאים דוח?')}`;
       $('search').oninput=filterRows; $('filter').onchange=filterRows;
-      $('refresh').onclick=()=>loadMonth(data.month,true);
+      $('refresh').onclick=()=>action('getTeam',[session,data.month],refreshTeam);
+      if($('archivedList')) $('archivedList').onclick=showArchived;
       $('export').onclick=download;
       $('rows').onclick=e=>{
         const tr=e.target.closest('[data-person]');if(!tr)return;
         const r=rows[+tr.dataset.person];
         openModal(r.name,`<p class="between wrap"><b>${label(data.month)} · ${hours(r.slots.length)}</b>${tag(...status(r))}</p>
           <p class="small">${confirmation(r)} ${r.updatedAt?'· עדכון אחרון <bdi dir="ltr">'+esc(r.updatedAt)+'</bdi>':''}</p>
-          ${r.slots.length?r.slots.map((s,i)=>entry(s,i,false)).join(''):'<p>אין שיבוצים לחודש זה.</p>'}`);
+          ${r.slots.length?r.slots.map((s,i)=>entry(s,i,false)).join(''):'<p>אין שיבוצים לחודש זה.</p>'}
+          ${r.removable?`<div class="teacherAction"><button id="removeTeacher" class="danger wide">${icon('trash')}הסרת מורה מהרשימה</button></div>`:''}`);
+        if(r.removable) $('removeTeacher').onclick=()=>askArchive(r,true);
       };
       filterRows();
     }
+    function showArchived(){
+      openModal('מורים שהוסרו',`<p class="small">החזרה לרשימה תחדש את הגישה למערכת ותציג שוב את הדיווחים שנשמרו.</p>
+        ${data.archived.map((r,i)=>`<div class="archivedRow between wrap"><div><b>${esc(r.name)}</b> <small><bdi>${esc(r.id)}</bdi></small></div>
+        <button class="soft" data-restore="${i}" aria-label="החזרת ${esc(r.name)} לרשימה">החזרה לרשימה</button></div>`).join('')}`);
+      $('body').querySelectorAll('[data-restore]').forEach(b=>b.onclick=()=>askArchive(data.archived[+b.dataset.restore],false));
+    }
+    function askArchive(person,remove){
+      openModal(remove?'הסרת מורה מהרשימה':'החזרת מורה לרשימה',`
+        <p class="personName"><strong>${esc(person.name)}</strong> <small><bdi>${esc(person.id)}</bdi></small></p>
+        <p>${remove?'להסיר את המורה מרשימת הצוות בכל החודשים? הגישה למערכת תיחסם והדיווחים יוסרו מהסיכומים ומהייצוא.':'להחזיר את המורה לרשימת הצוות? הגישה למערכת תחודש והדיווחים ייכללו שוב בסיכומים ובייצוא.'}</p>
+        ${remove?'<p class="small">הדיווחים יישמרו. אפשר להחזיר את המורה דרך ״מורים שהוסרו״.</p>':''}
+        <div class="modalfoot wrap"><button id="cancelArchive">ביטול</button>
+        <button id="confirmArchive" class="${remove?'danger':'solid'}">${remove?'אישור הסרה':'אישור החזרה'}</button></div>`);
+      $('cancelArchive').onclick=closeModal;
+      $('cancelArchive').focus();
+      $('confirmArchive').onclick=()=>action('setTeacherArchived',[session,data.month,person.id,person.name,remove],res=>{
+        closeModal();refreshTeam(res);
+        toast(person.name+(remove?' הוסר מהרשימה. הדיווחים נשמרו.':' הוחזר לרשימת הצוות.'));
+      });
+    }
+    function refreshTeam(next){
+      const q=$('search').value, f=$('filter').value;
+      show(next,true);
+      $('search').value=q; $('filter').value=f; filterRows();
+    }
+    // בעת רענון ברקע לא מפריעים להקלדה, לחלון פתוח, למעבר לחודש אחר או ליציאה.
+    async function pollTeam(){
+      const current=data;
+      const ready=()=>team && data===current && session && !pending && !$('modal').open &&
+        !document.hidden && !['INPUT','SELECT'].includes(document.activeElement?.tagName);
+      try {
+        if(ready()){
+          const next=await server('getTeam',session,current.month);
+          if(ready() && JSON.stringify(next)!==JSON.stringify(current)) refreshTeam(next);
+        }
+      } catch(e){
+        if(ready() && (e.code==='AUTH'||e.code==='FORBIDDEN')) signedOut(e.message);
+        else if(ready()) toast('הרענון האוטומטי נכשל. לחצו על רענון לעדכון הרשימה.');
+      } finally { setTimeout(pollTeam,60000); }
+    }
+    setTimeout(pollTeam,60000);
     function filterRows(){
       const q=$('search').value.trim().toLocaleLowerCase(), filter=$('filter').value;
       let n=0;
@@ -823,13 +876,13 @@
       if(local && typeof local.token==='string' && local.token){
         remember=true;session=local.token;loadMonth('',false);
       }else{
-        signedOut(teamKey?'':'יש לפתוח את הקישור המלא שקיבלתם מהרכז, כולל החלק שאחרי הסולמית.');
+        signedOut(teamKey?'':'יש לפתוח את הקישור המלא שקיבלתם מהמנהל, כולל החלק שאחרי הסולמית.');
         if(!teamKey)$('enter').disabled=true;
       }
     }
     if(window.google?.script?.run && google.script.url) google.script.url.getLocation(start);
     else {
-      signedOut('כדי לדווח יש לפתוח בדפדפן את קישור הצוות שקיבלתם מהרכז.');
+      signedOut('כדי לדווח יש לפתוח בדפדפן את קישור הצוות שקיבלתם מהמנהל.');
       $('digits').disabled=$('enter').disabled=$('remember').disabled=true;
     }
   </script>
