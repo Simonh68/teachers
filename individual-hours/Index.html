@@ -74,10 +74,13 @@
     .login .hint{margin:0 0 26px;color:var(--quiet)}
     .label,label.field{display:block;font-size:15px;font-weight:600}
     .pin{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;direction:ltr;position:relative;margin:11px 0 15px}
-    .pin input{position:absolute;top:0;bottom:0;left:0;right:0;height:100%;opacity:.001;font-size:24px;cursor:text}
+    .pin input{position:absolute;z-index:1;top:0;bottom:0;left:0;right:0;height:100%;opacity:.001;font-size:24px;cursor:text}
     .pin span{border:1px solid var(--border);border-radius:14px;display:grid;place-items:center;height:70px;
       font-size:30px;font-weight:700;background:var(--tint);color:var(--ink)}
     .pin span:empty:before{content:'';height:2px;width:17px;border-radius:10px;background:var(--border)}
+    .pin.managerPin{grid-template-columns:repeat(8,minmax(0,1fr));gap:5px}
+    .pin.managerPin span{height:55px;border-radius:9px;font-size:21px}
+    .managerPin span:empty:before{width:11px}
     .pin:focus-within span.active{border-color:var(--blue);box-shadow:0 0 0 3px var(--wash);background:var(--paper)}
     .remember{display:flex;align-items:center;gap:9px;color:var(--quiet);font-size:15px;margin:0 0 19px;cursor:pointer}
     .remember input{width:18px;height:18px;min-height:0;margin:0;accent-color:var(--primary)}
@@ -300,16 +303,15 @@
     <section class="welcome card" id="welcome" hidden>
       <form id="login" class="login">
         <div class="kicker" id="loginMonth"></div>
-        <h1>שעות פרטניות</h1>
-        <p class="hint">דיווח חודשי לצוות ההוראה</p>
-        <label class="label" for="digits">הזינו 4 ספרות אחרונות של תעודת הזהות</label>
+        <h1 id="loginTitle">שעות פרטניות</h1>
+        <p class="hint" id="loginHint">דיווח חודשי לצוות ההוראה</p>
+        <label class="label" id="pinLabel" for="digits">הזינו 4 ספרות אחרונות של תעודת הזהות</label>
         <div class="pin" id="pin">
           <span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span>
           <input id="digits" type="password" inputmode="numeric" dir="ltr" autocomplete="off" pattern="[0-9]{4}" required maxlength="4" enterkeyhint="go" aria-describedby="loginError">
         </div>
         <label id="idBox" hidden class="field">מזהה מורה<input id="teacherId" maxlength="100" autocomplete="off"></label>
-        <label id="keyBox" hidden class="field">קוד רכז<input id="secret" type="password" autocomplete="off"></label>
-        <label class="remember"><input id="remember" type="checkbox" checked> לזכור אותי במכשיר הפרטי שלי</label>
+        <label class="remember" id="rememberBox"><input id="remember" type="checkbox" checked> לזכור אותי במכשיר הפרטי שלי</label>
         <div class="error" id="loginError" role="alert"></div>
         <button class="solid wide" id="enter">כניסה למערכת</button>
         <div class="privacy inline" id="privacy"></div>
@@ -427,6 +429,7 @@
     }
     const device = read(keyName+'.device') || Array.from(crypto.getRandomValues(new Uint8Array(16)),b=>b.toString(16).padStart(2,'0')).join('');
     write(keyName+'.device',device);
+    let managerPortal=false, pinLength=4;
     let session='', teamKey='', data=null, team=false, pending=false, remember=false, toastTimer;
     const time = (d,p) => (p===1 && data.bells.first[d]) || data.bells.regular[p-1];
     function toast(msg) {
@@ -479,7 +482,6 @@
         if(e.code==='AUTH' || e.code==='FORBIDDEN') {signedOut(e.message);return}
         if(fn==='signIn') {
           if(e.code==='ID'){$('idBox').hidden=false;$('teacherId').required=true;$('teacherId').focus()}
-          else if(e.code==='SECRET'){$('keyBox').hidden=false;$('secret').required=true;$('secret').focus()}
           else { $('digits').focus(); $('digits').select(); }
         }
         if(!data && session) {
@@ -494,6 +496,11 @@
         'נכנסים דרך הקישור המלא שקיבלתם מהרכז. מקלידים את ארבע הספרות האחרונות של תעודת הזהות, כולל אפס בתחילת המספר.',
         'במכשיר משותף מבטלים את הסימון <strong>לזכור אותי</strong>. בסיום לוחצים על <strong>החלף משתמש</strong>.',
         'אם מופיעה בקשה למזהה נוסף, פונים לרכז לקבלת מזהה המורה. אין לשלוח מספר תעודת זהות מלא.'
+      ],
+      manager: [
+        'קישור זה מיועד למנהל בלבד. מזינים את קוד הניהול האישי בן שמונה הספרות שנמסר בנפרד.',
+        'עם הכניסה נפתח דוח הצוות. כדי לדווח שעות אישיות לוחצים על ״הדיווח שלי״.',
+        'הכניסה כמנהל נפרדת מכניסת המורה. בסיום לוחצים על ״יציאה מניהול״. בפתיחה מחדש יש להזין את הקוד שוב.'
       ],
       personal: [
         '<strong>בחרו חודש.</strong> אפשר לדפדף בחצים או ללחוץ על שם החודש. בחודש חדש נטענים השיבוצים האחרונים בלי ההערות ובלי אישור קודם.',
@@ -511,7 +518,7 @@
     };
     function steps(view){return '<ol class="steps">'+guides[view].map(t=>'<li>'+t+'</li>').join('')+'</ol>'}
     function guide(view,title){return `<details class="guide card"><summary>${title}</summary>${steps(view)}</details>`}
-    $('help').onclick=()=>openModal('הוראות שימוש',steps(!data?'login':team?'team':'personal'));
+    $('help').onclick=()=>openModal('הוראות שימוש',steps(!data?(managerPortal?'manager':'login'):team?'team':'personal'));
     $('help').innerHTML=icon('help')+'<span class="long">הוראות שימוש</span>';
     $('close').innerHTML=icon('close');
     $('loginMonth').innerHTML=icon('cal')+label(today);
@@ -521,32 +528,33 @@
     function drawPin(){
       const n=$('digits').value.length;
       document.querySelectorAll('#pin span').forEach((el,i)=>{
-        el.classList.toggle('active',i===Math.min(3,n)); el.textContent=i<n?'●':'';
+        el.classList.toggle('active',i===Math.min(pinLength-1,n)); el.textContent=i<n?'●':'';
       });
     }
     $('digits').oninput=()=>{
-      $('digits').value=$('digits').value.replace(/\D/g,'').slice(0,4);
-      ['teacherId','secret'].forEach(id=>{$(id).required=false;$(id).value='';$(id).parentElement.hidden=true});
+      $('digits').value=$('digits').value.replace(/\D/g,'').slice(0,pinLength);
+      $('teacherId').required=false;$('teacherId').value='';$('idBox').hidden=true;
       $('loginError').textContent=''; drawPin();
     };
     $('login').onsubmit=e=>{
       e.preventDefault();
-      if(!/^\d{4}$/.test($('digits').value))return;
-      remember=$('remember').checked;
-      const req={device,key:teamKey,digits:$('digits').value,teacherId:$('teacherId').value.trim(),secret:$('secret').value};
+      if($('digits').value.length!==pinLength || !/^\d+$/.test($('digits').value))return;
+      remember=!managerPortal && $('remember').checked;
+      const req={device,key:teamKey,digits:$('digits').value,teacherId:$('teacherId').value.trim(),portal:managerPortal?'manager':'teacher'};
       action('signIn',[req],res=>{
         session=res.token;delete res.token;
-        $('login').reset(); drawPin(); show(res,false);
+        $('login').reset(); drawPin(); show(res,managerPortal);
       });
     };
     function signedOut(msg=''){
-      write(keyName,null); session=''; remember=false; data=null; team=false;
+      if(!managerPortal)write(keyName,null);
+      session=''; remember=false; data=null; team=false;
       $('modal').close(); $('body').textContent=''; $('content').textContent='';
       $('introText').textContent='';$('greeting').textContent='';$('workspace').hidden=true;
       $('loading').hidden=true; $('welcome').hidden=false; $('toggle').hidden=true; $('logout').hidden=true;
       $('topbar').classList.toggle('management',false);$('main').classList.toggle('withApprove',false);
       $('brandTitle').textContent='ישיבת בני עקיבא קרית הרצוג';$('school').textContent='בני ברק';
-      $('login').reset();$('digits').oninput();$('loginError').textContent=msg;
+      $('login').reset();$('digits').oninput();$('loginError').textContent=managerPortal && msg==='יש להיכנס שוב דרך קישור הצוות.'?'תוקף הכניסה לניהול פג. יש להזין את קוד המנהל מחדש.':msg;
       $('toast').hidden=true;window.scrollTo(0,0);
     }
     $('logout').onclick=async()=>{
@@ -556,8 +564,11 @@
       catch(e){if(e.code!=='AUTH')$('loginError').textContent='המכשיר נותק מקומית. לא התקבל אישור לניתוק מהשרת.'}
       finally{busy(false)}
     };
+    window.addEventListener('pageshow',event=>{
+      if(event.persisted && managerPortal && session) signedOut();
+    });
     window.addEventListener('storage',e=>{
-      if(e.key===keyName && remember && session && JSON.parse(e.newValue||'null')?.token!==session) location.reload();
+      if(!managerPortal && e.key===keyName && remember && session && JSON.parse(e.newValue||'null')?.token!==session) location.reload();
     });
     function loadMonth(month,isTeam=team) {
       if(!session)return;
@@ -579,7 +590,7 @@
     function show(result,isTeam){
       data=result; team=isTeam;
       const u=data.user;
-      if(remember && !write(keyName,JSON.stringify({token:session,id:u.id,name:u.name,quota:u.quota,role:u.role}))){
+      if(!managerPortal && remember && !write(keyName,JSON.stringify({token:session,id:u.id,name:u.name,quota:u.quota,role:u.role}))){
         toast('הדפדפן לא מאפשר לזכור את הכניסה במכשיר זה.');
       }
       $('loading').hidden=true;$('welcome').hidden=true;$('workspace').hidden=false;
@@ -587,7 +598,7 @@
       $('logout').hidden=false;$('toggle').hidden=u.role!=='coordinator';
       $('toggle').innerHTML=team?icon('cal')+'הדיווח שלי':icon('group')+'תצוגת רכז';
       $('greeting').textContent=team?'מעקב צוות ההוראה':'שלום, '+u.name;
-      $('introText').textContent=team?'דיווחי הצוות ופערים במכסה החודשית':'הדיווח החודשי שלי';
+      $('introText').textContent=team?'כניסת מנהל · '+u.name:'הדיווח החודשי שלי';
       $('prev').disabled=data.month==='2000-01';$('next').disabled=data.month==='2099-12';
       $('choose').innerHTML=icon('cal')+'<b>'+label(data.month)+'</b>';
       $('choose').setAttribute('aria-label','בחירת חודש, '+data.month);
@@ -788,6 +799,25 @@
     }
     function start(location){
       teamKey=(location.hash||'').replace(/^#/,'');
+      managerPortal=location.parameter?.view==='manager';
+      if(managerPortal){
+        // Never load, clear or replace the remembered teacher session from the manager link.
+        pinLength=8;
+        $('loginTitle').textContent='כניסת מנהל';
+        $('loginHint').textContent='שעות פרטניות · מעקב אחר דיווחי הצוות';
+        $('pinLabel').textContent='הזינו קוד ניהול אישי בן 8 ספרות';
+        $('pin').classList.toggle('managerPin',true);
+        $('digits').maxLength=pinLength;
+        $('digits').pattern='[0-9]{8}';
+        for(let i=0;i<4;i++){const box=document.createElement('span');box.setAttribute('aria-hidden','true');$('pin').append(box)}
+        $('rememberBox').hidden=true;
+        $('enter').innerHTML='כניסה לניהול '+icon('arrow');
+        $('logout').innerHTML=icon('back')+'יציאה מניהול';
+        $('privacy').innerHTML=icon('shield')+'הקוד נדרש בכל כניסה לניהול';
+        signedOut(teamKey?'':'נדרש הקישור האישי המלא למנהל, כולל החלק שאחרי הסולמית.');
+        $('enter').disabled=!teamKey;
+        return;
+      }
       let local;
       try {local=JSON.parse(read(keyName)||'null')}catch{local=null}
       if(local && typeof local.token==='string' && local.token){
