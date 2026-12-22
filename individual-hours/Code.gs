@@ -1,0 +1,384 @@
+/**
+ * שעות פרטניות • ישיבת בני עקיבא קרית הרצוג – בני ברק
+ * התקנה בגיליון פרטי של המנהל, בתפריט תוספים > Apps Script
+ * 1. הדביקו את הקוד כאן והוסיפו קובץ HTML בשם Index. שמרו ורעננו את הגיליון.
+ * 2. בגיליון בחרו ״שעות פרטניות״ > ״הכנת הגיליון״ ואשרו את ההרשאות.
+ * 3. מלאו Teachers ובחרו ״בדיקת רשימת המורים״. אין לשתף את הגיליון עם המורים.
+ * 4. Deploy > New deployment > Web app > Execute as Me > Anyone.
+ * 5. שתפו רק עם הצוות את הקישור המלא מתפריט ״שעות פרטניות״ בגיליון.
+ *    הכתובת לבדה, בלי החלק שאחרי הסולמית, אינה מספיקה לכניסה ראשונה.
+ * מומלץ להגדיר סוד נוסף לרכזים ב-Project Settings > Script Properties
+ * בשם COORDINATOR_SECRET. העבירו אותו לרכזים בנפרד. אין להוסיף אותו לקוד.
+ * כל שינוי בשעות הצלצול או בקוד מחייב עדכון גרסה בפריסה הקיימת.
+ */
+const TZ_ = 'Asia/Jerusalem';
+const HEADERS_ = {
+  Teachers: ['TeacherID', 'FullName', 'MonthlyQuota', 'Last4ID', 'Role'],
+  Reports: ['Month', 'TeacherID', 'TeacherName', 'SlotsJSON', 'Approved', 'UpdatedAt']
+};
+// תחילת שיעור 1 מאוחרת בימים ב׳ וה׳. זמני שאר השיעורים זהים.
+const BELLS_ = {
+  regular: ['08:50–09:30', '09:30–10:10', '10:25–11:05', '11:05–11:45',
+            '12:00–12:40', '12:40–13:20', '14:00–14:45', '14:45–15:30'],
+  first: {2: '09:00–09:30', 5: '09:00–09:30'}
+};
+const MONTH_ = /^20\d{2}-(0[1-9]|1[0-2])$/;
+const SESSION_MS_ = 90 * 86400000;
+const props_ = () => PropertiesService.getScriptProperties();
+
+function doGet() {
+  return HtmlService.createHtmlOutputFromFile('Index')
+    .setTitle('שעות פרטניות | ישיבת בני עקיבא קרית הרצוג – בני ברק')
+    .addMetaTag('viewport', 'width=device-width, initial-scale=1, viewport-fit=cover');
+}
+
+// פעולות מנהל זמינות מהגיליון בלבד. קו תחתון בסוף שם מסתיר פונקציה מ-google.script.run.
+function onOpen() {
+  SpreadsheetApp.getUi().createMenu('שעות פרטניות')
+    .addItem('הכנת הגיליון', 'setup_')
+    .addItem('בדיקת רשימת המורים', 'checkRoster_')
+    .addItem('קישור לצוות', 'staffLink_')
+    .addSeparator()
+    .addItem('החלפת קישור וניתוק כל המכשירים', 'rotateKey_')
+    .addToUi();
+}
+
+function setup_() {
+  const db = SpreadsheetApp.getActiveSpreadsheet();
+  const p = props_();
+  if (p.getProperty('DB_ID') && db.getId() !== p.getProperty('DB_ID')) {
+    throw Error('הפרויקט כבר מקושר לגיליון אחר.');
+  }
+  const names = Object.keys(HEADERS_);
+  // בדיקת התאמה לפני כתיבה. הפעלה חוזרת אינה מוחקת דיווחים או מורים.
+  names.forEach(name => {
+    const s = db.getSheetByName(name);
+    if (s && s.getLastRow() && !headersMatch_(s, name)) {
+      throw Error('הכותרות אינן מתאימות בלשונית ' + name + '. יש לתקן את שורה 1 קודם.');
+    }
+  });
+  db.setSpreadsheetTimeZone(TZ_);
+  names.forEach(name => {
+    const s = db.getSheetByName(name) || db.insertSheet(name);
+    const teacher = name === 'Teachers', cols = HEADERS_[name].length;
+    if (s.getMaxRows() < 2) s.insertRowsAfter(1, 1);
+    const n = s.getMaxRows() - 1;
+    s.setFrozenRows(1).setRightToLeft(true);
+    s.getRange(1, 1, 1, cols).setValues([HEADERS_[name]])
+      .setBackground('#123d62').setFontColor('#ffffff').setFontWeight('bold');
+    s.setRowHeight(1, 38);
+    (teacher ? [135, 210, 155, 130, 160] : [120, 140, 210, 380, 115, 200])
+      .forEach((width, i) => s.setColumnWidth(i + 1, width));
+    (teacher ? [1, 2, 4] : [1, 2, 3, 4]).forEach(c => s.getRange(2, c, n, 1).setNumberFormat('@'));
+    if (teacher) {
+      s.getRange(2, 3, n, 1).setDataValidation(SpreadsheetApp.newDataValidation()
+        .requireNumberBetween(0, 48).setAllowInvalid(false).build());
+      s.getRange(2, 5, n, 1).setDataValidation(SpreadsheetApp.newDataValidation()
+        .requireValueInList(['teacher', 'coordinator'], true).setAllowInvalid(false).build());
+      s.getRange('A1').setNote('מזהה קבוע וייחודי, גם במקרה של שינוי שם. אין למחזר מזהה.');
+      s.getRange('D1').setNote('ארבע ספרות כטקסט, כולל אפסים בהתחלה. אין להזין תעודת זהות מלאה.');
+    } else {
+      s.getRange(2, 6, n, 1).setNumberFormat('yyyy-mm-dd hh:mm:ss');
+      s.getRange(2, 4, n, 1).setWrapStrategy(SpreadsheetApp.WrapStrategy.CLIP);
+    }
+  });
+  p.setProperty('DB_ID', db.getId());
+  if (!p.getProperty('TEAM_KEY')) p.setProperty('TEAM_KEY', random_());
+  db.toast('הגיליון מוכן. יש למלא את Teachers ולבדוק את רשימת המורים.', 'שעות פרטניות', 8);
+}
+
+function checkRoster_() {
+  const ui = SpreadsheetApp.getUi();
+  try {
+    const list = teachers_(db_());
+    const repeated = list.filter(t => list.some(o => o.id !== t.id && o.pin === t.pin));
+    const issues = [];
+    const pending = list.filter(t => t.quota === null).length;
+    if (pending) issues.push('טרם הוגדרה מכסה עבור ' + pending + ' אנשי צוות.');
+    if (!list.some(t => t.role === 'coordinator')) issues.push('עדיין לא הוגדר רכז.');
+    if (repeated.length) issues.push('גם מזהה מורה יידרש בשורות ' + repeated.map(t => t.row).join(', ') + '.');
+    if (!props_().getProperty('COORDINATOR_SECRET')) issues.push('מומלץ להגדיר סוד נוסף לרכזים בהגדרות הפרויקט.');
+    ui.alert('נמצאו ' + list.length + ' אנשי צוות.\n' + issues.join('\n'));
+  } catch (e) { ui.alert(e.message); }
+}
+
+function staffLink_() {
+  const key = props_().getProperty('TEAM_KEY'), url = ScriptApp.getService().getUrl();
+  const ui = SpreadsheetApp.getUi();
+  if (!key) return ui.alert('תחילה יש לבחור בהכנת הגיליון.');
+  if (!url) return ui.alert('יש לפרוס תחילה את הפרויקט כיישום אינטרנט.');
+  const html = '<div dir="rtl" style="font:16px Arial;padding:10px">העתיקו את כל הקישור ושלחו לצוות בלבד.' +
+    '<textarea readonly dir="ltr" onclick="this.select()" style="width:100%;height:100px;display:block;margin-top:15px;word-break:break-all">' +
+    url + '#' + key + '</textarea></div>';
+  ui.showModalDialog(HtmlService.createHtmlOutput(html).setWidth(510).setHeight(180), 'קישור לצוות');
+}
+
+function rotateKey_() {
+  const ui = SpreadsheetApp.getUi();
+  if (ui.alert('החלפת קישור', 'כל המכשירים ינותקו והקישור הקודם יפסיק לפעול. להמשיך?',
+      ui.ButtonSet.YES_NO) !== ui.Button.YES) return;
+  locked_(() => props_().setProperty('TEAM_KEY', random_()));
+  staffLink_();
+}
+
+function headersMatch_(s, name) {
+  const h = HEADERS_[name];
+  return s.getRange(1, 1, 1, h.length).getDisplayValues()[0].every((v, i) => v === h[i]);
+}
+function fail_(code, message) {
+  const e = new Error(message);
+  e.publicCode = code;
+  throw e;
+}
+function api_(work) {
+  try { return {ok: true, data: work()}; }
+  catch (e) {
+    if (e.publicCode) return {ok: false, code: e.publicCode, message: e.message};
+    // אין להחזיר פרטי גיליון, שורות, חריגות, מזהים או תוכן תלמידים לדפדפן.
+    console.error('Unexpected Apps Script failure: ' + e.name);
+    return {ok: false, code: 'SERVER', message: 'הפעולה לא הושלמה. נסו שוב או פנו לרכז.'};
+  }
+}
+function locked_(work) {
+  const lock = LockService.getScriptLock();
+  if (!lock.tryLock(12000)) fail_('BUSY', 'המערכת עמוסה כרגע. נסו שוב בעוד מספר שניות.');
+  try { return work(); } finally { lock.releaseLock(); }
+}
+function db_() {
+  const id = props_().getProperty('DB_ID');
+  if (!id) fail_('SETUP', 'הגיליון טרם הוגדר. נא לפנות לרכז.');
+  return SpreadsheetApp.openById(id);
+}
+function sheet_(db, name) {
+  const s = db.getSheetByName(name);
+  if (!s || !headersMatch_(s, name)) fail_('SCHEMA', 'יש לבדוק את הכותרות בלשונית ' + name + '.');
+  return s;
+}
+function teachers_(db) {
+  const sheet = sheet_(db, 'Teachers'), n = sheet.getLastRow() - 1;
+  if (n < 1) return [];
+  const seen = new Set(), list = [];
+  sheet.getRange(2, 1, n, 5).getDisplayValues().forEach((row, i) => {
+    const [id, name, q, pin, role] = row.map(x => x.trim());
+    if (!id && !name && !q && !pin && !role) return;
+    const quota = q === '' ? null : Number(q);
+    if (!id || id.length > 100 || seen.has(id) || !name || name.length > 160 ||
+        /^[=]/.test(id) || /^[=]/.test(name) || (quota !== null && !Number.isInteger(quota)) ||
+        quota < 0 || quota > 48 || !/^\d{4}$/.test(pin) || !['teacher', 'coordinator'].includes(role)) {
+      fail_('ROSTER', 'יש לבדוק את שורה ' + (i + 2) + ' בלשונית Teachers ואת ייחודיות מזהה המורה.');
+    }
+    seen.add(id);
+    list.push({id, name, quota, pin, role, row: i + 2});
+  });
+  return list;
+}
+function random_() { return (Utilities.getUuid() + Utilities.getUuid()).replace(/-/g, ''); }
+function hash_(s) {
+  return Utilities.base64EncodeWebSafe(Utilities.computeDigest(
+    Utilities.DigestAlgorithm.SHA_256, s, Utilities.Charset.UTF_8)).replace(/=/g, '');
+}
+function profile_(t) { return {id: t.id, name: t.name, quota: t.quota, role: t.role}; }
+function authFail_() { fail_('AUTH', 'יש להיכנס שוב דרך קישור הצוות.'); }
+function managerSecret_(t) {
+  return t.role === 'coordinator' ? (props_().getProperty('COORDINATOR_SECRET') || '') : '';
+}
+// מפתח אקראי נמסר רק בקישור המשותף. כל מכשיר מקבל אסימון עצמאי הניתן לביטול.
+function sessionKey_(t, key = props_().getProperty('TEAM_KEY')) {
+  return 'sessions:' + hash_(JSON.stringify([key, t.id]));
+}
+function sessionHash_(t, token) {
+  return hash_(JSON.stringify([token, t.pin, t.role, managerSecret_(t)]));
+}
+function sessions_(key) {
+  return JSON.parse(props_().getProperty(key) || '[]').filter(s => s.until > Date.now());
+}
+function issue_(t) {
+  const key = sessionKey_(t), token = key.slice(9) + '.' + random_();
+  const active = sessions_(key).slice(-4);
+  active.push({digest: sessionHash_(t, token), until: Date.now() + SESSION_MS_});
+  props_().setProperty(key, JSON.stringify(active));
+  return token;
+}
+function authorize_(token, team) {
+  if (typeof token !== 'string' || !/^[\w-]{43}\.[a-f0-9]{64}$/.test(token)) authFail_();
+  const key = 'sessions:' + token.split('.')[0], active = sessions_(key);
+  if (!active.length) authFail_();
+  const db = db_(), list = teachers_(db);
+  const teamKey = props_().getProperty('TEAM_KEY');
+  const t = list.find(person => sessionKey_(person, teamKey) === key);
+  if (!t || !active.some(s => s.digest === sessionHash_(t, token))) authFail_();
+  if (team && t.role !== 'coordinator') fail_('FORBIDDEN', 'תצוגה זו זמינה לרכזים בלבד.');
+  return {db, list, t};
+}
+function signOut(token) {
+  return api_(() => locked_(() => {
+    const {t} = authorize_(token);
+    const key = sessionKey_(t), digest = sessionHash_(t, token);
+    props_().setProperty(key, JSON.stringify(sessions_(key).filter(s => s.digest !== digest)));
+    return true;
+  }));
+}
+
+// הגבלה ברמת המכשיר ובכלל הצוות. נספרים כישלונות בלבד, תחת נעילה.
+function loginBudget_(device) {
+  const cache = CacheService.getScriptCache();
+  const local = 'attempt:' + hash_(device), global = 'attempts';
+  const ownCount = Number(cache.get(local) || 0), total = Number(cache.get(global) || 0);
+  if (ownCount >= 5 || total >= 35) fail_('LIMIT', 'בוצעו יותר מדי ניסיונות. נסו שוב בעוד עשר דקות.');
+  return {
+    bad: (code, message) => {
+      cache.put(local, String(ownCount + 1), 600);
+      cache.put(global, String(total + 1), 600);
+      fail_(code, message);
+    },
+    clear: () => cache.remove(local)
+  };
+}
+
+function signIn(request) {
+  return api_(() => {
+    const r = request || {};
+    const account = locked_(() => {
+      const key = props_().getProperty('TEAM_KEY');
+      if (!key || typeof r.key !== 'string' || key !== r.key) {
+        fail_('LINK', 'הקישור חסר או הוחלף. יש לפתוח את הקישור המלא שקיבלתם מהרכז.');
+      }
+      if (typeof r.device !== 'string' || !/^[a-f0-9]{32}$/.test(r.device)) authFail_();
+      const budget = loginBudget_(r.device);
+      const invalid = () => budget.bad('INVALID', 'פרטי הכניסה לא זוהו. בדקו את הפרטים ונסו שוב.');
+      if (typeof r.digits !== 'string' || !/^\d{4}$/.test(r.digits)) invalid();
+      const db = db_(), matches = teachers_(db).filter(t => t.pin === r.digits);
+      if (!matches.length) invalid();
+      if (matches.length > 1 && !r.teacherId) {
+        budget.bad('ID', 'נדרש גם מזהה המורה שקיבלתם מהרכז.');
+      }
+      const t = matches.length === 1 ? matches[0] : matches.find(item => item.id === r.teacherId);
+      if (!t) invalid();
+      const secret = managerSecret_(t);
+      if (secret && !r.secret) budget.bad('SECRET', 'יש להזין גם את קוד הרכז.');
+      if (secret && secret !== r.secret) invalid();
+      budget.clear();
+      return {db, t, token: issue_(t)};
+    });
+    return Object.assign(personal_(account.db, account.t, month_('')), {token: account.token});
+  });
+}
+
+function month_(month) {
+  if (month === '') return Utilities.formatDate(new Date(), TZ_, 'yyyy-MM');
+  if (typeof month !== 'string' || !MONTH_.test(month)) fail_('MONTH', 'יש לבחור חודש תקין.');
+  return month;
+}
+function cleanSlots_(slots) {
+  if (!Array.isArray(slots) || slots.length > 48) fail_('SLOTS', 'רשימת השעות אינה תקינה.');
+  const occupied = new Set();
+  return slots.map(s => {
+    if (!s || !Number.isInteger(s.day) || s.day < 1 || s.day > 6 ||
+        !Number.isInteger(s.period) || s.period < 1 || s.period > 8) {
+      fail_('SLOT', 'יש לבחור יום ושעה במערכת.');
+    }
+    const key = s.day + '/' + s.period;
+    if (occupied.has(key)) fail_('DUPLICATE', 'כבר קיים שיבוץ ביום ובשעה האלה.');
+    occupied.add(key);
+    if (typeof s.student !== 'string' || !s.student.trim() || s.student.length > 100 ||
+        (s.note != null && (typeof s.note !== 'string' || s.note.length > 180))) {
+      fail_('SLOT', 'נדרשים שם מקוצר וכיתה עד 100 תווים. הערה יכולה להכיל עד 180 תווים.');
+    }
+    return {day: s.day, period: s.period, student: s.student.trim(), note: (s.note || '').trim()};
+  }).sort((a, b) => a.day - b.day || a.period - b.period);
+}
+
+function reportRows_(sheet) {
+  const n = sheet.getLastRow() - 1;
+  if (n < 1) return [];
+  return sheet.getRange(2, 1, n, 6).getValues().map((v, i) => ({
+    row: i + 2, month: v[0] instanceof Date ? Utilities.formatDate(v[0], TZ_, 'yyyy-MM') : String(v[0]),
+    id: String(v[1]), values: v
+  }));
+}
+function unpack_(record) {
+  const v = record.values;
+  try {
+    const slots = cleanSlots_(JSON.parse(v[3]));
+    if (typeof v[4] !== 'boolean') throw Error('Unexpected approval field');
+    const stamp = new Date(v[5]);
+    const updatedAt = Utilities.formatDate(stamp, TZ_, 'dd/MM/yyyy HH:mm');
+    return {slots, approved: v[4], updatedAt, source: '', revision: hash_(JSON.stringify(v))};
+  } catch (e) {
+    fail_('CORRUPT', 'נדרשת בדיקת רכז בשורה ' + record.row + ' בלשונית Reports. הנתונים לא שונו.');
+  }
+}
+function one_(rows) {
+  if (rows.length > 1) fail_('CONFLICT', 'יש יותר מדיווח אחד לאותו חודש. יש לפנות לרכז לבדיקת הגיליון.');
+  return rows[0];
+}
+function personal_(db, t, month) {
+  const rows = reportRows_(sheet_(db, 'Reports')).filter(r => r.id === t.id && r.month <= month && MONTH_.test(r.month));
+  const current = one_(rows.filter(r => r.month === month));
+  const report = current ? unpack_(current) : {slots: [], approved: false, updatedAt: '', source: '', revision: ''};
+  if (!current) {
+    // אין כתיבה בפתיחה בלבד. הערות מסוג שיעור קודם ואישורו אינם עוברים לחודש הבא.
+    rows.sort((a, b) => b.month.localeCompare(a.month));
+    for (const row of rows) {
+      const previous = unpack_(row);
+      if (!previous.slots.length) continue;
+      one_(rows.filter(r => r.month === row.month));
+      report.source = row.month;
+      report.slots = previous.slots.map(s => ({day: s.day, period: s.period, student: s.student, note: ''}));
+      break;
+    }
+  }
+  return {user: profile_(t), month, report, bells: BELLS_};
+}
+function getMonth(token, month) {
+  return api_(() => {
+    const {db, t} = authorize_(token);
+    return personal_(db, t, month_(month));
+  });
+}
+
+function saveMonth(token, month, payload) {
+  return api_(() => locked_(() => {
+    const {db, t} = authorize_(token);
+    if (!month || !payload || typeof payload.approved !== 'boolean' || typeof payload.revision !== 'string') {
+      fail_('DATA', 'בקשת השמירה אינה תקינה.');
+    }
+    month_(month);
+    const slots = cleanSlots_(payload.slots);
+    if (payload.approved && !slots.length) fail_('EMPTY', 'יש להוסיף לפחות שעה אחת לפני האישור.');
+    const sheet = sheet_(db, 'Reports');
+    const current = one_(reportRows_(sheet).filter(r => r.month === month && r.id === t.id));
+    if ((current ? unpack_(current).revision : '') !== payload.revision) {
+      fail_('CONFLICT', 'הדיווח השתנה במכשיר אחר. יש לטעון מחדש לפני העריכה.');
+    }
+    const row = current ? current.row : sheet.getLastRow() + 1;
+    if (row > sheet.getMaxRows()) sheet.insertRowsAfter(sheet.getMaxRows(), 100);
+    const target = sheet.getRange(row, 1, 1, 6);
+    sheet.getRange(row, 1, 1, 4).setNumberFormat('@');
+    sheet.getRange(row, 6).setNumberFormat('yyyy-mm-dd hh:mm:ss');
+    target.setValues([[month, t.id, t.name, JSON.stringify(slots), payload.approved, new Date()]]);
+    SpreadsheetApp.flush();
+    // קריאה חוזרת אחרי השמירה מונעת פערי דיוק בתאריך בין Sheets ל-JavaScript.
+    const report = unpack_({row, values: target.getValues()[0]});
+    return {user: profile_(t), month, report, bells: BELLS_};
+  }));
+}
+
+function getTeam(token, month) {
+  return api_(() => {
+    const {db, t, list} = authorize_(token, true);
+    month = month_(month);
+    const byTeacher = new Map();
+    reportRows_(sheet_(db, 'Reports')).filter(r => r.month === month).forEach(r => {
+      if (byTeacher.has(r.id)) fail_('DUPLICATE', 'נמצאו דיווחים כפולים בחודש זה. יש לבדוק את שורה ' + r.row + '.');
+      byTeacher.set(r.id, r);
+    });
+    const rows = list.map(person => {
+      const record = byTeacher.get(person.id);
+      const report = record ? unpack_(record) : {slots: [], approved: false, updatedAt: ''};
+      return {id: person.id, name: person.name, quota: person.quota, slots: report.slots,
+              approved: report.approved, updatedAt: report.updatedAt, saved: !!record};
+    });
+    return {user: profile_(t), month, rows, bells: BELLS_};
+  });
+}
