@@ -463,6 +463,79 @@ function saveMonth(token, month, payload) {
 function getTeam(token, month) {
   return api_(() => overview_(authorize_(token, true), month_(month)));
 }
+// ערך ריק פירושו שטרם הוגדרה מכסה. אפס פירושו שאין חובת שעות.
+function quotaValue_(value) {
+  if (value === null || value === '') return null;
+  if (!Number.isInteger(value) || value < 0 || value > 48) {
+    fail_('QUOTA', 'יש להזין מספר שעות שלם בין 0 ל־48 או להשאיר את השדה ריק.');
+  }
+  return value;
+}
+
+function addTeacher(token, month, payload) {
+  return api_(() => locked_(() => {
+    const account = authorize_(token, true), selected = month_(month);
+    if (!payload || typeof payload.name !== 'string' ||
+        (payload.role !== undefined && payload.role !== 'teacher') || payload.id !== undefined) {
+      fail_('DATA', 'ניתן להוסיף חשבון מורה בלבד. המזהה נוצר אוטומטית.');
+    }
+    const name = payload.name.trim().replace(/ +/g, ' '), pin = payload.pin;
+    if (!name || name.length > 160 || /^[=+@'\-]/.test(name) ||
+        /[\u0000-\u001f\u007f\u202a-\u202e\u2066-\u2069]/.test(name)) {
+      fail_('NAME', 'יש להזין שם מלא תקין באורך של עד 160 תווים.');
+    }
+    if (typeof pin !== 'string' || !/^\d{4}$/.test(pin)) {
+      fail_('PIN', 'יש להזין רק את ארבע הספרות האחרונות של תעודת הזהות.');
+    }
+    const quota = quotaValue_(payload.quota);
+    if (account.list.some(p => p.pin === pin)) {
+      fail_('DUPLICATE', 'ארבע הספרות כבר משויכות לחשבון. בדקו גם את ״מורים שהוסרו״. אם מדובר בשני אנשים שונים, פנו לבעל הגיליון להגדרת מזהה נוסף.');
+    }
+    const id = 'T-' + random_().slice(0, 12).toUpperCase();
+    const reports = reportRows_(sheet_(account.db, 'Reports'));
+    if (account.list.some(p => p.id === id) || reports.some(r => r.id === id) ||
+        props_().getProperty(archiveKey_(id))) {
+      fail_('CONFLICT', 'לא ניתן היה להקצות מזהה ייחודי. יש לנסות שוב.');
+    }
+    const sheet = sheet_(account.db, 'Teachers'), row = sheet.getLastRow() + 1;
+    account.list.push({id, name, quota, pin, role:'teacher', row, archived:false});
+    const result = overview_(account, selected, reports);
+    if (row > sheet.getMaxRows()) sheet.insertRowsAfter(sheet.getMaxRows(), 50);
+    const target = sheet.getRange(row, 1, 1, 5);
+    if (target.getValues()[0].some(v => v !== '')) {
+      fail_('CONFLICT', 'הרשימה השתנתה. יש לרענן אותה לפני ההוספה.');
+    }
+    sheet.getRange(row, 1, 1, 2).setNumberFormat('@');
+    sheet.getRange(row, 4).setNumberFormat('@');
+    target.setValues([[id, name, quota === null ? '' : quota, pin, 'teacher']]);
+    SpreadsheetApp.flush();
+    return Object.assign(result, {createdId:id});
+  }));
+}
+
+function updateQuota(token, month, payload) {
+  return api_(() => locked_(() => {
+    const account = authorize_(token, true), selected = month_(month);
+    const person = account.list.find(p => payload && p.id === payload.id && !p.archived);
+    if (!person || person.name !== payload.name || person.quota !== quotaValue_(payload.previous)) {
+      fail_('CONFLICT', 'הפרטים או המכסה השתנו. יש לרענן ולבדוק את השורה לפני השמירה.');
+    }
+    const quota = quotaValue_(payload.quota);
+    person.quota = quota;
+    const result = overview_(account, selected);
+    const sheet = sheet_(account.db, 'Teachers');
+    // גם אם בעל הגיליון מיין או ערך אותו, אין לעדכן שורה זרה או לדרוס עדכון מקביל.
+    const [id, name, q] = sheet.getRange(person.row, 1, 1, 3).getDisplayValues()[0].map(s => s.trim());
+    if (id !== person.id || name !== person.name || (q === '' ? null : Number(q)) !== quotaValue_(payload.previous)) {
+      fail_('CONFLICT', 'רשימת המורים השתנתה. יש לרענן לפני השמירה.');
+    }
+    const cell = sheet.getRange(person.row, 3);
+    if (quota === null) cell.clearContent();
+    else cell.setValue(quota);
+    SpreadsheetApp.flush();
+    return result;
+  }));
+}
 function setTeacherArchived(token, month, id, name, archived) {
   return api_(() => locked_(() => {
     const account = authorize_(token, true);
@@ -484,9 +557,9 @@ function setTeacherArchived(token, month, id, name, archived) {
     return result;
   }));
 }
-function overview_({db, t, list}, month) {
+function overview_({db, t, list}, month, reports) {
     const byTeacher = new Map();
-    reportRows_(sheet_(db, 'Reports')).filter(r => r.month === month).forEach(r => {
+    (reports || reportRows_(sheet_(db, 'Reports'))).filter(r => r.month === month).forEach(r => {
       if (byTeacher.has(r.id)) fail_('DUPLICATE', 'נמצאו דיווחים כפולים בחודש זה. יש לבדוק את שורה ' + r.row + '.');
       byTeacher.set(r.id, r);
     });
