@@ -1,0 +1,1597 @@
+{
+ "voice": "am_michael",
+ "speed": 0.85,
+ "rate": 1,
+ "delay": 2500,
+ "clips": [
+  {
+   "file": "001.mp3",
+   "kind": "exercise",
+   "number": 1,
+   "display": "It is seven in the morning.",
+   "text": "It is seven in the morning."
+  },
+  {
+   "file": "002.mp3",
+   "kind": "exercise",
+   "number": 2,
+   "display": "Which team can start at seven?",
+   "text": "Which team can start at seven?"
+  },
+  {
+   "file": "003.mp3",
+   "kind": "exercise",
+   "number": 3,
+   "display": "Both teams play outside.",
+   "text": "Both teams play outside."
+  },
+  {
+   "file": "004.mp3",
+   "kind": "exercise",
+   "number": 4,
+   "display": "They can start at sunrise.",
+   "text": "They can start at sunrise."
+  },
+  {
+   "file": "005.mp3",
+   "kind": "exercise",
+   "number": 5,
+   "display": "The players are on the court.",
+   "text": "The players are on the court."
+  },
+  {
+   "file": "006.mp3",
+   "kind": "exercise",
+   "number": 6,
+   "display": "Are the players on the court?",
+   "text": "Are the players on the court?"
+  },
+  {
+   "file": "007.mp3",
+   "kind": "exercise",
+   "number": 7,
+   "display": "Where are the players?",
+   "text": "Where are the players?"
+  },
+  {
+   "file": "008.mp3",
+   "kind": "exercise",
+   "number": 8,
+   "display": "Which season is it in December?",
+   "text": "Which season is it in December?"
+  },
+  {
+   "file": "009.mp3",
+   "kind": "exercise",
+   "number": 9,
+   "display": "It is winter. December 21 is the shortest day.",
+   "text": "It is winter. December twenty-first is the shortest day."
+  },
+  {
+   "file": "010.mp3",
+   "kind": "exercise",
+   "number": 10,
+   "display": "Spring comes after winter.",
+   "text": "Spring comes after winter."
+  },
+  {
+   "file": "011.mp3",
+   "kind": "exercise",
+   "number": 11,
+   "display": "Autumn comes after summer.",
+   "text": "Autumn comes after summer."
+  },
+  {
+   "file": "012.mp3",
+   "kind": "exercise",
+   "number": 12,
+   "display": "The days get longer in spring.",
+   "text": "The days get longer in spring."
+  },
+  {
+   "file": "013.mp3",
+   "kind": "exercise",
+   "number": 13,
+   "display": "Compare the cities. Where is the day shorter?",
+   "text": "Compare the cities. Where is the day shorter?"
+  },
+  {
+   "file": "014.mp3",
+   "kind": "exercise",
+   "number": 14,
+   "display": "It is about 49 minutes shorter in New York.",
+   "text": "It is about forty-nine minutes shorter in New York."
+  },
+  {
+   "file": "015.mp3",
+   "kind": "exercise",
+   "number": 15,
+   "display": "Both cities are north of the equator.",
+   "text": "Both cities are north of the equator."
+  },
+  {
+   "file": "016.mp3",
+   "kind": "exercise",
+   "number": 16,
+   "display": "New York is farther north than Jerusalem.",
+   "text": "New York is farther north than Jerusalem."
+  },
+  {
+   "file": "017.mp3",
+   "kind": "exercise",
+   "number": 17,
+   "display": "Earth is tilted.",
+   "text": "Earth is tilted."
+  },
+  {
+   "file": "018.mp3",
+   "kind": "exercise",
+   "number": 18,
+   "display": "In December, the Northern Hemisphere tilts away from the Sun.",
+   "text": "In December, the Northern Hemisphere tilts away from the Sun."
+  },
+  {
+   "file": "019.mp3",
+   "kind": "exercise",
+   "number": 19,
+   "display": "As Earth turns, New York spends less time in sunlight.",
+   "text": "As Earth turns, New York spends less time in sunlight."
+  },
+  {
+   "file": "020.mp3",
+   "kind": "exercise",
+   "number": 20,
+   "display": "Can you predict what happens in June?",
+   "text": "Can you predict what happens in June?"
+  },
+  {
+   "file": "021.mp3",
+   "kind": "exercise",
+   "number": 21,
+   "display": "In summer, New York gets more daylight than Jerusalem.",
+   "text": "In summer, New York gets more daylight than Jerusalem."
+  },
+  {
+   "file": "022.mp3",
+   "kind": "exercise",
+   "number": 22,
+   "display": "Ben is on the court.",
+   "text": "Ben is on the court."
+  },
+  {
+   "file": "023.mp3",
+   "kind": "exercise",
+   "number": 23,
+   "display": "The players are on the court.",
+   "text": "The players are on the court."
+  },
+  {
+   "file": "024.mp3",
+   "kind": "exercise",
+   "number": 24,
+   "display": "They were here at 6:45.",
+   "text": "They were here at six forty-five."
+  },
+  {
+   "file": "025.mp3",
+   "kind": "exercise",
+   "number": 25,
+   "display": "They are here now.",
+   "text": "They are here now."
+  },
+  {
+   "file": "026.mp3",
+   "kind": "exercise",
+   "number": 26,
+   "display": "They will be here at 7:15.",
+   "text": "They will be here at seven fifteen."
+  },
+  {
+   "file": "027.mp3",
+   "kind": "exercise",
+   "number": 27,
+   "display": "The sun was up at 6:45.",
+   "text": "The sun was up at six forty-five."
+  },
+  {
+   "file": "028.mp3",
+   "kind": "exercise",
+   "number": 28,
+   "display": "The sun is up now.",
+   "text": "The sun is up now."
+  },
+  {
+   "file": "029.mp3",
+   "kind": "exercise",
+   "number": 29,
+   "display": "The sun will be up at 7:15.",
+   "text": "The sun will be up at seven fifteen."
+  },
+  {
+   "file": "030.mp3",
+   "kind": "exercise",
+   "number": 30,
+   "display": "Ben is here.",
+   "text": "Ben is here."
+  },
+  {
+   "file": "031.mp3",
+   "kind": "exercise",
+   "number": 31,
+   "display": "Ben has been here for 15 minutes.",
+   "text": "Ben has been here for fifteen minutes."
+  },
+  {
+   "file": "032.mp3",
+   "kind": "exercise",
+   "number": 32,
+   "display": "They have been here for 15 minutes.",
+   "text": "They have been here for fifteen minutes."
+  },
+  {
+   "file": "033.mp3",
+   "kind": "exercise",
+   "number": 33,
+   "display": "Have they been here for 15 minutes?",
+   "text": "Have they been here for fifteen minutes?"
+  },
+  {
+   "file": "034.mp3",
+   "kind": "exercise",
+   "number": 34,
+   "display": "How long have they been here?",
+   "text": "How long have they been here?"
+  },
+  {
+   "file": "035.mp3",
+   "kind": "exercise",
+   "number": 35,
+   "display": "They were here at 6:55.",
+   "text": "They were here at six fifty-five."
+  },
+  {
+   "file": "036.mp3",
+   "kind": "exercise",
+   "number": 36,
+   "display": "By 6:55, they had been here for ten minutes.",
+   "text": "By six fifty-five, they had been here for ten minutes."
+  },
+  {
+   "file": "037.mp3",
+   "kind": "exercise",
+   "number": 37,
+   "display": "I am ready.",
+   "text": "I am ready."
+  },
+  {
+   "file": "038.mp3",
+   "kind": "exercise",
+   "number": 38,
+   "display": "Ben is ready.",
+   "text": "Ben is ready."
+  },
+  {
+   "file": "039.mp3",
+   "kind": "exercise",
+   "number": 39,
+   "display": "We are ready.",
+   "text": "We are ready."
+  },
+  {
+   "file": "040.mp3",
+   "kind": "exercise",
+   "number": 40,
+   "display": "They will be here at 7:15.",
+   "text": "They will be here at seven fifteen."
+  },
+  {
+   "file": "041.mp3",
+   "kind": "exercise",
+   "number": 41,
+   "display": "By 7:15, they will have been here for 30 minutes.",
+   "text": "By seven fifteen, they will have been here for thirty minutes."
+  },
+  {
+   "file": "042.mp3",
+   "kind": "exercise",
+   "number": 42,
+   "display": "By 6:55, they had been here for ten minutes.",
+   "text": "By six fifty-five, they had been here for ten minutes."
+  },
+  {
+   "file": "043.mp3",
+   "kind": "exercise",
+   "number": 43,
+   "display": "They have been here for 15 minutes now.",
+   "text": "They have been here for fifteen minutes now."
+  },
+  {
+   "file": "044.mp3",
+   "kind": "exercise",
+   "number": 44,
+   "display": "By 7:15, they will have been here for 30 minutes.",
+   "text": "By seven fifteen, they will have been here for thirty minutes."
+  },
+  {
+   "file": "045.mp3",
+   "kind": "exercise",
+   "number": 45,
+   "display": "This is sunrise.",
+   "text": "This is sunrise."
+  },
+  {
+   "file": "046.mp3",
+   "kind": "exercise",
+   "number": 46,
+   "display": "The sun rises in the east.",
+   "text": "The sun rises in the east."
+  },
+  {
+   "file": "047.mp3",
+   "kind": "exercise",
+   "number": 47,
+   "display": "The sun rises every day.",
+   "text": "The sun rises every day."
+  },
+  {
+   "file": "048.mp3",
+   "kind": "exercise",
+   "number": 48,
+   "display": "It rose at 6:34 this morning.",
+   "text": "It rose at six thirty-four this morning."
+  },
+  {
+   "file": "049.mp3",
+   "kind": "exercise",
+   "number": 49,
+   "display": "It will rise again tomorrow.",
+   "text": "It will rise again tomorrow."
+  },
+  {
+   "file": "050.mp3",
+   "kind": "exercise",
+   "number": 50,
+   "display": "When did the sun rise in Jerusalem?",
+   "text": "When did the sun rise in Jerusalem?"
+  },
+  {
+   "file": "051.mp3",
+   "kind": "exercise",
+   "number": 51,
+   "display": "It rose at 6:34.",
+   "text": "It rose at six thirty-four."
+  },
+  {
+   "file": "052.mp3",
+   "kind": "exercise",
+   "number": 52,
+   "display": "The sun rose at 6:34.",
+   "text": "The sun rose at six thirty-four."
+  },
+  {
+   "file": "053.mp3",
+   "kind": "exercise",
+   "number": 53,
+   "display": "The sun has already risen.",
+   "text": "The sun has already risen."
+  },
+  {
+   "file": "054.mp3",
+   "kind": "exercise",
+   "number": 54,
+   "display": "The sun has risen in Jerusalem.",
+   "text": "The sun has risen in Jerusalem."
+  },
+  {
+   "file": "055.mp3",
+   "kind": "exercise",
+   "number": 55,
+   "display": "Has the sun risen in Jerusalem?",
+   "text": "Has the sun risen in Jerusalem?"
+  },
+  {
+   "file": "056.mp3",
+   "kind": "exercise",
+   "number": 56,
+   "display": "Where has the sun risen?",
+   "text": "Where has the sun risen?"
+  },
+  {
+   "file": "057.mp3",
+   "kind": "exercise",
+   "number": 57,
+   "display": "Sunrise in New York is at 7:16.",
+   "text": "Sunrise in New York is at seven sixteen."
+  },
+  {
+   "file": "058.mp3",
+   "kind": "exercise",
+   "number": 58,
+   "display": "The sun has not risen yet.",
+   "text": "The sun has not risen yet."
+  },
+  {
+   "file": "059.mp3",
+   "kind": "exercise",
+   "number": 59,
+   "display": "Which team can start at seven?",
+   "text": "Which team can start at seven?"
+  },
+  {
+   "file": "060.mp3",
+   "kind": "exercise",
+   "number": 60,
+   "display": "The team in Jerusalem can start.",
+   "text": "The team in Jerusalem can start."
+  },
+  {
+   "file": "061.mp3",
+   "kind": "exercise",
+   "number": 61,
+   "display": "It can start because the sun has risen.",
+   "text": "It can start because the sun has risen."
+  },
+  {
+   "file": "062.mp3",
+   "kind": "exercise",
+   "number": 62,
+   "display": "The sun has not risen in New York yet.",
+   "text": "The sun has not risen in New York yet."
+  },
+  {
+   "file": "063.mp3",
+   "kind": "exercise",
+   "number": 63,
+   "display": "The New York team has to wait another 16 minutes.",
+   "text": "The New York team has to wait another sixteen minutes."
+  },
+  {
+   "file": "064.mp3",
+   "kind": "exercise",
+   "number": 64,
+   "display": "Practice began at seven.",
+   "text": "Practice began at seven."
+  },
+  {
+   "file": "065.mp3",
+   "kind": "exercise",
+   "number": 65,
+   "display": "The sun had already risen when practice began.",
+   "text": "The sun had already risen when practice began."
+  },
+  {
+   "file": "066.mp3",
+   "kind": "exercise",
+   "number": 66,
+   "display": "The sun rises in the morning.",
+   "text": "The sun rises in the morning."
+  },
+  {
+   "file": "067.mp3",
+   "kind": "exercise",
+   "number": 67,
+   "display": "In December, it sets before five.",
+   "text": "In December, it sets before five."
+  },
+  {
+   "file": "068.mp3",
+   "kind": "exercise",
+   "number": 68,
+   "display": "The sun will rise at 7:16.",
+   "text": "The sun will rise at seven sixteen."
+  },
+  {
+   "file": "069.mp3",
+   "kind": "exercise",
+   "number": 69,
+   "display": "By 7:30, the sun will have risen.",
+   "text": "By seven thirty, the sun will have risen."
+  },
+  {
+   "file": "070.mp3",
+   "kind": "exercise",
+   "number": 70,
+   "display": "Practice usually begins at seven.",
+   "text": "Practice usually begins at seven."
+  },
+  {
+   "file": "071.mp3",
+   "kind": "exercise",
+   "number": 71,
+   "display": "Yesterday, it began at seven too.",
+   "text": "Yesterday, it began at seven too."
+  },
+  {
+   "file": "072.mp3",
+   "kind": "exercise",
+   "number": 72,
+   "display": "Has practice begun yet?",
+   "text": "Has practice begun yet?"
+  },
+  {
+   "file": "073.mp3",
+   "kind": "exercise",
+   "number": 73,
+   "display": "Yes, it has already begun.",
+   "text": "Yes, it has already begun."
+  },
+  {
+   "file": "074.mp3",
+   "kind": "exercise",
+   "number": 74,
+   "display": "By 7:05 yesterday, practice had begun.",
+   "text": "By seven oh five yesterday, practice had begun."
+  },
+  {
+   "file": "075.mp3",
+   "kind": "exercise",
+   "number": 75,
+   "display": "Practice has already begun today.",
+   "text": "Practice has already begun today."
+  },
+  {
+   "file": "076.mp3",
+   "kind": "exercise",
+   "number": 76,
+   "display": "By 7:05 tomorrow, practice will have begun.",
+   "text": "By seven oh five tomorrow, practice will have begun."
+  },
+  {
+   "file": "077.mp3",
+   "kind": "exercise",
+   "number": 77,
+   "display": "It is 4:35 p.m.",
+   "text": "It is four thirty-five P M."
+  },
+  {
+   "file": "078.mp3",
+   "kind": "exercise",
+   "number": 78,
+   "display": "In which city is the sun still up?",
+   "text": "In which city is the sun still up?"
+  },
+  {
+   "file": "079.mp3",
+   "kind": "exercise",
+   "number": 79,
+   "display": "The sun has set in New York.",
+   "text": "The sun has set in New York."
+  },
+  {
+   "file": "080.mp3",
+   "kind": "exercise",
+   "number": 80,
+   "display": "It has not set in Jerusalem yet.",
+   "text": "It has not set in Jerusalem yet."
+  },
+  {
+   "file": "081.mp3",
+   "kind": "exercise",
+   "number": 81,
+   "display": "Does sunset explain the whole difference?",
+   "text": "Does sunset explain the whole difference?"
+  },
+  {
+   "file": "082.mp3",
+   "kind": "exercise",
+   "number": 82,
+   "display": "We need to compare sunrise times too.",
+   "text": "We need to compare sunrise times too."
+  },
+  {
+   "file": "083.mp3",
+   "kind": "exercise",
+   "number": 83,
+   "display": "The sun rises later in New York.",
+   "text": "The sun rises later in New York."
+  },
+  {
+   "file": "084.mp3",
+   "kind": "exercise",
+   "number": 84,
+   "display": "It also sets earlier there.",
+   "text": "It also sets earlier there."
+  },
+  {
+   "file": "085.mp3",
+   "kind": "exercise",
+   "number": 85,
+   "display": "New York is farther north than Jerusalem.",
+   "text": "New York is farther north than Jerusalem."
+  },
+  {
+   "file": "086.mp3",
+   "kind": "exercise",
+   "number": 86,
+   "display": "In December, the Northern Hemisphere tilts away from the Sun.",
+   "text": "In December, the Northern Hemisphere tilts away from the Sun."
+  },
+  {
+   "file": "087.mp3",
+   "kind": "exercise",
+   "number": 87,
+   "display": "So New York gets less daylight in winter.",
+   "text": "So New York gets less daylight in winter."
+  },
+  {
+   "file": "088.mp3",
+   "kind": "exercise",
+   "number": 88,
+   "display": "It is 7:10 in New York.",
+   "text": "It is seven ten in New York."
+  },
+  {
+   "file": "089.mp3",
+   "kind": "exercise",
+   "number": 89,
+   "display": "Sunrise is at 7:16.",
+   "text": "Sunrise is at seven sixteen."
+  },
+  {
+   "file": "090.mp3",
+   "kind": "exercise",
+   "number": 90,
+   "display": "The team can start at 7:16.",
+   "text": "The team can start at seven sixteen."
+  },
+  {
+   "file": "091.mp3",
+   "kind": "exercise",
+   "number": 91,
+   "display": "Can the team start at 7:16?",
+   "text": "Can the team start at seven sixteen?"
+  },
+  {
+   "file": "092.mp3",
+   "kind": "exercise",
+   "number": 92,
+   "display": "When can the team start?",
+   "text": "When can the team start?"
+  },
+  {
+   "file": "093.mp3",
+   "kind": "exercise",
+   "number": 93,
+   "display": "Can the Jerusalem team play at 7:10?",
+   "text": "Can the Jerusalem team play at seven ten?"
+  },
+  {
+   "file": "094.mp3",
+   "kind": "exercise",
+   "number": 94,
+   "display": "Yes, the sun has already risen there.",
+   "text": "Yes, the sun has already risen there."
+  },
+  {
+   "file": "095.mp3",
+   "kind": "exercise",
+   "number": 95,
+   "display": "It is 7:20 now.",
+   "text": "It is seven twenty now."
+  },
+  {
+   "file": "096.mp3",
+   "kind": "exercise",
+   "number": 96,
+   "display": "Can both teams start?",
+   "text": "Can both teams start?"
+  },
+  {
+   "file": "097.mp3",
+   "kind": "exercise",
+   "number": 97,
+   "display": "The sun rose at 6:34 in Jerusalem.",
+   "text": "The sun rose at six thirty-four in Jerusalem."
+  },
+  {
+   "file": "098.mp3",
+   "kind": "exercise",
+   "number": 98,
+   "display": "It rose at 7:16 in New York.",
+   "text": "It rose at seven sixteen in New York."
+  },
+  {
+   "file": "099.mp3",
+   "kind": "exercise",
+   "number": 99,
+   "display": "Both teams can start now.",
+   "text": "Both teams can start now."
+  },
+  {
+   "file": "100.mp3",
+   "kind": "exercise",
+   "number": 100,
+   "display": "At 7:10, the sun had not risen in New York.",
+   "text": "At seven ten, the sun had not risen in New York."
+  },
+  {
+   "file": "101.mp3",
+   "kind": "exercise",
+   "number": 101,
+   "display": "By 7:20, it had risen.",
+   "text": "By seven twenty, it had risen."
+  },
+  {
+   "file": "102.mp3",
+   "kind": "exercise",
+   "number": 102,
+   "display": "It is summer in both cities.",
+   "text": "It is summer in both cities."
+  },
+  {
+   "file": "103.mp3",
+   "kind": "exercise",
+   "number": 103,
+   "display": "The days are long.",
+   "text": "The days are long."
+  },
+  {
+   "file": "104.mp3",
+   "kind": "exercise",
+   "number": 104,
+   "display": "The days are longer in New York in June.",
+   "text": "The days are longer in New York in June."
+  },
+  {
+   "file": "105.mp3",
+   "kind": "exercise",
+   "number": 105,
+   "display": "Are the days longer in New York in June?",
+   "text": "Are the days longer in New York in June?"
+  },
+  {
+   "file": "106.mp3",
+   "kind": "exercise",
+   "number": 106,
+   "display": "Where are the days longer in June?",
+   "text": "Where are the days longer in June?"
+  },
+  {
+   "file": "107.mp3",
+   "kind": "exercise",
+   "number": 107,
+   "display": "The sun has set in Jerusalem.",
+   "text": "The sun has set in Jerusalem."
+  },
+  {
+   "file": "108.mp3",
+   "kind": "exercise",
+   "number": 108,
+   "display": "It has not set in New York yet.",
+   "text": "It has not set in New York yet."
+  },
+  {
+   "file": "109.mp3",
+   "kind": "exercise",
+   "number": 109,
+   "display": "Sunset in Jerusalem is at 7:47 p.m.",
+   "text": "Sunset in Jerusalem is at seven forty-seven P M."
+  },
+  {
+   "file": "110.mp3",
+   "kind": "exercise",
+   "number": 110,
+   "display": "Sunset in New York is at 8:30 p.m.",
+   "text": "Sunset in New York is at eight thirty P M."
+  },
+  {
+   "file": "111.mp3",
+   "kind": "exercise",
+   "number": 111,
+   "display": "It is 8 p.m. now.",
+   "text": "It is eight P M now."
+  },
+  {
+   "file": "112.mp3",
+   "kind": "exercise",
+   "number": 112,
+   "display": "The sun is still up.",
+   "text": "The sun is still up."
+  },
+  {
+   "file": "113.mp3",
+   "kind": "exercise",
+   "number": 113,
+   "display": "It will set in 30 minutes.",
+   "text": "It will set in thirty minutes."
+  },
+  {
+   "file": "114.mp3",
+   "kind": "exercise",
+   "number": 114,
+   "display": "In which city is the sun still up at 8 p.m.?",
+   "text": "In which city is the sun still up at eight P M?"
+  },
+  {
+   "file": "115.mp3",
+   "kind": "exercise",
+   "number": 115,
+   "display": "In New York, because sunset is at 8:30 p.m.",
+   "text": "In New York, because sunset is at eight thirty P M."
+  },
+  {
+   "file": "116.mp3",
+   "kind": "exercise",
+   "number": 116,
+   "display": "Which season comes after winter?",
+   "text": "Which season comes after winter?"
+  },
+  {
+   "file": "117.mp3",
+   "kind": "exercise",
+   "number": 117,
+   "display": "Which season comes after summer?",
+   "text": "Which season comes after summer?"
+  },
+  {
+   "file": "118.mp3",
+   "kind": "exercise",
+   "number": 118,
+   "display": "Ben has been here for 15 minutes.",
+   "text": "Ben has been here for fifteen minutes."
+  },
+  {
+   "file": "119.mp3",
+   "kind": "exercise",
+   "number": 119,
+   "display": "Has Ben been here for 15 minutes?",
+   "text": "Has Ben been here for fifteen minutes?"
+  },
+  {
+   "file": "120.mp3",
+   "kind": "exercise",
+   "number": 120,
+   "display": "How long has Ben been here?",
+   "text": "How long has Ben been here?"
+  },
+  {
+   "file": "121.mp3",
+   "kind": "exercise",
+   "number": 121,
+   "display": "When did the sun rise in New York?",
+   "text": "When did the sun rise in New York?"
+  },
+  {
+   "file": "122.mp3",
+   "kind": "exercise",
+   "number": 122,
+   "display": "It rose at 7:16.",
+   "text": "It rose at seven sixteen."
+  },
+  {
+   "file": "123.mp3",
+   "kind": "exercise",
+   "number": 123,
+   "display": "By seven yesterday, the sun had risen in Jerusalem.",
+   "text": "By seven yesterday, the sun had risen in Jerusalem."
+  },
+  {
+   "file": "124.mp3",
+   "kind": "exercise",
+   "number": 124,
+   "display": "It has not risen in New York yet.",
+   "text": "It has not risen in New York yet."
+  },
+  {
+   "file": "125.mp3",
+   "kind": "exercise",
+   "number": 125,
+   "display": "By 8:00, it will have risen in both cities.",
+   "text": "By eight o'clock, it will have risen in both cities."
+  },
+  {
+   "file": "126.mp3",
+   "kind": "exercise",
+   "number": 126,
+   "display": "Jerusalem gets more daylight in December.",
+   "text": "Jerusalem gets more daylight in December."
+  },
+  {
+   "file": "127.mp3",
+   "kind": "exercise",
+   "number": 127,
+   "display": "New York gets more daylight in June.",
+   "text": "New York gets more daylight in June."
+  },
+  {
+   "file": "128.mp3",
+   "kind": "exercise",
+   "number": 128,
+   "display": "This city is farther north.",
+   "text": "This city is farther north."
+  },
+  {
+   "file": "129.mp3",
+   "kind": "exercise",
+   "number": 129,
+   "display": "The days are shorter there in winter.",
+   "text": "The days are shorter there in winter."
+  },
+  {
+   "file": "130.mp3",
+   "kind": "exercise",
+   "number": 130,
+   "display": "It is New York.",
+   "text": "It is New York."
+  },
+  {
+   "file": "131.mp3",
+   "kind": "exercise",
+   "number": 131,
+   "display": "Autumn comes before winter.",
+   "text": "Autumn comes before winter."
+  },
+  {
+   "file": "132.mp3",
+   "kind": "exercise",
+   "number": 132,
+   "display": "The days get shorter in autumn.",
+   "text": "The days get shorter in autumn."
+  },
+  {
+   "file": "133.mp3",
+   "kind": "exercise",
+   "number": 133,
+   "display": "Winter begins in December.",
+   "text": "Winter begins in December."
+  },
+  {
+   "file": "134.mp3",
+   "kind": "exercise",
+   "number": 134,
+   "display": "Has winter begun in both cities?",
+   "text": "Has winter begun in both cities?"
+  },
+  {
+   "file": "135.mp3",
+   "kind": "exercise",
+   "number": 135,
+   "display": "Sunrise was at 6:34 in Jerusalem.",
+   "text": "Sunrise was at six thirty-four in Jerusalem."
+  },
+  {
+   "file": "136.mp3",
+   "kind": "exercise",
+   "number": 136,
+   "display": "By 6:49, the sun had been up for 15 minutes.",
+   "text": "By six forty-nine, the sun had been up for fifteen minutes."
+  },
+  {
+   "file": "137.mp3",
+   "kind": "exercise",
+   "number": 137,
+   "display": "It is seven in New York.",
+   "text": "It is seven in New York."
+  },
+  {
+   "file": "138.mp3",
+   "kind": "exercise",
+   "number": 138,
+   "display": "The sun will rise in New York at 7:16.",
+   "text": "The sun will rise in New York at seven sixteen."
+  },
+  {
+   "file": "139.mp3",
+   "kind": "exercise",
+   "number": 139,
+   "display": "Did the sun rise before seven in Jerusalem?",
+   "text": "Did the sun rise before seven in Jerusalem?"
+  },
+  {
+   "file": "140.mp3",
+   "kind": "exercise",
+   "number": 140,
+   "display": "The sun rose after seven in New York.",
+   "text": "The sun rose after seven in New York."
+  },
+  {
+   "file": "141.mp3",
+   "kind": "exercise",
+   "number": 141,
+   "display": "The sun is up in New York now.",
+   "text": "The sun is up in New York now."
+  },
+  {
+   "file": "142.mp3",
+   "kind": "exercise",
+   "number": 142,
+   "display": "How long has the sun been up in New York?",
+   "text": "How long has the sun been up in New York?"
+  },
+  {
+   "file": "143.mp3",
+   "kind": "exercise",
+   "number": 143,
+   "display": "The days are longer in June than in December.",
+   "text": "The days are longer in June than in December."
+  },
+  {
+   "file": "144.mp3",
+   "kind": "exercise",
+   "number": 144,
+   "display": "Both cities get more daylight in June.",
+   "text": "Both cities get more daylight in June."
+  },
+  {
+   "file": "145.mp3",
+   "kind": "exercise",
+   "number": 145,
+   "display": "In December, the sun rises earlier in Jerusalem.",
+   "text": "In December, the sun rises earlier in Jerusalem."
+  },
+  {
+   "file": "146.mp3",
+   "kind": "exercise",
+   "number": 146,
+   "display": "The sun also sets later in Jerusalem.",
+   "text": "The sun also sets later in Jerusalem."
+  },
+  {
+   "file": "147.mp3",
+   "kind": "exercise",
+   "number": 147,
+   "display": "Which city is farther north?",
+   "text": "Which city is farther north?"
+  },
+  {
+   "file": "148.mp3",
+   "kind": "exercise",
+   "number": 148,
+   "display": "In winter, New York gets less daylight because it is farther north.",
+   "text": "In winter, New York gets less daylight because it is farther north."
+  },
+  {
+   "file": "149.mp3",
+   "kind": "match",
+   "number": 1,
+   "display": "Israel and New York are on the field.",
+   "text": "Israel and New York are on the field."
+  },
+  {
+   "file": "150.mp3",
+   "kind": "match",
+   "number": 2,
+   "display": "Israel’s players sing the anthem.",
+   "text": "Israel's players sing the anthem."
+  },
+  {
+   "file": "151.mp3",
+   "kind": "match",
+   "number": 3,
+   "display": "Now the New York players sing.",
+   "text": "Now the New York players sing."
+  },
+  {
+   "file": "152.mp3",
+   "kind": "match",
+   "number": 4,
+   "display": "The captains shake hands.",
+   "text": "The captains shake hands."
+  },
+  {
+   "file": "153.mp3",
+   "kind": "match",
+   "number": 5,
+   "display": "The match has begun!",
+   "text": "The match has begun!"
+  },
+  {
+   "file": "154.mp3",
+   "kind": "match",
+   "number": 6,
+   "display": "Israel keeps the ball.",
+   "text": "Israel keeps the ball."
+  },
+  {
+   "file": "155.mp3",
+   "kind": "match",
+   "number": 7,
+   "display": "A long pass to the right!",
+   "text": "A long pass to the right!"
+  },
+  {
+   "file": "156.mp3",
+   "kind": "match",
+   "number": 8,
+   "display": "He shoots!",
+   "text": "He shoots!"
+  },
+  {
+   "file": "157.mp3",
+   "kind": "match",
+   "number": 9,
+   "display": "Israel scores first!",
+   "text": "Israel scores first!"
+  },
+  {
+   "file": "158.mp3",
+   "kind": "match",
+   "number": 10,
+   "display": "The fans are on their feet!",
+   "text": "The fans are on their feet!"
+  },
+  {
+   "file": "159.mp3",
+   "kind": "match",
+   "number": 11,
+   "display": "The players celebrate together.",
+   "text": "The players celebrate together."
+  },
+  {
+   "file": "160.mp3",
+   "kind": "match",
+   "number": 12,
+   "display": "The ball went into the corner.",
+   "text": "The ball went into the corner."
+  },
+  {
+   "file": "161.mp3",
+   "kind": "match",
+   "number": 13,
+   "display": "Now New York attacks.",
+   "text": "Now New York attacks."
+  },
+  {
+   "file": "162.mp3",
+   "kind": "match",
+   "number": 14,
+   "display": "What a save by Israel’s keeper!",
+   "text": "What a save by Israel's keeper!"
+  },
+  {
+   "file": "163.mp3",
+   "kind": "match",
+   "number": 15,
+   "display": "A cross from the wing!",
+   "text": "A cross from the wing!"
+  },
+  {
+   "file": "164.mp3",
+   "kind": "match",
+   "number": 16,
+   "display": "He heads the ball towards goal!",
+   "text": "He heads the ball towards goal!"
+  },
+  {
+   "file": "165.mp3",
+   "kind": "match",
+   "number": 17,
+   "display": "New York is level!",
+   "text": "New York is level!"
+  },
+  {
+   "file": "166.mp3",
+   "kind": "match",
+   "number": 18,
+   "display": "The fans in orange cheer!",
+   "text": "The fans in orange cheer!"
+  },
+  {
+   "file": "167.mp3",
+   "kind": "match",
+   "number": 19,
+   "display": "Look how high he jumped!",
+   "text": "Look how high he jumped!"
+  },
+  {
+   "file": "168.mp3",
+   "kind": "match",
+   "number": 20,
+   "display": "The keeper could not reach it.",
+   "text": "The keeper could not reach it."
+  },
+  {
+   "file": "169.mp3",
+   "kind": "match",
+   "number": 21,
+   "display": "New York wins the ball back.",
+   "text": "New York wins the ball back."
+  },
+  {
+   "file": "170.mp3",
+   "kind": "match",
+   "number": 22,
+   "display": "New York takes the lead!",
+   "text": "New York takes the lead!"
+  },
+  {
+   "file": "171.mp3",
+   "kind": "match",
+   "number": 23,
+   "display": "He runs towards the fans.",
+   "text": "He runs towards the fans."
+  },
+  {
+   "file": "172.mp3",
+   "kind": "match",
+   "number": 24,
+   "display": "The shot was too fast.",
+   "text": "The shot was too fast."
+  },
+  {
+   "file": "173.mp3",
+   "kind": "match",
+   "number": 25,
+   "display": "The first half is over.",
+   "text": "The first half is over."
+  },
+  {
+   "file": "174.mp3",
+   "kind": "match",
+   "number": 26,
+   "display": "New York is one goal ahead.",
+   "text": "New York is one goal ahead."
+  },
+  {
+   "file": "175.mp3",
+   "kind": "match",
+   "number": 27,
+   "display": "Israel scored first.",
+   "text": "Israel scored first."
+  },
+  {
+   "file": "176.mp3",
+   "kind": "match",
+   "number": 28,
+   "display": "Then New York scored twice.",
+   "text": "Then New York scored twice."
+  },
+  {
+   "file": "177.mp3",
+   "kind": "match",
+   "number": 29,
+   "display": "What will Israel change?",
+   "text": "What will Israel change?"
+  },
+  {
+   "file": "178.mp3",
+   "kind": "match",
+   "number": 30,
+   "display": "The second half begins!",
+   "text": "The second half begins!"
+  },
+  {
+   "file": "179.mp3",
+   "kind": "match",
+   "number": 31,
+   "display": "A long ball over the defence!",
+   "text": "A long ball over the defence!"
+  },
+  {
+   "file": "180.mp3",
+   "kind": "match",
+   "number": 32,
+   "display": "He is alone in front of goal!",
+   "text": "He is alone in front of goal!"
+  },
+  {
+   "file": "181.mp3",
+   "kind": "match",
+   "number": 33,
+   "display": "New York scores again!",
+   "text": "New York scores again!"
+  },
+  {
+   "file": "182.mp3",
+   "kind": "match",
+   "number": 34,
+   "display": "New York has scored three goals.",
+   "text": "New York has scored three goals."
+  },
+  {
+   "file": "183.mp3",
+   "kind": "match",
+   "number": 35,
+   "display": "The striker goes down!",
+   "text": "The striker goes down!"
+  },
+  {
+   "file": "184.mp3",
+   "kind": "match",
+   "number": 36,
+   "display": "A penalty for Israel!",
+   "text": "A penalty for Israel!"
+  },
+  {
+   "file": "185.mp3",
+   "kind": "match",
+   "number": 37,
+   "display": "He puts the ball on the spot.",
+   "text": "He puts the ball on the spot."
+  },
+  {
+   "file": "186.mp3",
+   "kind": "match",
+   "number": 38,
+   "display": "Which way will the keeper dive?",
+   "text": "Which way will the keeper dive?"
+  },
+  {
+   "file": "187.mp3",
+   "kind": "match",
+   "number": 39,
+   "display": "Israel scores from the penalty!",
+   "text": "Israel scores from the penalty!"
+  },
+  {
+   "file": "188.mp3",
+   "kind": "match",
+   "number": 40,
+   "display": "Just one goal behind now!",
+   "text": "Just one goal behind now!"
+  },
+  {
+   "file": "189.mp3",
+   "kind": "match",
+   "number": 41,
+   "display": "Watch the keeper.",
+   "text": "Watch the keeper."
+  },
+  {
+   "file": "190.mp3",
+   "kind": "match",
+   "number": 42,
+   "display": "He dived, but he missed it.",
+   "text": "He dived, but he missed it."
+  },
+  {
+   "file": "191.mp3",
+   "kind": "match",
+   "number": 43,
+   "display": "Israel crosses the ball.",
+   "text": "Israel crosses the ball."
+  },
+  {
+   "file": "192.mp3",
+   "kind": "match",
+   "number": 44,
+   "display": "Israel is level with a header!",
+   "text": "Israel is level with a header!"
+  },
+  {
+   "file": "193.mp3",
+   "kind": "match",
+   "number": 45,
+   "display": "Listen to the crowd!",
+   "text": "Listen to the crowd!"
+  },
+  {
+   "file": "194.mp3",
+   "kind": "match",
+   "number": 46,
+   "display": "Both teams have scored three goals!",
+   "text": "Both teams have scored three goals!"
+  },
+  {
+   "file": "195.mp3",
+   "kind": "match",
+   "number": 47,
+   "display": "New York breaks forward!",
+   "text": "New York breaks forward!"
+  },
+  {
+   "file": "196.mp3",
+   "kind": "match",
+   "number": 48,
+   "display": "What a shot!",
+   "text": "What a shot!"
+  },
+  {
+   "file": "197.mp3",
+   "kind": "match",
+   "number": 49,
+   "display": "New York is back in front!",
+   "text": "New York is back in front!"
+  },
+  {
+   "file": "198.mp3",
+   "kind": "match",
+   "number": 50,
+   "display": "The orange fans celebrate!",
+   "text": "The orange fans celebrate!"
+  },
+  {
+   "file": "199.mp3",
+   "kind": "match",
+   "number": 51,
+   "display": "Israel’s captain wants one more chance.",
+   "text": "Israel's captain wants one more chance."
+  },
+  {
+   "file": "200.mp3",
+   "kind": "match",
+   "number": 52,
+   "display": "A defender blocks the shot!",
+   "text": "A defender blocks the shot!"
+  },
+  {
+   "file": "201.mp3",
+   "kind": "match",
+   "number": 53,
+   "display": "A corner for Israel!",
+   "text": "A corner for Israel!"
+  },
+  {
+   "file": "202.mp3",
+   "kind": "match",
+   "number": 54,
+   "display": "The ball flies into the box.",
+   "text": "The ball flies into the box."
+  },
+  {
+   "file": "203.mp3",
+   "kind": "match",
+   "number": 55,
+   "display": "Who will get there first?",
+   "text": "Who will get there first?"
+  },
+  {
+   "file": "204.mp3",
+   "kind": "match",
+   "number": 56,
+   "display": "He gets his head to it!",
+   "text": "He gets his head to it!"
+  },
+  {
+   "file": "205.mp3",
+   "kind": "match",
+   "number": 57,
+   "display": "Israel scores from the corner!",
+   "text": "Israel scores from the corner!"
+  },
+  {
+   "file": "206.mp3",
+   "kind": "match",
+   "number": 58,
+   "display": "It is level again!",
+   "text": "It is level again!"
+  },
+  {
+   "file": "207.mp3",
+   "kind": "match",
+   "number": 59,
+   "display": "The corner kick was perfect.",
+   "text": "The corner kick was perfect."
+  },
+  {
+   "file": "208.mp3",
+   "kind": "match",
+   "number": 60,
+   "display": "He jumped higher than the defenders.",
+   "text": "He jumped higher than the defenders."
+  },
+  {
+   "file": "209.mp3",
+   "kind": "match",
+   "number": 61,
+   "display": "One defender is behind him!",
+   "text": "One defender is behind him!"
+  },
+  {
+   "file": "210.mp3",
+   "kind": "match",
+   "number": 62,
+   "display": "Israel takes the lead!",
+   "text": "Israel takes the lead!"
+  },
+  {
+   "file": "211.mp3",
+   "kind": "match",
+   "number": 63,
+   "display": "He slides on his knees!",
+   "text": "He slides on his knees!"
+  },
+  {
+   "file": "212.mp3",
+   "kind": "match",
+   "number": 64,
+   "display": "Can Israel hold the lead?",
+   "text": "Can Israel hold the lead?"
+  },
+  {
+   "file": "213.mp3",
+   "kind": "match",
+   "number": 65,
+   "display": "Five extra minutes!",
+   "text": "Five extra minutes!"
+  },
+  {
+   "file": "214.mp3",
+   "kind": "match",
+   "number": 66,
+   "display": "New York is in a hurry.",
+   "text": "New York is in a hurry."
+  },
+  {
+   "file": "215.mp3",
+   "kind": "match",
+   "number": 67,
+   "display": "New York keeps attacking.",
+   "text": "New York keeps attacking."
+  },
+  {
+   "file": "216.mp3",
+   "kind": "match",
+   "number": 68,
+   "display": "The keeper has saved it again!",
+   "text": "The keeper has saved it again!"
+  },
+  {
+   "file": "217.mp3",
+   "kind": "match",
+   "number": 69,
+   "display": "A free kick for New York!",
+   "text": "A free kick for New York!"
+  },
+  {
+   "file": "218.mp3",
+   "kind": "match",
+   "number": 70,
+   "display": "New York has equalised!",
+   "text": "New York has equalised!"
+  },
+  {
+   "file": "219.mp3",
+   "kind": "match",
+   "number": 71,
+   "display": "What a finish!",
+   "text": "What a finish!"
+  },
+  {
+   "file": "220.mp3",
+   "kind": "match",
+   "number": 72,
+   "display": "Right into the top corner!",
+   "text": "Right into the top corner!"
+  },
+  {
+   "file": "221.mp3",
+   "kind": "match",
+   "number": 73,
+   "display": "There is the final whistle!",
+   "text": "There is the final whistle!"
+  },
+  {
+   "file": "222.mp3",
+   "kind": "match",
+   "number": 74,
+   "display": "It is a draw. Five all!",
+   "text": "It is a draw. Five all!"
+  },
+  {
+   "file": "223.mp3",
+   "kind": "match",
+   "number": 75,
+   "display": "Both teams thank the fans.",
+   "text": "Both teams thank the fans."
+  },
+  {
+   "file": "224.mp3",
+   "kind": "poster",
+   "number": 25,
+   "display": "Jerusalem can start.",
+   "text": "Jerusalem can start."
+  },
+  {
+   "file": "225.mp3",
+   "kind": "poster",
+   "number": 33,
+   "display": "The sun is still up in Jerusalem.",
+   "text": "The sun is still up in Jerusalem."
+  },
+  {
+   "file": "226.mp3",
+   "kind": "poster",
+   "number": 41,
+   "display": "The sun is up in both cities.",
+   "text": "The sun is up in both cities."
+  },
+  {
+   "file": "227.mp3",
+   "kind": "poster",
+   "number": 49,
+   "display": "The sun is still up in New York.",
+   "text": "The sun is still up in New York."
+  }
+ ]
+}

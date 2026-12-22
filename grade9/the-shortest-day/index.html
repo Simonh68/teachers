@@ -264,7 +264,6 @@ button,a,select{touch-action:manipulation}
 .tv-ident{flex-direction:column;gap:.36em;text-shadow:0 1px 4px black}
 .tv-live{padding:.38em .66em;gap:.4em;background:#ce1231;letter-spacing:.06em;font-size:.76em;line-height:1.1;text-shadow:none}
 .tv-live:before{content:"";background:white;height:.53em;width:.53em;border-radius:50%}
-.tv-sim{font:700 max(12px,.62em)/1.15 Heebo,Arial,sans-serif;direction:rtl}
 .tv-replay .tv-live,.tv-end .tv-live{background:#05244a}
 .tv-replay .tv-live:before,.tv-end .tv-live:before{display:none}
 .tv-lower{display:flex;flex-direction:column;align-items:flex-start;max-width:calc(100% - 2 * var(--g));margin-left:var(--g);text-align:left;filter:drop-shadow(0 3px 8px #00112366)}
@@ -273,6 +272,7 @@ button,a,select{touch-action:manipulation}
 .tv-en,.tv-he{padding:0;margin:0;text-align:left;unicode-bidi:isolate;text-wrap:balance}
 .tv-en{font:900 1em/1.15 Nunito,Arial,sans-serif;letter-spacing:-.01em;color:#fff}
 .tv-he{font:700 .77em/1.25 Heebo,Arial,sans-serif;color:#e0edff;margin-top:.18em}
+.tv-he[aria-hidden="true"]{visibility:hidden;user-select:none;pointer-events:none}
 .tv-goal .tv-badge,.tv-goal .tv-tally{background:#b1fa4b;color:#061428}
 .tv-goal .tv-copy{border-left-color:#b1fa4b}
 .tv-end .tv-badge,.tv-end .tv-tally{background:#66efff;color:#061428}
@@ -284,8 +284,9 @@ button,a,select{touch-action:manipulation}
 .match-mode #cycleBox,.match-mode .grade-marker{color:white;text-shadow:0 1px 5px #000}
 .official-sign{display:none}
 @media(prefers-reduced-motion:no-preference){
- .broadcast.active .tv-lower{animation:tvCaption .29s ease-out}
- .tv-goal.active .tv-tally{animation:tvScored .7s ease-out}
+ .broadcast.active[data-state="prompt"] .tv-lower{animation:tvCaption .29s ease-out}
+ .tv-goal.active[data-state="prompt"] .tv-tally{animation:tvScored .7s ease-out}
+ .broadcast.active[data-state="answer"] .tv-he{animation:tvCaption .2s ease-out}
  @keyframes tvCaption{from{opacity:.3}to{opacity:1}}
  @keyframes tvScored{0%,45%{background:#fff}100%{background:#b1fa4b}}
 }
@@ -310,7 +311,6 @@ button,a,select{touch-action:manipulation}
  .slide.broadcast{padding:51px 0 55px}
  .tv-bar{font-size:clamp(13px,3.9vh,20px)}
  .tv-live{font-size:12px}
- .tv-sim{font-size:11px}
  .tv-copy{font-size:clamp(17px,5.2vh,25px);padding:.24em .75em .32em}
  .tv-badge,.tv-goal .tv-badge{font-size:clamp(12px,3.25vh,16px);padding:.24em 1.35em .24em .65em}
  .tv-he{font-size:.9em;margin-top:.1em}
@@ -346,6 +346,9 @@ body.match-mode:not(.poster-mode) #breakLabel{display:block;white-space:nowrap;d
 .checking .times{display:none}.checking .call{font-size:clamp(25px,min(6vw,6.1vh),64px)}
 @media(max-height:510px){.checking .hour{font-size:6vh}.checking .call{font-size:6vh}.checking .bars{margin-top:2vh}}
 
+/* Keep the chapter menu and player independent at intermediate viewport widths. */
+@media(min-width:561px) and (max-width:660px) and (orientation:landscape){.tools{gap:4px;margin-right:98px}.tools #qrLaunch{width:89px}}
+@media(max-width:350px) and (orientation:portrait){.tools{margin-right:80px}.tools #qrLaunch{width:72px}}
 </style>
 </head>
 <body>
@@ -353,7 +356,7 @@ body.match-mode:not(.poster-mode) #breakLabel{display:block;white-space:nowrap;d
  <div class="grade-identity" aria-label="כיתה ט׳"><span class="grade-marker" lang="en" aria-label="Grade 9">9TH</span><span id="signal" class="difficulty-signal" data-level="0" role="img"><i></i><i></i><i></i></span><b id="level"></b></div>
  <label id="cycleBox" hidden><span>חלק</span><bdi dir="ltr" id="cycleNum"></bdi><select id="jump" aria-label="מעבר לחלק אחר"></select></label>
  <div class="tools">
-  <button class="tool" id="play" aria-label="השמעה" disabled>▶</button>
+  <button class="tool" id="play" aria-label="השמעה" disabled hidden>▶</button>
   <button class="tool" id="share" title="העתקת קישור לשקף" aria-label="העתקת קישור לשקף"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.8 1.8M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.8-1.8"/></svg></button>
   <a class="tool" href="../../#grade9" aria-label="חזרה לחומרי הלמידה של כיתה ט׳" title="חומרי למידה"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10l9-7 9 7v10H15v-7H9v7H3Z"/></svg></a>
   <button class="tool" id="qrLaunch" dir="rtl" aria-label="חיבור שלט טלפון" title="שלט טלפון">שלט QR</button>
@@ -379,10 +382,10 @@ body.match-mode:not(.poster-mode) #breakLabel{display:block;white-space:nowrap;d
 const byId=id=>document.getElementById(id);
 const rows=JSON.parse(byId('items').textContent);
 const stage=document.querySelector('.stage'),jump=byId('jump');
-const memoryKey='teachers:9:the-shortest-day:v2';
+const memoryKey='teachers:9:the-shortest-day:v3';
 const controller=new URLSearchParams(location.search).has('teacherRemote');
-const parts=[{start:1,last:124,label:'חלק א׳',name:'היום הקצר בשנה · be'},{start:125,last:251,label:'חלק ב׳',name:'Simple & Perfect'},{start:252,last:375,label:'חזרה',name:''}];
-const levels=['','A2.1','A2.2','A2.3'],exerciseCount=64,totalSlides=375;
+const parts=[{start:1,last:160,label:'חלק א׳',name:'היום הקצר בשנה · be'},{start:161,last:326,label:'חלק ב׳',name:'Simple & Perfect'},{start:327,last:450,label:'חזרה',name:''}];
+const levels=['','A2.1','A2.2','A2.3'],exerciseCount=64,totalSlides=450;
 const groups=new Map();
 for(const r of rows){if(!groups.has(r.exercise))groups.set(r.exercise,[]);groups.get(r.exercise).push(r)}
 const questionSets=[3,14,23,39,45,51];
@@ -571,9 +574,9 @@ function flag(team){
  }
  return holder
 }
-function broadcastSlide(c){
+function broadcastSlide(c,reveal){
  const s=el('section','slide broadcast');s.dir='ltr';
- Object.assign(s.dataset,{exercise:c.n,match:c.id,score:c.score,kind:c.tag,time:c.t,shot:c.pic});
+ Object.assign(s.dataset,{exercise:c.n,match:c.id,state:reveal?'answer':'prompt',score:c.score,kind:c.tag,time:c.t,shot:c.pic});
  const frame=el('div','frame');
  const photo=el('div','tv-photo');
  const q=(c.pic-1)%4,src='match/'+String(Math.ceil(c.pic/4)).padStart(2,'0')+'.webp';
@@ -593,12 +596,15 @@ function broadcastSlide(c){
  graphic.append(score,tick);
  graphic.setAttribute('aria-label','Israel '+c.score[0]+' · New York '+c.score[2]+' · '+c.t);
  const ident=el('div','tv-ident');
- const signal=el('strong','tv-live',replay?'REPLAY':ft?'FT':'LIVE');ident.append(signal,el('span','tv-sim','שידור מדומה'));
+ const signal=el('strong','tv-live',replay?'REPLAY':ft?'FT':'LIVE');ident.append(signal);
  top.append(graphic,ident);
  const lower=el('div','tv-lower');
  const badge=el('div','tv-badge',c.goal?'GOAL!   '+(c.tag==='I'?'ISRAEL':'NEW YORK'):c.tag.toUpperCase());
  const txt=el('div','tv-copy');
- txt.append(textLine(c.en,'en','tv-en'),textLine(c.he,'he','tv-he'));
+ // Reserve the exact translation footprint while pupils translate the English line.
+ const he=textLine(c.he,'he','tv-he');
+ if(!reveal)he.setAttribute('aria-hidden','true');
+ txt.append(textLine(c.en,'en','tv-en'),he);
  lower.append(badge,txt);
  if(c.goal)s.classList.add('tv-goal');
  if(replay)s.classList.add('tv-replay');
@@ -607,13 +613,21 @@ function broadcastSlide(c){
  const windowBox=el('div','tv-window');windowBox.append(photo,shade);frame.append(top,windowBox,lower);s.append(frame);
  return s
 }
-let matchTimer;
+let matchTimer,liveCut,liveClock;
 function setBroadcast(s){
- clearInterval(matchTimer);
  const i=Number(s.dataset.match)-1;
  const c=broadcast[i];document.body.classList.toggle('match-mode',!!c);
+ // Revealing or hiding the translation preserves the same live second and tick.
+ if(c&&liveCut===c){
+  const newClock=s.querySelector('.clock-value');
+  newClock.textContent=liveClock.textContent;
+  liveClock=newClock;
+  return;
+ }
+ clearInterval(matchTimer);
+ liveCut=c;liveClock=null;
  if(!c)return;
- const clock=s.querySelector('.clock-value');clock.textContent=c.t;
+ liveClock=s.querySelector('.clock-value');liveClock.textContent=c.t;
  const seq=episodeIndex.get(c.n);
  const label=byId('breakLabel');label.replaceChildren('שידור ',el('bdi','',String(seq.indexOf(c)+1)+' / '+seq.length));
  const next=broadcast[i+1];
@@ -623,18 +637,24 @@ function setBroadcast(s){
  let at=seconds(c.t);const stop=seconds(next.t)-1;
  if(stop<=at||controller)return;
  matchTimer=setInterval(()=>{
-  if(!s.classList.contains('active')||at>=stop){clearInterval(matchTimer);return}
+  if(at>=stop){clearInterval(matchTimer);return}
   if(document.hidden)return;
-  ++at;clock.textContent=String(Math.floor(at/60)).padStart(2,'0')+':'+String(at%60).padStart(2,'0');
+  ++at;liveClock.textContent=String(Math.floor(at/60)).padStart(2,'0')+':'+String(at%60).padStart(2,'0');
  },1000);
 }
 
 function addSlide(s){s.id='slide-'+(stage.children.length+1);s.hidden=true;stage.append(s)}
-const oldNumbers=[0];
+const oldNumbers=[0],matchNumbers=[0];
+function addLearningSlide(page){
+ addSlide(page);oldNumbers.push(stage.children.length);matchNumbers.push(stage.children.length);
+}
 for(const [n,g] of groups){
- for(const r of g)for(const reveal of [false,true]){addSlide(sentenceSlide(r,reveal));oldNumbers.push(stage.children.length)}
- if(moments[n]){addSlide(poster(n));oldNumbers.push(stage.children.length)}
- for(const cut of episodeIndex.get(n)||[])addSlide(broadcastSlide(cut));
+ for(const r of g)for(const reveal of [false,true])addLearningSlide(sentenceSlide(r,reveal));
+ if(moments[n])addLearningSlide(poster(n));
+ for(const cut of episodeIndex.get(n)||[]){
+  addSlide(broadcastSlide(cut,false));matchNumbers.push(stage.children.length);
+  addSlide(broadcastSlide(cut,true));
+ }
 }
 for(const part of parts)jump.add(new Option(part.label+(part.name?'  ·  '+part.name:''),String(part.start)));
 const exercises=document.createElement('optgroup');exercises.label='מעבר לתרגיל';
@@ -650,15 +670,19 @@ for(const [n,name] of [[1,'טקס הפתיחה'],[3,'שריקת הפתיחה'],[
 }
 jump.append(telecast);
 jump.onchange=()=>{location.hash='slide-'+jump.value;jump.blur()};
-// Keep links from the two preceding classroom editions pointed at the same lines.
+// Resume old exercise links and map single-frame game links to the English prompt.
 const requested=new URL(location.href),oldId=Number(location.hash.slice(7));
-if(['5104ac54','aeb94953'].includes(requested.searchParams.get('v'))&&oldId>0&&oldId<=264){
- requested.hash='slide-'+oldNumbers[oldId];requested.searchParams.set('v','match');history.replaceState(null,'',requested.href)
+const edition=requested.searchParams.get('v');
+const legacy=['5104ac54','aeb94953'].includes(edition)?oldNumbers:['6f291eec','match'].includes(edition)?matchNumbers:null;
+if(legacy){
+ if(oldId>0&&oldId<=(legacy===oldNumbers?264:375))requested.hash='slide-'+legacy[oldId];
+ requested.searchParams.set('v','match-v3');history.replaceState(null,'',requested.href)
 }
 if(!controller&&!location.hash){
  try{
   const previous=Number(localStorage.getItem('teachers:9:the-shortest-day:v1'));
-  const saved=Number(localStorage.getItem(memoryKey))||(previous<=264?oldNumbers[previous]:1);
+  const previousMatch=Number(localStorage.getItem('teachers:9:the-shortest-day:v2'));
+  const saved=Number(localStorage.getItem(memoryKey))||matchNumbers[previousMatch]||(previous<=264?oldNumbers[previous]:1);
   if(Number.isInteger(saved)&&saved>1&&saved<=totalSlides)history.replaceState(null,'','#slide-'+saved)
  }catch{}
 }
@@ -771,7 +795,7 @@ stage.addEventListener('wheel',e=>{if(Math.abs(e.deltaX)>Math.abs(e.deltaY))e.st
 </script>
 <script src="../../shared/deck/standard.js?v=20261217"></script>
 <script>
-// The player is deliberately dormant. Only an approved release with complete recordings can enable it.
+// Enable only when all English recordings have passed the audio checks.
 const recorded=false,recordedThrough=0;
 const player=byId('speech'),play=byId('play'),statusBox=byId('status');
 let timer,noticeTimer,active=null,track='',serial=0;
@@ -785,21 +809,21 @@ function halt(){
 }
 async function speak(){
  if(!track||controller||document.hidden||!active?.classList.contains('active'))return;
- clearTimeout(timer);const n=serial;
+ clearTimeout(timer);const n=++serial;
  try{
   if(player.error||player.getAttribute('src')!==track){player.src=track;player.load()}
   if(player.readyState)player.currentTime=0;
   player.playbackRate=1;await player.play();
   if(n===serial){statusBox.hidden=true;play.removeAttribute('data-attention');play.dataset.playing='yes';play.textContent='Ⅱ'}
  }catch(err){
-  if(n!==serial)return;
+  if(n!==serial||document.hidden)return;
   play.setAttribute('data-attention','');
   notice(err.name==='NotAllowedError'?'להפעלת ההקראה לחצו על ▶':'השמע לא נטען. לחצו על ▶ כדי לנסות שוב.',true);
  }
 }
 player.onended=()=>{play.dataset.playing='no';play.textContent='▶'};
 play.onclick=()=>{
- if(player.paused)speak();else halt();
+ if(player.paused){statusBox.hidden=true;speak()}else halt();
 };
 function sync(force=false){
  const s=document.querySelector('.slide.active');
@@ -822,26 +846,25 @@ function sync(force=false){
  if(!controller)try{localStorage.setItem(memoryKey,String(current))}catch{}
  byId('counter').textContent=current+' / '+totalSlides;
  const signal=byId('signal');
- if(poster||s.dataset.match){
-   play.hidden=true;play.disabled=true;play.removeAttribute('data-attention');
-   byId('level').textContent='';signal.dataset.level='0';
-   signal.removeAttribute('aria-label');
-   return;
- }
+ const match=Number(s.dataset.match);
  const row=rows[Number(s.dataset.task)-1];
- byId('level').textContent=levels[row.level];
- signal.dataset.level=row.level;
- signal.setAttribute('aria-label','רמת המשימה '+levels[row.level]);
- const canRead=s.dataset.state==='answer'||(!row.question&&!row.ask&&row.fromLang==='en');
- const ready=recorded&&row.clip<=recordedThrough;
- play.hidden=!ready;play.disabled=!ready||!canRead||controller;
+ const clip=match ? 148+match : poster ? 224+[25,33,41,49].indexOf(Number(s.dataset.poster)) : row.clip;
+ const canRead=Boolean(match||poster||s.dataset.state==='answer'||(!row.question&&!row.ask&&row.fromLang==='en'));
+ if(match||poster){
+   byId('level').textContent='';signal.dataset.level='0';signal.removeAttribute('aria-label');
+ }else{
+   byId('level').textContent=levels[row.level];signal.dataset.level=row.level;
+   signal.setAttribute('aria-label','רמת המשימה '+levels[row.level]);
+ }
+ const ready=recorded&&clip>0&&clip<=recordedThrough;
+ play.hidden=!ready||!canRead||controller;play.disabled=play.hidden;
  play.removeAttribute('data-attention');
- play.title=!ready?'ההקלטות בהכנה':canRead?'השמעת המשפט באנגלית':'ההקראה זמינה כשהמשפט באנגלית מוצג';
+ play.title=match?'השמעת השדרן באנגלית':'השמעת המשפט באנגלית';
  play.setAttribute('aria-label',play.title);
- if(canRead&&!play.disabled&&!document.hidden){
-  track='audio/'+String(row.clip).padStart(3,'0')+'.mp3';
-  if(player.getAttribute('src')!==track){player.src=track;player.load()}
-  timer=setTimeout(speak,2500);
+ if(!play.disabled&&!document.hidden){
+   track='audio/'+String(clip).padStart(3,'0')+'.mp3';
+   if(player.getAttribute('src')!==track){player.preload='auto';player.src=track;player.load()}
+   timer=setTimeout(speak,2500);
  }
 }
 new MutationObserver(()=>sync()).observe(stage,{attributes:true,attributeFilter:['class'],subtree:true});
