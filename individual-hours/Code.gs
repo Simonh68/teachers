@@ -7,8 +7,8 @@
  * 4. Deploy > New deployment > Web app > Execute as Me > Anyone.
  * 5. שתפו רק עם הצוות את הקישור המלא מתפריט ״שעות פרטניות״ בגיליון.
  *    הכתובת לבדה, בלי החלק שאחרי הסולמית, אינה מספיקה לכניסה ראשונה.
- * מומלץ להגדיר סוד נוסף לרכזים ב-Project Settings > Script Properties
- * בשם COORDINATOR_SECRET. העבירו אותו לרכזים בנפרד. אין להוסיף אותו לקוד.
+ * 6. בחרו בתפריט ״קישור וקוד למנהל״. מסרו לכל מנהל את הקישור האישי והקוד שלו בנפרד.
+ * הכניסה הרגילה תמיד נותנת הרשאת מורה בלבד. כניסת מנהל דורשת קישור אישי וקוד בן שמונה ספרות.
  * כל שינוי בשעות הצלצול או בקוד מחייב עדכון גרסה בפריסה הקיימת.
  */
 const TZ_ = 'Asia/Jerusalem';
@@ -38,6 +38,8 @@ function onOpen() {
     .addItem('הכנת הגיליון', 'setup_')
     .addItem('בדיקת רשימת המורים', 'checkRoster_')
     .addItem('קישור לצוות', 'staffLink_')
+    .addItem('קישור וקוד למנהל', 'managerLinks_')
+    .addItem('החלפת פרטי הכניסה למנהל', 'resetManager_')
     .addSeparator()
     .addItem('החלפת קישור וניתוק כל המכשירים', 'rotateKey_')
     .addToUi();
@@ -98,18 +100,22 @@ function checkRoster_() {
     if (pending) issues.push('טרם הוגדרה מכסה עבור ' + pending + ' אנשי צוות.');
     if (!list.some(t => t.role === 'coordinator')) issues.push('עדיין לא הוגדר רכז.');
     if (repeated.length) issues.push('גם מזהה מורה יידרש בשורות ' + repeated.map(t => t.row).join(', ') + '.');
-    if (!props_().getProperty('COORDINATOR_SECRET')) issues.push('מומלץ להגדיר סוד נוסף לרכזים בהגדרות הפרויקט.');
+    if (list.some(t => t.role === 'coordinator')) issues.push('כניסה לניהול נעשית דרך קישור וקוד למנהל בלבד.');
     ui.alert('נמצאו ' + list.length + ' אנשי צוות.\n' + issues.join('\n'));
   } catch (e) { ui.alert(e.message); }
 }
 
-function staffLink_() {
-  const key = props_().getProperty('TEAM_KEY');
+function productionURL_() {
   // If Google returns a test deployment, set WEB_APP_URL to the production /exec address in Script Properties.
   const url = props_().getProperty('WEB_APP_URL') || ScriptApp.getService().getUrl();
+  if (!url || !/^https:\/\/script\.google\.com\/macros\/s\/[a-zA-Z0-9_-]+\/exec$/.test(url)) throw Error('יש לפרוס תחילה את הפרויקט כיישום אינטרנט.');
+  return url;
+}
+
+function staffLink_() {
+  const key = props_().getProperty('TEAM_KEY'), url = productionURL_();
   const ui = SpreadsheetApp.getUi();
   if (!key) return ui.alert('תחילה יש לבחור בהכנת הגיליון.');
-  if (!url || !/^https:\/\/script\.google\.com\/macros\/s\/[a-zA-Z0-9_-]+\/exec$/.test(url)) return ui.alert('יש לפרוס תחילה את הפרויקט כיישום אינטרנט.');
   const html = '<div dir="rtl" style="font:16px Arial;padding:10px">העתיקו את כל הקישור ושלחו לצוות בלבד.' +
     '<textarea readonly dir="ltr" onclick="this.select()" style="width:100%;height:100px;display:block;margin-top:15px;word-break:break-all">' +
     url + '#' + key + '</textarea></div>';
@@ -182,23 +188,83 @@ function hash_(s) {
 }
 function profile_(t) { return {id: t.id, name: t.name, quota: t.quota, role: t.role}; }
 function authFail_() { fail_('AUTH', 'יש להיכנס שוב דרך קישור הצוות.'); }
-function managerSecret_(t) {
-  return t.role === 'coordinator' ? (props_().getProperty('COORDINATOR_SECRET') || '') : '';
+// נוצר בגיליון הפרטי בלבד. פרטי הכניסה אינם נכללים ב-HTML של האתר.
+function managerProperty_(t) { return 'manager:' + hash_(t.id); }
+function binding_(t) {
+  return hash_(JSON.stringify([props_().getProperty('TEAM_KEY'), t.id, t.pin]));
 }
-// מפתח אקראי נמסר רק בקישור המשותף. כל מכשיר מקבל אסימון עצמאי הניתן לביטול.
+function readManager_(t) {
+  if (t.role !== 'coordinator') return null;
+  const item = JSON.parse(props_().getProperty(managerProperty_(t)) || 'null');
+  return item && item.binding === binding_(t) && /^[a-f0-9]{64}$/.test(item.key) &&
+    /^[0-9]{8}$/.test(item.code) ? item : null;
+}
+function managerCredentials_(t, reset = false) {
+  if (t.role !== 'coordinator') throw Error('לא הוגדרה הרשאת ניהול.');
+  const existing = readManager_(t);
+  if (existing && !reset) return existing;
+  const item = {
+    key: random_(), binding: binding_(t),
+    code: String(parseInt(random_().slice(0, 12), 16) % 90000000 + 10000000)
+  };
+  props_().setProperty(managerProperty_(t), JSON.stringify(item));
+  return item;
+}
+function escapeText_(s) {
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+function managerLinks_() {
+  const ui = SpreadsheetApp.getUi();
+  const base = productionURL_();
+  const cards = locked_(() => teachers_(db_()).filter(t => t.role === 'coordinator').map(t => {
+    const item = managerCredentials_(t);
+    return '<section style="border-top:1px solid #c9d4e1;margin-top:14px;padding-top:15px">' +
+      '<b>' + escapeText_(t.name) + '</b> · <bdi>' + escapeText_(t.id) + '</bdi>' +
+      '<p>קישור אישי למנהל</p><textarea readonly dir="ltr" onclick="this.select()" ' +
+      'style="box-sizing:border-box;width:100%;height:98px;padding:8px;word-break:break-all">' +
+      base + '?view=manager#' + item.key + '</textarea>' +
+      '<p>קוד כניסה אישי <bdi style="font:700 22px monospace;letter-spacing:2px">' + item.code +
+      '</bdi></p></section>';
+  }));
+  if (!cards.length) return ui.alert('יש להגדיר תחילה מנהל בלשונית Teachers בתפקיד coordinator.');
+  const html = '<div dir="rtl" style="font:16px Arial;color:#123d62;padding:8px">' +
+    'העבירו את הקישור האישי רק למנהל המתאים. את הקוד מסרו בנפרד, מחוץ לקבוצת הצוות.' +
+    cards.join('') + '</div>';
+  ui.showModalDialog(HtmlService.createHtmlOutput(html).setWidth(515).setHeight(345), 'קישור וקוד למנהל');
+}
+function resetManager_() {
+  const ui = SpreadsheetApp.getUi();
+  const res = ui.prompt('החלפת פרטי כניסה', 'הקלידו את מזהה המנהל (TeacherID). הקישור והקוד הקודמים שלו יבוטלו.',ui.ButtonSet.OK_CANCEL);
+  if (res.getSelectedButton() !== ui.Button.OK) return;
+  const ok = locked_(() => {
+    const t = teachers_(db_()).find(x => x.id === res.getResponseText().trim() && x.role === 'coordinator');
+    if (!t) return false;
+    managerCredentials_(t, true);
+    return true;
+  });
+  if (!ok) return ui.alert('לא נמצא מנהל עם מזהה זה.');
+  managerLinks_();
+}
+
+// סימון ההרשאה נשמר בשרת. גם מנהל שנכנס עם ארבע ספרות מקבל הרשאת מורה בלבד.
 function sessionKey_(t, key = props_().getProperty('TEAM_KEY')) {
   return 'sessions:' + hash_(JSON.stringify([key, t.id]));
 }
-function sessionHash_(t, token) {
-  return hash_(JSON.stringify([token, t.pin, t.role, managerSecret_(t)]));
+function sessionHash_(t, token, manager) {
+  const item = manager ? readManager_(t) : null;
+  if (manager && !item) authFail_();
+  // שימור כניסות קיימות של מורים בלבד. הרשאות ניהול ישנות אינן עוברות לגרסה זו.
+  const scope = manager ? ['manager', item.key, item.code] : t.role === 'coordinator' ? 'personal' : '';
+  return hash_(JSON.stringify([token, t.pin, t.role, scope]));
 }
 function sessions_(key) {
   return JSON.parse(props_().getProperty(key) || '[]').filter(s => s.until > Date.now());
 }
-function issue_(t) {
+function issue_(t, manager) {
   const key = sessionKey_(t), token = key.slice(9) + '.' + random_();
-  const active = sessions_(key).slice(-4);
-  active.push({digest: sessionHash_(t, token), until: Date.now() + SESSION_MS_});
+  const items = sessions_(key);
+  const active = items.filter(s => !!s.manager !== manager).concat(items.filter(s => !!s.manager === manager).slice(-4));
+  active.push({manager, digest: sessionHash_(t, token, manager), until: Date.now() + (manager ? 8 * 3600000 : SESSION_MS_)});
   props_().setProperty(key, JSON.stringify(active));
   return token;
 }
@@ -208,26 +274,33 @@ function authorize_(token, team) {
   if (!active.length) authFail_();
   const db = db_(), list = teachers_(db);
   const teamKey = props_().getProperty('TEAM_KEY');
-  const t = list.find(person => sessionKey_(person, teamKey) === key);
-  if (!t || !active.some(s => s.digest === sessionHash_(t, token))) authFail_();
-  if (team && t.role !== 'coordinator') fail_('FORBIDDEN', 'תצוגה זו זמינה לרכזים בלבד.');
-  return {db, list, t};
+  const raw = list.find(person => sessionKey_(person, teamKey) === key);
+  if (!raw) authFail_();
+  const normal = sessionHash_(raw, token, false);
+  let entry = active.find(s => !s.manager && s.digest === normal);
+  if (!entry && raw.role === 'coordinator' && active.some(s => s.manager)) {
+    const digest = sessionHash_(raw, token, true);
+    entry = active.find(s => s.manager && s.digest === digest);
+  }
+  if (!entry) authFail_();
+  if (team && !entry.manager) fail_('FORBIDDEN', 'לצפייה בדיווחי הצוות יש להיכנס דרך הקישור האישי למנהל.');
+  return {db, list, t: entry.manager ? raw : {...raw, role:'teacher'}, key, entry};
 }
 function signOut(token) {
   return api_(() => locked_(() => {
-    const {t} = authorize_(token);
-    const key = sessionKey_(t), digest = sessionHash_(t, token);
-    props_().setProperty(key, JSON.stringify(sessions_(key).filter(s => s.digest !== digest)));
+    const {key, entry} = authorize_(token);
+    props_().setProperty(key, JSON.stringify(sessions_(key).filter(s => s.digest !== entry.digest)));
     return true;
   }));
 }
 
 // הגבלה ברמת המכשיר ובכלל הצוות. נספרים כישלונות בלבד, תחת נעילה.
-function loginBudget_(device) {
+function loginBudget_(device, manager) {
   const cache = CacheService.getScriptCache();
-  const local = 'attempt:' + hash_(device), global = 'attempts';
+  const prefix = manager ? 'manager:' : 'staff:';
+  const local = prefix + hash_(device), global = prefix + 'attempts';
   const ownCount = Number(cache.get(local) || 0), total = Number(cache.get(global) || 0);
-  if (ownCount >= 5 || total >= 35) fail_('LIMIT', 'בוצעו יותר מדי ניסיונות. נסו שוב בעוד עשר דקות.');
+  if (ownCount >= 5 || total >= (manager ? 10 : 35)) fail_('LIMIT', 'בוצעו יותר מדי ניסיונות. נסו שוב בעוד עשר דקות.');
   return {
     bad: (code, message) => {
       cache.put(local, String(ownCount + 1), 600);
@@ -241,14 +314,29 @@ function loginBudget_(device) {
 function signIn(request) {
   return api_(() => {
     const r = request || {};
+    const manager = r.portal === 'manager';
     const account = locked_(() => {
+      if (typeof r.device !== 'string' || !/^[a-f0-9]{32}$/.test(r.device)) authFail_();
+      const budget = loginBudget_(r.device, manager);
+      const invalid = () => budget.bad('INVALID', manager
+        ? 'הקישור או קוד המנהל אינם תקינים. בדקו את שמונה הספרות ואת הקישור האישי.'
+        : 'פרטי הכניסה לא זוהו. בדקו את הפרטים ונסו שוב.');
+      if (manager) {
+        if (typeof r.key !== 'string' || !/^[a-f0-9]{64}$/.test(r.key) ||
+            typeof r.digits !== 'string' || !/^\d{8}$/.test(r.digits)) invalid();
+        const db = db_(), list = teachers_(db);
+        const t = list.find(person => {
+          const saved = readManager_(person);
+          return saved && saved.key === r.key && saved.code === r.digits;
+        });
+        if (!t) invalid();
+        budget.clear();
+        return {db, t, list, token: issue_(t, true)};
+      }
       const key = props_().getProperty('TEAM_KEY');
       if (!key || typeof r.key !== 'string' || key !== r.key) {
         fail_('LINK', 'הקישור חסר או הוחלף. יש לפתוח את הקישור המלא שקיבלתם מהרכז.');
       }
-      if (typeof r.device !== 'string' || !/^[a-f0-9]{32}$/.test(r.device)) authFail_();
-      const budget = loginBudget_(r.device);
-      const invalid = () => budget.bad('INVALID', 'פרטי הכניסה לא זוהו. בדקו את הפרטים ונסו שוב.');
       if (typeof r.digits !== 'string' || !/^\d{4}$/.test(r.digits)) invalid();
       const db = db_(), matches = teachers_(db).filter(t => t.pin === r.digits);
       if (!matches.length) invalid();
@@ -257,13 +345,12 @@ function signIn(request) {
       }
       const t = matches.length === 1 ? matches[0] : matches.find(item => item.id === r.teacherId);
       if (!t) invalid();
-      const secret = managerSecret_(t);
-      if (secret && !r.secret) budget.bad('SECRET', 'יש להזין גם את קוד הרכז.');
-      if (secret && secret !== r.secret) invalid();
       budget.clear();
-      return {db, t, token: issue_(t)};
+      return {db, t:{...t, role:'teacher'}, token:issue_(t,false)};
     });
-    return Object.assign(personal_(account.db, account.t, month_('')), {token: account.token});
+    const current = month_('');
+    const view = manager ? overview_(account, current) : personal_(account.db, account.t, current);
+    return Object.assign(view, {token: account.token});
   });
 }
 
@@ -368,9 +455,9 @@ function saveMonth(token, month, payload) {
 }
 
 function getTeam(token, month) {
-  return api_(() => {
-    const {db, t, list} = authorize_(token, true);
-    month = month_(month);
+  return api_(() => overview_(authorize_(token, true), month_(month)));
+}
+function overview_({db, t, list}, month) {
     const byTeacher = new Map();
     reportRows_(sheet_(db, 'Reports')).filter(r => r.month === month).forEach(r => {
       if (byTeacher.has(r.id)) fail_('DUPLICATE', 'נמצאו דיווחים כפולים בחודש זה. יש לבדוק את שורה ' + r.row + '.');
@@ -383,5 +470,4 @@ function getTeam(token, month) {
               approved: report.approved, updatedAt: report.updatedAt, saved: !!record};
     });
     return {user: profile_(t), month, rows, bells: BELLS_};
-  });
 }
