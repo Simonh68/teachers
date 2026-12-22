@@ -63,7 +63,8 @@ function setup_() {
     const teacher = name === 'Teachers', cols = HEADERS_[name].length;
     if (s.getMaxRows() < 2) s.insertRowsAfter(1, 1);
     const n = s.getMaxRows() - 1;
-    s.setFrozenRows(1).setRightToLeft(true);
+    s.setFrozenRows(1);
+    s.setRightToLeft(true);
     s.getRange(1, 1, 1, cols).setValues([HEADERS_[name]])
       .setBackground('#123d62').setFontColor('#ffffff').setFontWeight('bold');
     s.setRowHeight(1, 38);
@@ -103,10 +104,12 @@ function checkRoster_() {
 }
 
 function staffLink_() {
-  const key = props_().getProperty('TEAM_KEY'), url = ScriptApp.getService().getUrl();
+  const key = props_().getProperty('TEAM_KEY');
+  // If Google returns a test deployment, set WEB_APP_URL to the production /exec address in Script Properties.
+  const url = props_().getProperty('WEB_APP_URL') || ScriptApp.getService().getUrl();
   const ui = SpreadsheetApp.getUi();
   if (!key) return ui.alert('תחילה יש לבחור בהכנת הגיליון.');
-  if (!url) return ui.alert('יש לפרוס תחילה את הפרויקט כיישום אינטרנט.');
+  if (!url || !/^https:\/\/script\.google\.com\/macros\/s\/[a-zA-Z0-9_-]+\/exec$/.test(url)) return ui.alert('יש לפרוס תחילה את הפרויקט כיישום אינטרנט.');
   const html = '<div dir="rtl" style="font:16px Arial;padding:10px">העתיקו את כל הקישור ושלחו לצוות בלבד.' +
     '<textarea readonly dir="ltr" onclick="this.select()" style="width:100%;height:100px;display:block;margin-top:15px;word-break:break-all">' +
     url + '#' + key + '</textarea></div>';
