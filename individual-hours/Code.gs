@@ -93,12 +93,13 @@ function setup_() {
 function checkRoster_() {
   const ui = SpreadsheetApp.getUi();
   try {
-    const list = teachers_(db_());
-    const repeated = list.filter(t => list.some(o => o.id !== t.id && o.pin === t.pin));
+    const all = teachers_(db_(), true), list = all.filter(t => !t.archived);
+    const repeated = list.filter(t => all.some(o => o.id !== t.id && o.pin === t.pin));
     const issues = [];
+    if (all.length > list.length) issues.push("מורים שהוסרו מהרשימה הפעילה — " + (all.length - list.length));
     const pending = list.filter(t => t.quota === null).length;
     if (pending) issues.push('טרם הוגדרה מכסה עבור ' + pending + ' אנשי צוות.');
-    if (!list.some(t => t.role === 'coordinator')) issues.push('עדיין לא הוגדר רכז.');
+    if (!list.some(t => t.role === 'coordinator')) issues.push('עדיין לא הוגדר מנהל.');
     if (repeated.length) issues.push('גם מזהה מורה יידרש בשורות ' + repeated.map(t => t.row).join(', ') + '.');
     if (list.some(t => t.role === 'coordinator')) issues.push('כניסה לניהול נעשית דרך קישור וקוד למנהל בלבד.');
     ui.alert('נמצאו ' + list.length + ' אנשי צוות.\n' + issues.join('\n'));
@@ -145,7 +146,7 @@ function api_(work) {
     if (e.publicCode) return {ok: false, code: e.publicCode, message: e.message};
     // אין להחזיר פרטי גיליון, שורות, חריגות, מזהים או תוכן תלמידים לדפדפן.
     console.error('Unexpected Apps Script failure: ' + e.name);
-    return {ok: false, code: 'SERVER', message: 'הפעולה לא הושלמה. נסו שוב או פנו לרכז.'};
+    return {ok: false, code: 'SERVER', message: 'הפעולה לא הושלמה. נסו שוב או פנו למנהל.'};
   }
 }
 function locked_(work) {
@@ -155,7 +156,7 @@ function locked_(work) {
 }
 function db_() {
   const id = props_().getProperty('DB_ID');
-  if (!id) fail_('SETUP', 'הגיליון טרם הוגדר. נא לפנות לרכז.');
+  if (!id) fail_('SETUP', 'הגיליון טרם הוגדר. נא לפנות למנהל.');
   return SpreadsheetApp.openById(id);
 }
 function sheet_(db, name) {
@@ -163,9 +164,12 @@ function sheet_(db, name) {
   if (!s || !headersMatch_(s, name)) fail_('SCHEMA', 'יש לבדוק את הכותרות בלשונית ' + name + '.');
   return s;
 }
-function teachers_(db) {
+// ההסרה הפיכה. מזהי המורים שהוסרו נשמרים בנפרד, ללא שינוי בשתי לשוניות הנתונים.
+function archiveKey_(id) { return 'archived:' + hash_(id); }
+function teachers_(db, includeArchived = false) {
   const sheet = sheet_(db, 'Teachers'), n = sheet.getLastRow() - 1;
   if (n < 1) return [];
+  const keys = new Set(props_().getKeys().filter(k => k.startsWith('archived:')));
   const seen = new Set(), list = [];
   sheet.getRange(2, 1, n, 5).getDisplayValues().forEach((row, i) => {
     const [id, name, q, pin, role] = row.map(x => x.trim());
@@ -177,7 +181,8 @@ function teachers_(db) {
       fail_('ROSTER', 'יש לבדוק את שורה ' + (i + 2) + ' בלשונית Teachers ואת ייחודיות מזהה המורה.');
     }
     seen.add(id);
-    list.push({id, name, quota, pin, role, row: i + 2});
+    const archived = role === 'teacher' && keys.size > 0 && keys.has(archiveKey_(id));
+    if (includeArchived || !archived) list.push({id, name, quota, pin, role, row: i + 2, archived});
   });
   return list;
 }
@@ -272,9 +277,9 @@ function authorize_(token, team) {
   if (typeof token !== 'string' || !/^[\w-]{43}\.[a-f0-9]{64}$/.test(token)) authFail_();
   const key = 'sessions:' + token.split('.')[0], active = sessions_(key);
   if (!active.length) authFail_();
-  const db = db_(), list = teachers_(db);
+  const db = db_(), list = teachers_(db, team);
   const teamKey = props_().getProperty('TEAM_KEY');
-  const raw = list.find(person => sessionKey_(person, teamKey) === key);
+  const raw = list.find(person => !person.archived && sessionKey_(person, teamKey) === key);
   if (!raw) authFail_();
   const normal = sessionHash_(raw, token, false);
   let entry = active.find(s => !s.manager && s.digest === normal);
@@ -324,7 +329,7 @@ function signIn(request) {
       if (manager) {
         if (typeof r.key !== 'string' || !/^[a-f0-9]{64}$/.test(r.key) ||
             typeof r.digits !== 'string' || !/^\d{8}$/.test(r.digits)) invalid();
-        const db = db_(), list = teachers_(db);
+        const db = db_(), list = teachers_(db, true);
         const t = list.find(person => {
           const saved = readManager_(person);
           return saved && saved.key === r.key && saved.code === r.digits;
@@ -335,16 +340,17 @@ function signIn(request) {
       }
       const key = props_().getProperty('TEAM_KEY');
       if (!key || typeof r.key !== 'string' || key !== r.key) {
-        fail_('LINK', 'הקישור חסר או הוחלף. יש לפתוח את הקישור המלא שקיבלתם מהרכז.');
+        fail_('LINK', 'הקישור חסר או הוחלף. יש לפתוח את הקישור המלא שקיבלתם מהמנהל.');
       }
       if (typeof r.digits !== 'string' || !/^\d{4}$/.test(r.digits)) invalid();
-      const db = db_(), matches = teachers_(db).filter(t => t.pin === r.digits);
-      if (!matches.length) invalid();
+      // גם ארבע ספרות משותפות למורה שהוסר עדיין מחייבות זיהוי נוסף של המורה הפעיל.
+      const db = db_(), matches = teachers_(db, true).filter(t => t.pin === r.digits);
+      if (!matches.some(t => !t.archived)) invalid();
       if (matches.length > 1 && !r.teacherId) {
-        budget.bad('ID', 'נדרש גם מזהה המורה שקיבלתם מהרכז.');
+        budget.bad('ID', 'נדרש גם מזהה המורה שקיבלתם מהמנהל.');
       }
       const t = matches.length === 1 ? matches[0] : matches.find(item => item.id === r.teacherId);
-      if (!t) invalid();
+      if (!t || t.archived || (r.teacherId && t.id !== r.teacherId)) invalid();
       budget.clear();
       return {db, t:{...t, role:'teacher'}, token:issue_(t,false)};
     });
@@ -395,11 +401,11 @@ function unpack_(record) {
     const updatedAt = Utilities.formatDate(stamp, TZ_, 'dd/MM/yyyy HH:mm');
     return {slots, approved: v[4], updatedAt, source: '', revision: hash_(JSON.stringify(v))};
   } catch (e) {
-    fail_('CORRUPT', 'נדרשת בדיקת רכז בשורה ' + record.row + ' בלשונית Reports. הנתונים לא שונו.');
+    fail_('CORRUPT', 'נדרשת בדיקת מנהל בשורה ' + record.row + ' בלשונית Reports. הנתונים לא שונו.');
   }
 }
 function one_(rows) {
-  if (rows.length > 1) fail_('CONFLICT', 'יש יותר מדיווח אחד לאותו חודש. יש לפנות לרכז לבדיקת הגיליון.');
+  if (rows.length > 1) fail_('CONFLICT', 'יש יותר מדיווח אחד לאותו חודש. יש לפנות למנהל לבדיקת הגיליון.');
   return rows[0];
 }
 function personal_(db, t, month) {
@@ -457,17 +463,43 @@ function saveMonth(token, month, payload) {
 function getTeam(token, month) {
   return api_(() => overview_(authorize_(token, true), month_(month)));
 }
+function setTeacherArchived(token, month, id, name, archived) {
+  return api_(() => locked_(() => {
+    const account = authorize_(token, true);
+    const selected = month_(month);
+    const person = account.list.find(p => p.id === id);
+    if (!person || person.name !== name || typeof archived !== 'boolean' || person.archived === archived) {
+      fail_('CONFLICT', 'רשימת המורים השתנתה. יש לרענן ולבדוק את השם לפני הפעולה.');
+    }
+    if (person.role !== 'teacher' || person.id === account.t.id) {
+      fail_('ROLE', 'אין אפשרות להסיר את חשבון המנהל.');
+    }
+    // בודקים גם את תקינות הדיווחים לפני עדכון הרשימה. נעילה משותפת עם הכניסה ושמירת הדיווח.
+    person.archived = archived;
+    const result = overview_(account, selected);
+    const p = props_(), key = archiveKey_(id);
+    p.deleteProperty(sessionKey_(person));
+    if (archived) p.setProperty(key, '1');
+    else p.deleteProperty(key);
+    return result;
+  }));
+}
 function overview_({db, t, list}, month) {
     const byTeacher = new Map();
     reportRows_(sheet_(db, 'Reports')).filter(r => r.month === month).forEach(r => {
       if (byTeacher.has(r.id)) fail_('DUPLICATE', 'נמצאו דיווחים כפולים בחודש זה. יש לבדוק את שורה ' + r.row + '.');
       byTeacher.set(r.id, r);
     });
-    const rows = list.map(person => {
+    const archived = list.filter(p => p.archived).map(p => ({id:p.id, name:p.name}));
+    const rows = list.filter(person => !person.archived).map(person => {
       const record = byTeacher.get(person.id);
       const report = record ? unpack_(record) : {slots: [], approved: false, updatedAt: ''};
       return {id: person.id, name: person.name, quota: person.quota, slots: report.slots,
+              removable: person.role === 'teacher' && person.id !== t.id,
               approved: report.approved, updatedAt: report.updatedAt, saved: !!record};
     });
-    return {user: profile_(t), month, rows, bells: BELLS_};
+    // קוראים את החותמת המקורית כולל שניות. טיוטה ריקה אינה נחשבת לדיווח.
+    const stamp = r => r.slots.length ? new Date(byTeacher.get(r.id).values[5]).getTime() : -1;
+    rows.sort((a,b) => stamp(b) - stamp(a) || a.name.localeCompare(b.name, 'he') || a.id.localeCompare(b.id));
+    return {user: profile_(t), month, rows, archived, bells: BELLS_};
 }
