@@ -452,10 +452,19 @@
     $('modal').onclose=()=>{if(!$('modal').open) $('body').textContent=''};
     $('modal').oncancel=e=>{if(pending)e.preventDefault()};
     $('close').onclick=closeModal;
+    // בשורות בתוך מערך, Apps Script עשוי להשמיט שדה ריק לגמרי.
+    // מכסה ריקה נבדלת ממכסה מפורשת של אפס גם אחרי ההעברה לדפדפן.
+    function normalizeQuotas(payload) {
+      const normalize = person => ({...person,quota:Number.isInteger(person.quota)?person.quota:null});
+      if (!payload?.user) return payload;
+      const clean = {...payload,user:normalize(payload.user)};
+      if (Array.isArray(payload.rows)) clean.rows=payload.rows.map(normalize);
+      return clean;
+    }
     function server(fn,...args) {
       return new Promise((resolve,reject)=>{
         google.script.run.withSuccessHandler(result=>{
-          if(result?.ok) resolve(result.data);
+          if(result?.ok) resolve(normalizeQuotas(result.data));
           else reject(result || {message:'לא התקבלה תשובה מהשרת.'});
         }).withFailureHandler(()=>reject({code:'NETWORK',message:'לא התקבל אישור מהשרת. בדקו את החיבור וטענו מחדש לפני ניסיון נוסף.'}))[fn](...args);
       });
