@@ -160,6 +160,18 @@
     .archivedRow{padding:12px 0;border-top:1px solid var(--border)}
     .archivedRow b,.personName{overflow-wrap:anywhere}
     .archivedRow button{flex-shrink:0}
+    .teamTools{display:flex;align-items:center;flex-wrap:wrap;gap:9px}
+    .teamTools h2{margin-inline-end:auto}
+    .quotaBox{background:var(--tint);border:1px solid var(--border);border-radius:14px;padding:12px 14px;margin:12px 0}
+    .quotaBox strong{display:block;margin-top:2px}
+    .quotaBox button{background:var(--paper)}
+    .roster .quickQuota{display:inline-flex;align-items:center;gap:5px;min-width:40px;padding-inline:5px;color:var(--blue)}
+    .quickQuota .icon{width:15px;height:15px}
+    .quotaHint{background:var(--wash);padding:12px 14px;border-radius:11px}
+    #teacherForm label{display:block}
+    #teacherForm input[dir=ltr]{text-align:right;font-variant-numeric:tabular-nums}
+    #teacherForm .field small{line-height:1.45}
+    #teacherPin{letter-spacing:3px}
     .teacherAction{border-top:1px solid var(--border);margin-top:18px;padding-top:16px}
     dialog{background:var(--paper);border:0;border-radius:21px;padding:0;box-shadow:0 20px 80px #041b3850;
       color:var(--ink);width:min(94vw,510px);max-width:100%;max-height:91vh;max-height:91dvh;overscroll-behavior:contain}
@@ -251,6 +263,10 @@
       header .shell.management{flex-wrap:wrap}
       .management .nav{width:100%;border-top:1px solid var(--border);padding-top:6px}
       #toggle{margin-inline-end:auto}
+      .teamTools{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:9px}
+      .teamTools #refresh{justify-self:end}
+      .teamTools button{min-height:44px;padding-inline:5px;font-size:14px;gap:5px}
+      .teamTools #export .icon{display:none}
       .stat .icon{display:none}
       .entry .when b{font-size:14px}
       .fields{grid-template-columns:1fr}
@@ -264,6 +280,9 @@
       .stat{padding:11px}
       .roster tr[data-person]{padding-inline:10px}
       .roster td:nth-child(3){padding:0}
+      .roster .quickQuota{min-width:24px;padding-inline:0;gap:3px}
+      .quickQuota .icon{width:13px;height:13px}
+      .teamTools button{font-size:13px}
     }
     .brand strong,.roster button,h1,h2{overflow-wrap:anywhere}
     .when b{white-space:nowrap}
@@ -449,7 +468,9 @@
       $('modal').scrollTop=0;
     }
     function closeModal(){ if(!pending) $('modal').close(); }
-    $('modal').onclose=()=>{if(!$('modal').open) $('body').textContent=''};
+    $('modal').onclose=()=>{
+      if(!$('modal').open){$('body').textContent='';$('modalError').textContent=''}
+    };
     $('modal').oncancel=e=>{if(pending)e.preventDefault()};
     $('close').onclick=closeModal;
     // בשורות בתוך מערך, Apps Script עשוי להשמיט שדה ריק לגמרי.
@@ -504,6 +525,7 @@
           $('greeting').textContent='לא הצלחנו לטעון את הדיווח';
         }
         retry(e,$($('modal').open?'modalError':fn==='signIn'?'loginError':'error'));
+        if($('modal').open) $('modalError').scrollIntoView?.({block:'nearest'});
       }
     }
     const guides = {
@@ -527,8 +549,10 @@
         '<strong>בחרו חודש</strong> ובדקו את היקף הדיווח ואת מספר האישורים. הסכומים כוללים טיוטות שמורות. שיבוצים שהועתקו וטרם נשמרו אינם נספרים.',
         '<strong>סננו לפי מצב</strong> או חפשו שם. ״הושלם״ מתייחס למספר השעות. ״אושר״ מציין שהמורה אישר את הדיווח.',
         '<strong>לחצו על שם מורה</strong> לצפייה בפירוט. דיווחים לחודש הנבחר מופיעים בראש הרשימה, מהעדכני ביותר. הרשימה מתעדכנת מדי דקה כשהמסך פתוח. אפשר גם לרענן מיד.',
+        '<strong>הוספת מורה.</strong> בחרו ״הוספת מורה״ והזינו שם מלא וארבע ספרות אחרונות של תעודת הזהות. אפשר למלא מכסה כעת או בהמשך. החשבון החדש מיועד לדיווח אישי דרך קישור המורים.',
+        '<strong>עדכון מכסה.</strong> לחצו על המספר או על העיפרון בעמודת המכסה, או פתחו את כרטיס המורה ובחרו ״עדכון מכסה״. הזינו מספר שלם מ־0 עד 48 ושמרו. השינוי חל על כל החודשים, והדיווחים והאישורים נשמרים.',
         '<strong>הסרת מורה.</strong> לחצו על שם המורה, בחרו ״הסרת מורה מהרשימה״ ואשרו. הגישה תיחסם והשם יוסר מהדוחות ומהסיכומים בכל החודשים. הדיווחים יישמרו. לשחזור בחרו ״מורים שהוסרו״ מעל הרשימה.',
-        '<strong>מכסה חסרה</strong> אינה נחשבת לאפס. בעל הגיליון יכול למלא את העמודה MonthlyQuota בלשונית Teachers. הפער מחושב בנפרד לכל מורה בעל מכסה.',
+        '<strong>מכסה ריקה</strong> מסמנת שעדיין לא נקבעה מכסה. הזינו 0 למורה שאין לו חובת שעות. הפער מחושב בנפרד לכל מורה שמכסתו ידועה.',
         '<strong>ייצוא לאקסל</strong> כולל את כל הצוות לחודש הנבחר, גם כשיש סינון. הקובץ מכיל פרטי תלמידים ויש לשמור אותו במקום מורשה בלבד.'
       ]
     };
@@ -757,9 +781,10 @@
         ${stat('check','ok','אישורים סופיים',approved+' מתוך '+rows.length,rows.filter(r=>r.saved&&!r.approved).length+' טיוטות שמורות')}
         </section>
         <section class="card">
-          <div class="between wrap panelhead"><h2>דיווחי הצוות</h2><div class="inline">
+          <div class="teamTools panelhead"><h2>דיווחי הצוות</h2>
             <button class="ghost" id="refresh" aria-label="רענון הנתונים">${icon('refresh')}</button>
-            <button class="solid" id="export">${icon('download')}ייצוא לאקסל (CSV)</button></div>
+            <button class="solid" id="addTeacher">${icon('person')}הוספת מורה</button>
+            <button class="soft" id="export">${icon('download')}ייצוא לאקסל (CSV)</button>
           </div>
           <div class="filters"><input type="search" id="search" placeholder="חיפוש מורה" aria-label="חיפוש לפי שם">
             <select id="filter" aria-label="סינון דיווחים"><option value="">כל הצוות</option><option value="bad">טרם דווח</option>
@@ -774,16 +799,78 @@
       $('refresh').onclick=()=>action('getTeam',[session,data.month],refreshTeam);
       if($('archivedList')) $('archivedList').onclick=showArchived;
       $('export').onclick=download;
+      $('addTeacher').onclick=()=>teacherForm();
       $('rows').onclick=e=>{
         const tr=e.target.closest('[data-person]');if(!tr)return;
         const r=rows[+tr.dataset.person];
+        const shortcut=e.target.closest('[data-quota]');
+        if(shortcut && shortcut.dataset.quota!==undefined){teacherForm(r);return}
         openModal(r.name,`<p class="between wrap"><b>${label(data.month)} · ${hours(r.slots.length)}</b>${tag(...status(r))}</p>
           <p class="small">${confirmation(r)} ${r.updatedAt?'· עדכון אחרון <bdi dir="ltr">'+esc(r.updatedAt)+'</bdi>':''}</p>
+          <div class="between wrap quotaBox">
+            <div><small>מכסה חודשית</small><strong>${r.quota===null?'טרם הוגדרה':hours(r.quota)}</strong></div>
+            <button id="editQuota">${icon('edit')}עדכון מכסה</button>
+          </div>
           ${r.slots.length?r.slots.map((s,i)=>entry(s,i,false)).join(''):'<p>אין שיבוצים לחודש זה.</p>'}
           ${r.removable?`<div class="teacherAction"><button id="removeTeacher" class="danger wide">${icon('trash')}הסרת מורה מהרשימה</button></div>`:''}`);
+        $('editQuota').onclick=()=>teacherForm(r);
         if(r.removable) $('removeTeacher').onclick=()=>askArchive(r,true);
       };
       filterRows();
+    }
+    function teacherForm(person){
+      const adding=!person;
+      openModal(adding?'הוספת מורה':'עדכון מכסה חודשית',`
+        <form id="teacherForm" autocomplete="off" novalidate>
+          ${adding?`
+            <label class="field">שם מלא
+              <input id="teacherName" type="text" required maxlength="160" autocomplete="off" placeholder="שם פרטי ושם משפחה">
+            </label>
+            <label class="field">4 ספרות אחרונות של תעודת הזהות
+              <input id="teacherPin" type="text" dir="ltr" inputmode="numeric" pattern="[0-9]{4}" required autocomplete="off" spellcheck="false">
+              <small>יש לכלול אפסים בתחילת המספר. אין להזין מספר זהות מלא.</small>
+            </label>`:`
+            <p class="personName"><strong>${esc(person.name)}</strong> <small><bdi>${esc(person.id)}</bdi></small></p>
+            <p class="small">${person.quota===null?'טרם הוגדרה מכסה':'המכסה הנוכחית היא '+hours(person.quota)} · ${label(data.month)} · ${hours(person.slots.length)} בדיווח</p>`}
+          <label class="field">מכסה חודשית בשעות
+            <input id="teacherQuota" dir="ltr" inputmode="numeric" type="text" autocomplete="off" value="${person?.quota??''}" placeholder="טרם הוגדרה">
+            <small>מספר שלם בין 0 ל־48. אם אין חובת שעות, הזינו 0. אם טרם נקבעה מכסה, השאירו ריק.</small>
+          </label>
+          <p class="quotaHint small">${adding?'המורה יקבל גישה לדיווח אישי דרך קישור המורים. המכסה תחול על כל החודשים.':'המכסה חלה על כל החודשים. שינוי המכסה שומר על הדיווחים והאישורים הקיימים.'}</p>
+          <div class="modalfoot"><button class="solid" type="submit" id="saveTeacher">${icon('check')}${adding?'הוספת מורה':'שמירת מכסה'}</button>
+            <button type="button" id="cancelTeacher">ביטול</button></div>
+        </form>`);
+      $(adding?'teacherName':'teacherQuota').focus();
+      if(!adding) $('teacherQuota').select();
+      $('cancelTeacher').onclick=closeModal;
+      $('teacherForm').onsubmit=event=>{
+        event.preventDefault();
+        if(pending)return;
+        const invalid=(field,message)=>{
+          $('modalError').textContent=message;
+          $(field).focus();
+          $('modalError').scrollIntoView?.({block:'nearest'});
+        };
+        const name=adding?$('teacherName').value.trim():person.name;
+        const pin=adding?$('teacherPin').value.trim():'';
+        if(!name)return invalid('teacherName','יש להזין שם מלא.');
+        if(adding && !/^[0-9]{4}$/.test(pin))return invalid('teacherPin','יש להזין בדיוק ארבע ספרות.');
+        const value=$('teacherQuota').value.trim();
+        if(value!=='' && (!/^[0-9]{1,2}$/.test(value) || Number(value)>48)){
+          return invalid('teacherQuota','יש להזין מספר שלם בין 0 ל־48 או להשאיר ריק.');
+        }
+        const quota=value===''?'':Number(value);
+        const payload=adding?{name,pin,quota}:{id:person.id,name,previous:person.quota??'',quota};
+        action(adding?'addTeacher':'updateQuota',[session,data.month,payload],res=>{
+          closeModal();
+          if(adding){
+            delete res.createdId;
+            show(res,true);
+            $('search').value=name.replace(/ +/g,' ');filterRows();
+          }else refreshTeam(res);
+          toast(adding?name+' נוסף לרשימת המורים':quota===''?'המכסה של '+name+' נוקתה':'המכסה של '+name+' עודכנה ל־'+hours(quota));
+        });
+      };
     }
     function showArchived(){
       openModal('מורים שהוסרו',`<p class="small">החזרה לרשימה תחדש את הגישה למערכת ותציג שוב את הדיווחים שנשמרו.</p>
@@ -836,7 +923,8 @@
            filter==='approved'&&r.approved || filter==='unset'&&r.quota===null))return '';
         n++;
         return `<tr data-person="${i}"><td><button aria-label="פירוט עבור ${esc(r.name)}">${esc(r.name)}</button></td>
-          <td><small>מכסה </small>${r.quota??'—'}</td><td><small>דווחו </small>${r.slots.length}</td>
+          <td><small>מכסה </small><button class="quickQuota" data-quota="${i}" title="עדכון מכסה" aria-label="עדכון מכסה עבור ${esc(r.name)}, ${r.quota===null?'טרם הוגדרה':hours(r.quota)}">${r.quota??'—'}${icon('edit')}</button></td>
+          <td><small>דווחו </small>${r.slots.length}</td>
           <td class="status">${tag(...st)}</td><td class="approval">${confirmation(r)}</td>
           <td class="arrow">${icon('left')}</td></tr>`;
       }).join('');
