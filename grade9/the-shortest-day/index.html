@@ -1,0 +1,659 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#07111f">
+<title>The Shortest Day · Jerusalem &amp; New York · Grade 9 · כיתה ט׳</title>
+<link rel="stylesheet" href="../../shared/deck/standard.css?v=20261217">
+<link rel="stylesheet" href="../../shared/deck/grade-marker.css?v=20261217">
+<style>
+:root{color-scheme:dark;--paper:#f8fafc;--cyan:#55e5f5;--lime:#a3e635;--top-height:84px;--nav-height:90px;--edge:clamp(16px,3vw,60px)}
+body{background:radial-gradient(ellipse at 50% 15%,#15283f 0%,#081626 43%,#050a13 100%);color:var(--paper)}
+body:before,body:after{content:none}.stage:before{background-image:linear-gradient(#46b7dd07 1px,transparent 1px),linear-gradient(90deg,#46b7dd07 1px,transparent 1px);background-size:36px 36px}
+[hidden]{display:none!important}
+header{position:fixed;inset:0 0 auto;z-index:15;display:flex;align-items:center;justify-content:space-between;direction:ltr;padding:max(12px,env(safe-area-inset-top)) var(--edge) 0;pointer-events:none}
+.tools,header label,.grade-identity{display:flex;align-items:center;gap:9px;pointer-events:auto}
+.grade-identity{gap:8px}.grade-marker{color:#b7cadd}.grade-identity b{font:800 clamp(13px,1.65vw,19px) Nunito,Arial,sans-serif;color:var(--paper)}
+button,a,select{touch-action:manipulation}
+.tool,.nav button{display:grid;place-items:center;color:var(--cyan);background:#0e2035e8;border:1px solid #31536a;border-radius:13px;width:44px;height:44px;padding:0;cursor:pointer;font:800 18px/1 Nunito,Arial,sans-serif;text-decoration:none}
+.tool:hover,.nav button:hover:not(:disabled){background:#18364e;border-color:var(--cyan)}
+.tool svg,.nav svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tool[disabled]{opacity:.3}.tool[data-playing="yes"]{color:#07111f;background:var(--cyan)}.tools{margin-right:112px}.tools #qrLaunch{position:fixed;right:13px;top:max(12px,env(safe-area-inset-top));width:98px;font:700 14px Heebo,Arial,sans-serif}
+#cycleBox{position:absolute;left:50%;transform:translateX(-50%);direction:rtl;font-weight:700;font-size:clamp(15px,1.5vw,21px);color:#bad1e4;cursor:pointer;gap:7px}
+#cycleBox bdi{font:800 1em Nunito,Arial,sans-serif}#jump{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
+#cycleBox:focus-within{outline:2px solid var(--cyan);outline-offset:5px}#cycleBox:after{content:"⌄";color:var(--cyan);line-height:1;transform:translateY(-.13em)}
+.slide{padding-inline:clamp(18px,4vw,80px)}.slide.active .frame{animation:none}.frame{width:min(1330px,100%);text-align:center}
+.prompt{color:var(--cyan);font:800 clamp(17px,min(2.3vw,3.5vh),30px)/1.45 Heebo,Arial,sans-serif;margin:0 auto clamp(12px,3.3vh,34px)}
+.sentence{margin:0 auto;text-align:center;unicode-bidi:isolate;text-wrap:balance;word-break:normal}
+.sentence[lang=en]{font:800 clamp(32px,min(6.35vw,10.5vh),95px)/1.2 Nunito,Arial,sans-serif;letter-spacing:-.012em}
+.sentence[lang=he]{font:800 clamp(29px,min(5.1vw,8.5vh),74px)/1.28 Heebo,Arial,sans-serif}
+.answer-slot{margin-top:clamp(15px,3.2vh,34px);min-height:0;padding:0;border:0}
+.answer-slot .sentence[lang=he]{font-size:clamp(26px,min(4.65vw,7.7vh),63px)}
+.answer-slot .sentence[lang=en]{font-size:clamp(31px,min(5.9vw,9.65vh),88px)}
+#repeat{position:fixed;bottom:calc(var(--nav-height) + 8px);z-index:15;left:50%;transform:translateX(-50%);white-space:nowrap;font:700 16px Heebo,Arial,sans-serif;color:var(--cyan);text-decoration:underline;text-underline-offset:5px}
+.nav{justify-content:center;gap:10px;bottom:max(15px,env(safe-area-inset-bottom));pointer-events:none}.nav>*{pointer-events:auto}.nav button{width:51px;height:48px;font-size:26px}.nav button:disabled{opacity:.32}
+#exerciseNumber{font:800 clamp(15px,1.65vw,21px)/1.4 Nunito,Arial,sans-serif;color:#bdd3e5;min-width:0;text-align:center;font-variant-numeric:tabular-nums}
+.progress-track{height:4px;direction:ltr}.progress-fill{background:var(--lime)}
+#status{position:fixed;z-index:15;bottom:22px;right:var(--edge);font:700 15px Heebo,Arial,sans-serif;color:var(--cyan);background:#07111f;border-radius:6px;padding:5px 10px;max-width:36vw}
+@media(max-width:850px){.tools{gap:6px;margin-right:116px}#cycleBox{top:70px}.grade-identity{gap:6px}:root{--top-height:105px}#status{bottom:78px;max-width:90vw}}
+@media(max-width:560px){
+ :root{--edge:12px;--top-height:112px;--nav-height:88px}
+ .tool{width:39px;height:40px;border-radius:11px}.tools{gap:5px;margin-right:110px}.tools #qrLaunch{font-size:13px}
+ .tools #share{position:fixed;left:12px;bottom:max(19px,env(safe-area-inset-bottom))}
+ #cycleBox{top:72px}.nav{gap:6px;left:3px;right:3px}.nav button{width:45px;height:45px}
+ .sentence[lang=en]{font-size:clamp(31px,8.6vw,46px)}.sentence[lang=he]{font-size:clamp(29px,7.6vw,42px)}.answer-slot .sentence[lang=he]{font-size:clamp(26px,7vw,39px)}.answer-slot .sentence[lang=en]{font-size:clamp(29px,8vw,42px)}
+}
+@media(max-height:510px) and (orientation:landscape){
+ :root{--top-height:58px;--nav-height:56px;--edge:14px}
+ header{padding-top:7px}.tool{height:38px;width:39px}.tools #qrLaunch{top:7px}.nav{bottom:8px}.nav button{height:38px;width:42px}#cycleBox{position:fixed;top:auto;left:16px;bottom:16px;transform:none}.prompt{font-size:16px;margin-bottom:8px}.answer-slot{margin-top:8px}.sentence[lang=en]{font-size:min(5vw,9.1vh)}.sentence[lang=he]{font-size:min(4.6vw,8.1vh)}.answer-slot .sentence[lang=en]{font-size:min(4.8vw,8.9vh)}.answer-slot .sentence[lang=he]{font-size:min(4.4vw,7.8vh)}#repeat{font-size:13px;left:auto;right:12px;bottom:16px;transform:none}
+}
+#play[data-attention]{background:var(--cyan);color:#07111f;border-color:var(--cyan)}
+#play[data-attention]:hover{background:#99f6ff}
+/* A single photograph introduces the mystery, on the two slides of its opening question. */
+.cover{background:linear-gradient(90deg,#030d1b94,transparent 72%),url(dawn.webp) center center / cover no-repeat;justify-content:flex-start;direction:ltr;padding-inline:6vw}
+.cover .frame{width:48%;text-align:left}
+.cover .sentence,.cover .prompt{text-align:left;margin-inline:0;text-wrap:balance}
+.cover .sentence[lang=en]{font-size:clamp(42px,min(6.3vw,11vh),108px);line-height:1.09;font-weight:900;letter-spacing:-.024em}
+.cover .answer-slot .sentence[lang=he]{font-size:clamp(29px,min(4.1vw,7.8vh),72px)}
+.prompt,.tip{direction:rtl;unicode-bidi:isolate}
+.tip{font:600 clamp(18px,min(2vw,3.3vh),29px)/1.4 Heebo,Arial,sans-serif;color:#b5cbe0;max-width:92%;margin:clamp(12px,2.5vh,30px) auto 0;text-wrap:balance}
+.answer-slot{display:block!important;visibility:visible;opacity:1!important;min-height:0!important;box-sizing:border-box}
+.answer-slot[aria-hidden]{visibility:hidden}
+.answer-slot .sentence[lang=he]{color:#e2edf9}
+.sentence,.stack-text{font-synthesis:weight;overflow-wrap:normal}
+.sentence mark,.stack-text mark{font-weight:inherit}
+.question-build.compact-question{max-width:94%}
+.question-build-line.prior{color:#c2d1e2}
+.question-build-line .stack-text{line-height:inherit;letter-spacing:-.01em}
+.cumulative .answer-slot .sentence[lang=he]{font-size:clamp(27px,min(3.35vw,6.1vh),53px)}
+#cycleBox{white-space:nowrap}#cycleBox option{background:#07111f;color:white}
+#play:disabled{cursor:default}
+.progress-track{display:block}
+#status{max-width:min(30vw,370px);line-height:1.2;pointer-events:none}
+@media(max-width:960px){#cycleBox{left:42%}}
+@media(max-width:850px){#cycleBox{left:50%}}
+@media(max-width:680px) and (orientation:portrait){
+ .cover{background:linear-gradient(to top,#041021 3%,#041021f0 24%,#041021d6 41%,#05132120 65%,#051321aa),url(dawn.webp) 77% 50% / cover no-repeat;align-items:flex-end!important}
+ .cover .frame{width:100%;padding-bottom:2.5vh}
+ .cover .sentence[lang=en]{font-size:clamp(35px,10.5vw,64px)}
+ .cover .answer-slot .sentence[lang=he]{font-size:clamp(25px,7.6vw,40px)}
+ .tip{font-size:clamp(16px,4.7vw,22px);max-width:100%;margin-top:16px}
+ .question-build.compact-question{max-width:100%}
+ .cumulative .answer-slot .sentence[lang=he]{font-size:clamp(23px,6.5vw,32px)}
+ #status{bottom:73px;max-width:95vw}
+ #repeat{bottom:68px}
+}
+@media(max-width:480px){
+ .tools #qrLaunch{width:82px;right:9px}
+ .tools{margin-right:89px;gap:4px}
+ .grade-identity{gap:5px}
+ header{padding-inline:9px}
+ .tool{width:36px;height:38px}
+}
+@media(max-width:365px){
+ .tools a{position:fixed;right:10px;bottom:19px}
+ .grade-identity{gap:4px}
+}
+@media(max-height:510px) and (orientation:landscape){
+ #cycleBox{left:12px;font-size:14px}
+ #cycleBox span{max-width:115px;white-space:normal}
+ .cover .sentence[lang=en]{font-size:min(5.4vw,10.5vh)}
+ .cover .answer-slot .sentence[lang=he]{font-size:min(4vw,7.2vh)}
+ .cumulative .answer-slot .sentence[lang=he]{font-size:min(3.1vw,6.2vh)}
+ .question-build.compact-question{gap:1px}
+ .question-build.compact-question .question-build-line{font-size:clamp(17px,min(3.3vw,6.9vh),30px);padding-block:1px}
+ .tip{font-size:15px;margin-top:5px}
+ #status{right:9px;bottom:6px;font-size:12px;max-width:27vw}
+ .tools #share{position:static}
+}
+
+.cover:after{content:none}
+.answer-slot{display:flow-root!important}
+/* A fixed column for tense names keeps the English left edge aligned. */
+.time-comparison .question-build-line{display:grid;grid-template-columns:minmax(0,1fr) 3em;gap:12px;align-items:baseline}
+.time-comparison .question-build-line>.time-label{text-align:right;font:700 clamp(16px,2.05vw,28px)/1.32 Heebo,Arial,sans-serif;color:var(--cyan);white-space:nowrap}
+.time-comparison .prior>.time-label{color:#a8c2d8}
+.cumulative .stack-text{overflow-wrap:normal}
+.time-comparison mark{white-space:nowrap}
+.cumulative.to-english .time-translation{margin:0 auto clamp(14px,3vh,34px)}
+.cumulative.to-english .time-translation .sentence{color:var(--paper);font-size:clamp(27px,min(4vw,6.7vh),60px)}
+@media(max-width:600px){
+ .time-comparison .question-build-line{grid-template-columns:minmax(0,1fr) 43px;gap:6px}
+ .time-comparison .question-build-line>.time-label{font-size:16px}
+ .cumulative.to-english .time-translation .sentence{font-size:clamp(24px,7vw,35px)}
+}
+@media(max-height:510px) and (orientation:landscape){
+ .cumulative.to-english .time-translation{margin-bottom:6px}
+ .cumulative.to-english .time-translation .sentence{font-size:min(4.4vw,7vh)}
+ .time-comparison .question-build-line>.time-label{font-size:15px}
+}
+/* The class follows one exercise across every example and translation. */
+#cycleBox{width:max-content;line-height:1.3}
+#exerciseMeter{display:flex;align-items:baseline;justify-content:center;min-width:124px;gap:.38em;white-space:nowrap;font:700 clamp(15px,1.55vw,20px)/1.2 Heebo,Arial,sans-serif;color:#bdd3e5}
+#exerciseNumber{color:#edf6ff;unicode-bidi:isolate}
+@media(max-width:560px){
+ #exerciseMeter{min-width:100px;font-size:14px}
+}
+@media(max-height:510px) and (orientation:landscape){
+ #exerciseMeter{min-width:104px}
+}
+#play[disabled]{display:none}
+#cycleBox{padding:4px 7px}
+.cover{background-image:linear-gradient(90deg,#030d1b95 6%,#0513264d 52%,transparent 77%),url(dawn.webp);background-position:center,70% center}
+.cover .context{color:#acd7ea;font-size:clamp(14px,min(1.85vw,3.1vh),25px);letter-spacing:.12em}
+.cover .tip{text-align:left;margin-inline:0}
+.slide .learning-highlight{color:#ffe000;font-weight:inherit;background:none}
+.context,.keytext,.choices,.formula,.times,.sport,.call,.hour{font-family:Nunito,Arial,sans-serif;font-weight:800;direction:ltr}
+.context,.keytext{margin:0 auto clamp(9px,2.1vh,24px);line-height:1.22;letter-spacing:.02em;color:#b5cee0;font-size:clamp(17px,min(2.3vw,3.8vh),31px);text-wrap:balance}
+.keytext{font-size:clamp(14px,min(1.75vw,2.7vh),21px);margin:0 auto 1.9vh;font-weight:600}
+.prompt{margin-bottom:clamp(12px,2.45vh,22px);text-wrap:balance}
+.answer-slot{margin-top:clamp(12px,2.4vh,23px)}
+.answer-slot[aria-hidden]{visibility:hidden}
+.sentence,.stack-text,.choices,.times,.context,.translation{text-wrap:balance}
+.choices,.formula{font-size:clamp(24px,min(3.75vw,6vh),50px);color:#e3edf7;margin:auto;line-height:1.2;word-spacing:.12em}
+.formula{font-size:clamp(16px,min(2.2vw,3.6vh),29px);color:#9be1f5;margin:1.4vh auto 0;white-space:pre-wrap;line-height:1.24;word-spacing:normal}
+.translation{font:700 clamp(22px,min(3.3vw,5.5vh),52px)/1.28 Heebo,Arial,sans-serif;color:#dee9f7;margin-top:1.5vh}
+.tip{font-size:clamp(16px,min(2vw,3.2vh),27px);margin-top:clamp(9px,1.6vh,17px)}
+.slide.lengthy .sentence[lang=en]{font-size:clamp(30px,min(5.2vw,8.1vh),79px)}
+.slide.lengthy .sentence[lang=he]{font-size:clamp(26px,min(4.2vw,6.4vh),61px)}
+.slide.illustrated .sentence[lang=en]{font-size:clamp(29px,min(4.45vw,7.2vh),66px)}
+.slide.illustrated .sentence[lang=he]{font-size:clamp(24px,min(3.85vw,5.9vh),54px)}
+.slide.cumulative .sentence[lang=he]{font-size:clamp(23px,min(3.5vw,5.6vh),51px)}
+.slide[data-kind=apply] .prompt{color:#f3f6fc;font-size:clamp(25px,min(4vw,6.5vh),57px)}
+.slide[data-kind=apply] .answer-slot .sentence{font-size:clamp(29px,min(4.7vw,7.3vh),72px)}
+.slide:not(.illustrated):not(.cover):not(.cumulative) .answer-slot{margin-top:3.6vh}
+.question-build.compact-question{margin-inline:auto;max-width:min(100%,1170px);gap:clamp(4px,.72vh,9px)}
+.question-build.compact-question .question-build-line{display:flex;align-items:baseline;gap:1.1vw;font:800 clamp(24px,min(3.85vw,6.4vh),58px)/1.19 Nunito,Arial,sans-serif;padding-block:1px}
+.question-build .stack-text{flex:1;line-height:inherit;text-align:left;letter-spacing:-.018em}
+.question-build .time-label{font-size:.52em;font-weight:700;text-align:right;color:#6de6f7;min-width:4.1em;flex:none;white-space:nowrap}
+.question-build .prior,.question-build .prior .time-label{color:#a6bed0}
+.slide[data-exercise="37"] .question-build-line{font-size:clamp(22px,min(3.3vw,5.75vh),51px)}
+.slide[data-state=prompt][data-kind=correct] mark{text-decoration:underline wavy; text-underline-offset:.16em;text-decoration-thickness:2px}
+.fig{width:min(100%,83vh,810px);margin:0 auto 2vh;line-height:1.15}
+.bars{display:grid;gap:1.2vh;width:min(94%,910px);margin:2.1vh auto;font:700 clamp(16px,min(2.5vw,4vh),32px)/1.22 Nunito,Arial,sans-serif;font-variant-numeric:tabular-nums}
+.barrow{display:grid;grid-template-columns:5.7em 1fr 6.95em;gap:1.3vw;align-items:center;text-align:left}
+.rail{height:.63em;background:#354c67;border-radius:4px;position:relative;overflow:hidden}
+.lit{height:100%;position:absolute;top:0;background:#91e3fd}
+.value{font-size:.94em;text-align:right;color:#dbefff}
+.timeline{position:relative;width:min(880px,96%);margin:0 auto 2.6vh;display:grid;grid-template-columns:repeat(4,1fr);direction:ltr;text-align:center;line-height:1}
+.timeline:before{content:"";position:absolute;inset:5px 12.5% auto;height:2px;background:#608fac}
+.timeline span{position:relative;color:#cfe4f3;font:800 clamp(16px,min(2vw,3.6vh),28px)/1.3 Nunito,Arial,sans-serif}
+.timeline span:before{content:"";display:block;width:12px;height:12px;border-radius:50%;background:#86a5bf;margin:0 auto 4px}
+.timeline span.activeTime{color:#55e5f5}.timeline .activeTime:before{background:#55e5f5}
+.timeline small{display:block;color:#adc1d9;font-size:.75em}
+.poster{padding-inline:6vw;justify-content:flex-start;direction:ltr;background:#04101e;overflow:hidden;isolation:isolate}
+.art{position:absolute;right:0;top:50%;width:min(62vw,105vh);aspect-ratio:1;transform:translateY(-50%);background-image:url(courts.webp);background-size:201.8% 201.8%;mask-image:linear-gradient(to right,transparent,#000 38%);-webkit-mask-image:linear-gradient(to right,transparent,#000 38%)}
+.poster:after{content:"";position:absolute;inset:0;background:linear-gradient(#04101ec4,transparent 16%,transparent 76%,#04101ee0);pointer-events:none}
+.poster .frame{width:47%;text-align:left;text-shadow:0 1px 8px #04101ea1}
+.sport{font-size:clamp(14px,min(1.65vw,3vh),27px);letter-spacing:.075em;color:#a3e4f7}
+.hour{font-size:min(9vw,15vh);line-height:1.12;margin:1.8vh 0;letter-spacing:-.04em}
+.call{font-size:clamp(28px,min(4.2vw,7.2vh),72px);font-weight:900;line-height:1.07;letter-spacing:-.025em;text-wrap:balance}
+.times{color:#b5e1ef;font-size:clamp(15px,min(1.94vw,3.4vh),28px);line-height:1.26;white-space:pre-wrap;margin-top:3.5vh}
+.sportNote{font:700 clamp(16px,min(2.05vw,3.4vh),30px)/1.4 Heebo,Arial,sans-serif;color:#edf4fc;margin-top:1vh;text-align:left;text-wrap:balance}
+.poster-mode header{filter:drop-shadow(0 2px 4px #051326)}
+.poster-mode #signal,.poster-mode #level,.poster-mode #exerciseMeter,body:not(.poster-mode) #breakLabel{display:none}
+#breakLabel{font:800 17px Heebo,Arial,sans-serif;min-width:110px;text-align:center}
+#repeat{bottom:calc(var(--nav-height) - 4px)}
+@media(max-width:850px) and (min-height:511px){#cycleBox{top:58px}.grade-marker{font-size:14px}:root{--top-height:100px}}
+@media(max-width:680px) and (orientation:portrait){
+ .cover{background:linear-gradient(to top,#031023 6%,#041020fb 24%,#041021bf 48%,transparent 70%,#071123ab),url(dawn.webp) 85% 0 / auto 62% no-repeat,#051021}
+ .cover .frame{padding-bottom:2.4vh;width:100%}.cover .sentence[lang=en]{font-size:clamp(35px,9.6vw,58px)}.cover .context{font-size:15px}
+ .illustrated .context{font-size:16px;margin-bottom:12px}.slide .prompt{font-size:clamp(16px,4.85vw,22px)}
+ .question-build.compact-question .question-build-line{font-size:clamp(20px,5.9vw,32px);line-height:1.2}
+ .question-build .time-label{font-size:clamp(12px,3.3vw,16px)}
+ .question-build .stack-text{text-wrap:initial}.slide .bars{width:100%;font-size:clamp(14px,4.05vw,20px)}
+ .slide .translation{font-size:6vw}.fig{margin-bottom:2.3vh}
+ .poster{align-items:flex-end!important;justify-content:center}
+ .art{width:100vw;top:0;right:0;transform:none;mask-image:linear-gradient(transparent,#000 18%,#000 66%,transparent 99%);-webkit-mask-image:linear-gradient(transparent,#000 18%,#000 66%,transparent 99%)}
+ .poster .frame{width:100%;text-align:center}.sportNote{text-align:center}.hour{font-size:min(14vw,8vh);margin:1vh auto}.call{font-size:min(9vw,4.4vh)}
+ .times{margin-top:2vh;font-size:clamp(13px,3.85vw,19px)}.sport{font-size:14px}
+ .tools a{position:static}.grade-identity{gap:4px}.tools #share{bottom:17px}
+ #repeat{bottom:68px;font-size:14px}#exerciseMeter{min-width:96px}
+}
+@media(max-height:510px) and (orientation:landscape){
+ .tools #share{position:static}.tools a{position:static}.context,.keytext{font-size:16px;margin-bottom:5px}
+ .slide .prompt{font-size:16px;margin-bottom:5px}
+ .slide .answer-slot{margin-top:6px!important}
+ .slide .sentence[lang=en],.slide.illustrated .sentence[lang=en],.slide.lengthy .sentence[lang=en]{font-size:min(4.45vw,8.5vh)}
+ .slide .sentence[lang=he],.slide.illustrated .sentence[lang=he],.slide.lengthy .sentence[lang=he]{font-size:min(4vw,7.6vh)}
+ .question-build.compact-question .question-build-line{font-size:min(3.7vw,6.1vh)}
+ .slide .tip,.formula{font-size:14px;margin-top:4px}
+ .fig{width:60vh}.timeline{margin-bottom:5px}.art{width:58vw}
+ .bars{margin:1vh auto}.sportNote,.times{font-size:14px}
+ .times{margin-top:1vh}.call{font-size:6.9vh}
+ .slide[data-kind=apply] .prompt{font-size:6.7vh}.choices{font-size:6vh}
+ #repeat{bottom:14px;right:10px;left:auto}
+}
+@media(max-width:370px) and (orientation:portrait){.tools #qrLaunch{width:72px}.tool{width:33px}.grade-marker{font-size:12px}#exerciseMeter{min-width:87px}.nav{gap:4px}.nav button{width:40px}}
+@media(max-height:590px) and (orientation:portrait){.nav button{height:39px}.slide .sentence[lang=he]{font-size:23px}.slide .sentence[lang=en]{font-size:27px}.slide .tip{font-size:15px}.slide .formula{font-size:14px}.question-build.compact-question .question-build-line{font-size:19.5px}.slide .prompt{font-size:16px}.slide .context{font-size:15px}.timeline{margin-bottom:8px}.slide .choices{font-size:20px}.poster .art{top:-20px}.poster .hour{font-size:35px}}
+.poster-mode header{filter:none}
+.poster-mode .grade-marker,.poster-mode #cycleBox{color:white;text-shadow:0 1px 6px #011021,0 1px 8px #011021}
+.crop{position:absolute;inset:0;overflow:hidden}
+.gap{color:transparent;text-shadow:none;border-bottom:.055em solid #cfdeed;user-select:none;-webkit-user-select:none;background:#c8e9ff0d}
+.question-build .gap{display:inline}
+.slide[data-kind="complete"] .gap{white-space:normal}
+@media(max-height:600px){.slide[data-exercise="8"] .tip{font-size:14px}}
+.answer-slot:has(>.sentence[lang=en]){padding-bottom:.13em}
+.slide[data-kind=produce]:not(.cumulative) .answer-slot{padding-bottom:1.4vh}
+@media (min-width:681px) and (max-width:850px) and (min-height:511px){:root{--top-height:108px}}
+/* Solar diagrams show lit hours on ordered, common scales. */
+@media(min-width:561px){.grade-identity{padding-left:2px}}
+
+</style>
+</head>
+<body>
+<header>
+ <div class="grade-identity" aria-label="כיתה ט׳"><span class="grade-marker" lang="en" aria-label="Grade 9">9TH</span><span id="signal" class="difficulty-signal" data-level="0" role="img"><i></i><i></i><i></i></span><b id="level"></b></div>
+ <label id="cycleBox" hidden><span>חלק</span><bdi dir="ltr" id="cycleNum"></bdi><select id="jump" aria-label="מעבר לחלק אחר"></select></label>
+ <div class="tools">
+  <button class="tool" id="play" aria-label="השמעה" disabled>▶</button>
+  <button class="tool" id="share" title="העתקת קישור לשקף" aria-label="העתקת קישור לשקף"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.8 1.8M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.8-1.8"/></svg></button>
+  <a class="tool" href="../../#grade9" aria-label="חזרה לחומרי הלמידה של כיתה ט׳" title="חומרי למידה"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10l9-7 9 7v10H15v-7H9v7H3Z"/></svg></a>
+  <button class="tool" id="qrLaunch" dir="rtl" aria-label="חיבור שלט טלפון" title="שלט טלפון">שלט QR</button>
+ </div>
+</header>
+<main class="stage" aria-live="polite" aria-atomic="false">
+</main>
+<nav class="nav" aria-label="ניווט בשקפים">
+ <button id="up" data-step="-1" aria-label="השקף הקודם" title="השקף הקודם"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21V3M4 11l8-8 8 8"/></svg></button>
+ <output id="exerciseMeter" dir="rtl">תרגיל <bdi id="exerciseNumber" dir="ltr"></bdi></output>
+ <span id="breakLabel" dir="rtl">בדיקה</span>
+ <!-- The shared player and teacher's paired phone track individual steps. -->
+ <span id="counter" dir="ltr" hidden aria-hidden="true"></span>
+ <button id="down" data-step="1" aria-label="השקף הבא" title="השקף הבא"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M4 13l8 8 8-8"/></svg></button>
+</nav>
+<a id="repeat" href="#slide-1" hidden>חזרה להתחלה</a>
+<div class="progress-track"><div class="progress-fill"></div></div>
+<div id="status" role="status" hidden></div>
+<audio preload="none" playsinline id="speech"></audio>
+<script type="application/json" id="items">[{"en":"It is **seven** in the morning.","he":"השעה **שבע** בבוקר.","tip":"השעה שבע בבוקר לפי השעון המקומי בכל עיר.","exercise":1,"level":1,"clip":1,"pos":0,"fromLang":"en"},{"en":"Which **team** can start at seven?","he":"איזו **קבוצה** יכולה להתחיל בשבע?","tip":"נחשו איזו קבוצה תוכל להתחיל. בהמשך נבדוק את ההשערה.","exercise":1,"level":1,"clip":2,"pos":1,"fromLang":"en"},{"en":"Both teams play **outside**.","he":"שתי הקבוצות משחקות **בחוץ**.","tip":"","exercise":2,"level":1,"clip":3,"pos":0,"fromLang":"en"},{"en":"They can start at **sunrise**.","he":"הן יכולות להתחיל מרגע **הזריחה**.","tip":"לפי כללי האימון אסור להתחיל לפני הזריחה.","exercise":2,"level":1,"clip":4,"pos":1,"fromLang":"en"},{"en":"The players **are** on the court.","he":"השחקנים **נמצאים** במגרש.","tip":"","exercise":3,"level":2,"clip":5,"pos":0,"fromLang":"en"},{"en":"**Are** the players on the court?","he":"**האם** השחקנים נמצאים במגרש?","tip":"","exercise":3,"level":2,"clip":6,"pos":1,"fromLang":"en"},{"en":"**Where** are the players?","he":"**איפה** השחקנים נמצאים?","tip":"כששואלים איפה, משמיטים את המקום ומתחילים במילת השאלה.","exercise":3,"level":2,"clip":7,"pos":2,"fromLang":"en"},{"en":"Which **season** is it in December?","he":"איזו **עונה** זו בדצמבר?","tip":"בשתי הערים, בחצי הכדור הצפוני.","exercise":4,"level":1,"clip":8,"pos":0,"fromLang":"en"},{"en":"It is **winter**. December 21 is the shortest day.","he":"עכשיו **חורף**. 21 בדצמבר הוא היום הקצר בשנה.","tip":"ביום הקצר בשנה יש הכי מעט שעות אור. היממה עדיין נמשכת 24 שעות.","exercise":4,"level":1,"clip":9,"pos":1,"fromLang":"en"},{"en":"**Spring** comes after winter.","he":"**האביב** מגיע אחרי החורף.","tip":"","exercise":5,"level":2,"clip":10,"pos":0,"fromLang":"en"},{"en":"**Autumn** comes after summer.","he":"**הסתיו** מגיע אחרי הקיץ.","tip":"","exercise":5,"level":2,"clip":11,"pos":1,"fromLang":"en"},{"en":"The days get **longer** in spring.","he":"באביב הימים **מתארכים**.","tip":"כאן חילקנו את השנה לארבע עונות של שלושה חודשים.","exercise":5,"level":2,"clip":12,"pos":2,"fromLang":"en"},{"en":"Compare the cities. Where is the day **shorter**?","he":"השוו בין הערים. איפה היום **קצר** יותר?","tip":"אורך היום הוא הזמן מהזריחה עד השקיעה. הצביעו על הרצועה הקצרה.","exercise":6,"level":3,"clip":13,"pos":0,"fromLang":"en"},{"en":"It is about 49 minutes **shorter** in New York.","he":"בניו יורק היום **קצר** בכ־49 דקות.","tip":"ההפרש בין אורכי היום הוא כ־49 דקות.","exercise":6,"level":3,"clip":14,"pos":1,"fromLang":"he","ask":"בכמה דקות היום קצר יותר בניו יורק? ענו באנגלית."},{"en":"Both cities are north of the **equator**.","he":"שתי הערים מצפון **לקו המשווה**.","tip":"","exercise":7,"level":1,"clip":15,"pos":0,"fromLang":"en"},{"en":"New York is **farther** north than Jerusalem.","he":"ניו יורק נמצאת **צפונה** יותר מירושלים.","tip":"ככל שמספר המעלות מצפון לקו המשווה גדול יותר, העיר צפונית יותר.","exercise":7,"level":1,"clip":16,"pos":1,"fromLang":"en"},{"en":"Earth is **tilted**.","he":"ציר כדור הארץ **נטוי**.","tip":"ציר כדור הארץ נטוי בכ־23.5 מעלות. כיוון הנטייה נשאר כמעט קבוע.","exercise":8,"level":2,"clip":17,"pos":0,"fromLang":"en"},{"en":"In December, the Northern **Hemisphere** tilts away from the Sun.","he":"בדצמבר **חצי הכדור** הצפוני נוטה הרחק מהשמש.","tip":"","exercise":8,"level":2,"clip":18,"pos":1,"fromLang":"en"},{"en":"As Earth turns, New York spends **less** time in sunlight.","he":"כשכדור הארץ מסתובב, ניו יורק נמצאת **פחות** זמן באור השמש.","tip":"ככל שמצפינים בחורף, חלק קטן יותר מהסיבוב היומי עובר באור השמש.","exercise":8,"level":2,"clip":19,"pos":2,"fromLang":"en"},{"en":"Can you **predict** what happens in June?","he":"האם תוכלו **לשער** מה קורה ביוני?","tip":"נחשו באיזו עיר נקבל יותר שעות אור בקיץ.","exercise":9,"level":3,"clip":20,"pos":0,"fromLang":"en"},{"en":"In summer, New York gets more **daylight** than Jerusalem.","he":"בקיץ יש בניו יורק יותר **שעות אור** מאשר בירושלים.","tip":"ביוני חצי הכדור הצפוני נוטה לכיוון השמש. ההפרש מתהפך לכ־52 דקות.","exercise":9,"level":3,"clip":21,"pos":1,"fromLang":"he","ask":"מי מקבלת יותר שעות אור בקיץ? השוו באנגלית."},{"en":"Ben **is** on the court.","he":"בן **נמצא** במגרש.","tip":"","exercise":10,"level":1,"clip":22,"pos":0,"fromLang":"he"},{"en":"The players **are** on the court.","he":"השחקנים **נמצאים** במגרש.","tip":"שחקן אחד או כמה שחקנים? התאימו את הפועל לנושא.","exercise":10,"level":1,"clip":23,"pos":1,"fromLang":"he","gap":"are","options":"is / are / am","question":"The **players** ___ on the court."},{"en":"They **were** here at 6:45.","he":"הם **היו** כאן ב־6:45.","tip":"השחקנים הגיעו ברבע לשבע. עכשיו שבע. הם נשארים עד שבע ורבע.","exercise":11,"level":2,"clip":24,"pos":0,"fromLang":"en"},{"en":"They **are** here now.","he":"הם **נמצאים** כאן עכשיו.","tip":"בעברית אפשר לומר ״הם כאן״. באנגלית צריך פועל גם בהווה.","exercise":11,"level":2,"clip":25,"pos":1,"fromLang":"en"},{"en":"They will **be** here at 7:15.","he":"הם **יהיו** כאן ב־7:15.","tip":"אחרי will משתמשים בצורת הבסיס be.","exercise":11,"level":2,"clip":26,"pos":2,"fromLang":"en"},{"en":"The sun **was** up at 6:45.","he":"ב־6:45 השמש **הייתה** מעל האופק.","tip":"כשהשמש מעל האופק, היא כבר זרחה ועדיין לא שקעה.","exercise":12,"level":2,"clip":27,"pos":0,"fromLang":"he"},{"en":"The sun **is** up now.","he":"השמש **נמצאת** עכשיו מעל האופק.","tip":"","exercise":12,"level":2,"clip":28,"pos":1,"fromLang":"he","gap":"is","options":"is / was / will be","question":"The sun ___ up **now**."},{"en":"The sun will **be** up at 7:15.","he":"ב־7:15 השמש **תהיה** מעל האופק.","tip":"","exercise":12,"level":2,"clip":29,"pos":2,"fromLang":"he"},{"en":"Ben **is** here.","he":"בן **נמצא** כאן.","tip":"איפה בן עכשיו?","exercise":13,"level":2,"clip":30,"pos":0,"fromLang":"en"},{"en":"Ben has **been** here for 15 minutes.","he":"בן נמצא כאן **כבר** 15 דקות.","tip":"בן הגיע ב־6:45. הוא עדיין כאן. כמה זמן עבר מאז?","exercise":13,"level":2,"clip":31,"pos":1,"fromLang":"en"},{"en":"They **have** been here for 15 minutes.","he":"הם נמצאים כאן **כבר** 15 דקות.","tip":"עם בן לבדו אומרים has. עם כל השחקנים אומרים have.","exercise":14,"level":2,"clip":32,"pos":0,"fromLang":"en"},{"en":"**Have** they been here for 15 minutes?","he":"**האם** הם נמצאים כאן כבר 15 דקות?","tip":"","exercise":14,"level":2,"clip":33,"pos":1,"fromLang":"en"},{"en":"How **long** have they been here?","he":"כמה **זמן** הם כאן?","tip":"בשאלה על משך זמן מחליפים את מספר הדקות ב־How long.","exercise":14,"level":2,"clip":34,"pos":2,"fromLang":"en"},{"en":"They **were** here at 6:55.","he":"ב־6:55 הם **היו** כאן.","tip":"כדי לציין כמה זמן עבר עד 6:55 נשתמש ב־had been.","exercise":15,"level":3,"clip":35,"pos":0,"fromLang":"en"},{"en":"By 6:55, they **had** been here for ten minutes.","he":"ב־6:55 הם **כבר** היו כאן עשר דקות.","tip":"נקודת הסיום בעבר. סופרים עשר דקות מההגעה עד 6:55.","exercise":15,"level":3,"clip":36,"pos":1,"fromLang":"en","gap":"had","options":"has / had / have","question":"**By** 6:55, they ___ been here for ten minutes."},{"en":"I **am** ready.","he":"אני **מוכן**.","tip":"","exercise":16,"level":1,"clip":37,"pos":0,"fromLang":"he"},{"en":"Ben **is** ready.","he":"בן **מוכן**.","tip":"","exercise":16,"level":1,"clip":38,"pos":1,"fromLang":"he"},{"en":"We **are** ready.","he":"אנחנו **מוכנים**.","tip":"","exercise":16,"level":1,"clip":39,"pos":2,"fromLang":"he","gap":"are","options":"am / is / are","question":"**We** ___ ready."},{"en":"They will **be** here at 7:15.","he":"ב־7:15 הם **יהיו** כאן.","tip":"כדי לציין כמה זמן יעבור עד 7:15 נשתמש ב־will have been.","exercise":17,"level":3,"clip":40,"pos":0,"fromLang":"en"},{"en":"By 7:15, they **will** have been here for 30 minutes.","he":"ב־7:15 הם כבר **יהיו** כאן 30 דקות.","tip":"נקודת הסיום בעתיד. סופרים חצי שעה מההגעה עד 7:15.","exercise":17,"level":3,"clip":41,"pos":1,"fromLang":"en","gap":"will have","options":"have / had / will have","question":"**By** 7:15, they ___ been here for 30 minutes."},{"en":"By 6:55, they had **been** here for ten minutes.","he":"ב־6:55 הם כבר **היו** כאן עשר דקות.","tip":"","exercise":18,"level":2,"clip":42,"pos":0,"fromLang":"en"},{"en":"They **have** been here for 15 minutes now.","he":"עכשיו הם **נמצאים** כאן כבר 15 דקות.","tip":"","exercise":18,"level":2,"clip":43,"pos":1,"fromLang":"en","gap":"have","options":"has / have / had","question":"They ___ been here for 15 minutes **now**."},{"en":"By 7:15, they **will** have been here for 30 minutes.","he":"ב־7:15 הם כבר **יהיו** כאן 30 דקות.","tip":"הצורה השלישית של be היא been. מה משתנה לפניה?","exercise":18,"level":2,"clip":44,"pos":2,"fromLang":"en","gap":"will have","options":"will / will have / had","question":"**By** 7:15, they ___ been here for 30 minutes."},{"en":"This is **sunrise**.","he":"זאת **זריחה**.","tip":"","exercise":19,"level":1,"clip":45,"pos":0,"fromLang":"en"},{"en":"The sun **rises** in the east.","he":"השמש **זורחת** במזרח.","tip":"שם העצם sunrise פירושו זריחה. הפועל rise פירושו לזרוח.","exercise":19,"level":1,"clip":46,"pos":1,"fromLang":"en"},{"en":"The sun **rises** every day.","he":"השמש **זורחת** בכל יום.","tip":"בהווה פשוט מוסיפים כאן s לצורת הבסיס rise.","exercise":20,"level":2,"clip":47,"pos":0,"fromLang":"en"},{"en":"It **rose** at 6:34 this morning.","he":"היא **זרחה** הבוקר ב־6:34.","tip":"","exercise":20,"level":2,"clip":48,"pos":1,"fromLang":"en"},{"en":"It will **rise** again tomorrow.","he":"היא **תזרח** שוב מחר.","tip":"אחרי will חוזרים לצורת הבסיס. הצורה השלישית תשמש אותנו ב־Perfect.","exercise":20,"level":2,"clip":49,"pos":2,"fromLang":"en"},{"en":"When did the sun **rise** in Jerusalem?","he":"מתי **זרחה** השמש בירושלים?","tip":"אחרי did חוזרים לצורת הבסיס של הפועל.","exercise":21,"level":1,"clip":50,"pos":0,"fromLang":"he","gap":"rise","options":"rise / rose / risen","question":"When **did** the sun ___ in Jerusalem?"},{"en":"It **rose** at 6:34.","he":"היא **זרחה** ב־6:34.","tip":"","exercise":21,"level":1,"clip":51,"pos":1,"fromLang":"he"},{"en":"The sun **rose** at 6:34.","he":"השמש **זרחה** ב־6:34.","tip":"השאלה היא מתי השמש זרחה. מציינים שעה מסוימת בעבר.","exercise":22,"level":2,"clip":52,"pos":0,"fromLang":"en"},{"en":"The sun has already **risen**.","he":"השמש כבר **זרחה**.","tip":"עם has משתמשים בצורה השלישית. עכשיו השאלה היא אם השמש כבר זרחה.","exercise":22,"level":2,"clip":53,"pos":1,"fromLang":"en"},{"en":"The sun **has** risen in Jerusalem.","he":"השמש **כבר** זרחה בירושלים.","tip":"","exercise":23,"level":2,"clip":54,"pos":0,"fromLang":"en"},{"en":"**Has** the sun risen in Jerusalem?","he":"**האם** השמש כבר זרחה בירושלים?","tip":"בשאלה פועל העזר עובר לתחילת המשפט.","exercise":23,"level":2,"clip":55,"pos":1,"fromLang":"en"},{"en":"**Where** has the sun risen?","he":"**איפה** השמש כבר זרחה?","tip":"","exercise":23,"level":2,"clip":56,"pos":2,"fromLang":"en"},{"en":"**Sunrise** in New York is at 7:16.","he":"**הזריחה** בניו יורק היא ב־7:16.","tip":"","exercise":24,"level":2,"clip":57,"pos":0,"fromLang":"en"},{"en":"The sun has not risen **yet**.","he":"השמש **עדיין** לא זרחה.","tip":"המילה yet בסוף המשפט מראה שעד עכשיו זה עוד לא קרה.","exercise":24,"level":2,"clip":58,"pos":1,"fromLang":"en","gap":"yet","options":"yet / already / now","question":"The sun has **not** risen ___."},{"en":"Which **team** can start at seven?","he":"איזו **קבוצה** יכולה להתחיל בשבע?","tip":"","exercise":25,"level":3,"clip":59,"pos":0,"fromLang":"he"},{"en":"The team in **Jerusalem** can start.","he":"הקבוצה **בירושלים** יכולה להתחיל.","tip":"בירושלים השמש זרחה ב־6:34. בניו יורק הזריחה רק ב־7:16.","exercise":25,"level":3,"clip":60,"pos":1,"fromLang":"he","ask":"מי יכולה להתחיל בשבע? ענו במשפט באנגלית."},{"en":"It can start **because** the sun has risen.","he":"היא יכולה להתחיל **כי** השמש כבר זרחה.","tip":"","exercise":26,"level":2,"clip":61,"pos":0,"fromLang":"he"},{"en":"The sun has not risen in New York **yet**.","he":"בניו יורק השמש **עדיין** לא זרחה.","tip":"כמה דקות נותרו לקבוצה בניו יורק לחכות?","exercise":26,"level":2,"clip":62,"pos":1,"fromLang":"he"},{"en":"The New York team has to wait **another** 16 minutes.","he":"הקבוצה מניו יורק צריכה לחכות **עוד** 16 דקות.","tip":"","exercise":26,"level":2,"clip":63,"pos":2,"fromLang":"he","ask":"כמה זמן צריך לחכות בניו יורק? ענו באנגלית."},{"en":"Practice **began** at seven.","he":"האימון **התחיל** בשבע.","tip":"","exercise":27,"level":3,"clip":64,"pos":0,"fromLang":"en"},{"en":"The sun **had** already risen when practice began.","he":"כשהאימון התחיל, השמש **כבר** זרחה.","tip":"שני האירועים בעבר. הזריחה התרחשה קודם.","exercise":27,"level":3,"clip":65,"pos":1,"fromLang":"en"},{"en":"The sun **rises** in the morning.","he":"השמש **זורחת** בבוקר.","tip":"","exercise":28,"level":1,"clip":66,"pos":0,"fromLang":"en"},{"en":"In December, it **sets** before five.","he":"בדצמבר היא **שוקעת** לפני חמש אחר הצהריים.","tip":"הזריחה היא תחילת רצועת האור. השקיעה היא סופה.","exercise":28,"level":1,"clip":67,"pos":1,"fromLang":"en"},{"en":"The sun will **rise** at 7:16.","he":"השמש **תזרח** ב־7:16.","tip":"מה כבר יקרה עד 7:30? נשתמש ב־will have ובצורה השלישית.","exercise":29,"level":3,"clip":68,"pos":0,"fromLang":"en"},{"en":"By 7:30, the sun will have **risen**.","he":"עד 7:30 השמש כבר **תזרח**.","tip":"ב־7:16 השמש זורחת. ב־7:30 היא כבר מעל האופק.","exercise":29,"level":3,"clip":69,"pos":1,"fromLang":"en","gap":"risen","options":"rise / rose / risen","question":"By 7:30, the sun will **have** ___."},{"en":"Practice usually **begins** at seven.","he":"האימון בדרך כלל **מתחיל** בשבע.","tip":"","exercise":30,"level":2,"clip":70,"pos":0,"fromLang":"en"},{"en":"Yesterday, it **began** at seven too.","he":"גם אתמול הוא **התחיל** בשבע.","tip":"","exercise":30,"level":2,"clip":71,"pos":1,"fromLang":"en"},{"en":"Has practice **begun** yet?","he":"האם האימון כבר **התחיל**?","tip":"שעת תחילת האימון בירושלים היא 7:00. עכשיו השעה 7:05.","exercise":31,"level":2,"clip":72,"pos":0,"fromLang":"en"},{"en":"Yes, it has **already** begun.","he":"כן, הוא **כבר** התחיל.","tip":"במשפט החיובי כבר הוא already. בשאלה אפשר להשתמש ב־yet.","exercise":31,"level":2,"clip":73,"pos":1,"fromLang":"en","gap":"already","options":"yet / already / still","question":"Yes, it **has** ___ begun."},{"en":"By 7:05 yesterday, practice **had** begun.","he":"**אתמול** בשעה 7:05 האימון כבר התחיל.","tip":"","exercise":32,"level":3,"clip":74,"pos":0,"fromLang":"he","gap":"had","options":"has / had / will have","question":"By 7:05 **yesterday**, practice ___ begun."},{"en":"Practice **has** already begun today.","he":"**היום** האימון כבר התחיל.","tip":"","exercise":32,"level":3,"clip":75,"pos":1,"fromLang":"he","gap":"has","options":"had / will have / has","question":"Practice ___ already begun **today**."},{"en":"By 7:05 tomorrow, practice **will** have begun.","he":"עד 7:05 **מחר** האימון כבר יתחיל.","tip":"איזו צורה של הפועל begin נשארה זהה בכל שלוש השורות?","exercise":32,"level":3,"clip":76,"pos":2,"fromLang":"he","gap":"will have","options":"will have / has / had","question":"By 7:05 **tomorrow**, practice ___ begun."},{"en":"It is **4:35** p.m.","he":"השעה **4:35** אחר הצהריים.","tip":"","exercise":33,"level":2,"clip":77,"pos":0,"fromLang":"en"},{"en":"In which city is the sun **still** up?","he":"באיזו עיר השמש **עדיין** מעל האופק?","tip":"בדקו את השעה 16:35 מול שתי שעות השקיעה. ענו בשם עיר.","exercise":33,"level":2,"clip":78,"pos":1,"fromLang":"en"},{"en":"The sun has **set** in New York.","he":"השמש **שקעה** בניו יורק.","tip":"","exercise":34,"level":1,"clip":79,"pos":0,"fromLang":"he"},{"en":"It has not set in Jerusalem **yet**.","he":"בירושלים היא **עדיין** לא שקעה.","tip":"גם אחרי השקיעה נשאר מעט אור בשמיים.","exercise":34,"level":1,"clip":80,"pos":1,"fromLang":"he","gap":"yet","options":"already / yet / still","question":"It has **not** set in Jerusalem ___."},{"en":"Does **sunset** explain the whole difference?","he":"האם שעת **השקיעה** מסבירה את כל ההפרש?","tip":"שעות השקיעה שונות בשמונה דקות בלבד. היום קצר בכ־49 דקות. מה חסר?","exercise":35,"level":3,"clip":81,"pos":0,"fromLang":"en"},{"en":"We need to compare **sunrise** times too.","he":"צריך להשוות גם את שעות **הזריחה**.","tip":"השוו גם את שעות הזריחה. שעות השעון מעוגלות לדקה.","exercise":35,"level":3,"clip":82,"pos":1,"fromLang":"he","ask":"איזה נתון חסר? ענו באנגלית."},{"en":"The sun rises **later** in New York.","he":"בניו יורק השמש זורחת **מאוחר** יותר.","tip":"","exercise":36,"level":1,"clip":83,"pos":0,"fromLang":"he"},{"en":"It also sets **earlier** there.","he":"היא גם שוקעת שם **מוקדם** יותר.","tip":"בדצמבר רוב ההפרש ניכר בבוקר. עכשיו הסבירו מדוע זה קורה.","exercise":36,"level":1,"clip":84,"pos":1,"fromLang":"he"},{"en":"New York is farther **north** than Jerusalem.","he":"ניו יורק נמצאת **צפונה** יותר מירושלים.","tip":"","exercise":37,"level":3,"clip":85,"pos":0,"fromLang":"he"},{"en":"In December, the Northern Hemisphere **tilts** away from the Sun.","he":"בדצמבר חצי הכדור הצפוני **נוטה** הרחק מהשמש.","tip":"","exercise":37,"level":3,"clip":86,"pos":1,"fromLang":"he"},{"en":"So New York gets **less** daylight in winter.","he":"לכן בחורף יש בניו יורק **פחות** שעות אור.","tip":"עכשיו הסבירו במילים שלכם למה היום קצר יותר בניו יורק בחורף.","exercise":37,"level":3,"clip":87,"pos":2,"fromLang":"he"},{"en":"It is **7:10** in New York.","he":"השעה **7:10** בניו יורק.","tip":"","exercise":38,"level":1,"clip":88,"pos":0,"fromLang":"en"},{"en":"**Sunrise** is at 7:16.","he":"**הזריחה** ב־7:16.","tip":"אפשר להתחיל מרגע הזריחה. כמה דקות צריך לחכות?","exercise":38,"level":1,"clip":89,"pos":1,"fromLang":"en"},{"en":"The team **can** start at 7:16.","he":"הקבוצה **יכולה** להתחיל ב־7:16.","tip":"","exercise":39,"level":2,"clip":90,"pos":0,"fromLang":"he"},{"en":"**Can** the team start at 7:16?","he":"האם הקבוצה **יכולה** להתחיל ב־7:16?","tip":"","exercise":39,"level":2,"clip":91,"pos":1,"fromLang":"he"},{"en":"**When** can the team start?","he":"**מתי** הקבוצה יכולה להתחיל?","tip":"כששואלים מתי, משמיטים את השעה.","exercise":39,"level":2,"clip":92,"pos":2,"fromLang":"he"},{"en":"Can the Jerusalem team **play** at 7:10?","he":"האם הקבוצה מירושלים יכולה **לשחק** ב־7:10?","tip":"","exercise":40,"level":3,"clip":93,"pos":0,"fromLang":"en"},{"en":"Yes, the sun has **already** risen there.","he":"כן, השמש **כבר** זרחה שם.","tip":"","exercise":40,"level":3,"clip":94,"pos":1,"fromLang":"he","gap":"already","options":"already / yet / still","question":"Yes, the sun **has** ___ risen there."},{"en":"It is 7:20 **now**.","he":"**עכשיו** השעה 7:20.","tip":"","exercise":41,"level":1,"clip":95,"pos":0,"fromLang":"he"},{"en":"Can **both** teams start?","he":"האם **שתי** הקבוצות יכולות להתחיל?","tip":"נמקו בעזרת שתי שעות הזריחה.","exercise":41,"level":1,"clip":96,"pos":1,"fromLang":"he"},{"en":"The sun **rose** at 6:34 in Jerusalem.","he":"השמש **זרחה** ב־6:34 בירושלים.","tip":"","exercise":42,"level":2,"clip":97,"pos":0,"fromLang":"en"},{"en":"It **rose** at 7:16 in New York.","he":"היא **זרחה** ב־7:16 בניו יורק.","tip":"","exercise":42,"level":2,"clip":98,"pos":1,"fromLang":"en"},{"en":"Both teams can start **now**.","he":"שתי הקבוצות יכולות להתחיל **עכשיו**.","tip":"","exercise":42,"level":2,"clip":99,"pos":2,"fromLang":"he","ask":"מי יכול להתחיל עכשיו? ענו באנגלית."},{"en":"At 7:10, the sun **had** not risen in New York.","he":"ב־7:10 השמש עדיין **לא** זרחה בניו יורק.","tip":"","exercise":43,"level":3,"clip":100,"pos":0,"fromLang":"he","gap":"had not","options":"has not / had not / will have","question":"At **7:10**, the sun ___ risen in New York."},{"en":"**By** 7:20, it had risen.","he":"**עד** 7:20 היא כבר זרחה.","tip":"איזו שעה הייתה לפני הזריחה ואיזו אחריה?","exercise":43,"level":3,"clip":101,"pos":1,"fromLang":"he"},{"en":"It is **summer** in both cities.","he":"בשתי הערים עכשיו **קיץ**.","tip":"","exercise":44,"level":1,"clip":102,"pos":0,"fromLang":"en"},{"en":"The days are **long**.","he":"הימים **ארוכים**.","tip":"מה השתנה מאז דצמבר?","exercise":44,"level":1,"clip":103,"pos":1,"fromLang":"en"},{"en":"The days are **longer** in New York in June.","he":"ביוני הימים **ארוכים** יותר בניו יורק.","tip":"","exercise":45,"level":2,"clip":104,"pos":0,"fromLang":"he"},{"en":"**Are** the days longer in New York in June?","he":"**האם** ביוני הימים ארוכים יותר בניו יורק?","tip":"","exercise":45,"level":2,"clip":105,"pos":1,"fromLang":"he"},{"en":"**Where** are the days longer in June?","he":"**איפה** הימים ארוכים יותר ביוני?","tip":"","exercise":45,"level":2,"clip":106,"pos":2,"fromLang":"he"},{"en":"The sun has **set** in Jerusalem.","he":"השמש **שקעה** בירושלים.","tip":"","exercise":46,"level":3,"clip":107,"pos":0,"fromLang":"he"},{"en":"It has not set in New York **yet**.","he":"בניו יורק היא **עדיין** לא שקעה.","tip":"","exercise":46,"level":3,"clip":108,"pos":1,"fromLang":"he","gap":"yet","options":"still / yet / already","question":"It has **not** set in New York ___."},{"en":"**Sunset** in Jerusalem is at 7:47 p.m.","he":"**השקיעה** בירושלים בשעה 7:47 בערב.","tip":"","exercise":47,"level":1,"clip":109,"pos":0,"fromLang":"en"},{"en":"**Sunset** in New York is at 8:30 p.m.","he":"**השקיעה** בניו יורק בשעה 8:30 בערב.","tip":"באיזו עיר עדיין אפשר לשחק בשמונה בערב לפני השקיעה?","exercise":47,"level":1,"clip":110,"pos":1,"fromLang":"en"},{"en":"It is 8 p.m. **now**.","he":"**עכשיו** השעה שמונה בערב.","tip":"","exercise":48,"level":2,"clip":111,"pos":0,"fromLang":"he"},{"en":"The sun is **still** up.","he":"השמש **עדיין** מעל האופק.","tip":"","exercise":48,"level":2,"clip":112,"pos":1,"fromLang":"he"},{"en":"It will **set** in 30 minutes.","he":"היא **תשקע** בעוד 30 דקות.","tip":"","exercise":48,"level":2,"clip":113,"pos":2,"fromLang":"he","gap":"set","options":"set / sets / rose","question":"It **will** ___ in 30 minutes."},{"en":"Where can we play at 8 p.m. **before** sunset?","he":"איפה אפשר לשחק בשמונה בערב **לפני** השקיעה?","tip":"","exercise":49,"level":3,"clip":114,"pos":0,"fromLang":"en"},{"en":"In New York, **because** the sun is still up.","he":"בניו יורק, **כי** השמש עדיין מעל האופק.","tip":"","exercise":49,"level":3,"clip":115,"pos":1,"fromLang":"he","ask":"בחרו עיר ונמקו את הבחירה באנגלית."},{"en":"Which season comes after **winter**?","he":"איזו עונה באה אחרי **החורף**?","tip":"ענו באנגלית בשם העונה.","exercise":50,"level":1,"clip":116,"pos":0,"fromLang":"he"},{"en":"Which season comes after **summer**?","he":"איזו עונה באה אחרי **הקיץ**?","tip":"ענו באנגלית בשם העונה.","exercise":50,"level":1,"clip":117,"pos":1,"fromLang":"he"},{"en":"Ben has **been** here for 15 minutes.","he":"בן כאן **כבר** 15 דקות.","tip":"","exercise":51,"level":2,"clip":118,"pos":0,"fromLang":"he"},{"en":"**Has** Ben been here for 15 minutes?","he":"**האם** בן כאן כבר 15 דקות?","tip":"","exercise":51,"level":2,"clip":119,"pos":1,"fromLang":"he"},{"en":"How **long** has Ben been here?","he":"כמה **זמן** בן כאן?","tip":"בשאלה על משך הזמן משמיטים את מספר הדקות.","exercise":51,"level":2,"clip":120,"pos":2,"fromLang":"he"},{"en":"When did the sun **rise** in New York?","he":"מתי השמש **זרחה** בניו יורק?","tip":"פועל העזר כבר מציין עבר, ולכן הפועל העיקרי חוזר לצורת הבסיס.","exercise":52,"level":1,"clip":121,"pos":0,"fromLang":"he","question":"When did the sun **rose** in New York?","fix":true},{"en":"It **rose** at 7:16.","he":"היא **זרחה** ב־7:16.","tip":"","exercise":52,"level":1,"clip":122,"pos":1,"fromLang":"he"},{"en":"By seven yesterday, the sun **had** risen in Jerusalem.","he":"**אתמול** בשבע השמש כבר זרחה בירושלים.","tip":"","exercise":53,"level":3,"clip":123,"pos":0,"fromLang":"he","gap":"had","options":"has / had / will have","question":"By seven **yesterday**, the sun ___ risen in Jerusalem."},{"en":"It **has** not risen in New York yet.","he":"בניו יורק היא **עדיין** לא זרחה.","tip":"","exercise":53,"level":3,"clip":124,"pos":1,"fromLang":"he","gap":"has","options":"have / had / has","question":"It ___ not risen in New York **yet**."},{"en":"By 8:00, it **will** have risen in both cities.","he":"עד שמונה היא כבר **תזרח** בשתי הערים.","tip":"","exercise":53,"level":3,"clip":125,"pos":2,"fromLang":"he","gap":"will have","options":"will have / has / had","question":"**By** 8:00, it ___ risen in both cities."},{"en":"Jerusalem gets more daylight in **December**.","he":"**בדצמבר** יש בירושלים יותר שעות אור.","tip":"","exercise":54,"level":2,"clip":126,"pos":0,"fromLang":"he"},{"en":"New York gets more daylight in **June**.","he":"**ביוני** יש בניו יורק יותר שעות אור.","tip":"","exercise":54,"level":2,"clip":127,"pos":1,"fromLang":"he"},{"en":"This city is farther **north**.","he":"העיר הזאת נמצאת **צפונה** יותר.","tip":"","exercise":55,"level":3,"clip":128,"pos":0,"fromLang":"en"},{"en":"The days are **shorter** there in winter.","he":"בחורף הימים שם **קצרים** יותר.","tip":"","exercise":55,"level":3,"clip":129,"pos":1,"fromLang":"he"},{"en":"It is **New York**.","he":"זאת **ניו יורק**.","tip":"אמרו משפט נוסף באנגלית שמסביר את הבחירה.","exercise":55,"level":3,"clip":130,"pos":2,"fromLang":"he","ask":"זהו את העיר וענו באנגלית."}]</script>
+<script>
+'use strict';
+const byId=id=>document.getElementById(id);
+const rows=JSON.parse(byId('items').textContent);
+const stage=document.querySelector('.stage'),jump=byId('jump');
+const memoryKey='teachers:9:the-shortest-day:v1';
+const controller=new URLSearchParams(location.search).has('teacherRemote');
+const parts=[{start:1,last:88,label:'חלק א׳',name:'היום הקצר בשנה · be'},{start:89,last:176,label:'חלק ב׳',name:'Simple & Perfect'},{start:177,last:264,label:'חזרה',name:''}];
+const levels=['','A2.1','A2.2','A2.3'],exerciseCount=55,totalSlides=264;
+const groups=new Map();
+for(const r of rows){if(!groups.has(r.exercise))groups.set(r.exercise,[]);groups.get(r.exercise).push(r)}
+const questionSets=[3,14,23,39,45,51];
+const pastNowFuture=['Past','Present','Future'];
+const labels={
+ 3:[],10:[],11:pastNowFuture,12:pastNowFuture,
+ 13:['Simple','Perfect'],14:[],15:['Simple','Perfect'],16:[],17:['Simple','Perfect'],18:pastNowFuture,
+ 20:['V1 + s','V2','will + V1'],22:['Simple · V2','Perfect · V3'],23:[],27:['Simple','Perfect'],29:['Simple','Perfect'],
+ 30:['V1 + s','V2'],32:pastNowFuture,36:[],37:[],39:[],43:[],45:[],46:[],47:[],48:[],51:[],53:pastNowFuture,54:[]
+};
+// All event times use the clock in the specified city. Day length is rounded independently of clock times.
+// https://www.timeanddate.com/sun/israel/jerusalem?month=12&year=2026
+// https://www.timeanddate.com/sun/usa/new-york?month=12&year=2026
+// https://science.nasa.gov/earth/earth-observatory/an-epic-view-of-the-seasons/
+const dec='21 December',jun='21 June',jer='Jerusalem',ny='New York',jc=jer+'  ·  '+ny;
+const scenes={
+ 1:'THE SHORTEST DAY',2:'Basketball  ·  21 December  ·  7:00 a.m.',3:'Basketball practice',4:'Northern Hemisphere  ·  2026',5:'Northern Hemisphere',
+ 6:dec+'  ·  Daylight',7:'Northern Hemisphere',8:'Earth  ·  June and December',9:jun+'  ·  Daylight',
+ 10:jer+'  ·  6:45 a.m.',11:'BE  ·  Simple  ·  7:00 a.m.',12:jer+'  ·  7:00 a.m.',13:'BE  ·  Now or how long?',14:'Present Perfect  ·  7:00 a.m.',
+ 15:'BE  ·  6:45 to 6:55',16:'BE  ·  Present Simple',17:'BE  ·  6:45 to 7:15',18:'BE  ·  Perfect  ·  7:00 a.m.',
+ 19:jer+'  ·  '+dec,20:'RISE  ·  Simple  ·  Jerusalem',21:jer+'  ·  '+dec,22:jer+'  ·  7:00 a.m.',23:jc+'  ·  7:00 a.m.',
+ 24:ny+'  ·  7:00 a.m.',25:dec+'  ·  7:00 a.m.',26:dec+'  ·  7:00 a.m.',27:jer+'  ·  7:30 a.m.',
+ 28:dec,29:ny+'  ·  7:00 a.m.',30:'BEGIN  ·  Simple  ·  Jerusalem',31:jer+'  ·  7:05 a.m.',32:'BEGIN  ·  Perfect  ·  Jerusalem',
+ 33:'Football  ·  21 December',34:dec+'  ·  4:35 p.m.',35:dec+'  ·  49 minutes',36:dec,37:'Why is the day shorter in New York?',
+ 38:ny+'  ·  '+dec,39:ny+'  ·  '+dec,40:jer+'  ·  7:10 a.m.',41:'Basketball  ·  21 December',42:dec+'  ·  7:20 a.m.',
+ 43:ny+'  ·  7:30 a.m.',44:jun,45:jun,46:jun+'  ·  8:00 p.m.',47:jun,48:ny+'  ·  '+jun,
+ 49:'Football  ·  21 June',50:'Northern Hemisphere',51:jer+'  ·  7:00 a.m.',52:ny+'  ·  '+dec,
+ 53:dec+'  ·  7:00 a.m.',54:jc,55:'Jerusalem or New York?'
+};
+const warmup={
+ 1:'ירושלים וניו יורק · 21 בדצמבר 2026',2:'תרגמו ונחשו איזו קבוצה תוכל להתחיל',4:'תרגמו את כלל האימון',13:'תרגמו והשוו את אורכי היום',20:'תרגמו ושערו מה יקרה בקיץ',
+ 59:'שאלו את השאלה באנגלית',65:'תרגמו ובדקו מה קרה קודם',78:'תרגמו לעברית ובחרו עיר',81:'תרגמו והסבירו מה חסר',96:'שאלו באנגלית והציעו תשובה',
+ 114:'תרגמו ובחרו עיר',116:'שאלו באנגלית וענו בשם העונה',117:'שאלו באנגלית וענו בשם העונה',
+ 128:'תרגמו לעברית וזהו את העיר לפי הרמזים'
+};
+const forms={
+ 11:'Simple    ·    was, were  /  am, is, are  /  will be',13:'have / has + been',15:'had + been',17:'will have + been',18:'V1  be     ·     V2  was, were     ·     V3  been',
+ 20:'V1  rise     ·     V2  rose     ·     V3  risen',22:'V1  rise     ·     V2  rose     ·     V3  risen',27:'had + V3',29:'will have + V3',
+ 30:'V1  begin     ·     V2  began     ·     V3  begun',32:'V1  begin     ·     V2  began     ·     V3  begun'
+};
+const moments={
+ 25:['0% 0%','21 DEC  /  BASKETBALL','Jerusalem can **start**.','Jerusalem  06:34     ·     New York  07:16','בשבע בבוקר בניו יורק מחכים עוד 16 דקות לזריחה.','07:00'],
+ 33:['100% 0%','21 DEC  /  FOOTBALL','The sun is **still** up in Jerusalem.','Jerusalem  16:39     ·     New York  16:31','בירושלים נשארו כארבע דקות עד השקיעה. בניו יורק השמש כבר שקעה.','16:35'],
+ 41:['0% 100%','21 DEC  /  BASKETBALL','**Both** teams can play.','Jerusalem  06:34     ·     New York  07:16','עכשיו השמש כבר זרחה בשתי הערים. מה השתנה מאז שבע ועשרה?','07:20'],
+ 49:['100% 100%','21 JUN  /  FOOTBALL','Play in New York **before** sunset.','Jerusalem  19:47     ·     New York  20:30','בניו יורק נותרה עוד חצי שעה עד השקיעה. בירושלים השמש כבר שקעה.','20:00']
+};
+function el(tag,cls,txt){const n=document.createElement(tag);n.className=cls;if(txt!=null)n.textContent=txt;return n}
+function textLine(raw,lang='en',cls='sentence',mark=true) {
+ const line=el('p',cls);line.lang=lang;line.dir=lang==='he'?'rtl':'ltr';
+ raw.split('**').forEach((s,i)=>line.append(i%2&&mark?el('mark','learning-highlight',s):s));
+ return line;
+}
+function gapLine(r,cls){
+ const line=textLine(r.question,'en',cls);
+ const node=[...line.childNodes].find(c=>c.nodeType===3&&c.data.includes('___'));
+ const [left,right]=node.data.split('___');
+ const space=el('span','gap',r.gap);
+ space.setAttribute('aria-hidden','true');node.replaceWith(left,space,right);
+ return line;
+}
+function chart(rows,scale){
+ const box=el('div','bars');box.dir='ltr';box.lang='en';
+ for(const [city,value,min,max] of rows){
+  const tr=el('div','barrow'),rail=el('div','rail'),lit=el('i','lit');
+  lit.style.left=min/scale*100+'%';lit.style.width=(max-min)/scale*100+'%';
+  rail.append(lit);tr.append(el('strong','',city),rail,el('span','value',value));box.append(tr)
+ }
+ return box
+}
+function picture(r,reveal){
+ const n=r.exercise,i=r.clip;
+ if([4,5,7,8].includes(n)&&i!==19){
+   const f=el('div','fig');f.dir='ltr';f.innerHTML=diagram(n===7?'latitude':n===8?'tilt':'seasons');return f;
+ }
+ if(i===19||n===6)return chart([[jer,'10 h 04 min',0,604.45],[ny,'9 h 15 min',0,555.28]],660);
+ if(n===44||n===9&&i===21)return chart([[jer,'14 h 14 min',0,853.56],[ny,'15 h 06 min',0,905.62]],960);
+ if([25,26,40,41,42,52].includes(n))return chart([[jer,'06:34',34,90],[ny,'07:16',76,90]],90);
+ if(n===33||n===34||i===81)return chart([[jer,'16:39',0,39],[ny,'16:31',0,31]],60);
+ if(n===46||n===49||n===47)return chart([[jer,'19:47',0,47],[ny,'20:30',0,90]],100);
+ if(n===28||n===36||i===82)return chart([[jer,'06:34 – 16:39',34,639],[ny,'07:16 – 16:31',76,631]],660);
+ if([11,13,15,17,18,51].includes(n)){
+  const tl=el('div','timeline');tl.dir='ltr';tl.lang='en';
+  const a=n===15?1:n===17?3:2;
+  for(const [j,hour] of ['6:45','6:55','7:00','7:15'].entries()){
+   const label=el('span',j===a?'activeTime':'',hour);label.append(el('small','',j===0?'Arrival':j===2?'Now':j===1?'10 min':'30 min'));tl.append(label)
+  }return tl
+ }
+ return null
+}
+function promptText(r,stack){
+ if(r.ask)return r.ask;
+ if(r.fix)return 'מצאו את הטעות ותקנו את הפועל';
+ if(r.options)return 'בחרו את ההשלמה הנכונה';
+ if(warmup[r.clip])return warmup[r.clip];
+ if(r.exercise===37)return ['השוו באנגלית בין מיקומי הערים','הסבירו באנגלית את נטיית כדור הארץ','השלימו את ההסבר באנגלית'][r.pos];
+ if(r.fromLang==='he')return questionSets.includes(r.exercise)&&r.pos?'נסחו את השאלה באנגלית':'תרגמו לאנגלית';
+ return stack&&r.pos?'תרגמו לעברית את השורה החדשה':'תרגמו לעברית'
+}
+function sentenceSlide(r,reveal){
+ const n=r.exercise,g=groups.get(n),stack=n in labels;
+ const quiz=!!r.question,fromHebrew=!quiz&&!r.ask&&r.fromLang==='he';
+ const slide=el('section','slide exercise'+(r.clip===1?' cover':'')+(stack?' cumulative':'')+(r.en.length>47?' lengthy':''));
+ slide.dataset.exercise=n;slide.dataset.task=r.clip;slide.dataset.pair=stack?'g'+n:'p'+r.clip;
+ slide.dataset.state=reveal?'answer':'prompt';slide.dataset.kind=r.ask?'apply':r.fix?'correct':quiz?'complete':fromHebrew?'produce':'model';
+ const frame=el('div','frame'),slot=el('div','answer-slot');
+ const heading=el('div','context',r.clip===19?'21 December  ·  Daylight':scenes[n]);heading.lang='en';heading.dir='ltr';frame.append(heading);
+ const pic=picture(r,reveal);
+ if(pic){slide.classList.add('illustrated');frame.append(pic)}
+ if([25,26,40,41,42,52,33,34,46,47,49].includes(n)||r.clip===81){
+  const cap=el('div','keytext',[25,26,40,41,42,52].includes(n)?'Sunrise  ·  זריחה':'Sunset  ·  שקיעה');cap.dir='ltr';frame.append(cap)
+ }
+ const keys={14:'קצר',21:'יותר',60:'להתחיל',63:'לחכות',82:'חסר',99:'עכשיו',115:'ונמקו',130:'העיר'};
+ const word=keys[r.clip];
+ const cue=textLine(r.ask?r.ask.replace(word,'**'+word+'**'):promptText(r,stack),'he','prompt',!!r.ask&&!reveal);frame.append(cue);
+ if(r.ask){
+   if(reveal)slot.append(textLine(r.en),textLine(r.he,'he','translation',false));else{slot.setAttribute('aria-hidden','true')}
+ }else if(stack){
+   const grid=el('div','question-build compact-question');
+   for(const entry of g){
+     const current=entry===r,prior=entry.pos<r.pos;
+     const line=el('div','question-build-line'+(prior?' prior':''));
+     const cloze=current&&quiz&&!reveal;
+     let raw=entry.en;
+     const sent=cloze?gapLine(r,'stack-text'):textLine(raw,'en','stack-text',current);
+     line.append(sent);
+     const tag=labels[n][entry.pos];
+     if(tag)line.append(el('small','time-label',tag));
+     if(entry.pos>r.pos||current&&fromHebrew&&!reveal)line.setAttribute('aria-hidden','true');
+     grid.append(line);
+   }
+   frame.append(grid);
+   if(quiz&&!reveal)slot.append(textLine(r.options,'en','choices'));
+   else if(fromHebrew||reveal)slot.append(textLine(r.he,'he','sentence',!reveal));
+   else slot.setAttribute('aria-hidden','true');
+ }else if(quiz){
+   frame.append(reveal?textLine(r.en):r.fix?textLine(r.question):gapLine(r,'sentence'));
+   if(!reveal&&r.options)slot.append(textLine(r.options,'en','choices'));
+   else if(reveal)slot.append(textLine(r.he,'he','sentence',false));
+   else slot.setAttribute('aria-hidden','true')
+ }else{
+   frame.append(textLine(fromHebrew?r.he:r.en,r.fromLang,'sentence',!fromHebrew||!reveal));
+   if(reveal)slot.append(textLine(fromHebrew?r.en:r.he,fromHebrew?'en':'he','sentence',fromHebrew));
+   else slot.setAttribute('aria-hidden','true')
+ }
+ if(reveal&&r.tip){
+  const t=el('p','tip');
+  for(const word of r.tip.split(/([a-zA-Z]+(?: [a-zA-Z]+)*)/))t.append(/[A-Za-z]/.test(word)?el('bdi','',word):word);
+  slot.append(t)
+ }
+ if(reveal&&forms[n]&&r.pos===g.length-1)slot.append(textLine(forms[n],'en','formula',false));
+ frame.append(slot);slide.append(frame);return slide
+}
+function poster(n){
+ const [pos,kind,answer,clock,note,hour]=moments[n];
+ const slide=el('section','slide poster');slide.dataset.exercise=n;slide.dataset.poster=n;
+ const crop=el('div','crop'),bg=el('div','art');bg.style.backgroundPosition=pos;bg.setAttribute('aria-hidden','true');
+ const frame=el('div','frame'),copy=el('div','posterCopy');
+ copy.append(textLine(kind,'en','sport'),textLine(hour,'en','hour'),textLine(answer,'en','call'),textLine(clock,'en','times'),textLine(note,'he','sportNote'));
+ frame.append(copy);crop.append(bg);slide.append(crop,frame);return slide
+}
+function addSlide(s){s.id='slide-'+(stage.children.length+1);s.hidden=true;stage.append(s)}
+for(const [n,g] of groups){for(const r of g)for(const reveal of [false,true])addSlide(sentenceSlide(r,reveal));if(moments[n])addSlide(poster(n))}
+for(const part of parts)jump.add(new Option(part.label+(part.name?'  ·  '+part.name:''),String(part.start)));
+const exercises=document.createElement('optgroup');exercises.label='מעבר לתרגיל';
+for(const n of groups.keys()){
+ const s=stage.querySelector('[data-exercise="'+n+'"]');
+ exercises.append(new Option('תרגיל '+n+'  ·  '+scenes[n],s.id.slice(6)))
+}
+jump.append(exercises);
+jump.onchange=()=>{location.hash='slide-'+jump.value;jump.blur()};
+if(!controller&&!location.hash){
+ try{const saved=Number(localStorage.getItem(memoryKey));if(Number.isInteger(saved)&&saved>1&&saved<=totalSlides)history.replaceState(null,'','#slide-'+saved)}catch{}
+}
+
+function diagram(id) {
+  // The drawings have no fragment IDs, so stacked slides can contain identical copies.
+  const paper = '#f6fbff', sky = '#5cdef7', lime = '#b3ed65', gold = '#ffd360';
+  const root = (name, h, body) =>
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 ${h}" role="img" aria-label="${name}" lang="en" direction="ltr" preserveAspectRatio="xMidYMid meet" style="display:block;width:100%;height:auto;font-family:Nunito,Arial,sans-serif;font-weight:800;max-width:100%" fill="${paper}" stroke-linejoin="round" stroke-linecap="round"><title>${name}</title>${body}</svg>`;
+  const text = (x, y, content, size = 23, color = paper, anchor = 'middle') =>
+    `<text x="${x}" y="${y}" fill="${color}" font-size="${size}" text-anchor="${anchor}">${content}</text>`;
+  const line = (d, color, width = 2, attrs = '') =>
+    `<path d="${d}" fill="none" stroke="${color}" stroke-width="${width}" ${attrs}/>`;
+  const circle = (x, y, r, fill, attrs = '') =>
+    `<circle cx="${x}" cy="${y}" r="${r}" fill="${fill}" ${attrs}/>`;
+  const rad = deg => deg * Math.PI / 180;
+  const sun = (x, y, r) => {
+    const rays = Array.from({length:12}, (_,i) => line(`M0 ${-1.25*r} V${-1.58*r}`, gold, Math.max(2, r*.12), `transform="rotate(${i*30})"`)).join('');
+    return `<g transform="translate(${x} ${y})">${rays}${circle(0,0,r,'#ffb838')}${circle(-.04*r,-.06*r,.91*r,gold)}${circle(-.25*r,-.24*r,.50*r,'#ffe894','opacity=".63"')}</g>`;
+  };
+  if (id === 'latitude') {
+    // Orthographic view from the equator. Parallels project to chords.
+    const x = 112, y = 109, r = 98;
+    const chord = lat => [x - r*Math.cos(rad(lat)), x + r*Math.cos(rad(lat)), y - r*Math.sin(rad(lat))];
+    let globe = circle(x,y,r,'#10283e') + `<path d="M14 109 A98 98 0 0 1 210 109Z" fill="#154461"/>`;
+    for (const rx of [47,83]) globe += `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${r}" fill="none" stroke="#5082a0" stroke-opacity=".52" stroke-width="1.4"/>`;
+    for (const lat of [-60,-30,15,60]) {
+      const [a,b,v] = chord(lat);
+      globe += line(`M${a} ${v} H${b}`, '#5485a2', 1.4,'opacity=".5"');
+    }
+    globe += circle(x,y,r,'none','stroke="#79c7df" stroke-width="2.2"');
+    const rows = [[41, 'New York', '41° N', sky, 33], [32,'Jerusalem','32° N',lime,92], [0,'Equator','0°',paper,155]];
+    for (const [lat, place, value, color, v] of rows) {
+      const [a,b,k] = chord(lat);
+      globe += line(`M${a} ${k} H${b}`,color,lat ? 3.3 : 2.7)
+        + line(`M${b} ${k} H${b+11} L241 ${v} H262`,color,2.1)
+        + text(276,v+8,place,24,paper,'start') + text(537,v+8,value,24,color,'end');
+    }
+    globe += text(112,90,'N',21) + text(112,145,'S',21,'#afd1de');
+    return root('Approximate latitude north of the equator: New York 41° N, Jerusalem 32° N.',218,globe);
+  }
+  if (id === 'tilt') {
+    // The north end of both axes points right. Light comes from the central Sun.
+    const earth = (x, month, lightSide) => {
+      const r = 62, tilt = 23.5, arc = 80;
+      const a = rad(tilt), arcX = arc*Math.sin(a), arcY = -arc*Math.cos(a);
+      return text(x,24,month,24)
+        + `<g transform="translate(${x} 125)">`
+        + circle(0,0,r,'#10283e')
+        + `<path d="M0 -62 A62 62 0 0 ${lightSide === 'right' ? 1 : 0} 0 62Z" fill="#197c99"/>`
+        + `<g transform="rotate(${tilt})">`
+        + `<ellipse rx="39" ry="62" fill="none" stroke="#b2edf6" stroke-opacity=".27" stroke-width="1.4"/>`
+        + line('M-53.69 -31 H53.69 M-53.69 31 H53.69','#b2edf6',1.5,'opacity=".27"')
+        + line('M-62 0 H62',paper,2.6,'stroke-dasharray="2 5"')
+        + circle(0,0,r,'none','stroke="#6bd9f0" stroke-width="2.1"')
+        + line('M0 86 V-87',lime,2.8) + circle(0,-62,3.7,lime)
+        + '</g>' + line('M0 -40 V-89','#d6e9f4',1.8,'stroke-dasharray="3 4"')
+        + line(`M0 ${-arc} A${arc} ${arc} 0 0 1 ${arcX} ${arcY}`,sky,2.8)
+        + text(-10,-68,'23.5°',20,sky,'end') + text(50,-72,'N',21,lime) + '</g>';
+    };
+    let rays = '';
+    for (const v of [102,125,148]) {
+      rays += line(`M222 ${v} H184 m7 -5 l-7 5 7 5 M338 ${v} H376 m-7 -5 l7 5 -7 5`,gold,2.6);
+    }
+    return root('Earth in June and December. The axis stays tilted 23.5°. The north pole leans toward the Sun in June and away in December.',216,
+      earth(104,'June','right') + rays + sun(280,125,28) + earth(456,'December','left'));
+  }
+  if (id === 'seasons') {
+    // A single tree changes through the four Northern Hemisphere seasons.
+    const trunk = `<path d="M-7 0 Q-2 -12 -4 -57 L3 -57 Q0 -18 7 0Z" fill="#d79966"/>`
+      + line('M0 -27 L-20 -45 L-21 -65 M-20 -45 L-38 -54 M0 -38 L17 -53 L19 -67 M17 -53 L35 -61 M0 -48 V-79 M0 -60 L-12 -72','#d79966',4.2);
+    const crown = (shadow,mid,hi) => circle(-20,-49,22,shadow)+circle(19,-49,23,shadow)
+      + circle(2,-66,24,mid)+circle(-19,-59,17,hi)+circle(21,-57,16,mid)+circle(-2,-51,14,mid);
+    const snow = `<ellipse rx="47" ry="6" fill="#bceaff"/>` + trunk
+      + line('M-40 -57 L-24 -49 M20 -57 L35 -64 M-14 -75 L-5 -66','#e3f6ff',4)
+      + [[-40,-82],[-36,-29],[39,-24],[31,-80],[9,-90],[-50,-49]].map(([x,y])=> circle(x,y,2.8,paper)).join('');
+    const grass = `<ellipse rx="47" ry="5" fill="#4c9f7a"/>`;
+    const flower = (x,y,s=1) => `<g transform="translate(${x} ${y}) scale(${s})">`
+      + circle(-2,0,3,'#ffb5cc') + circle(2,0,3,'#ffb5cc') + circle(0,-2,3,'#ffe4ec') + circle(0,2,3,'#ffe4ec') + circle(0,0,1.7,'#f8bc3f') + '</g>';
+    const spring = grass + trunk + crown('#237659','#43a66c','#82d783')
+      + [[-27,-59],[-10,-49],[-7,-76],[13,-62],[30,-47],[7,-38],[-30,-11],[22,-8]].map(([x,y])=>flower(x,y)).join('');
+    const summer = sun(32,-80,13) + grass + trunk + crown('#14755d','#29ad69','#82d55f')
+      + line('M-34 -4 l-5 -8 M-34 -4 l3 -9 M27 -3 l-2 -7 M27 -3 l6 -6','#83da7a',2.8);
+    const autumn = `<ellipse rx="47" ry="5" fill="#9b6547"/>`+ trunk + crown('#bd572f','#e88a32','#f8b842')
+      + [[-23,-59,20],[7,-70,64],[28,-45,52],[-31,-17,42],[18,-5,76],[40,-26,37],[-10,-43,40],[-23,-5,105]].map(([x,y,t],i)=>
+        `<ellipse cx="${x}" cy="${y}" rx="3.6" ry="6.8" fill="${i%2 ? '#ffd06b' : '#ff8553'}" transform="rotate(${t} ${x} ${y})"/>`).join('');
+    let body = line('M140 12 V184 M280 12 V184 M420 12 V184','#29465f',1.6);
+    [['Winter','Dec Jan Feb',sky,snow],['Spring','Mar Apr May','#fbb7dc',spring],['Summer','Jun Jul Aug',lime,summer],['Autumn','Sep Oct Nov','#ffad68',autumn]].forEach(([name,months,color,art],i)=>{
+      const x = 70+i*140;
+      body += text(x,29,name,23,color) + `<g transform="translate(${x} 142)">${art}</g>` + text(x,179,months,20);
+    });
+    return root('Northern Hemisphere seasons: winter December to February, spring March to May, summer June to August, autumn September to November.',195,body);
+  }
+  return '';
+}
+
+document.addEventListener('keydown',e=>{
+ if(e.target.closest?.('select,input,textarea'))return;
+ if(['ArrowRight','ArrowLeft'].includes(e.key)||(e.repeat&&['ArrowDown','ArrowUp',' '].includes(e.key)))e.stopImmediatePropagation();
+},true);
+let startTouch=null;
+stage.addEventListener('touchstart',e=>{startTouch=e.touches.length===1?e.touches[0]:null},{capture:true,passive:true});
+stage.addEventListener('touchmove',e=>{if(e.touches.length!==1)startTouch=null},{passive:true});
+stage.addEventListener('touchend',e=>{
+ const end=e.changedTouches[0];
+ if(!startTouch||!end||Math.abs(end.clientX-startTouch.clientX)>Math.abs(end.clientY-startTouch.clientY))e.stopImmediatePropagation();
+ startTouch=null;
+},{capture:true,passive:true});
+stage.addEventListener('wheel',e=>{if(Math.abs(e.deltaX)>Math.abs(e.deltaY))e.stopImmediatePropagation()},{capture:true,passive:true});
+</script>
+<script src="../../shared/deck/standard.js?v=20261217"></script>
+<script>
+// The player is deliberately dormant. Only an approved release with complete recordings can enable it.
+const recorded=false,recordedThrough=0;
+const player=byId('speech'),play=byId('play'),statusBox=byId('status');
+let timer,noticeTimer,active=null,track='',serial=0;
+function notice(text,keep=false){
+ clearTimeout(noticeTimer);statusBox.textContent=text;statusBox.hidden=false;
+ if(!keep)noticeTimer=setTimeout(()=>statusBox.hidden=true,3200);
+}
+function halt(){
+ ++serial;clearTimeout(timer);player.pause();play.dataset.playing='no';play.textContent='▶';
+ if(player.readyState)player.currentTime=0;
+}
+async function speak(){
+ if(!track||controller||document.hidden||!active?.classList.contains('active'))return;
+ clearTimeout(timer);const n=serial;
+ try{
+  if(player.error||player.getAttribute('src')!==track){player.src=track;player.load()}
+  if(player.readyState)player.currentTime=0;
+  player.playbackRate=1;await player.play();
+  if(n===serial){statusBox.hidden=true;play.removeAttribute('data-attention');play.dataset.playing='yes';play.textContent='Ⅱ'}
+ }catch(err){
+  if(n!==serial)return;
+  play.setAttribute('data-attention','');
+  notice(err.name==='NotAllowedError'?'להפעלת ההקראה לחצו על ▶':'השמע לא נטען. לחצו על ▶ כדי לנסות שוב.',true);
+ }
+}
+player.onended=()=>{play.dataset.playing='no';play.textContent='▶'};
+play.onclick=()=>{
+ if(player.paused)speak();else halt();
+};
+function sync(force=false){
+ const s=document.querySelector('.slide.active');
+ if(!s)return;
+ const current=Number(s.id.slice(6));
+ const part=parts.find(p=>current<=p.last);
+ // Advancing within the same exercise preserves the visible count and progress.
+ const exercise=s.dataset.exercise;
+ document.querySelector('.progress-fill').style.width=(100*Number(exercise)/exerciseCount)+'%';
+ if(!force&&active===s)return;
+ if(active?.dataset.exercise!==exercise)byId('exerciseNumber').textContent=exercise+' / '+exerciseCount;
+ active=s;halt();statusBox.hidden=true;track='';
+ const poster=Boolean(s.dataset.poster);
+ document.body.classList.toggle('poster-mode',poster);
+ byId('cycleBox').hidden=false;
+ 
+ byId('cycleBox').firstElementChild.textContent=part.label;
+ byId('cycleNum').textContent='';
+ jump.value=part.start;byId('repeat').hidden=current!==totalSlides;
+ if(!controller)try{localStorage.setItem(memoryKey,String(current))}catch{}
+ byId('counter').textContent=current+' / '+totalSlides;
+ const signal=byId('signal');
+ if(poster){
+   play.hidden=true;play.disabled=true;play.removeAttribute('data-attention');
+   byId('level').textContent='';signal.dataset.level='0';
+   signal.removeAttribute('aria-label');
+   return;
+ }
+ const row=rows[Number(s.dataset.task)-1];
+ byId('level').textContent=levels[row.level];
+ signal.dataset.level=row.level;
+ signal.setAttribute('aria-label','רמת המשימה '+levels[row.level]);
+ const canRead=s.dataset.state==='answer'||(!row.question&&!row.ask&&row.fromLang==='en');
+ const ready=recorded&&row.clip<=recordedThrough;
+ play.hidden=!ready;play.disabled=!ready||!canRead||controller;
+ play.removeAttribute('data-attention');
+ play.title=!ready?'ההקלטות בהכנה':canRead?'השמעת המשפט באנגלית':'ההקראה זמינה כשהמשפט באנגלית מוצג';
+ play.setAttribute('aria-label',play.title);
+ if(canRead&&!play.disabled&&!document.hidden){
+  track='audio/'+String(row.clip).padStart(3,'0')+'.mp3';
+  if(player.getAttribute('src')!==track){player.src=track;player.load()}
+  timer=setTimeout(speak,2500);
+ }
+}
+new MutationObserver(()=>sync()).observe(stage,{attributes:true,attributeFilter:['class'],subtree:true});
+window.addEventListener('pagehide',halt);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)halt();else sync(true)});
+window.addEventListener('pageshow',e=>{if(e.persisted)sync(true)});
+byId('share').onclick=async()=>{
+ const u=new URL(location.href);u.hash=active.id;u.searchParams.delete('teacherRemote');
+ try{await navigator.clipboard.writeText(u.href);notice('הקישור לשקף הועתק')}
+ catch{window.prompt('העתקת קישור לשקף',u.href)}
+};
+function remote(){
+ const btn=byId('qrLaunch');if(btn.disabled)return;btn.disabled=true;
+ const js=document.createElement('script');js.src='../../shared/phone-remote/remote.js?v=20261217';
+ js.onload=()=>{
+   const root=byId('teachers-qr-remote-host')?.shadowRoot;
+   if(!root){btn.disabled=false;return}
+   btn.hidden=true;
+   if(!controller)root.getElementById('launch')?.click()
+ };
+ js.onerror=()=>{btn.disabled=false;notice('לא ניתן לטעון את השלט. נסו שוב.')};document.head.append(js);
+}
+byId('qrLaunch').onclick=remote;if(controller)remote();
+sync();
+</script>
+</body>
+</html>
