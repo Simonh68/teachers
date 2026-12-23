@@ -52,14 +52,62 @@ header{top:env(safe-area-inset-top,0px);height:var(--top);justify-content:space-
 .slide .frame{zoom:1!important;position:relative;width:100%;max-width:none;height:100%;isolation:isolate}
 .photo,.wash{position:absolute;pointer-events:none;z-index:-2;left:50%;top:50%;transform:translate(-50%,-50%);width:min(100vw,186dvh);aspect-ratio:16/9;background-repeat:no-repeat;background-size:201.8% 201.8%}
 .wash{z-index:-1;width:100%;height:100%;background:linear-gradient(180deg,#061326de,transparent 20%,transparent 57%,#020c1a4d 71%,#07111ffe 100%)}
+/* The gesture is only a demonstration. It never moves the deck. */
 .intro .photo{top:41%}
-.intro .wash{background:linear-gradient(180deg,#07111ff9,#07111f55 16%,transparent 34%,#07111f24 49%,#07111fe0 68%,#07111f 95%)}
-.titles{position:absolute;bottom:calc(var(--bot) + 5dvh);left:0;right:0;text-align:center}
-.titles p{display:flex;align-items:center;justify-content:center;gap:.8em;color:var(--cyan);font:800 clamp(21px,min(3vw,4.4dvh),60px)/1.25 var(--heb);margin-bottom:.42em}
-.titles p:before,.titles p:after{content:'';height:2px;background:var(--cyan);width:2.7em}
-.titles h1{display:flex;align-items:center;justify-content:center;gap:.29em;letter-spacing:-.042em;font:900 min(7.6vw,11.8dvh)/1.08 var(--sans);text-shadow:0 4px 20px #010e23}
+.intro .wash{background:linear-gradient(180deg,#07111ff5 0%,#07111fd9 21%,#07111f1c 40%,#07111f14 50%,#07111fe8 66%,#07111f 87%)}
+.demo-purpose{position:absolute;top:21%;left:4%;right:4%;transform:translateY(-50%);text-align:center;font:800 min(3.7vw,4.65dvh)/1.23 var(--heb);color:#fff;text-wrap:balance;text-shadow:0 2px 8px #000}
+.demo-purpose span{display:flex;align-items:center;justify-content:center;gap:.75em;color:var(--cyan);font-size:.76em;margin-bottom:.23em}
+.demo-purpose span:before,.demo-purpose span:after{content:'';height:2px;background:var(--cyan);width:2.4em}
+.titles{position:absolute;bottom:calc(var(--bot) + env(safe-area-inset-bottom,0px));left:0;right:0;display:flex;align-items:center;flex-direction:column;text-align:center}
+.titles h1{display:flex;align-items:center;justify-content:center;gap:.29em;letter-spacing:-.042em;font:900 min(7.6vw,10.8dvh)/1.08 var(--sans);text-shadow:0 4px 20px #010e23}
 .titles h1 i{font:900 italic .43em var(--sans);letter-spacing:0;color:var(--cyan);padding:0 .12em}
 .titles h1 .tv-flag{font-size:.58em;box-shadow:0 0 0 1px #fff7,0 4px 14px #0006}
+.swipe-guide{display:flex;align-items:center;justify-content:center;gap:.35em;color:#ebfaff;font:700 min(3.1vw,3.5dvh)/1.22 var(--heb);text-shadow:0 1px 6px #010914;padding-top:1dvh;pointer-events:none;user-select:none}
+.swipe-guide b{color:var(--cyan);font-weight:800}
+.swipe-guide svg{display:block;flex:none;height:13dvh;width:auto;overflow:visible}
+.swipe-hand{filter:drop-shadow(0 2px 2px #00172d)}
+.swipe-touch{transform-origin:34px 64px;opacity:0}
+@media(prefers-reduced-motion:no-preference){
+ .intro.active .swipe-hand{animation:swipeUp 2.65s infinite}
+ .intro.active .swipe-touch{animation:touchPoint 2.65s infinite}
+ @keyframes swipeUp{
+  0%,12%{transform:translateY(0);opacity:1}
+  19%{transform:translateY(3px);opacity:1}
+  59%,72%{transform:translateY(-39px);opacity:1}
+  81%{transform:translateY(-39px);opacity:0}
+  82%,86%{transform:translateY(0);opacity:0}
+  100%{transform:translateY(0);opacity:1}
+ }
+ @keyframes touchPoint{
+  0%,10%{transform:scale(.45);opacity:0}
+  17%{opacity:1}
+  38%,100%{transform:scale(1.65);opacity:0}
+ }
+}
+@media(max-aspect-ratio:6/5){
+ .intro .photo{top:40%;width:100vw}
+ .intro .wash{background:linear-gradient(#07111f calc(40% - 28.2vw),#07111f95 calc(40% - 16vw),transparent 40%,#07111f22 calc(40% + 10vw),#07111f calc(40% + 28.2vw))}
+ .titles{top:max(51%,calc(40% + 19vw))}
+ .swipe-guide{margin:auto 0;padding-top:0;font-size:min(4.3vw,3.25dvh)}
+ .swipe-guide svg{height:min(15.5dvh,23vw)}
+ .demo-purpose{font-size:min(4.1vw,4.45dvh);top:19%}
+}
+@media(max-aspect-ratio:4/5){
+ .intro .wash{background:linear-gradient(#07111f calc(40% - 28.2vw),transparent calc(40% - 15vw),transparent calc(40% + 13vw),#07111f calc(40% + 28.2vw))}
+ .demo-purpose{font-size:min(6.2vw,3.65dvh);top:18%;line-height:1.22}
+ .demo-purpose span{font-size:.79em;margin-bottom:.4em}
+ .titles{top:max(53%,calc(40% + 22vw))}
+ .titles h1{font-size:8vw}
+ .swipe-guide{font-size:min(5.15vw,3.15dvh);gap:.15em}
+ .swipe-guide svg{height:min(15.7dvh,31vw)}
+}
+@media(max-height:510px) and (orientation:landscape){
+ .demo-purpose{top:calc(13dvh + 26px);font-size:5dvh}
+ .intro .photo{top:39%}
+ .titles h1{font-size:9.8dvh}
+ .swipe-guide{font-size:max(14px,4dvh);padding-top:.5dvh}
+ .swipe-guide svg{height:14.5dvh}
+}
 .tv-bug,.tv-score,.tv-tally,.tv-clock,.side,.tv-live,.tv-ident{display:flex;align-items:center}
 .tv-bug{box-shadow:0 .15em .6em #00102562;align-items:stretch}
 .tv-score{background:#04142f;white-space:nowrap}
@@ -109,11 +157,6 @@ header{top:env(safe-area-inset-top,0px);height:var(--top);justify-content:space-
 .a-en{font-weight:800;font-size:clamp(28px,min(4.45vw,7.25dvh),88px)}
 .a-he{font:700 clamp(22px,min(3.15vw,5.2dvh),66px)/1.22 var(--heb);color:#ccdef4;margin-top:.34em;text-align:right;text-wrap:balance}
 @media(max-aspect-ratio:6/5){
- .intro .photo{top:41%;width:100vw}
- .intro .wash{background:linear-gradient(#07111f calc(41% - 28.2vw),transparent calc(41% - 18vw),transparent calc(41% + 10vw),#07111f calc(41% + 28.2vw))}
- .titles{bottom:auto;top:calc(41% + 14vw)}
- .titles p{margin-bottom:.55em;text-shadow:0 1px 6px #000}
- .titles h1{font-size:7.9vw}
  .broadcast .photo{top:44%}
  .broadcast .wash{background:linear-gradient(#07111f calc(44% - 28.2vw),transparent calc(44% - 22vw),transparent calc(44% + 22vw),#07111f calc(44% + 28.2vw))}
  .tv-bug{top:max(var(--top),calc(44% - 28.15vw - 3.2em));font-size:min(4.56vw,2.4dvh)}
@@ -139,7 +182,6 @@ header{top:env(safe-area-inset-top,0px);height:var(--top);justify-content:space-
  .tv-copy{font-size:clamp(15px,5.1dvh,25px);padding:.23em .7em .26em .57em}
  .tv-badge{font-size:clamp(11px,3.15dvh,17px)}
  .tv-bug{font-size:clamp(12px,3.95dvh,20px)}
- .titles p{font-size:5dvh}
  .q-en{font-size:min(5vw,7.6dvh)}.a-en{font-size:min(4.4vw,7dvh)}.a-he{font-size:min(4vw,5.2dvh)}
 }
 @media(max-width:355px){.tools{gap:3px}.tool{width:30px;height:30px}#qrLaunch{padding:0 6px}.grade-identity{gap:4px}}
@@ -148,10 +190,6 @@ header{top:env(safe-area-inset-top,0px);height:var(--top);justify-content:space-
  .match-mode .tv-bug{top:calc((var(--top) - 1.86em)/2 + env(safe-area-inset-top,0px))}
 }
 @media(max-width:640px) and (min-aspect-ratio:6/5){.tv-bug{font-size:min(2.6vw,4dvh)}}
-@media(max-aspect-ratio:4/5){
- .titles{top:calc(41% + 23vw)}
- .intro .wash{background:linear-gradient(#07111f calc(41% - 28.2vw),transparent calc(41% - 20vw),transparent calc(41% + 15vw),#07111f calc(41% + 28.2vw))}
-}
 </style>
 </head>
 <body>
@@ -354,9 +392,20 @@ function add(kind,label){
 }
 function title(){
  const s=add('intro','פתיחה'),box=el('div','titles'),h=el('h1','');
+ const purpose=el('p','demo-purpose');purpose.dir='rtl';
+ purpose.append(el('span','','כיתה ט׳'),'מצגת הדגמה להקניית אוצר מילים באנגלית');
  h.lang='en';h.append(flag('ISR'),'Israel',el('i','','vs'),'New York',flag('NYC'));
- const name=el('p','','כיתה ט׳');name.dir='rtl';box.append(name,h);
- s.firstChild.append(photo(1),el('div','wash'),box);
+ const guide=el('div','swipe-guide');guide.dir='rtl';
+ guide.innerHTML=`<svg viewBox="0 0 78 128" aria-hidden="true" focusable="false" fill="none" stroke-linejoin="round" stroke-linecap="round">
+   <path d="M34 51V8m-12 12L34 8l12 12" stroke="#55e5f5" stroke-width="5"/>
+   <circle class="swipe-touch" cx="34" cy="64" r="12" stroke="#55e5f5" stroke-width="3"/>
+   <g class="swipe-hand" stroke="#071d35" stroke-width="2.6">
+    <path d="M29 94V65a5 5 0 0 1 10 0v16a5 5 0 0 1 10 0v3a5 5 0 0 1 10 0v4a5 5 0 0 1 10 0v11c0 9-5 15-8 21H35l-6-9-14-16c-5-6 1-12 7-8Z" fill="#f4fcff" stroke="#80ecf9" stroke-width="3.4"/>
+    <path d="M39 78v10m10-7v9m10-6v8" stroke="#154265" stroke-width="2.8"/>
+    <path d="M35 120h26" stroke="#55e5f5" stroke-width="5"/>
+   </g>
+  </svg><span>החליקו <b>כלפי מעלה</b> לשקף הבא</span>`;
+ box.append(h,guide);s.firstChild.append(photo(1),el('div','wash'),purpose,box);
 }
 function scoreboard(c){
  const bug=el('div','tv-bug'),score=el('div','tv-score'),a=el('span','side white'),b=el('span','side orange'),t=el('span','tv-tally');
