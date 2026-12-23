@@ -662,57 +662,57 @@ function stack(rows,caption){
  for(let j=0;j<rows.length;j++)pair('build',{rows,caption,j,num:number+1});
 }
 function model(en,he,term='',tip=''){pair('model',{en,he,term,tip,num:number+1})}
-function task(n,lvl,cue,src,answer,he='',tip='',options='',type='oral'){
+function task(n,lvl,cue,src,answer,he='',options='',type='oral'){
  noteTask(n,lvl);
- pair('task',{task:true,lvl,cue,src,answer,he,tip,options,type});
+ pair('task',{task:true,lvl,cue,src,answer,he,options,type});
 }
-function reverse(n,lvl,src,answer,tip){task(n,lvl,'אמרו באנגלית.',src,answer,'',tip,'','reverse')}
-function fix(n,lvl,src,answer,he,tip){task(n,lvl,'תקנו את הטעות.',src,answer,he,tip,'','fix')}
-function order(n,lvl,src,answer,he,tip){task(n,lvl,'סדרו את המילים למשפט.',src,answer,he,tip,'','order')}
-function complete(n,lvl,src,options,answer,he,tip){task(n,lvl,'השלימו את המשפט.',src,answer,he,tip,options,'complete')}
-function finish(n,lvl,cue,src,answer,tip){task(n,lvl,cue,src,answer,'',tip,'','finish')}
+function reverse(n,lvl,src,answer){task(n,lvl,'אמרו באנגלית.',src,answer,'','','reverse')}
+function fix(n,lvl,src,answer,he){task(n,lvl,'תקנו את הטעות.',src,answer,he,'','fix')}
+function order(n,lvl,src,answer,he){task(n,lvl,'סדרו את המילים למשפט.',src,answer,he,'','order')}
+function complete(n,lvl,src,options,answer,he){task(n,lvl,'השלימו את המשפט.',src,answer,he,options,'complete')}
+function finish(n,lvl,cue,src,answer){task(n,lvl,cue,src,answer,'','','finish')}
 function exitModel(lvl,en,words,he,questions){single('summary',{lvl,en,words,he,questions})}
 // Every task has exactly one independent response. Demonstrations and TV interludes have none.
 cover(3,50, "The fast player", "runs.", "השחקן המהיר רץ.");
 part(1,"מחצית ראשונה","The player is fast. He runs.","איך מתארים את השחקן? מה הוא עושה?");
 stack([["the **player**","**השחקן**","על מי מדברים? על השחקן. ״שחקן״ הוא שם עצם."],["The player is **fast**.","השחקן **מהיר**.","איך השחקן? הוא מהיר. ״מהיר״ הוא תיאור."],["The player **runs**.","השחקן **רץ**.","מה השחקן עושה? הוא רץ. ״רץ״ הוא פועל."]],"אותו שחקן");
-task(1,1,"איזו מילה אומרת מי רץ?","The boy runs.","**boy**","הילד רץ.","על מי מדברים? על הילד. ״ילד״ הוא שם עצם.");
-task(2,2,"תיאור או פעולה?","The boy is tall.","**תיאור**","הילד גבוה.","״גבוה״ הוא תיאור. באנגלית יש כאן גם פועל בין הילד לתיאור שלו.");
+task(1,1,"איזו מילה אומרת מי רץ?","The boy runs.","**boy**","הילד רץ.");
+task(2,2,"תיאור או פעולה?","The boy is tall.","**תיאור**","הילד גבוה.");
 model("the **tall** player","השחקן **הגבוה**","","בעברית אומרים ״השחקן הגבוה״. באנגלית התיאור בא כאן לפני שם העצם.");
 model("The **tall** boy **jumps**.","הילד **הגבוה** **קופץ**.","","״גבוה״ הוא תיאור. ״ילד״ הוא שם עצם. ״קופץ״ הוא פועל.");
-task(3,3,"מה התיאור, מה שם העצם ומה הפועל?","The tall boy runs.","**tall** / **boy** / **runs**","הילד הגבוה רץ.","בעברית אומרים ״הילד הגבוה״. באנגלית התיאור בא כאן לפני שם העצם.");
-task(4,1,"תיאור או פעולה?","The boy runs.","**פעולה**","הילד רץ.","המשפט מספר מה הילד עושה.");
+task(3,3,"מה התיאור, מה שם העצם ומה הפועל?","The tall boy runs.","**tall** / **boy** / **runs**","הילד הגבוה רץ.");
+task(4,1,"תיאור או פעולה?","The boy runs.","**פעולה**","הילד רץ.");
 film(1,"00:00","Israel v New York","Two teams are on the field.","שתי קבוצות על המגרש.","פתיחת המשחק");
 film(2,"00:00","Anthem","The players sing.","השחקנים שרים.");
 film(5,"00:00","Kick-off","The game starts!","המשחק מתחיל!","שריקת פתיחה");
 model("The players **kick**.","השחקנים **בועטים**.");
-task(5,2,"איזו מילה אומרת מה השחקן עושה?","The player kicks.","**kicks**","השחקן בועט.","״שחקן״ הוא שם עצם. ״בועט״ הוא פועל.");
+task(5,2,"איזו מילה אומרת מה השחקן עושה?","The player kicks.","**kicks**","השחקן בועט.");
 askGoal(6,3,8,"07:46","What does the fast player kick?","The fast player **kicks the ball**.","במה השחקן המהיר בועט? הוא בועט בכדור.");
 goal(9,"07:48","ISR","Israel scores first!","ישראל מבקיעה ראשונה!");
 film(10,"08:04","The fans","The fans smile.","האוהדים מחייכים.");
 stack([["The player **is** ready.","השחקן מוכן.","מדברים על שחקן אחד. המילה בצהוב היא הפועל."],["The players **are** ready.","השחקנים מוכנים.","עכשיו יש כמה שחקנים. שימו לב איך הפועל השתנה."]],"שחקן אחד וכמה שחקנים");
-task(7,1,"איזו מילה מתארת את האוהדים?","the happy fans","**happy**","האוהדים השמחים","איך האוהדים מרגישים? הם שמחים. זה תיאור.");
-complete(8,2,"The fans ___ happy.","am / is / are","The fans **are** happy.","האוהדים שמחים.","בעברית אומרים ״האוהדים שמחים״. באנגלית צריך כאן גם פועל.");
+task(7,1,"איזו מילה מתארת את האוהדים?","the happy fans","**happy**","האוהדים השמחים");
+complete(8,2,"The fans ___ happy.","am / is / are","The fans **are** happy.","האוהדים שמחים.");
 film(13,"14:27","Save","The goalkeeper stops the ball!","השוער עוצר את הכדור!");
 model("The ball **flies**.","הכדור **עף**.");
 model("The ball is **white**.","הכדור **לבן**.");
 film(14,"21:30","New York","He kicks the ball.","הוא בועט בכדור.");
-task(9,3,"מצאו את התיאור, את שם העצם ואת הפועל.","The white ball flies.","**white** / **ball** / **flies**","הכדור הלבן עף.","מה צבע הכדור? לבן. מה הוא עושה? עף.");
+task(9,3,"מצאו את התיאור, את שם העצם ואת הפועל.","The white ball flies.","**white** / **ball** / **flies**","הכדור הלבן עף.");
 askGoal(10,1,15,"21:33","Is the ball high?","**Yes, it is.**","האם הכדור גבוה? כן.");
 goal(16,"21:34","NYC","New York scores!","ניו יורק מבקיעה!");
 film(17,"21:45","The fans","The fans cheer.","האוהדים מריעים.");
 model("The players **jump**.","השחקנים **קופצים**.");
-task(11,2,"איזו מילה מתארת את האוהדים?","The fans are happy.","**happy**","האוהדים שמחים.","״שמחים״ הוא התיאור. המילה שלפניו באנגלית היא הפועל.");
-reverse(12,3,"האוהדים השמחים קופצים.","The happy fans **jump**.","באנגלית התיאור בא כאן לפני שם העצם. אחר כך בא הפועל.");
+task(11,2,"איזו מילה מתארת את האוהדים?","The fans are happy.","**happy**","האוהדים שמחים.");
+reverse(12,3,"האוהדים השמחים קופצים.","The happy fans **jump**.");
 film(15,"22:04","Replay","He heads the ball.","הוא נוגח בכדור.","הילוך חוזר");
 film(37,"39:08","New York","The players run.","השחקנים רצים.");
 model("a player in **white**","שחקן **בלבן**");
-task(13,1,"מהו שם העצם?","a fast player","**player**","שחקן מהיר","על מי מדברים? על שחקן. ״מהיר״ מתאר אותו.");
+task(13,1,"מהו שם העצם?","a fast player","**player**","שחקן מהיר");
 askGoal(14,2,18,"39:17","Who runs with the ball?","The player in **orange**.","מי רץ עם הכדור? השחקן בכתום.");
 goal(19,"39:19","NYC","New York scores again!","ניו יורק מבקיעה שוב!");
 film(20,"39:33","New York","He runs to the fans.","הוא רץ אל האוהדים.");
-task(15,3,"מצאו את הפועל בכל משפט.","The fans are ready.\nThe fans sing.","**are** / **sing**","האוהדים מוכנים. האוהדים שרים.","בראשון מתארים את האוהדים. בשני מספרים מה הם עושים.");
-task(16,1,"תיאור או פעולה?","The fans are happy.","**תיאור**","האוהדים שמחים.","מתארים איך האוהדים מרגישים. גם במשפט הזה יש פועל באנגלית.");
+task(15,3,"מצאו את הפועל בכל משפט.","The fans are ready.\nThe fans sing.","**are** / **sing**","האוהדים מוכנים. האוהדים שרים.");
+task(16,1,"תיאור או פעולה?","The fans are happy.","**תיאור**","האוהדים שמחים.");
 film(21,"45:00","Half-time","The first half is over.","המחצית הראשונה מסתיימת.","מחצית");
 part(2,"מחצית שנייה","Are they ready? What do they do?","האם הם מוכנים? מה הם עושים?");
 film(5,"45:00","Kick-off","The second half starts!","המחצית השנייה מתחילה!","תחילת המחצית השנייה",{lvl:3});
@@ -720,35 +720,35 @@ film(28,"59:19","Israel","The player falls.","השחקן נופל.");
 film(29,"59:26","Penalty","A penalty for Israel!","פנדל לישראל!");
 stack([["The goalkeeper **is** ready.","השוער מוכן."],["**Is** the goalkeeper ready?","האם השוער מוכן?"],["**Who** is ready?","מי מוכן?"]],"ממשפט תיאור לשאלה");
 film(30,"60:04","Penalty","He puts the ball down.","הוא מניח את הכדור.");
-task(17,2,"איזו מילה מתארת את השוער?","The goalkeeper is ready.","**ready**","השוער מוכן.","איך השוער? הוא מוכן. ״מוכן״ הוא תיאור.");
+task(17,2,"איזו מילה מתארת את השוער?","The goalkeeper is ready.","**ready**","השוער מוכן.");
 askGoal(18,3,31,"60:21","Who is ready to kick?","The player in white **is ready**.","מי מוכן לבעוט? השחקן בלבן מוכן.");
 goal(32,"60:23","ISR","It is in! Israel scores!","הכדור בפנים! שער לישראל!");
 model("The goalkeeper **is ready**.","השוער **מוכן**.");
-task(19,1,"מצאו את הפועל.","The goalkeeper runs.","**runs**","השוער רץ.","מה השוער עושה? הוא רץ.");
-task(20,2,"הורידו מילה אחת כדי לומר ״השוער קופץ״.","The goalkeeper is jumps.","The goalkeeper **jumps**.","השוער קופץ.","״קופץ״ כבר אומר מה השוער עושה. מספיק כאן פועל אחד.","","fix");
+task(19,1,"מצאו את הפועל.","The goalkeeper runs.","**runs**","השוער רץ.");
+task(20,2,"הורידו מילה אחת כדי לומר ״השוער קופץ״.","The goalkeeper is jumps.","The goalkeeper **jumps**.","השוער קופץ.","","fix");
 film(37,"76:14","New York","New York attacks.","ניו יורק תוקפת.");
 model("a **blue** shirt","חולצה **כחולה**","","בעברית אומרים קודם מה זה ואז מה הצבע. באנגלית הצבע בא כאן קודם.");
-task(21,3,"סדרו את המילים כדי לומר ״החולצה הלבנה״.","shirt / the / white","the **white shirt**","החולצה הלבנה","באנגלית הצבע בא לפני שם העצם. בעברית אומרים אותו אחר כך.");
+task(21,3,"סדרו את המילים כדי לומר ״החולצה הלבנה״.","shirt / the / white","the **white shirt**","החולצה הלבנה");
 askGoal(22,1,38,"76:19","Is his shirt white?","No, it **is orange**.","האם החולצה שלו לבנה? לא. היא כתומה.");
 goal(39,"76:21","NYC","New York takes the lead!","ניו יורק עולה ליתרון!");
 film(40,"76:40","The fans","The fans in orange cheer.","האוהדים בכתום מריעים.","",{lvl:3});
 film(42,"84:02","Israel","The captain shouts.","הקפטן צועק.");
 stack([["The captain **is ready**.","הקפטן **מוכן**."],["I **am ready**.","אני **מוכן**.","כשאני מתאר את עצמי, הפועל משתנה."]],"מי מוכן?");
-task(23,2,"מה הפועל במשפט?","I am fast.","**am**","אני מהיר.","״מהיר״ הוא תיאור. באנגלית יש לפניו פועל.");
-finish(24,3,"אמרו את שני המשפטים באנגלית.","אני מוכן.\nאני רץ.","I **am ready**.\nI **run**.","במשפט הראשון אני מתאר את עצמי. בשני אני אומר מה אני עושה.");
+task(23,2,"מה הפועל במשפט?","I am fast.","**am**","אני מהיר.");
+finish(24,3,"אמרו את שני המשפטים באנגלית.","אני מוכן.\nאני רץ.","I **am ready**.\nI **run**.");
 film(44,"84:55","Corner","A corner for Israel!","קרן לישראל!");
 stack([["The player **kicks** the ball.","השחקן בועט בכדור."],["**Does** the player **kick** the ball?","האם השחקן בועט בכדור?","שימו לב איך הפועל מתקצר בשאלה."],["**What** does the player kick?","במה השחקן בועט?"]],"ממשפט פעולה לשאלה");
 film(45,"85:11","Corner","He takes the corner.","הוא מרים את כדור הקרן.");
-task(25,1,"מה הפועל במשפט?","The player jumps.","**jumps**","השחקן קופץ.","מה השחקן עושה? הוא קופץ.");
+task(25,1,"מה הפועל במשפט?","The player jumps.","**jumps**","השחקן קופץ.");
 askGoal(26,2,47,"85:15","Does he kick the ball?","No, he **does not**. He heads it.","האם הוא בועט בכדור? לא, הוא נוגח בו.");
 goal(48,"85:16","ISR","Israel scores from the corner!","ישראל מבקיעה מהקרן!");
 film(36,"85:35","Israel","The fans stand up!","האוהדים קמים על הרגליים!");
-task(27,3,"החליפו את הפועל כדי לומר ״האוהדים השמחים שרים״.","The happy fans jump.","The happy fans **sing**.","האוהדים השמחים שרים.","האוהדים עדיין שמחים. קודם הם קפצו ועכשיו הם שרים.");
-task(28,1,"תיאור או פעולה?","The fans sing.","**פעולה**","האוהדים שרים.","המשפט מספר מה האוהדים עושים.");
+task(27,3,"החליפו את הפועל כדי לומר ״האוהדים השמחים שרים״.","The happy fans jump.","The happy fans **sing**.","האוהדים השמחים שרים.");
+task(28,1,"תיאור או פעולה?","The fans sing.","**פעולה**","האוהדים שרים.");
 film(41,"90:00","Added time","Five more minutes!","עוד חמש דקות!","תוספת זמן");
 film(13,"92:45","Save","The goalkeeper stops the ball!","השוער עוצר את הכדור!");
 film(7,"94:28","Israel","A long pass!","מסירה ארוכה!");
-task(29,2,"סדרו את המילים כדי לומר ״השחקן המהיר״.","the player fast","the **fast player**","השחקן המהיר","באנגלית התיאור בא כאן לפני שם העצם.");
+task(29,2,"סדרו את המילים כדי לומר ״השחקן המהיר״.","the player fast","the **fast player**","השחקן המהיר");
 askGoal(30,3,50,"94:34","What does the fast player do?","He **runs with the ball**.","מה עושה השחקן המהיר? הוא רץ עם הכדור.");
 goal(51,"94:36","ISR","Israel scores in the last minute!","ישראל מבקיעה בדקה האחרונה!");
 film(51,"94:52","Replay","The ball hits the net.","הכדור פוגע ברשת.");
@@ -756,27 +756,27 @@ film(57,"95:00","Full-time","The game is over!","המשחק נגמר!","שריק
 film(58,"95:00","Full-time","Israel wins, four to three!","ישראל מנצחת ארבע–שלוש!");
 part(3,"חזרה – אם יהיה זמן","At home and at school","בבית ובבית הספר");
 model("a **small** bag","תיק **קטן**");
-task(31,1,"מהו שם העצם?","a small book","**book**","ספר קטן","על מה מדברים? על ספר. ״קטן״ מתאר אותו.");
-reverse(32,2,"הספר קטן.","The book **is small**.","באנגלית צריך כאן פועל בין שם העצם לתיאור.");
+task(31,1,"מהו שם העצם?","a small book","**book**","ספר קטן");
+reverse(32,2,"הספר קטן.","The book **is small**.");
 model("The bus **stops**.","האוטובוס **עוצר**.");
-task(33,3,"מצאו את התיאור, את שם העצם ואת הפועל.","The yellow bus stops.","**yellow** / **bus** / **stops**","האוטובוס הצהוב עוצר.","מה צבע האוטובוס? צהוב. מה הוא עושה? עוצר.");
-task(34,1,"תיאור או פעולה?","The bus is yellow.","**תיאור**","האוטובוס צהוב.","המשפט מתאר את הצבע של האוטובוס.");
+task(33,3,"מצאו את התיאור, את שם העצם ואת הפועל.","The yellow bus stops.","**yellow** / **bus** / **stops**","האוטובוס הצהוב עוצר.");
+task(34,1,"תיאור או פעולה?","The bus is yellow.","**תיאור**","האוטובוס צהוב.");
 model("The dog **jumps**.","הכלב **קופץ**.");
-task(35,2,"מה הפועל ומה התיאור?","The dog is small.","**is** / **small**","הכלב קטן.","המילה האחרונה מתארת את הכלב. המילה שלפניה היא הפועל.");
-reverse(36,3,"הכלב הקטן רץ.","The **small dog runs**.","כאן התיאור בא לפני שם העצם. בסוף אומרים מה הכלב עושה.");
+task(35,2,"מה הפועל ומה התיאור?","The dog is small.","**is** / **small**","הכלב קטן.");
+reverse(36,3,"הכלב הקטן רץ.","The **small dog runs**.");
 stack([["The door is **open**.","הדלת **פתוחה**.","איך הדלת? היא פתוחה. זה תיאור."],["I **open** the door.","אני **פותח** את הדלת.","מה אני עושה? אני פותח את הדלת. ״פותח״ הוא פועל."]],"אותה מילה בשני תפקידים");
-task(37,1,"איזו מילה מתארת את החלון?","The window is open.","**open**","החלון פתוח.","איך החלון? הוא פתוח. זה תיאור.");
-task(38,2,"תיאור או פעולה?","I open the window.","**פעולה**","אני פותח את החלון.","מה אני עושה? אני פותח את החלון. ״פותח״ הוא פועל.");
+task(37,1,"איזו מילה מתארת את החלון?","The window is open.","**open**","החלון פתוח.");
+task(38,2,"תיאור או פעולה?","I open the window.","**פעולה**","אני פותח את החלון.");
 model("The room is **clean**.","החדר **נקי**.");
 model("I **clean** my room.","אני **מנקה** את החדר שלי.");
-task(39,3,"מה התפקיד של המילה שחוזרת בשני המשפטים?","I clean the desk.\nMy bag is clean.","**פועל** / **תיאור**","אני מנקה את השולחן. התיק שלי נקי.","בראשון ״מנקה״ הוא פועל. בשני ״נקי״ הוא תיאור.");
-task(40,1,"איזה משפט מתאר את החלון?","The window is clean.\nI clean the window.","The window **is clean**.","החלון נקי.","בראשון מתארים את החלון. בשני מספרים מה אני עושה.");
+task(39,3,"מה התפקיד של המילה שחוזרת בשני המשפטים?","I clean the desk.\nMy bag is clean.","**פועל** / **תיאור**","אני מנקה את השולחן. התיק שלי נקי.");
+task(40,1,"איזה משפט מתאר את החלון?","The window is clean.\nI clean the window.","The window **is clean**.","החלון נקי.");
 model("The players **are** ready.","השחקנים מוכנים.");
-task(41,2,"מה הפועל במשפט?","The boys are ready.","**are**","הילדים מוכנים.","״מוכנים״ הוא התיאור. המילה שלפניו באנגלית היא הפועל.");
-task(42,3,"איזו מילה מיותרת במשפט?","The boys are run.","The boys **run**.","הילדים רצים.","״רצים״ כבר אומר מה הילדים עושים. מספיק כאן פועל אחד.","","fix");
-task(43,1,"איזו מילה מתארת את הילד?","The boy is fast.","**fast**","הילד מהיר.","איך הילד? הוא מהיר. זה תיאור.");
-reverse(44,2,"הילד רץ.","The boy **runs**.","הפועל אומר מה הילד עושה.");
-task(45,3,"הוסיפו את התיאור למשפט השני.","The boy is fast.\nThe boy runs.","The **fast** boy runs.","הילד המהיר רץ.","באנגלית התיאור בא כאן לפני שם העצם. הפועל נשאר בסוף.");
+task(41,2,"מה הפועל במשפט?","The boys are ready.","**are**","הילדים מוכנים.");
+task(42,3,"איזו מילה מיותרת במשפט?","The boys are run.","The boys **run**.","הילדים רצים.","","fix");
+task(43,1,"איזו מילה מתארת את הילד?","The boy is fast.","**fast**","הילד מהיר.");
+reverse(44,2,"הילד רץ.","The boy **runs**.");
+task(45,3,"הוסיפו את התיאור למשפט השני.","The boy is fast.\nThe boy runs.","The **fast** boy runs.","הילד המהיר רץ.");
 exitModel(3,"The boy **is fast**.\nThe fast boy **runs**.",["fast","boy","runs"],["תיאור","שם עצם","פועל"],["איך הוא?","מי רץ?","מה הוא עושה?"]);
 // Resolve demonstrations from the marked exercise, including those before a match scene.
 for(const slide of deck)if(slide.kind==='model'||slide.kind==='build')slide.lvl=level(slide.num);
@@ -894,7 +894,6 @@ function draw(d,index){
     result.append(pairs);
    }else result.append(formText(d.answer,hebrew(d.answer)?'he':'en','sentence solution'+(d.answer.includes('\n')?' dual':'')));
    if(d.he)result.append(formText(d.he,'he','translation-text'));
-   if(d.tip)result.append(formText(d.tip,'he','tip'));
    f.append(result);
  }else if(d.kind==='summary'){
    f.dir='ltr';
