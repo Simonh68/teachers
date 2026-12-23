@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="he" dir="rtl" data-release="silent">
+<html lang="he" dir="rtl" data-release="voice1">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#07111f"><meta name="referrer" content="no-referrer">
 <title>The Fast Player Runs | שם עצם, תיאור ופועל | כיתה ז׳</title>
@@ -306,7 +306,10 @@ header{z-index:20;padding:var(--safe) var(--edge) 0}
 .tools{margin:0;gap:8px}
 .tools #qrLaunch{position:static;width:92px;font:700 14px var(--he)}
 #qrLaunch[data-connected=true]{border-color:var(--lime)}
-#play{position:fixed;top:var(--safe);right:calc(var(--edge) + 260px);z-index:20}
+#play{position:static;color:#71eef7;border-color:#4196a9;cursor:pointer}
+#play svg{fill:currentColor;stroke:none;width:24px;height:24px}
+#play[data-playing=yes],#play[data-attention]{color:#07111f;background:var(--cyan);border-color:var(--cyan)}
+#play[data-playing=yes] .play-icon,#play:not([data-playing=yes]) .stop-icon{display:none}
 #repeat{font-family:var(--he);font-size:clamp(14px,1.3vw,20px);bottom:calc(var(--nav-height) + 2vh)}
 #status{padding:10px 14px;border:1px solid #2a5b75;line-height:1.5}
 .progress-track{height:4px;direction:ltr;background:#152839}
@@ -515,7 +518,7 @@ details{border-top:1px solid #27445b;padding-top:10px}summary{cursor:pointer}det
  .hero:after{background:linear-gradient(0deg,#04111f calc(100% - 54vw),#04111fa9 calc(100% - 35vw),#0613272b calc(100% - 23vw),#021022a5 100%)}
 }
 @media(max-width:650px) and (min-height:501px){
- body[data-view="opening"] #cycleBox{left:46%;top:var(--safe);padding-inline:1px}
+ body[data-view="opening"] #cycleBox{top:calc(var(--safe) + 49px);left:auto;right:var(--edge);transform:none;padding:4px 10px;border-radius:9px;background:#031325dc;color:white}
  .tv-goal[data-pic="39"] .tv-badge{right:0}
  .opening .frame{padding-bottom:clamp(0px,calc(12vh - 10vw),54px)}
  .hero .photo{width:132%;right:-3%;top:56px}
@@ -559,10 +562,12 @@ details{border-top:1px solid #27445b;padding-top:10px}summary{cursor:pointer}det
 .stack-meaning .inline-role{color:var(--cyan);font-family:var(--he);font-size:.66em;font-weight:700;white-space:nowrap;display:inline-block;vertical-align:middle;margin-inline-start:.75em;border-inline-start:2px solid #456077;padding-inline-start:.75em}
 .stack-meaning:has(.inline-role){font-size:clamp(22px,min(4.1vw,7.35vh),66px);white-space:nowrap}
 @media(max-width:650px){.stack-meaning:has(.inline-role){font-size:min(6.5vw,6.8vh)}}
+
+@media(min-width:651px) and (max-width:725px) and (min-height:501px){#cycleBox{left:40%;font-size:14px}}
 </style></head><body><header>
  <div class="grade-identity" aria-label="כיתה ז׳"><span class="grade-marker" lang="en" aria-label="Grade 7">7TH</span><span id="signal" class="difficulty-signal" data-level="0" role="img"><i></i><i></i><i></i></span><b id="level"></b></div>
  <button id="cycleBox" aria-haspopup="dialog" title="מעבר לחלק, לתרגיל או לשקף"><span>פתיחה</span></button>
- <div class="tools"><button class="tool" id="full" title="מסך מלא" aria-label="מסך מלא"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3H9M15 3H21V9M21 15V21H15M9 21H3V15"/></svg></button>
+ <div class="tools"><button type="button" class="tool" id="play" aria-label="הקראה באנגלית" title="הקראה באנגלית" hidden disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path class="play-icon" d="M7 4L20 12L7 20Z"/><rect class="stop-icon" x="5" y="5" width="14" height="14" rx="2"/></svg></button><button class="tool" id="full" title="מסך מלא" aria-label="מסך מלא"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3H9M15 3H21V9M21 15V21H15M9 21H3V15"/></svg></button>
   <button class="tool" id="share" title="העתקת קישור לשקף" aria-label="העתקת קישור לשקף"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.8 1.8M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.8-1.8"/></svg></button>
   <a class="tool" href="../" aria-label="חזרה לחומרי הלמידה של כיתה ז׳" title="חומרי למידה"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10l9-7 9 7v10H15v-7H9v7H3Z"/></svg></a>
   <button class="tool" id="qrLaunch" dir="rtl" aria-label="חיבור שלט טלפון" title="שלט טלפון">שלט QR</button>
@@ -593,10 +598,9 @@ details{border-top:1px solid #27445b;padding-top:10px}summary{cursor:pointer}det
 <p>תנו זמן לתשובה בעל פה לפני החשיפה. שלושה פסים מסמנים את הרמה הגבוהה ביותר.</p>
 <p>לשיעור קצר, עברו ל״סיכום קצר״ אחרי תרגיל 6 או 12.</p>
 <p>המשחק דמיוני. התמונות ממצגת <a href="https://simonh68.github.io/teachers/grade9/the-shortest-day/" target="_blank" rel="noopener" dir="ltr">כיתה ט׳</a>, וסדר החשיפות ממצגת <a href="https://simonh68.github.io/teachers/grade8/was-he-ready/" target="_blank" rel="noopener" dir="ltr">כיתה ח׳</a>.</p>
-<p>בגרסה זו אין שמע. השלט דורש חיבור לאינטרנט ואישור במחשב.</p></details>
+<p>ההקראה מתחילה אחרי 2.5 שניות. לחצו על ▶ להשמעה או על ■ לעצירה. השלט דורש חיבור לאינטרנט ואישור במחשב.</p></details>
 </dialog>
-<audio id="speech" preload="none"></audio><audio id="crowd" preload="none"></audio>
-<button type="button" class="tool" title="השמעה" aria-label="השמעה" id="play" hidden disabled>▶</button>
+<audio id="speech" preload="none" playsinline></audio><audio id="crowd" preload="none" playsinline></audio>
 
 <script>
 function flag(team){
@@ -888,13 +892,13 @@ function draw(d,index){
  }
  s.append(f);stage.append(s);
 }
-// The presentation starts silently. Supplying verified narration later needs no slide changes.
+// Read only visible English. Word puzzles and corrections are heard after reveal.
 function speechText(d){
  if(d.kind==='task'){
-   if(d.phase)return hebrew(d.answer)?'':clean(d.answer);
-   return d.type==='oral'&&!hebrew(d.src)?clean(d.src):'';
+   if(d.phase&&!hebrew(d.answer))return clean(d.answer);
+   return d.type==='oral'&&!hebrew(d.src)&&!d.cue.startsWith('סדרו')?clean(d.src):'';
  }
- if(d.kind==='model')return clean(d.en);
+ if(d.kind==='model'||(d.kind==='section'&&d.part<3))return clean(d.en);
  if(d.kind==='opening')return d.en+' '+d.action;
  if(d.kind==='match')return d.task&&d.phase?clean(d.answer):d.en;
  if(d.kind==='build')return clean(d.rows[d.j][0]);
@@ -1054,25 +1058,72 @@ const teacherDeckText = (he, en) => document.documentElement.dataset.essayLangua
 'use strict';
 const by=$id, currentButton=by('cycleBox'), input=by('slideGo'), exJump=by('exJump'),tvJump=by('tvJump');
 const player=by('speech'),crowd=by('crowd'),play=by('play');
-const audioConfig={ready:false,voice:'am_michael',speed:0.85,delay:2500,tracks:{},cheer:''};
+const audioConfig={ready:true,voice:'am_michael',speed:0.85,delay:2500,tracks:{"The fast player runs.":"audio/001.mp3","The player is fast. He runs.":"audio/002.mp3","the player":"audio/003.mp3","The player is fast.":"audio/004.mp3","The player runs.":"audio/005.mp3","The boy runs.":"audio/006.mp3","boy":"audio/007.mp3","The boy is tall.":"audio/008.mp3","the tall player":"audio/009.mp3","The tall boy jumps.":"audio/010.mp3","The tall boy runs.":"audio/011.mp3","tall / boy / runs":"audio/012.mp3","Two teams are on the field.":"audio/013.mp3","The players sing.":"audio/014.mp3","The game starts!":"audio/015.mp3","The players kick.":"audio/016.mp3","The player kicks.":"audio/017.mp3","kicks":"audio/018.mp3","What does the fast player kick?":"audio/019.mp3","The fast player kicks the ball.":"audio/020.mp3","Israel scores first!":"audio/021.mp3","The fans smile.":"audio/022.mp3","The player is ready.":"audio/023.mp3","The players are ready.":"audio/024.mp3","the happy fans":"audio/025.mp3","happy":"audio/026.mp3","The fans are happy.":"audio/027.mp3","The goalkeeper stops the ball!":"audio/028.mp3","The ball flies.":"audio/029.mp3","The ball is white.":"audio/030.mp3","He kicks the ball.":"audio/031.mp3","The white ball flies.":"audio/032.mp3","white / ball / flies":"audio/033.mp3","Is the ball high?":"audio/034.mp3","Yes, it is.":"audio/035.mp3","New York scores!":"audio/036.mp3","The fans cheer.":"audio/037.mp3","The players jump.":"audio/038.mp3","The happy fans jump.":"audio/039.mp3","He heads the ball.":"audio/040.mp3","The players run.":"audio/041.mp3","a player in white":"audio/042.mp3","a fast player":"audio/043.mp3","player":"audio/044.mp3","Who runs with the ball?":"audio/045.mp3","The player in orange.":"audio/046.mp3","New York scores again!":"audio/047.mp3","He runs to the fans.":"audio/048.mp3","The fans are ready.\nThe fans sing.":"audio/049.mp3","are / sing":"audio/050.mp3","The first half is over.":"audio/051.mp3","Are they ready? What do they do?":"audio/052.mp3","The second half starts!":"audio/053.mp3","The player falls.":"audio/054.mp3","A penalty for Israel!":"audio/055.mp3","The goalkeeper is ready.":"audio/056.mp3","Is the goalkeeper ready?":"audio/057.mp3","Who is ready?":"audio/058.mp3","He puts the ball down.":"audio/059.mp3","ready":"audio/060.mp3","Who is ready to kick?":"audio/061.mp3","The player in white is ready.":"audio/062.mp3","Israel scores!":"audio/063.mp3","The goalkeeper runs.":"audio/064.mp3","runs":"audio/065.mp3","The goalkeeper jumps.":"audio/066.mp3","New York attacks.":"audio/067.mp3","a blue shirt":"audio/068.mp3","the white shirt":"audio/069.mp3","Is his shirt white?":"audio/070.mp3","No, it is orange.":"audio/071.mp3","New York takes the lead!":"audio/072.mp3","The fans in orange cheer.":"audio/073.mp3","The captain shouts.":"audio/074.mp3","The captain is ready.":"audio/075.mp3","I am ready.":"audio/076.mp3","I am fast.":"audio/077.mp3","am":"audio/078.mp3","I am ready.\nI run.":"audio/079.mp3","A corner for Israel!":"audio/080.mp3","The player kicks the ball.":"audio/081.mp3","Does the player kick the ball?":"audio/082.mp3","What does the player kick?":"audio/083.mp3","He takes the corner.":"audio/084.mp3","The player jumps.":"audio/085.mp3","jumps":"audio/086.mp3","Does he kick the ball?":"audio/087.mp3","No, he does not. He heads it.":"audio/088.mp3","Israel scores from the corner!":"audio/089.mp3","The fans stand up!":"audio/090.mp3","The happy fans sing.":"audio/091.mp3","The fans sing.":"audio/092.mp3","Five more minutes!":"audio/093.mp3","A long pass!":"audio/094.mp3","the fast player":"audio/095.mp3","What does the fast player do?":"audio/096.mp3","He runs with the ball.":"audio/097.mp3","Israel scores in the last minute!":"audio/098.mp3","The ball hits the net.":"audio/099.mp3","The game is over!":"audio/100.mp3","Israel wins, four to three!":"audio/101.mp3","a small bag":"audio/102.mp3","a small book":"audio/103.mp3","book":"audio/104.mp3","The book is small.":"audio/105.mp3","The bus stops.":"audio/106.mp3","The yellow bus stops.":"audio/107.mp3","yellow / bus / stops":"audio/108.mp3","The bus is yellow.":"audio/109.mp3","The dog jumps.":"audio/110.mp3","The dog is small.":"audio/111.mp3","is / small":"audio/112.mp3","The small dog runs.":"audio/113.mp3","The door is open.":"audio/114.mp3","I open the door.":"audio/115.mp3","The window is open.":"audio/116.mp3","open":"audio/117.mp3","I open the window.":"audio/118.mp3","The room is clean.":"audio/119.mp3","I clean my room.":"audio/120.mp3","I clean the desk.\nMy bag is clean.":"audio/121.mp3","The window is clean.\nI clean the window.":"audio/122.mp3","The window is clean.":"audio/123.mp3","The boys are ready.":"audio/124.mp3","are":"audio/125.mp3","The boys run.":"audio/126.mp3","The boy is fast.":"audio/127.mp3","fast":"audio/128.mp3","The boy is fast.\nThe boy runs.":"audio/129.mp3","The fast boy runs.":"audio/130.mp3","The boy is fast.\nThe fast boy runs.":"audio/131.mp3"},cheer:"audio/goal.mp3"};
 let current=-1,clockTimer,notifyTimer,readTimer,screenCut=-1,atTime=0,clock;
 const seconds=t=>Number(t.slice(0,2))*60+Number(t.slice(3));
 const stamp=n=>String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0');
 function notify(s){const n=by('status');clearTimeout(notifyTimer);n.hidden=false;n.textContent=s;notifyTimer=setTimeout(()=>n.hidden=true,3500)}
-function stopAudio(){clearTimeout(readTimer);for(const a of [player,crowd]){a.pause();if(a.readyState)a.currentTime=0}play.textContent='▶'}
-function triggerAudio(i,previous){
- stopAudio();play.hidden=play.disabled=true;
- if(!audioConfig.ready||controller||document.hidden)return;
- const plan=narrationPlan[i],file=audioConfig.tracks[plan.text];
- if(plan.goal&&i===previous+1&&audioConfig.cheer){
-   crowd.volume=.32;crowd.src=audioConfig.cheer;crowd.play().catch(()=>{});
- }
- if(!file||!plan.text)return;
- play.hidden=play.disabled=false;player.src=file;player.playbackRate=1;
- const read=()=>{if(i!==current||document.hidden)return;player.currentTime=0;player.play().then(()=>play.textContent='Ⅱ').catch(()=>notify('להשמעה לחצו על כפתור הניגון'))};
- play.onclick=()=>{clearTimeout(readTimer);if(player.paused)read();else stopAudio()};
- player.onended=()=>play.textContent='▶';readTimer=setTimeout(read,audioConfig.delay);
+let revision=0, speaking=false;
+function paintPlayer(on,replay=false){
+ speaking=on;
+ play.dataset.playing=on?'yes':'no';
+ play.title=on?'עצירת ההקראה':replay?'השמעה חוזרת':'הקראה באנגלית';
+ play.setAttribute('aria-label',play.title);
 }
+function stopAudio(){
+ ++revision;clearTimeout(readTimer);
+ for(const a of [player,crowd]){
+   a.pause();
+   if(a.readyState>0)try{a.currentTime=0}catch{}
+ }
+ play.removeAttribute('data-attention');
+ paintPlayer(false);
+}
+function prepare(a,file){
+ if(a.error||a.getAttribute('src')!==file){
+   a.preload='auto';a.src=file;a.load();
+ }
+}
+async function readAloud(){
+ if(controller||current<0||document.hidden||menu.open||play.disabled)return;
+ const src=audioConfig.tracks[narrationPlan[current].text];
+ if(!src)return;
+ clearTimeout(readTimer);
+ const mark=++revision;
+ by('status').hidden=true;
+ play.removeAttribute('data-attention');
+ try{
+   if(!crowd.paused)crowd.pause();
+   prepare(player,src);
+   if(player.readyState>0)player.currentTime=0;
+   player.playbackRate=1;
+   paintPlayer(true);
+   await player.play();
+ }catch(error){
+   if(mark!==revision||document.hidden||error.name==='AbortError')return;
+   paintPlayer(false);
+   play.setAttribute('data-attention','');
+   notify(error.name==='NotAllowedError'?'להפעלת השמע לחצו על ▶':'השמע לא נטען. לחצו על ▶ לניסיון נוסף.');
+ }
+}
+function triggerAudio(i,previous){
+ stopAudio();by('status').hidden=true;
+ const plan=narrationPlan[i],file=audioConfig.tracks[plan.text];
+ play.hidden=play.disabled=controller||!file;
+ if(controller||!audioConfig.ready||document.hidden)return;
+ if(plan.goal&&i===previous+1&&previous>=0){
+   prepare(crowd,audioConfig.cheer);
+   crowd.volume=.70;
+   crowd.play().catch(()=>{});
+ }
+ if(!file)return;
+ prepare(player,file);
+ readTimer=setTimeout(readAloud,audioConfig.delay);
+}
+play.onclick=()=>{if(speaking)stopAudio();else readAloud()};
+player.onended=()=>{if(player.ended)paintPlayer(false,true)};
+player.onpause=()=>{if(player.paused&&speaking)paintPlayer(false,true)};
+if(!controller)prepare(crowd,audioConfig.cheer);
 function updateTime(d,s){
  clearInterval(clockTimer);
  if(d.kind!=='match'){screenCut=-1;return}
@@ -1121,7 +1172,7 @@ by('closeMenu').onclick=()=>menu.close();
 currentButton.onclick=()=>{
  input.value=current+1;exJump.value=tvJump.value='';
  by('where').textContent='שקף '+(current+1)+' מתוך '+steps+'   ·   '+totalTasks+' תרגילים בעל פה';
- menu.showModal();
+ stopAudio();menu.showModal();
 };
 menu.onclick=e=>{if(e.target===menu){const r=menu.getBoundingClientRect();if(e.clientX<r.left||e.clientY<r.top||e.clientX>r.right||e.clientY>r.bottom)menu.close()}};
 by('share').onclick=async()=>{
@@ -1133,7 +1184,9 @@ const full=by('full');if(!document.fullscreenEnabled)full.hidden=true;
 full.onclick=async()=>{try{if(!document.fullscreenElement)await document.documentElement.requestFullscreen();else await document.exitFullscreen()}catch{notify('הדפדפן אינו מאפשר מסך מלא בתצוגה זו.')}};
 document.addEventListener('fullscreenchange',()=>{full.title=document.fullscreenElement?'יציאה ממסך מלא':'מסך מלא';full.setAttribute('aria-label',full.title)});
 new MutationObserver(sync).observe(stage,{subtree:true,attributes:true,attributeFilter:['class']});
-document.addEventListener('visibilitychange',()=>{if(document.hidden)stopAudio()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stopAudio();else if(current>=0&&!menu.open)triggerAudio(current,current)});
+window.addEventListener('pageshow',e=>{if(e.persisted&&current>=0&&!menu.open)triggerAudio(current,current)});
+by('qrLaunch').addEventListener('click',stopAudio);
 window.addEventListener('pagehide',stopAudio);
 by('repeat').onclick=e=>{e.preventDefault();window.deckShow(0);sync()};
 sync();
@@ -1207,7 +1260,7 @@ h1{font:900 clamp(25px,4vw,32px) Arial;margin:0 0 14px;color:#fff2bd}p{font-size
    <button id="previous" disabled>←<div style="font-size:15px">הקודם / Previous</div></button>
    <button id="next" disabled>→<div style="font-size:15px">הבא / Next</div></button>
    <button id="reveal" class="wide" disabled>✨ חשיפת רמז / Reveal</button>
-   <button id="audio" class="wide" disabled>🔊 הפעלה / השהיה — Play / Pause</button>
+   <button id="audio" class="wide" disabled>▶ השמעה / עצירה</button>
   </div>
   <p class="help" style="text-align:center">החליקו שמאלה/למעלה כדי להתקדם, ימינה/למטה כדי לחזור.<span class="en" style="display:block;text-align:center">Swipe left/up for next; right/down for previous.</span></p>
   <div class="row"><button id="reconnect">↻ התחבר שוב / Reconnect</button></div>
@@ -1217,7 +1270,7 @@ const $=id=>root.getElementById(id), overlay=$("overlay");
 trigger.setAttribute("aria-haspopup","dialog");
 trigger.setAttribute("aria-expanded","false");
 if(controller) trigger.hidden=true;
-$("audio").hidden=true;
+$("audio").hidden=false;
 $("reveal").textContent="חשיפת תשובה / Reveal";
 $("link").dir="ltr";
 $("deck-title").dir="auto";
@@ -1285,7 +1338,7 @@ function link(id){
  const hosted=location.origin==="https://simonh68.github.io" && location.pathname.startsWith("/teachers/");
  const url=new URL(hosted ? location.origin+location.pathname :
    "https://simonh68.github.io/teachers/grade7/the-fast-player-runs/");
- url.searchParams.set("teacherRemote",id);return url.href;
+ url.searchParams.set("v","voice1");url.searchParams.set("teacherRemote",id);return url.href;
 }
 function showQR(id){
  const url=link(id);$("link").value=url;$("qr").replaceChildren();
@@ -1345,7 +1398,7 @@ function execute(cmd){
  else if(cmd==="previous")nav(false);
  else if(cmd==="reveal"){
   if(!clickFirst(["[data-reveal='answer']","#reveal","#why","#showAnswer","#show-answer","#hintToggle","#translate",".reveal-btn","[aria-label*='חשיפה']","[aria-label*='Reveal']"]))nav(true);
- }else if(cmd==="audio")return;
+ }else if(cmd==="audio")clickFirst(["#play"]);
  setTimeout(()=>update(true),120);
 }
 function connected(){
