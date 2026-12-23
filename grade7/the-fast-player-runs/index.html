@@ -377,7 +377,7 @@ body[data-view=match] .grade-identity:has([data-level="0"]) #signal,body[data-vi
 .tv-lower{width:max-content;max-width:calc(100% - var(--g)*2)}
 .tv-window .official-sign{position:absolute;left:51.6%;top:27%;transform:translate(-50%,-50%);color:#9cff39;font:900 6.8cqw/1 monospace;text-shadow:0 0 9px #5cf227a6;letter-spacing:.07em}
 .broadcast[data-cut] .tv-en{letter-spacing:-.005em}
-.summary-text{font:800 clamp(32px,min(6vw,9vh),98px)/1.22 var(--en)}
+.summary-text mark{color:var(--yellow);font-weight:inherit;background:transparent}.summary-text{font:800 clamp(32px,min(6vw,8.8vh),98px)/1.22 var(--en)}
 .key{margin:6vh auto 0;display:flex;justify-content:center;gap:clamp(20px,6vw,100px)}
 .key-word{font:800 clamp(29px,min(5.6vw,9.1vh),92px)/1.1 var(--en)}
 .key-term{color:#c5d9e9;font:700 clamp(17px,min(2.5vw,4.1vh),42px)/1.4 var(--en);margin-top:1.7vh}
@@ -457,7 +457,7 @@ details{border-top:1px solid #27445b;padding-top:10px}summary{cursor:pointer}det
  .translation-text{font-size:clamp(20px,5.8vw,30px)}
  .compact-question .question-build-line{font-size:clamp(21px,6.29vw,36px)}
  .stack-meaning{font-size:clamp(22px,6.8vw,36px)}
- .key{gap:5vw}.key-tr{font-size:4.5vw}.key-term{font-size:4.5vw}
+ .summary-text{font-size:8vw}.key{gap:5vw}.key-tr{font-size:4.5vw}.key-term{font-size:4.5vw}
  .key-word{font-size:8vw}
  .tv-bar{font-size:clamp(13px,3.7vw,19px)}
  .tv-live{font-size:.74em}
@@ -549,6 +549,12 @@ details{border-top:1px solid #27445b;padding-top:10px}summary{cursor:pointer}det
  .topic-he{font-size:min(4.25vw,3.7vh)}
  .cover-he{font-size:min(6vw,5.5vh);margin-top:1.4vh}
 }
+@media(max-width:650px) and (min-height:501px) {
+ .summary .summary-text{font-size:min(8vw,7vh)}
+ .summary .key{margin-top:min(5vh,7vw)}
+ .summary .key-word{font-size:min(8vw,7vh)}
+ .summary .key-term,.summary .key-tr{font-size:min(4.5vw,3.7vh)}
+}
 </style></head><body><header>
  <div class="grade-identity" aria-label="כיתה ז׳"><span class="grade-marker" lang="en" aria-label="Grade 7">7TH</span><span id="signal" class="difficulty-signal" data-level="0" role="img"><i></i><i></i><i></i></span><b id="level"></b></div>
  <button id="cycleBox" aria-haspopup="dialog" title="מעבר לחלק, לתרגיל או לשקף"><span>פתיחה</span></button>
@@ -579,7 +585,9 @@ details{border-top:1px solid #27445b;padding-top:10px}summary{cursor:pointer}det
 <form id="exact"><label for="slideGo">שקף</label><input id="slideGo" type="number" dir="ltr" required min="1" inputmode="numeric"><button type="submit">מעבר</button></form>
 <p class="hint">חץ למטה או החלקה כלפי מעלה מקדמים צעד אחד. חץ למעלה מחזיר צעד אחד.</p>
 <details><summary>על השיעור</summary>
-<p>המטרה היא לזהות שם עצם, שם תואר ופועל, ולבנות משפט תיאור ומשפט פעולה בהווה פשוט. מבקשים מהכיתה לענות בעל פה לפני כל חשיפה.</p>
+<p>בכל זוג תרגילים מזהים מילה ואז משתמשים בהקשר שלה כדי להבין משפט או לבנות אותו. בכל שישה תרגילים מתנסים בשתי המשימות בכל אחת משלוש הרמות.</p>
+<p>תנו לכיתה כמה שניות לחשוב לפני חשיפת התשובה. קבלו מילה אחת כצעד ראשון, בקשו מתלמיד נוסף משפט שלם וממי שמוכן לכך גם הסבר קצר בעברית.</p>
+<p>אם הזמן קצר, אפשר לעצור אחרי תרגיל 6 או 12 ולבחור ״סיכום קצר״. בקשו מהכיתה לזהות את הפועל בכל משפט ולהסביר איזה משפט מתאר את הילד ואיזה מספר מה הוא עושה.</p>
 <p>משחק ישראל מול ניו יורק הוא סיפור דמיוני. תמונות המשחק נלקחו ממצגת <a href="https://simonh68.github.io/teachers/grade9/the-shortest-day/" target="_blank" rel="noopener" dir="ltr">The Shortest Day</a>. סדר החשיפות מבוסס על מצגת <a href="https://simonh68.github.io/teachers/grade8/was-he-ready/" target="_blank" rel="noopener" dir="ltr">Was He Ready? Did He Score?</a></p>
 <p>בגרסה זו אין שמע. השלט דורש חיבור לאינטרנט ואישור במחשב.</p></details>
 </dialog>
@@ -633,9 +641,9 @@ function goal(pic,t,team,en,he){
  film(pic,t,team==='ISR'?'Israel':'New York',en,he,'שער',{goal:true});
 }
 function stack(rows,caption){
- for(let j=0;j<rows.length;j++)pair('build',{rows,caption,j,lvl:Math.min(3,j+1),num:number+1});
+ for(let j=0;j<rows.length;j++)pair('build',{rows,caption,j,lvl:level(number+1),num:number+1});
 }
-function model(en,he,term='',tip=''){pair('model',{en,he,term,tip,lvl:1,num:number+1})}
+function model(en,he,term='',tip=''){pair('model',{en,he,term,tip,lvl:level(number+1),num:number+1})}
 function task(n,cue,src,answer,he='',tip='',options='',type='oral'){
  noteTask(n);
  pair('task',{task:true,lvl:level(n),cue,src,answer,he,tip,options,type});
@@ -648,151 +656,111 @@ function finish(n,cue,src,answer,tip){task(n,cue,src,answer,'',tip,'','finish')}
 function exitModel(en,words,he,term){single('summary',{en,words,he,term})}
 // Every task has exactly one independent response. Demonstrations and TV interludes have none.
 cover(50, "The fast player", "runs.", "השחקן המהיר רץ.");
+part(1,"מחצית ראשונה","The player is fast. He runs.","איך מתארים את השחקן? מה הוא עושה?");
+stack([["the **player**","**השחקן**","Noun הוא שם עצם. כאן מדובר בשחקן."],["The player **is fast**.","השחקן **מהיר**.","Adjective הוא שם תואר. המילה fast מתארת את השחקן."],["The player **runs**.","השחקן **רץ**.","Verb הוא פועל. כאן runs מציין פעולה. במשפט הקודם is מקשר לתיאור."]],"אותו שחקן");
+task(1,"איזו מילה אומרת לנו מי רץ?","The boy runs.","**boy**","הילד רץ.","boy הוא שם עצם.");
+task(2,"תיאור או פעולה?","The boy is tall.","**תיאור**","הילד גבוה.","בעברית אומרים ״הילד גבוה״. באנגלית הפועל is מחבר בין boy לתיאור tall.");
+model("the **tall** player","השחקן **הגבוה**","","באנגלית שם התואר בא כאן לפני שם העצם.");
+model("The player **jumps**.","השחקן **קופץ**.");
+task(3,"מה שם התואר ומה הפועל?","The tall boy jumps.","**tall** / **jumps**","הילד הגבוה קופץ.","tall מתאר את הילד. jumps מציין מה הוא עושה.");
+task(4,"תיאור או פעולה?","The tall boy jumps.","**פעולה**","הילד הגבוה קופץ.","המילה tall מתארת את הילד. המשפט מספר מה הוא עושה.");
 film(1,"00:00","Israel v New York","Two teams are on the field.","שתי קבוצות על המגרש.","פתיחת המשחק");
 film(2,"00:00","Anthem","The players sing.","השחקנים שרים.");
-film(3,"00:00","Anthem","New York sings too.","גם שחקני ניו יורק שרים.");
-part(1,"חלק א׳","Nouns, adjectives and verbs","שם עצם, שם תואר ופועל");
-stack([
- ["the **player**","**השחקן**","שם עצם מציין למשל אדם, בעל חיים, מקום או חפץ."],
- ["the **fast** player","השחקן **המהיר**","שם התואר מתאר את השחקן."],
- ["The fast player **runs**.","השחקן המהיר **רץ**.","הפועל כאן מציין מה השחקן עושה."]
-],"ממילה למשפט");
-model("a **boy**","**ילד**","Noun","שם עצם");
-task(1,"איזו מילה מציינת מי רץ?","The boy runs.","**boy**","הילד רץ.","boy הוא שם עצם.");
-model("a **tall** boy","ילד **גבוה**","Adjective","שם תואר");
-task(2,"איזו מילה מתארת את הילד?","The tall boy runs.","**tall**","הילד הגבוה רץ.","tall הוא שם תואר.");
-model("The boy **jumps**.","הילד **קופץ**.","Verb","פועל");
-task(3,"החליפו את הפועל כדי שהילד יקפוץ.","The tall boy runs.","The tall boy **jumps**.","הילד הגבוה קופץ.","הפועל jumps מציין את הפעולה החדשה.");
-film(4,"00:00","Captains","The captains shake hands.","הקפטנים לוחצים ידיים.");
 film(5,"00:00","Kick-off","The game starts!","המשחק מתחיל!","שריקת פתיחה");
-model("a **white** shirt","חולצה **לבנה**","The shirt","באנגלית שם התואר בא כאן לפני שם העצם.");
-task(4,"מהו שם העצם?","a white ball","**ball**","כדור לבן","המילה white מתארת את הכדור.");
-film(6,"07:43","Israel","The player runs.","השחקן רץ.");
-askGoal(5,8,"07:46","What does he kick?","He kicks **the ball**.","במה הוא בועט? הוא בועט בכדור.");
+model("The players **kick**.","השחקנים **בועטים**.");
+task(5,"איזו מילה מציינת פעולה?","The fast player kicks.","**kicks**","השחקן המהיר בועט.","fast מתאר את השחקן. kicks הוא הפועל.");
+askGoal(6,8,"07:46","What does he kick?","He **kicks the ball**.","במה הוא בועט? הוא בועט בכדור.");
 goal(9,"07:48","ISR","Israel scores first!","ישראל מבקיעה ראשונה!");
-film(10,"08:04","The fans","The fans are happy.","האוהדים שמחים.");
-stack([["the **fans**","**האוהדים**"],["the **happy** fans","האוהדים **השמחים**"],["The happy fans **sing**.","האוהדים השמחים **שרים**."]],"ממילה למשפט");
-reverse(6,"האוהדים השמחים קופצים.","The happy fans **jump**.","באנגלית שם התואר happy בא לפני fans.");
-film(11,"08:22","Israel","The players smile.","השחקנים מחייכים.");
-model("The players **run**.","השחקנים **רצים**.");
-task(7,"מה הפועל במשפט?","The fans smile.","**smile**","האוהדים מחייכים.","כאן הפועל מספר מה האוהדים עושים.");
-model("a **white** shirt","חולצה **לבנה**");
-task(8,"איזו מילה מתארת את החולצה?","He wears an orange shirt.","**orange**","הוא לובש חולצה כתומה.","orange מתארת את הצבע של החולצה.");
-film(12,"14:19","New York","The player in orange runs.","השחקן בכתום רץ.");
+film(10,"08:04","The fans","The fans smile.","האוהדים מחייכים.");
+stack([["The player **is** ready.","השחקן מוכן.","שחקן אחד."],["The players **are** ready.","השחקנים מוכנים.","כשמתארים כמה שחקנים משתמשים כאן בפועל are."]],"יחיד ורבים");
+task(7,"איזו מילה מתארת את האוהדים?","the happy fans","**happy**","האוהדים השמחים","happy הוא שם תואר.");
+complete(8,"The fans ___ happy.","am / is / are","The fans **are** happy.","האוהדים שמחים.","בעברית אומרים ״האוהדים שמחים״. באנגלית מוסיפים כאן are.");
 film(13,"14:27","Save","The goalkeeper stops the ball!","השוער עוצר את הכדור!");
-model("The **goalkeeper** jumps.","**השוער** קופץ.");
-task(9,"מצאו שני שמות עצם.","The goalkeeper stops the ball.","**goalkeeper** / **ball**","השוער עוצר את הכדור.","האחד מציין אדם והשני מציין חפץ.");
-model("The goalkeeper **jumps**.","השוער **קופץ**.");
-task(10,"איזו מילה מתארת את השוער?","The tall goalkeeper jumps.","**tall**","השוער הגבוה קופץ.","שם התואר מתאר את השוער.");
+model("The ball **flies**.","הכדור **עף**.");
+model("The ball is **white**.","הכדור **לבן**.");
 film(14,"21:30","New York","He kicks the ball.","הוא בועט בכדור.");
-askGoal(11,15,"21:33","Who jumps?","The player in **orange** jumps.","מי קופץ? השחקן בכתום קופץ.");
+task(9,"מצאו שם עצם, שם תואר ופועל, בסדר הזה.","The white ball flies.","**ball** / **white** / **flies**","הכדור הלבן עף.","white מתאר את הכדור. flies מציין פעולה.");
+askGoal(10,15,"21:33","Is the ball high?","**Yes, it is.**","האם הכדור גבוה? כן.");
 goal(16,"21:34","NYC","New York scores!","ניו יורק מבקיעה!");
 film(17,"21:45","The fans","The fans cheer.","האוהדים מריעים.");
-model("The players **cheer**.","השחקנים **מריעים**.");
-order(12,"cheer / happy / The / fans","The **happy fans cheer**.","האוהדים השמחים מריעים.","שם התואר happy מתאר את fans.");
-film(15,"22:04","Replay","He jumps for the ball.","הוא קופץ אל הכדור.","הילוך חוזר");
-model("a **red** shirt","חולצה **אדומה**");
-task(13,"מהו שם התואר?","a blue bag","**blue**","תיק כחול","blue מתארת את צבע התיק.");
-model("a **small** dog","כלב **קטן**");
-fix(14,"a bag small","a **small bag**","תיק קטן","שם התואר בא לפני שם העצם בצירוף הזה.");
-model("The small **dog** runs.","**הכלב** הקטן רץ.");
-task(15,"החליפו רק את שם העצם כך שילד ירוץ.","The small dog runs.","The small **boy** runs.","הילד הקטן רץ.","התיאור והפעולה נשארו כפי שהיו.");
+model("The players **jump**.","השחקנים **קופצים**.");
+task(11,"מהו שם התואר במשפט?","The happy fans sing.","**happy**","האוהדים השמחים שרים.","happy מתאר את האוהדים. sing מציין פעולה.");
+reverse(12,"האוהדים השמחים קופצים.","The happy fans **jump**.","באנגלית happy בא לפני fans. הפועל jump מספר מה האוהדים עושים.");
+film(15,"22:04","Replay","He heads the ball.","הוא נוגח בכדור.","הילוך חוזר");
 film(37,"39:08","New York","The players run.","השחקנים רצים.");
-model("The player **passes** the ball.","השחקן **מוסר** את הכדור.");
-task(16,"מה הפועל במשפט?","The player kicks the ball.","**kicks**","השחקן בועט בכדור.","כך יודעים מה השחקן עושה.");
-askGoal(17,18,"39:17","Who has the ball?","The player in **orange** has it.","אצל מי הכדור? אצל השחקן בכתום.");
+model("a player in **white**","שחקן **בלבן**");
+task(13,"מהו שם העצם?","a fast player","**player**","שחקן מהיר","player מציין אדם. fast מתאר אותו.");
+askGoal(14,18,"39:17","Who runs with the ball?","The player in **orange** runs with it.","מי רץ עם הכדור? השחקן בכתום רץ איתו.");
 goal(19,"39:19","NYC","New York scores again!","ניו יורק מבקיעה שוב!");
 film(20,"39:33","New York","He runs to the fans.","הוא רץ אל האוהדים.");
-model("The **tall** player jumps.","השחקן **הגבוה** קופץ.");
-task(18,"מצאו לפי הסדר שם עצם, שם תואר ופועל.","The fast player runs.","**player** / **fast** / **runs**","השחקן המהיר רץ.","שם עצם, שם תואר, פועל");
+task(15,"מצאו את הפועל בכל משפט.","The fans are ready.\nThe fans sing.","**are** / **sing**","האוהדים מוכנים. האוהדים שרים.","are מקשר לתיאור. sing מציין פעולה.");
+task(16,"תיאור או פעולה?","The fans are happy.","**תיאור**","האוהדים שמחים.","גם במשפט תיאור יש פועל. כאן הפועל הוא are.");
 film(21,"45:00","Half-time","The first half is over.","המחצית הראשונה מסתיימת.","מחצית");
-film(22,"45:00","Half-time","New York leads by one goal.","ניו יורק מובילה בשער אחד.");
-part(2,"חלק ב׳","He is fast. He runs.","איך הוא? מה הוא עושה?");
-stack([
- ["The player **is fast**.","השחקן **מהיר**.","גם בתיאור יש פועל. is מקשר בין השחקן לתיאור שלו."],
- ["The player **runs**.","השחקן **רץ**.","כאן runs הוא פועל שמציין פעולה."]
-],"אותו שחקן בשני משפטים");
-model("He **is fast**.","הוא **מהיר**.","","באנגלית צריך כאן את הפועל is.");
-complete(19,"He ___ ready.","am / is / are","He **is** ready.","הוא מוכן.","ready הוא שם תואר.");
-film(23,"45:00","Half-time","The players talk.","השחקנים מדברים.");
+part(2,"מחצית שנייה","Are they ready? What do they do?","האם הם מוכנים? מה הם עושים?");
 film(5,"45:00","Kick-off","The second half starts!","המחצית השנייה מתחילה!","תחילת המחצית השנייה");
-stack([["He **is fast**.","הוא **מהיר**."],["He **runs**.","הוא **רץ**.","בהווה פשוט הפועל runs מספיק כאן."]],"תיאור ופעולה");
-fix(20,"He is runs.","He **runs**.","הוא רץ.","הפועל runs מציין את הפעולה.");
 film(28,"59:19","Israel","The player falls.","השחקן נופל.");
 film(29,"59:26","Penalty","A penalty for Israel!","פנדל לישראל!");
+stack([["The goalkeeper **is** ready.","השוער מוכן."],["**Is** the goalkeeper ready?","האם השוער מוכן?"],["**Who** is ready?","מי מוכן?"]],"ממשפט תיאור לשאלה");
 film(30,"60:04","Penalty","He puts the ball down.","הוא מניח את הכדור.");
-stack([["The player **is** ready.","השחקן מוכן."],["**Is** the player ready?","האם השחקן מוכן?"],["**Who** is ready?","מי מוכן?"]],"מהמשפט לשאלה");
-askGoal(21,31,"60:21","Is the ball in the net?","**No, it is not.**","הכדור ברשת? לא.");
-goal(32,"60:23","ISR","Now it is in! Israel scores!","עכשיו הכדור בפנים! שער לישראל!");
-film(33,"60:34","Israel","He picks up the ball.","הוא מרים את הכדור.");
-model("The fans **are happy**.","האוהדים **שמחים**.");
-task(22,"תיאור או פעולה?","The players are happy.","**תיאור**","השחקנים שמחים.","happy מתאר את השחקנים. הפועל המקשר הוא are.");
-film(34,"68:02","Israel","He kicks the ball.","הוא בועט בכדור.");
-stack([["The fans **are ready**.","האוהדים **מוכנים**."],["The fans **jump**.","האוהדים **קופצים**."]],"איך הם? מה הם עושים?");
-reverse(23,"השחקנים רצים.","The players **run**.","כאן run מציין את הפעולה.");
+task(17,"מהו שם התואר?","The goalkeeper is ready.","**ready**","השוער מוכן.","ready מתאר את השוער. is הוא הפועל.");
+askGoal(18,31,"60:21","Who is ready to kick?","The player in white **is ready**.","מי מוכן לבעוט? השחקן בלבן מוכן.");
+goal(32,"60:23","ISR","It is in! Israel scores!","הכדור בפנים! שער לישראל!");
+model("The goalkeeper **is ready**.","השוער **מוכן**.");
+task(19,"מצאו את הפועל.","The goalkeeper runs.","**runs**","השוער רץ.","הפועל runs אומר מה השוער עושה.");
+task(20,"הסירו מילה אחת כדי לומר ״השוער קופץ״.","The goalkeeper is jumps.","The goalkeeper **jumps**.","השוער קופץ.","בהווה פשוט jumps כבר מציין את הפעולה.","","fix");
 film(37,"76:14","New York","New York attacks.","ניו יורק תוקפת.");
-askGoal(24,38,"76:19","What does the player do?","He **kicks** the ball.","מה השחקן עושה? הוא בועט בכדור.");
+model("a **blue** shirt","חולצה **כחולה**","","באנגלית שם התואר בא כאן לפני שם העצם.");
+task(21,"סדרו את המילים כדי לומר ״החולצה הלבנה״.","shirt / the / white","the **white shirt**","החולצה הלבנה","באנגלית white בא לפני shirt.");
+askGoal(22,38,"76:19","Is his shirt white?","No, it **is orange**.","האם החולצה שלו לבנה? לא. היא כתומה.");
 goal(39,"76:21","NYC","New York takes the lead!","ניו יורק עולה ליתרון!");
 film(40,"76:40","The fans","The fans in orange cheer.","האוהדים בכתום מריעים.");
-model("I **am happy**.","אני **שמח**.");
-complete(25,"I ___ ready.","are / am / is","I **am** ready.","אני מוכן.","המילה ready מתארת את המצב שלי.");
 film(42,"84:02","Israel","The captain shouts.","הקפטן צועק.");
-stack([["I **am ready**.","אני **מוכן**."],["I **kick** the ball.","אני **בועט** בכדור."]],"תיאור ופעולה");
-fix(26,"I am kick the ball.","I **kick** the ball.","אני בועט בכדור.","בהווה פשוט הפועל kick מספיק כאן.");
-film(43,"84:27","Israel","A player stops the ball.","שחקן עוצר את הכדור.");
+stack([["The captain **is ready**.","הקפטן **מוכן**."],["I **am ready**.","אני **מוכן**.","כשאני מתאר את עצמי, אני משתמש כאן בפועל am."]],"מי מוכן?");
+task(23,"מהו הפועל במשפט?","I am fast.","**am**","אני מהיר.","fast מתאר אותי. am הוא הפועל.");
+finish(24,"אמרו את שני המשפטים באנגלית.","אני מוכן.\nאני רץ.","I **am ready**.\nI **run**.","בתיאור צריך כאן am. בפעולה run עומד בפני עצמו.");
 film(44,"84:55","Corner","A corner for Israel!","קרן לישראל!");
-film(45,"85:11","Corner","He takes the corner.","הוא בועט את בעיטת הקרן.");
-askGoal(27,47,"85:15","Does he kick the ball?","**No.** He hits it with his head.","האם הוא בועט בכדור? לא, הוא נוגח בו.");
+stack([["The player **kicks** the ball.","השחקן בועט בכדור."],["**Does** the player **kick** the ball?","האם השחקן בועט בכדור?","אחרי Does אומרים kick."],["**What** does the player kick?","במה השחקן בועט?"]],"ממשפט פעולה לשאלה");
+film(45,"85:11","Corner","He takes the corner.","הוא מרים את כדור הקרן.");
+task(25,"מהו הפועל במשפט?","The player jumps.","**jumps**","השחקן קופץ.","הפועל jumps מציין פעולה.");
+askGoal(26,47,"85:15","Does he kick the ball?","No, he **does not**. He heads it.","האם הוא בועט בכדור? לא, הוא נוגח בו.");
 goal(48,"85:16","ISR","Israel scores from the corner!","ישראל מבקיעה מהקרן!");
 film(36,"85:35","Israel","The fans stand up!","האוהדים קמים על הרגליים!");
-stack([["The player **kicks** the ball.","השחקן בועט בכדור."],["**Does** the player **kick** the ball?","האם השחקן בועט בכדור?","אחרי Does אומרים kick."],["**What** does the player kick?","במה השחקן בועט?"]],"מהמשפט לשאלה");
-task(28,"תיאור או פעולה?","The player kicks the ball.","**פעולה**","השחקן בועט בכדור.","kicks מציין מה השחקן עושה.");
+task(27,"החליפו את הפועל כדי לומר ״האוהדים השמחים שרים״.","The happy fans jump.","The happy fans **sing**.","האוהדים השמחים שרים.","המילה happy נשארת. החלפנו רק את הפעולה.");
+task(28,"תיאור או פעולה?","The happy fans sing.","**פעולה**","האוהדים השמחים שרים.","happy מתאר את האוהדים. המשפט מספר מה הם עושים.");
 film(41,"90:00","Added time","Five more minutes!","עוד חמש דקות!","תוספת זמן");
-film(54,"92:43","New York","New York takes a free kick.","ניו יורק בועטת בעיטה חופשית.");
-film(13,"92:45","Save","The goalkeeper saves it!","השוער מציל!");
-model("The player **is** fast.","השחקן מהיר.");
-task(29,"הפכו את המשפט לשאלת כן או לא.","The goalkeeper is ready.","**Is** the goalkeeper ready?","האם השוער מוכן?","העברנו את is לתחילת השאלה.");
+film(13,"92:45","Save","The goalkeeper stops the ball!","השוער עוצר את הכדור!");
 film(7,"94:28","Israel","A long pass!","מסירה ארוכה!");
-askGoal(30,50,"94:34","Who has the ball now?","The player in **white** has it.","אצל מי הכדור עכשיו? אצל השחקן בלבן.");
+task(29,"תקנו את סדר המילים בצירוף.","the player fast","the **fast player**","השחקן המהיר","באנגלית שם התואר fast בא לפני player.");
+askGoal(30,50,"94:34","What does the fast player do?","He **runs with the ball**.","מה עושה השחקן המהיר? הוא רץ עם הכדור.");
 goal(51,"94:36","ISR","Israel scores in the last minute!","ישראל מבקיעה בדקה האחרונה!");
-film(49,"94:44","Israel","They are happy!","הם שמחים!");
 film(51,"94:52","Replay","The ball hits the net.","הכדור פוגע ברשת.");
 film(57,"95:00","Full-time","The game is over!","המשחק נגמר!","שריקת סיום");
 film(58,"95:00","Full-time","Israel wins, four to three!","ישראל מנצחת ארבע–שלוש!");
-film(60,"95:00","Full-time","The players thank the fans.","השחקנים מודים לאוהדים.");
 part(3,"חזרה – אם יהיה זמן","At home and at school","בבית ובבית הספר");
-model("a **book**","**ספר**");
+model("a **small** bag","תיק **קטן**");
 task(31,"מהו שם העצם?","a small book","**book**","ספר קטן","small מתאר את הספר.");
-model("a **new** bag","תיק **חדש**");
-task(32,"איזו מילה מתארת את התיק?","My bag is new.","**new**","התיק שלי חדש.","שם התואר מופיע כאן אחרי is.");
-model("The boy **opens** a book.","הילד **פותח** ספר.");
-order(33,"a book / opens / The / tall / boy","The **tall boy opens** a book.","הילד הגבוה פותח ספר.","המילה tall מתארת את הילד.");
+reverse(32,"הספר קטן.","The book **is small**.","באנגלית is מחבר בין הספר לתיאור שלו.");
+model("The bus **stops**.","האוטובוס **עוצר**.");
+task(33,"מצאו שם עצם, שם תואר ופועל, בסדר הזה.","The yellow bus stops.","**bus** / **yellow** / **stops**","האוטובוס הצהוב עוצר.","yellow מתאר את האוטובוס. stops מציין פעולה.");
+task(34,"תיאור או פעולה?","The bus is yellow.","**תיאור**","האוטובוס צהוב.","yellow מתאר את צבע האוטובוס.");
 model("The dog **runs**.","הכלב **רץ**.");
-task(34,"מהו הפועל?","The cat jumps.","**jumps**","החתול קופץ.","הפועל מספר מה החתול עושה.");
-model("The dog **is big**.","הכלב **גדול**.");
-reverse(35,"החתול קטן.","The cat **is small**.","באנגלית צריך כאן is לפני שם התואר.");
-model("The little cat **jumps**.","החתול הקטן **קופץ**.");
-task(36,"החליפו את שם התואר כדי לתאר חתול גדול.","The little cat jumps.","The **big** cat jumps.","החתול הגדול קופץ.","החתול עושה אותה פעולה.");
-model("The bus **is** yellow.","האוטובוס צהוב.");
-complete(37,"The bus ___ big.","are / am / is","The bus **is** big.","האוטובוס גדול.","big מתאר את האוטובוס.");
-model("The bus **moves**.","האוטובוס **נוסע**.");
-fix(38,"The bus is stops.","The bus **stops**.","האוטובוס עוצר.","stops הוא הפועל במשפט הזה.");
-stack([["The bus **is big**.","האוטובוס **גדול**."],["The **big** bus **stops**.","האוטובוס **הגדול עוצר**."]],"שני משפטים על האוטובוס");
-task(39,"מצאו לפי הסדר שם עצם, שם תואר ופועל.","The yellow bus stops.","**bus** / **yellow** / **stops**","האוטובוס הצהוב עוצר.","שם עצם, שם תואר, פועל");
-model("The door **is open**.","הדלת **פתוחה**.");
-task(40,"תיאור או פעולה?","The window is open.","**תיאור**","החלון פתוח.","המילה open מתארת את מצב החלון.");
-model("I **open** the door.","אני **פותח** את הדלת.");
-task(41,"מהו הפועל במשפט?","I open the window.","**open**","אני פותח את החלון.","כאן open מציין פעולה.");
+task(35,"מה שם התואר ומה הפועל?","The small dog runs.","**small** / **runs**","הכלב הקטן רץ.","small מתאר את הכלב. runs מציין פעולה.");
+reverse(36,"הכלב הקטן קופץ.","The **small dog jumps**.","שם התואר small בא לפני dog. הפועל jumps מציין פעולה.");
 stack([["The door is **open**.","הדלת **פתוחה**.","כאן open הוא שם תואר."],["I **open** the door.","אני **פותח** את הדלת.","כאן open הוא פועל."]],"אותה מילה בשני תפקידים");
-task(42,"באיזה משפט המילה open היא פועל?","I open the window.\nThe window is open.","I **open** the window.","אני פותח את החלון.","במשפט השני open מתאר את מצב החלון.");
+task(37,"איזו מילה מתארת את החלון?","The window is open.","**open**","החלון פתוח.","כאן open הוא שם תואר.");
+task(38,"תיאור או פעולה?","I open the window.","**פעולה**","אני פותח את החלון.","כאן open הוא הפועל.");
 model("The room is **clean**.","החדר **נקי**.");
-task(43,"מהו שם התואר?","The desk is clean.","**clean**","השולחן נקי.","clean מתאר את השולחן.");
 model("I **clean** my room.","אני **מנקה** את החדר שלי.");
-reverse(44,"אני מנקה את השולחן.","I **clean** the desk.","כאן clean מציין פעולה.");
-stack([["The dog **is small**.","הכלב **קטן**."],["The dog **runs**.","הכלב **רץ**."]],"תיאור ופעולה");
-finish(45,"אמרו שני משפטים באנגלית.","הילד מהיר.\nהילד המהיר רץ.","The boy **is fast**.\nThe **fast boy runs**.","במשפט השני מופיעים שם עצם, שם תואר ופועל.");
-exitModel("The fast boy runs.",["boy","fast","runs"],["שם עצם","שם תואר","פועל"],["Noun","Adjective","Verb"]);
-const memoryKey='teachers:7:the-fast-player-runs:v1';
+task(39,"מה התפקיד של clean בכל משפט?","I clean the desk.\nThe desk is clean.","**פועל** / **שם תואר**","אני מנקה את השולחן. השולחן נקי.","במשפט הראשון אני עושה פעולה. בשני אני מתאר את השולחן.");
+task(40,"איזה משפט מתאר מצב?","The window is clean.\nI clean the window.","The window **is clean**.","החלון נקי.","במשפט הראשון clean מתאר את החלון. בשני זאת פעולה.");
+model("The players **are** ready.","השחקנים מוכנים.");
+task(41,"מהו הפועל במשפט?","The boys are ready.","**are**","הילדים מוכנים.","ready מתאר את הילדים. are מקשר ביניהם לבין התיאור.");
+task(42,"איזו מילה מיותרת במשפט הפעולה?","The boys are run.","The boys **run**.","הילדים רצים.","מורידים את are. הפועל run כבר מציין פעולה.","","fix");
+task(43,"מהו שם התואר?","The boy is fast.","**fast**","הילד מהיר.","fast מתאר את הילד.");
+reverse(44,"הילד רץ.","The boy **runs**.","runs מספר מה הילד עושה.");
+task(45,"שלבו את שם התואר במשפט הפעולה.","The boy is fast.\nThe boy runs.","The **fast** boy runs.","הילד המהיר רץ.","שם התואר fast בא לפני boy. הפועל runs נשאר.");
+exitModel("The boy **is fast**.\nThe fast boy **runs**.",["boy","fast","runs"],["שם עצם","שם תואר","פועל"],["Noun","Adjective","Verb"]);
+const memoryKey='teachers:7:the-fast-player-runs:v2';
 const controller=new URLSearchParams(location.search).has('teacherRemote');
 const totalTasks=tasks.length,steps=deck.length;
 function formText(raw,lang,cls,show=true,highlight=true,tag='p'){
@@ -918,7 +886,7 @@ function speechText(d){
  if(d.kind==='opening')return d.en+' '+d.verb;
  if(d.kind==='match')return d.task&&d.phase?clean(d.answer):d.en;
  if(d.kind==='build')return clean(d.rows[d.j][0]);
- if(d.kind==='summary')return d.en;
+ if(d.kind==='summary')return clean(d.en);
  return '';
 }
 const narrationPlan=deck.map(d=>({text:speechText(d),goal:!!(d.goal&&!d.phase)}));
@@ -1116,7 +1084,7 @@ function sync(){
  by('exerciseNumber').textContent=d.num+' / '+totalTasks;
  by('breakLabel').textContent=d.kind==='match'?'במגרש':d.kind==='summary'?'סיכום':d.kind==='opening'?'פתיחה':d.part===3?'חזרה':label;
  by('repeat').hidden=i!==steps-1;
- currentButton.firstElementChild.textContent=d.part===3?'חזרה':label;
+ currentButton.firstElementChild.textContent=d.kind==='summary'?'סיכום':['פתיחה','מחצית א׳','מחצית ב׳','חזרה'][d.part];
  currentButton.title=label+' · שקף '+(i+1)+' / '+steps;
  currentButton.setAttribute('aria-label','ניווט במצגת, '+currentButton.title);
  const signal=by('signal');signal.dataset.level=d.lvl||0;
@@ -1128,7 +1096,7 @@ function sync(){
  updateTime(d,s);triggerAudio(i,prev);
 }
 function jump(n){if(!Number.isInteger(n)||n<1||n>steps)return;menu.close();currentButton.blur();window.deckShow(n-1);sync()}
-for(const item of segments){
+for(const item of [...segments,{name:'סיכום קצר',detail:'תיאור ופעולה בשני משפטים',slide:steps}]){
  let btn=el('button','jumpPart');btn.append(el('span','',item.name),el('span','',item.detail),el('bdi','','#'+item.slide));btn.onclick=()=>jump(item.slide);by('parts').append(btn)
 }
 exJump.add(new Option('בחירת תרגיל',''));tvJump.add(new Option('בחירת רגע',''));
@@ -1304,7 +1272,7 @@ function link(id){
  // Only a public Teachers page can resolve on another device.
  const hosted=location.origin==="https://simonh68.github.io" && location.pathname.startsWith("/teachers/");
  const url=new URL(hosted ? location.origin+location.pathname :
-   "https://simonh68.github.io/teachers/grade7/have-has-there-is-are/");
+   "https://simonh68.github.io/teachers/grade7/the-fast-player-runs/");
  url.searchParams.set("teacherRemote",id);return url.href;
 }
 function showQR(id){
