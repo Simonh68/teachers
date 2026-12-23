@@ -315,19 +315,16 @@ header{z-index:20;padding:var(--safe) var(--edge) 0}
 .sentence[lang=en],.sentence[lang=he],.intro,.headline,.stack-meaning,.key-word,.question-build-line{font-weight:800;letter-spacing:-.017em}
 .sentence[lang=en]{font-size:clamp(32px,min(6.4vw,10.4vh),108px);line-height:1.16}
 .sentence[lang=he]{line-height:1.33}
-.sentence[lang=he],.stack-meaning,.tip,.intro-he,.translation-text,.topic-he,.cover-he,.prompt,.tv-he,.section-name{font-family:var(--he);unicode-bidi:isolate}
-.sentence,.intro,.intro-he,.cover-he,.topic,.topic-he,.tip,.translation-text,.stack-meaning,.prompt,.choices,.section-name{text-wrap:balance}
+.sentence[lang=he],.stack-meaning,.intro-he,.translation-text,.topic-he,.cover-he,.prompt,.tv-he,.section-name{font-family:var(--he);unicode-bidi:isolate}
+.sentence,.intro,.intro-he,.cover-he,.topic-he,.translation-text,.stack-meaning,.prompt,.choices,.section-name{text-wrap:balance}
 .prompt{font-size:clamp(20px,min(2.65vw,4.05vh),40px);line-height:1.45;font-weight:700;margin-bottom:clamp(12px,3.4vh,36px);max-width:95%}
 .answer-slot{padding:0;min-height:0;margin-top:clamp(20px,4vh,50px);border:none}
 .sentence mark,.stack-meaning mark,.question-build mark,.key-word mark,.tv-en mark,.intro mark{font-weight:inherit;color:var(--yellow)}
-.tip{font:700 clamp(17px,min(2.1vw,3.5vh),33px)/1.55 var(--he);color:#adc7dd;max-width:98%;margin:clamp(11px,2.2vh,25px) auto 0}
 .translation-text{color:#dfefff;font-size:clamp(23px,min(3.05vw,5.2vh),53px);line-height:1.36;margin-top:clamp(9px,1.7vh,22px)}
-.tip bdi,.prompt bdi{font-family:var(--en)}
+.prompt bdi{font-family:var(--en)}
 .answer-slot .sentence[lang=en]{font-size:clamp(32px,min(5.6vw,9.2vh),96px);line-height:1.17}
 .answer-slot .sentence[lang=he]{font-size:clamp(29px,min(4.5vw,7.7vh),76px);color:#e4efff}
 .choices{font:700 clamp(21px,min(3.35vw,5.5vh),50px)/1.35 var(--en);color:#e9f3ff;margin-top:2vh;white-space:pre;word-spacing:.23em}
-.term{font:800 clamp(26px,min(3.65vw,6.5vh),62px)/1.2 var(--en);color:var(--cyan);margin:0 auto 3.1vh}
-.model .answer-slot .tip:only-child,.model .frame:has(.term) .tip{color:var(--cyan);font-size:clamp(20px,min(2.6vw,4.5vh),44px)}
 .task:has(.dual) .answer-slot{margin-top:2.3vh}
 .dual[lang=en],.solution.dual[lang=en]{width:fit-content;margin-left:auto;margin-right:auto;text-align:left;font-size:clamp(28px,min(4.9vw,8vh),80px);line-height:1.25}
 .section-name{font-size:clamp(22px,min(3.05vw,5.1vh),51px);color:var(--cyan);margin-bottom:3vh}
@@ -339,8 +336,6 @@ header{z-index:20;padding:var(--safe) var(--edge) 0}
 .question-build-line.prior mark{color:inherit}
 .stack-translation{margin-top:clamp(20px,4.5vh,56px);text-align:center}
 .stack-meaning{font-size:clamp(24px,min(3.9vw,6.35vh),66px);line-height:1.3;min-height:1.35em}
-.reserve-tips{display:grid;align-items:center;justify-items:center}
-.reserve-tips .tip{grid-row:1;grid-column:1}
 /* The title and the score stay readable against the same supplied classroom match art. */
 .opening{align-items:center;justify-content:flex-start;background:#04111f;padding-inline:6vw;isolation:isolate;overflow:hidden}
 .opening .frame{width:62%;text-align:left;z-index:1}
@@ -351,7 +346,6 @@ header{z-index:20;padding:var(--safe) var(--edge) 0}
 .fixture{font:800 clamp(15px,min(1.9vw,3.4vh),32px)/1.15 var(--en);letter-spacing:.13em;color:var(--cyan);margin-bottom:3.9vh;white-space:pre}
 .headline{font:800 clamp(47px,min(7.25vw,12.2vh),142px)/1.02 var(--en);letter-spacing:-.035em;text-shadow:0 .025em .24em #0106118f}
 .cover-he{margin-top:2.4vh;font-size:clamp(26px,min(3.8vw,6.6vh),67px);line-height:1.22;text-align:left}
-.topic{font:700 clamp(20px,min(2.4vw,4.2vh),42px)/1.3 var(--en);margin-top:5.4vh;color:#d8e8fa}
 .topic-he{margin-top:.55vh;font-size:clamp(18px,min(2vw,3.4vh),33px);line-height:1.35;color:#d1e0ee;text-align:left}
 body[data-view=match] header,body[data-view=opening] header{background:linear-gradient(#031022bd,transparent);padding-bottom:1.4vh}
 body[data-view=match] .grade-identity{background:#041326d9;padding:4px 10px;border-radius:8px}
@@ -381,7 +375,6 @@ body[data-view=match] .grade-identity:has([data-level="0"]) #signal,body[data-vi
 .key{margin:6vh auto 0;display:flex;justify-content:center;gap:clamp(20px,6vw,100px)}
 .key-word{font:800 clamp(29px,min(5.6vw,9.1vh),92px)/1.1 var(--en)}
 .key-term{color:#c5d9e9;font:700 clamp(17px,min(2.5vw,4.1vh),42px)/1.4 var(--en);margin-top:1.7vh}
-.key-tr{font-size:clamp(18px,min(2.45vw,4.1vh),42px);margin-top:.5vh}
 dialog{width:min(92vw,550px);max-height:91dvh;overflow:auto;background:#0c2037;border:1px solid #37546b;color:var(--paper);border-radius:18px;padding:clamp(15px,2.8vw,26px);box-shadow:0 18px 90px #010610ac;font:700 16px/1.55 var(--he)}
 dialog::backdrop{background:#010815d4}
 .menuTop,#exact,.move,.jumpPart{display:flex;align-items:center;gap:9px}
@@ -437,7 +430,6 @@ details{border-top:1px solid #27445b;padding-top:10px}summary{cursor:pointer}det
  .hero:after{background:linear-gradient(0deg,#04111f calc(100% - 56vw),transparent calc(100% - 31vw),#0210229e 100%)}
  .headline{font-size:clamp(39px,min(9.8vw,8.5vh),83px)}
  .fixture{margin-bottom:1.7vh}
- .topic{margin-top:3vh}
 }
 @media(max-width:650px) and (min-height:501px){
  :root{--top-height:104px;--nav-height:77px;--edge:12px}
@@ -453,11 +445,10 @@ details{border-top:1px solid #27445b;padding-top:10px}summary{cursor:pointer}det
  .answer-slot .sentence[lang=en]{font-size:clamp(28px,8vw,46px)}
  .answer-slot .sentence[lang=he]{font-size:clamp(25px,7.4vw,40px)}
  .prompt{font-size:clamp(18px,5.2vw,26px)}
- .tip{font-size:clamp(16px,4.7vw,21px)}
  .translation-text{font-size:clamp(20px,5.8vw,30px)}
  .compact-question .question-build-line{font-size:clamp(21px,6.29vw,36px)}
  .stack-meaning{font-size:clamp(22px,6.8vw,36px)}
- .summary-text{font-size:8vw}.key{gap:5vw}.key-tr{font-size:4.5vw}.key-term{font-size:4.5vw}
+ .summary-text{font-size:8vw}.key{gap:5vw}.key-term{font-size:4.5vw}
  .key-word{font-size:8vw}
  .tv-bar{font-size:clamp(13px,3.7vw,19px)}
  .tv-live{font-size:.74em}
@@ -471,7 +462,6 @@ details{border-top:1px solid #27445b;padding-top:10px}summary{cursor:pointer}det
  .headline{font-size:min(11.35vw,8.75vh)}
  .fixture{font-size:3.8vw}
  .cover-he{font-size:6.4vw}
- .topic{font-size:5.25vw;margin-top:4vh}
  .topic-he{font-size:4.65vw}
  .intro{font-size:10vw}
  .intro-he{font-size:6.8vw}
@@ -496,15 +486,13 @@ details{border-top:1px solid #27445b;padding-top:10px}summary{cursor:pointer}det
  .answer-slot{margin-top:2.8vh}
  .answer-slot .sentence[lang=en]{font-size:min(5.1vw,9.6vh)}
  .answer-slot .sentence[lang=he]{font-size:min(4.6vw,8.5vh)}
- .tip{font-size:min(3vw,4.9vh);margin-top:1.3vh}
  .translation-text{font-size:min(3.4vw,5.9vh);margin-top:1.2vh}
  .compact-question .question-build-line{font-size:min(4.8vw,8.8vh)}
  .stack-translation{margin-top:3.1vh}
  .stack-meaning{font-size:7vh}
- .term{font-size:6.7vh}
  .headline{font-size:min(7.2vw,12vh)}
  .cover-he{font-size:6.9vh;margin-top:2vh}.fixture{font-size:4.2vh;margin-bottom:3vh}
- .topic{font-size:5.4vh;margin-top:3.4vh}.topic-he{font-size:4.5vh}
+ .topic-he{font-size:4.5vh}
 }
 @media(max-width:360px) and (orientation:portrait){.tools #share{left:6px}.tools #full{right:6px}.nav{gap:4px}.nav button{width:38px}.grade-identity{gap:5px}.tools #qrLaunch{width:74px}.jumpPart{font-size:13px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
@@ -545,7 +533,6 @@ details{border-top:1px solid #27445b;padding-top:10px}summary{cursor:pointer}det
  .hero:after{background:linear-gradient(0deg,#04111f calc(100% - 56vw),#04111fa9 calc(100% - 35vw),#0613272b calc(100% - 23vw),#021022ae 100%)}
  .opening .frame{padding-bottom:0}
  .headline{font-size:min(9vw,8.3vh)}
- .topic{margin-top:2.5vh;font-size:min(5.2vw,4.5vh)}
  .topic-he{font-size:min(4.25vw,3.7vh)}
  .cover-he{font-size:min(6vw,5.5vh);margin-top:1.4vh}
 }
@@ -553,24 +540,25 @@ details{border-top:1px solid #27445b;padding-top:10px}summary{cursor:pointer}det
  .summary .summary-text{font-size:min(8vw,7vh)}
  .summary .key{margin-top:min(5vh,7vw)}
  .summary .key-word{font-size:min(8vw,7vh)}
- .summary .key-term,.summary .key-tr{font-size:min(4.5vw,3.7vh)}
+ .summary .key-term{font-size:min(4.5vw,3.7vh)}
 }
-
-.topic[lang=he],.key-term,.key-tr,.role-label{font-family:var(--he)}
-.opening .topic[lang=he]{text-align:left;color:#c5d9e9}
+.key-term,.role-label{font-family:var(--he)}
 .opening .topic-he{font-weight:800;color:#fff}
 .role-list{display:flex;align-items:flex-start;justify-content:center;gap:min(6vw,95px)}
 .role-list .word-with-role{text-align:center}
 .role-list .word-with-role .sentence{font-size:clamp(26px,min(5.6vw,8.7vh),92px);text-align:center}
 .role-label{font-weight:700;font-size:clamp(18px,min(3.25vw,4.6vh),48px);line-height:1.35;color:#e7f6ff;margin-top:.45vh}
-.summary .key-term{color:#fff}.summary .key-tr{color:#b7d0e6;font-size:min(2.25vw,3.6vh)}
+.summary .key-term{color:#fff}
 @media(max-width:650px){
  .role-list{gap:4.6vw}
  .role-list .word-with-role .sentence{font-size:min(7.25vw,8.3vh)}
  .role-label{font-size:min(5.25vw,5.8vh)}
- .summary .key-tr{font-size:min(4.25vw,3.2vh)}
  .summary .key{gap:4vw}
 }
+.opening .topic-he{margin-top:3vh}
+.stack-meaning .inline-role{color:var(--cyan);font-family:var(--he);font-size:.66em;font-weight:700;white-space:nowrap;display:inline-block;vertical-align:middle;margin-inline-start:.75em;border-inline-start:2px solid #456077;padding-inline-start:.75em}
+.stack-meaning:has(.inline-role){font-size:clamp(22px,min(4.1vw,7.35vh),66px);white-space:nowrap}
+@media(max-width:650px){.stack-meaning:has(.inline-role){font-size:min(6.5vw,6.8vh)}}
 </style></head><body><header>
  <div class="grade-identity" aria-label="כיתה ז׳"><span class="grade-marker" lang="en" aria-label="Grade 7">7TH</span><span id="signal" class="difficulty-signal" data-level="0" role="img"><i></i><i></i><i></i></span><b id="level"></b></div>
  <button id="cycleBox" aria-haspopup="dialog" title="מעבר לחלק, לתרגיל או לשקף"><span>פתיחה</span></button>
@@ -601,11 +589,10 @@ details{border-top:1px solid #27445b;padding-top:10px}summary{cursor:pointer}det
 <form id="exact"><label for="slideGo">שקף</label><input id="slideGo" type="number" dir="ltr" required min="1" inputmode="numeric"><button type="submit">מעבר</button></form>
 <p class="hint">חץ למטה או החלקה כלפי מעלה מקדמים צעד אחד. חץ למעלה מחזיר צעד אחד.</p>
 <details><summary>על השיעור</summary>
-<p>מתחילים בשלוש שאלות פשוטות. על מי או על מה מדברים? איך מתארים אותו? מה הוא עושה? כך אפשר למיין הרבה מילים לשם עצם, לתיאור או לפועל. גם כשמתארים מישהו באנגלית, יש במשפט פועל.</p>
-<p>שלושה פסים ירוקים מסמנים את הרמה הגבוהה ביותר. במשפטים כמו ״הילד הגבוה רץ״ יש תיאור, שם עצם ופועל. באנגלית התיאור בא כאן לפני שם העצם.</p>
-<p>תנו לכיתה כמה שניות לחשוב לפני חשיפת התשובה. קבלו מילה אחת כצעד ראשון, בקשו מתלמיד נוסף משפט שלם וממי שמוכן לכך גם הסבר קצר בעברית.</p>
-<p>אם הזמן קצר, אפשר לעצור אחרי תרגיל 6 או 12 ולבחור ״סיכום קצר״. בקשו מהכיתה לזהות את הפועל בכל משפט ולהסביר איזה משפט מתאר את הילד ואיזה מספר מה הוא עושה.</p>
-<p>משחק ישראל מול ניו יורק הוא סיפור דמיוני. תמונות המשחק נלקחו ממצגת <a href="https://simonh68.github.io/teachers/grade9/the-shortest-day/" target="_blank" rel="noopener" dir="ltr">כיתה ט׳</a>. סדר החשיפות מבוסס על מצגת <a href="https://simonh68.github.io/teachers/grade8/was-he-ready/" target="_blank" rel="noopener" dir="ltr">כיתה ח׳</a></p>
+<p>שם עצם — על מי או על מה מדברים? תיאור — איך הוא? פועל — מה הוא עושה? גם במשפט תיאור באנגלית יש פועל.</p>
+<p>תנו זמן לתשובה בעל פה לפני החשיפה. שלושה פסים מסמנים את הרמה הגבוהה ביותר.</p>
+<p>לשיעור קצר, עברו ל״סיכום קצר״ אחרי תרגיל 6 או 12.</p>
+<p>המשחק דמיוני. התמונות ממצגת <a href="https://simonh68.github.io/teachers/grade9/the-shortest-day/" target="_blank" rel="noopener" dir="ltr">כיתה ט׳</a>, וסדר החשיפות ממצגת <a href="https://simonh68.github.io/teachers/grade8/was-he-ready/" target="_blank" rel="noopener" dir="ltr">כיתה ח׳</a>.</p>
 <p>בגרסה זו אין שמע. השלט דורש חיבור לאינטרנט ואישור במחשב.</p></details>
 </dialog>
 <audio id="speech" preload="none"></audio><audio id="crowd" preload="none"></audio>
@@ -661,7 +648,7 @@ function goal(pic,t,team,en,he){
 function stack(rows,caption){
  for(let j=0;j<rows.length;j++)pair('build',{rows,caption,j,num:number+1});
 }
-function model(en,he,term='',tip=''){pair('model',{en,he,term,tip,num:number+1})}
+function model(en,he){pair('model',{en,he,num:number+1})}
 function task(n,lvl,cue,src,answer,he='',options='',type='oral'){
  noteTask(n,lvl);
  pair('task',{task:true,lvl,cue,src,answer,he,options,type});
@@ -671,47 +658,47 @@ function fix(n,lvl,src,answer,he){task(n,lvl,'תקנו את הטעות.',src,ans
 function order(n,lvl,src,answer,he){task(n,lvl,'סדרו את המילים למשפט.',src,answer,he,'','order')}
 function complete(n,lvl,src,options,answer,he){task(n,lvl,'השלימו את המשפט.',src,answer,he,options,'complete')}
 function finish(n,lvl,cue,src,answer){task(n,lvl,cue,src,answer,'','','finish')}
-function exitModel(lvl,en,words,he,questions){single('summary',{lvl,en,words,he,questions})}
+function exitModel(lvl,en,words,he){single('summary',{lvl,en,words,he})}
 // Every task has exactly one independent response. Demonstrations and TV interludes have none.
 cover(3,50, "The fast player", "runs.", "השחקן המהיר רץ.");
-part(1,"מחצית ראשונה","The player is fast. He runs.","איך מתארים את השחקן? מה הוא עושה?");
-stack([["the **player**","**השחקן**","על מי מדברים? על השחקן. ״שחקן״ הוא שם עצם."],["The player is **fast**.","השחקן **מהיר**.","איך השחקן? הוא מהיר. ״מהיר״ הוא תיאור."],["The player **runs**.","השחקן **רץ**.","מה השחקן עושה? הוא רץ. ״רץ״ הוא פועל."]],"אותו שחקן");
-task(1,1,"איזו מילה אומרת מי רץ?","The boy runs.","**boy**","הילד רץ.");
+part(1,"מחצית ראשונה","The player is fast. He runs.","איך הוא? מה הוא עושה?");
+stack([["the **player**","**השחקן**","שם עצם"],["The player is **fast**.","השחקן **מהיר**.","תיאור"],["The player **runs**.","השחקן **רץ**.","פועל"]],"אותו שחקן");
+task(1,1,"מה שם העצם?","The boy runs.","**boy**","הילד רץ.");
 task(2,2,"תיאור או פעולה?","The boy is tall.","**תיאור**","הילד גבוה.");
-model("the **tall** player","השחקן **הגבוה**","","בעברית אומרים ״השחקן הגבוה״. באנגלית התיאור בא כאן לפני שם העצם.");
-model("The **tall** boy **jumps**.","הילד **הגבוה** **קופץ**.","","״גבוה״ הוא תיאור. ״ילד״ הוא שם עצם. ״קופץ״ הוא פועל.");
-task(3,3,"מה התיאור, מה שם העצם ומה הפועל?","The tall boy runs.","**tall** / **boy** / **runs**","הילד הגבוה רץ.");
+model("the **tall** player","השחקן **הגבוה**");
+model("The **tall** boy **jumps**.","הילד **הגבוה** **קופץ**.");
+task(3,3,"מצאו תיאור, שם עצם ופועל.","The tall boy runs.","**tall** / **boy** / **runs**","הילד הגבוה רץ.");
 task(4,1,"תיאור או פעולה?","The boy runs.","**פעולה**","הילד רץ.");
 film(1,"00:00","Israel v New York","Two teams are on the field.","שתי קבוצות על המגרש.","פתיחת המשחק");
 film(2,"00:00","Anthem","The players sing.","השחקנים שרים.");
 film(5,"00:00","Kick-off","The game starts!","המשחק מתחיל!","שריקת פתיחה");
 model("The players **kick**.","השחקנים **בועטים**.");
-task(5,2,"איזו מילה אומרת מה השחקן עושה?","The player kicks.","**kicks**","השחקן בועט.");
+task(5,2,"מה הפועל?","The player kicks.","**kicks**","השחקן בועט.");
 askGoal(6,3,8,"07:46","What does the fast player kick?","The fast player **kicks the ball**.","במה השחקן המהיר בועט? הוא בועט בכדור.");
 goal(9,"07:48","ISR","Israel scores first!","ישראל מבקיעה ראשונה!");
 film(10,"08:04","The fans","The fans smile.","האוהדים מחייכים.");
-stack([["The player **is** ready.","השחקן מוכן.","מדברים על שחקן אחד. המילה בצהוב היא הפועל."],["The players **are** ready.","השחקנים מוכנים.","עכשיו יש כמה שחקנים. שימו לב איך הפועל השתנה."]],"שחקן אחד וכמה שחקנים");
-task(7,1,"איזו מילה מתארת את האוהדים?","the happy fans","**happy**","האוהדים השמחים");
+stack([["The player **is** ready.","השחקן מוכן."],["The players **are** ready.","השחקנים מוכנים."]],"שחקן אחד וכמה שחקנים");
+task(7,1,"מה התיאור?","the happy fans","**happy**","האוהדים השמחים");
 complete(8,2,"The fans ___ happy.","am / is / are","The fans **are** happy.","האוהדים שמחים.");
 film(13,"14:27","Save","The goalkeeper stops the ball!","השוער עוצר את הכדור!");
 model("The ball **flies**.","הכדור **עף**.");
 model("The ball is **white**.","הכדור **לבן**.");
 film(14,"21:30","New York","He kicks the ball.","הוא בועט בכדור.");
-task(9,3,"מצאו את התיאור, את שם העצם ואת הפועל.","The white ball flies.","**white** / **ball** / **flies**","הכדור הלבן עף.");
+task(9,3,"מצאו תיאור, שם עצם ופועל.","The white ball flies.","**white** / **ball** / **flies**","הכדור הלבן עף.");
 askGoal(10,1,15,"21:33","Is the ball high?","**Yes, it is.**","האם הכדור גבוה? כן.");
 goal(16,"21:34","NYC","New York scores!","ניו יורק מבקיעה!");
 film(17,"21:45","The fans","The fans cheer.","האוהדים מריעים.");
 model("The players **jump**.","השחקנים **קופצים**.");
-task(11,2,"איזו מילה מתארת את האוהדים?","The fans are happy.","**happy**","האוהדים שמחים.");
+task(11,2,"מה התיאור?","The fans are happy.","**happy**","האוהדים שמחים.");
 reverse(12,3,"האוהדים השמחים קופצים.","The happy fans **jump**.");
 film(15,"22:04","Replay","He heads the ball.","הוא נוגח בכדור.","הילוך חוזר");
 film(37,"39:08","New York","The players run.","השחקנים רצים.");
 model("a player in **white**","שחקן **בלבן**");
-task(13,1,"מהו שם העצם?","a fast player","**player**","שחקן מהיר");
+task(13,1,"מה שם העצם?","a fast player","**player**","שחקן מהיר");
 askGoal(14,2,18,"39:17","Who runs with the ball?","The player in **orange**.","מי רץ עם הכדור? השחקן בכתום.");
 goal(19,"39:19","NYC","New York scores again!","ניו יורק מבקיעה שוב!");
 film(20,"39:33","New York","He runs to the fans.","הוא רץ אל האוהדים.");
-task(15,3,"מצאו את הפועל בכל משפט.","The fans are ready.\nThe fans sing.","**are** / **sing**","האוהדים מוכנים. האוהדים שרים.");
+task(15,3,"מה הפועל בכל משפט?","The fans are ready.\nThe fans sing.","**are** / **sing**","האוהדים מוכנים. האוהדים שרים.");
 task(16,1,"תיאור או פעולה?","The fans are happy.","**תיאור**","האוהדים שמחים.");
 film(21,"45:00","Half-time","The first half is over.","המחצית הראשונה מסתיימת.","מחצית");
 part(2,"מחצית שנייה","Are they ready? What do they do?","האם הם מוכנים? מה הם עושים?");
@@ -720,35 +707,35 @@ film(28,"59:19","Israel","The player falls.","השחקן נופל.");
 film(29,"59:26","Penalty","A penalty for Israel!","פנדל לישראל!");
 stack([["The goalkeeper **is** ready.","השוער מוכן."],["**Is** the goalkeeper ready?","האם השוער מוכן?"],["**Who** is ready?","מי מוכן?"]],"ממשפט תיאור לשאלה");
 film(30,"60:04","Penalty","He puts the ball down.","הוא מניח את הכדור.");
-task(17,2,"איזו מילה מתארת את השוער?","The goalkeeper is ready.","**ready**","השוער מוכן.");
+task(17,2,"מה התיאור?","The goalkeeper is ready.","**ready**","השוער מוכן.");
 askGoal(18,3,31,"60:21","Who is ready to kick?","The player in white **is ready**.","מי מוכן לבעוט? השחקן בלבן מוכן.");
-goal(32,"60:23","ISR","It is in! Israel scores!","הכדור בפנים! שער לישראל!");
+goal(32,"60:23","ISR","Israel scores!","שער לישראל!");
 model("The goalkeeper **is ready**.","השוער **מוכן**.");
-task(19,1,"מצאו את הפועל.","The goalkeeper runs.","**runs**","השוער רץ.");
-task(20,2,"הורידו מילה אחת כדי לומר ״השוער קופץ״.","The goalkeeper is jumps.","The goalkeeper **jumps**.","השוער קופץ.","","fix");
+task(19,1,"מה הפועל?","The goalkeeper runs.","**runs**","השוער רץ.");
+task(20,2,"הורידו מילה מיותרת.","The goalkeeper is jumps.","The goalkeeper **jumps**.","השוער קופץ.","","fix");
 film(37,"76:14","New York","New York attacks.","ניו יורק תוקפת.");
-model("a **blue** shirt","חולצה **כחולה**","","בעברית אומרים קודם מה זה ואז מה הצבע. באנגלית הצבע בא כאן קודם.");
-task(21,3,"סדרו את המילים כדי לומר ״החולצה הלבנה״.","shirt / the / white","the **white shirt**","החולצה הלבנה");
+model("a **blue** shirt","חולצה **כחולה**");
+task(21,3,"סדרו את המילים.","shirt / the / white","the **white shirt**","החולצה הלבנה");
 askGoal(22,1,38,"76:19","Is his shirt white?","No, it **is orange**.","האם החולצה שלו לבנה? לא. היא כתומה.");
 goal(39,"76:21","NYC","New York takes the lead!","ניו יורק עולה ליתרון!");
 film(40,"76:40","The fans","The fans in orange cheer.","האוהדים בכתום מריעים.","",{lvl:3});
 film(42,"84:02","Israel","The captain shouts.","הקפטן צועק.");
-stack([["The captain **is ready**.","הקפטן **מוכן**."],["I **am ready**.","אני **מוכן**.","כשאני מתאר את עצמי, הפועל משתנה."]],"מי מוכן?");
-task(23,2,"מה הפועל במשפט?","I am fast.","**am**","אני מהיר.");
-finish(24,3,"אמרו את שני המשפטים באנגלית.","אני מוכן.\nאני רץ.","I **am ready**.\nI **run**.");
+stack([["The captain **is ready**.","הקפטן **מוכן**."],["I **am ready**.","אני **מוכן**."]],"מי מוכן?");
+task(23,2,"מה הפועל?","I am fast.","**am**","אני מהיר.");
+finish(24,3,"אמרו באנגלית.","אני מוכן.\nאני רץ.","I **am ready**.\nI **run**.");
 film(44,"84:55","Corner","A corner for Israel!","קרן לישראל!");
-stack([["The player **kicks** the ball.","השחקן בועט בכדור."],["**Does** the player **kick** the ball?","האם השחקן בועט בכדור?","שימו לב איך הפועל מתקצר בשאלה."],["**What** does the player kick?","במה השחקן בועט?"]],"ממשפט פעולה לשאלה");
+stack([["The player **kicks** the ball.","השחקן בועט בכדור."],["**Does** the player **kick** the ball?","האם השחקן בועט בכדור?"],["**What** does the player kick?","במה השחקן בועט?"]],"ממשפט פעולה לשאלה");
 film(45,"85:11","Corner","He takes the corner.","הוא מרים את כדור הקרן.");
-task(25,1,"מה הפועל במשפט?","The player jumps.","**jumps**","השחקן קופץ.");
+task(25,1,"מה הפועל?","The player jumps.","**jumps**","השחקן קופץ.");
 askGoal(26,2,47,"85:15","Does he kick the ball?","No, he **does not**. He heads it.","האם הוא בועט בכדור? לא, הוא נוגח בו.");
 goal(48,"85:16","ISR","Israel scores from the corner!","ישראל מבקיעה מהקרן!");
 film(36,"85:35","Israel","The fans stand up!","האוהדים קמים על הרגליים!");
-task(27,3,"החליפו את הפועל כדי לומר ״האוהדים השמחים שרים״.","The happy fans jump.","The happy fans **sing**.","האוהדים השמחים שרים.");
+task(27,3,"החליפו ״קופצים״ ב״שרים״.","The happy fans jump.","The happy fans **sing**.","האוהדים השמחים שרים.");
 task(28,1,"תיאור או פעולה?","The fans sing.","**פעולה**","האוהדים שרים.");
 film(41,"90:00","Added time","Five more minutes!","עוד חמש דקות!","תוספת זמן");
 film(13,"92:45","Save","The goalkeeper stops the ball!","השוער עוצר את הכדור!");
 film(7,"94:28","Israel","A long pass!","מסירה ארוכה!");
-task(29,2,"סדרו את המילים כדי לומר ״השחקן המהיר״.","the player fast","the **fast player**","השחקן המהיר");
+task(29,2,"סדרו את המילים.","the player fast","the **fast player**","השחקן המהיר");
 askGoal(30,3,50,"94:34","What does the fast player do?","He **runs with the ball**.","מה עושה השחקן המהיר? הוא רץ עם הכדור.");
 goal(51,"94:36","ISR","Israel scores in the last minute!","ישראל מבקיעה בדקה האחרונה!");
 film(51,"94:52","Replay","The ball hits the net.","הכדור פוגע ברשת.");
@@ -756,28 +743,28 @@ film(57,"95:00","Full-time","The game is over!","המשחק נגמר!","שריק
 film(58,"95:00","Full-time","Israel wins, four to three!","ישראל מנצחת ארבע–שלוש!");
 part(3,"חזרה – אם יהיה זמן","At home and at school","בבית ובבית הספר");
 model("a **small** bag","תיק **קטן**");
-task(31,1,"מהו שם העצם?","a small book","**book**","ספר קטן");
+task(31,1,"מה שם העצם?","a small book","**book**","ספר קטן");
 reverse(32,2,"הספר קטן.","The book **is small**.");
 model("The bus **stops**.","האוטובוס **עוצר**.");
-task(33,3,"מצאו את התיאור, את שם העצם ואת הפועל.","The yellow bus stops.","**yellow** / **bus** / **stops**","האוטובוס הצהוב עוצר.");
+task(33,3,"מצאו תיאור, שם עצם ופועל.","The yellow bus stops.","**yellow** / **bus** / **stops**","האוטובוס הצהוב עוצר.");
 task(34,1,"תיאור או פעולה?","The bus is yellow.","**תיאור**","האוטובוס צהוב.");
 model("The dog **jumps**.","הכלב **קופץ**.");
 task(35,2,"מה הפועל ומה התיאור?","The dog is small.","**is** / **small**","הכלב קטן.");
 reverse(36,3,"הכלב הקטן רץ.","The **small dog runs**.");
-stack([["The door is **open**.","הדלת **פתוחה**.","איך הדלת? היא פתוחה. זה תיאור."],["I **open** the door.","אני **פותח** את הדלת.","מה אני עושה? אני פותח את הדלת. ״פותח״ הוא פועל."]],"אותה מילה בשני תפקידים");
-task(37,1,"איזו מילה מתארת את החלון?","The window is open.","**open**","החלון פתוח.");
+stack([["The door is **open**.","הדלת **פתוחה**.","תיאור"],["I **open** the door.","אני **פותח** את הדלת.","פועל"]],"אותה מילה בשני תפקידים");
+task(37,1,"מה התיאור?","The window is open.","**open**","החלון פתוח.");
 task(38,2,"תיאור או פעולה?","I open the window.","**פעולה**","אני פותח את החלון.");
 model("The room is **clean**.","החדר **נקי**.");
 model("I **clean** my room.","אני **מנקה** את החדר שלי.");
-task(39,3,"מה התפקיד של המילה שחוזרת בשני המשפטים?","I clean the desk.\nMy bag is clean.","**פועל** / **תיאור**","אני מנקה את השולחן. התיק שלי נקי.");
+task(39,3,"מה תפקיד המילה שחוזרת?","I clean the desk.\nMy bag is clean.","**פועל** / **תיאור**","אני מנקה את השולחן. התיק שלי נקי.");
 task(40,1,"איזה משפט מתאר את החלון?","The window is clean.\nI clean the window.","The window **is clean**.","החלון נקי.");
 model("The players **are** ready.","השחקנים מוכנים.");
-task(41,2,"מה הפועל במשפט?","The boys are ready.","**are**","הילדים מוכנים.");
-task(42,3,"איזו מילה מיותרת במשפט?","The boys are run.","The boys **run**.","הילדים רצים.","","fix");
-task(43,1,"איזו מילה מתארת את הילד?","The boy is fast.","**fast**","הילד מהיר.");
+task(41,2,"מה הפועל?","The boys are ready.","**are**","הילדים מוכנים.");
+task(42,3,"הורידו מילה מיותרת.","The boys are run.","The boys **run**.","הילדים רצים.","","fix");
+task(43,1,"מה התיאור?","The boy is fast.","**fast**","הילד מהיר.");
 reverse(44,2,"הילד רץ.","The boy **runs**.");
-task(45,3,"הוסיפו את התיאור למשפט השני.","The boy is fast.\nThe boy runs.","The **fast** boy runs.","הילד המהיר רץ.");
-exitModel(3,"The boy **is fast**.\nThe fast boy **runs**.",["fast","boy","runs"],["תיאור","שם עצם","פועל"],["איך הוא?","מי רץ?","מה הוא עושה?"]);
+task(45,3,"הוסיפו תיאור למשפט השני.","The boy is fast.\nThe boy runs.","The **fast** boy runs.","הילד המהיר רץ.");
+exitModel(3,"The boy **is fast**.\nThe fast boy **runs**.",["fast","boy","runs"],["תיאור","שם עצם","פועל"]);
 // Resolve demonstrations from the marked exercise, including those before a match scene.
 for(const slide of deck)if(slide.kind==='model'||slide.kind==='build')slide.lvl=level(slide.num);
 const memoryKey='teachers:7:the-fast-player-runs:v2';
@@ -850,16 +837,13 @@ function draw(d,index){
    f.append(formText("ISRAEL   v   NEW YORK","en","fixture"));
    const title=el('h1','headline');title.lang='en';title.dir='ltr';title.append(d.en,el('br'),el('span','',d.action));f.append(title);
    f.append(reserve(formText(d.he,'he','cover-he'),d.phase));
-   f.append(reserve(formText('נמיין מילים לשלוש קבוצות','he','topic'),d.phase));
    f.append(reserve(formText("שם עצם, תיאור ופועל",'he','topic-he'),d.phase));
  }else if(d.kind==='section'){
    f.append(formText(d.title,'he','section-name'),formText(d.en,'en','intro',true,true,'h1'),formText(d.he,'he','intro-he'));
  }else if(d.kind==='model'){
-   if(d.term)f.append(formText(d.term,'en','term'));
    f.append(formText(d.en,'en','sentence',true,!!d.phase));
    const box=reserve(el('div','answer-slot'),d.phase);
    box.append(formText(d.he,'he','sentence'));
-   if(d.tip)box.append(formText(d.tip,'he','tip'));
    f.append(box);
  }else if(d.kind==='build'){
    const group=el('div','question-build compact-question');
@@ -870,10 +854,10 @@ function draw(d,index){
    });
    f.append(group);
    const result=reserve(el('div','stack-translation'),d.phase);
-   result.append(formText(d.rows[d.j][1],'he','stack-meaning'));
-   const tips=el('div','reserve-tips');
-   for(let j=0;j<d.rows.length;j++){const t=d.rows[j][2];if(t)tips.append(formText(t,'he','tip',d.j===j))}
-   result.append(tips);f.append(result);
+   const [,meaning,role]=d.rows[d.j];
+   const translation=formText(meaning,'he','stack-meaning');
+   if(role)translation.append(el('span','inline-role',role));
+   result.append(translation);f.append(result);
  }else if(d.kind==='match')showFilm(d,f,s);
  else if(d.kind==='task'){
    s.dataset.type=d.type;
@@ -899,7 +883,7 @@ function draw(d,index){
    f.dir='ltr';
    f.append(formText(d.en,'en','summary-text'));
    let grid=el('div','key');
-   [0,1,2].forEach(i=>{let col=el('div');col.append(formText('**'+d.words[i]+'**','en','key-word'),formText(d.he[i],'he','key-term'),formText(d.questions[i],'he','key-tr'));grid.append(col)});
+   [0,1,2].forEach(i=>{let col=el('div');col.append(formText('**'+d.words[i]+'**','en','key-word'),formText(d.he[i],'he','key-term'));grid.append(col)});
    f.append(grid);
  }
  s.append(f);stage.append(s);
