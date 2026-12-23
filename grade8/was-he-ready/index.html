@@ -1,0 +1,757 @@
+<!doctype html>
+<html lang="he" dir="rtl" data-release="content-review">
+<head>
+<meta name="referrer" content="no-referrer">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#07111f">
+<title>Was He Ready? Did He Score? · Grade 8 · כיתה ח׳</title>
+<link rel="stylesheet" href="../../shared/deck/standard.css?v=20261217">
+<link rel="stylesheet" href="../../shared/deck/grade-marker.css?v=20261217">
+<style>
+:root{color-scheme:dark;--paper:#f8fafc;--cyan:#55e5f5;--lime:#a3e635;--top-height:84px;--nav-height:90px;--edge:clamp(16px,3vw,60px)}
+body{background:radial-gradient(ellipse at 50% 15%,#15283f 0%,#081626 43%,#050a13 100%);color:var(--paper)}
+body:before,body:after{content:none}.stage:before{background-image:linear-gradient(#46b7dd07 1px,transparent 1px),linear-gradient(90deg,#46b7dd07 1px,transparent 1px);background-size:36px 36px}
+[hidden]{display:none!important}
+header{position:fixed;inset:0 0 auto;z-index:15;display:flex;align-items:center;justify-content:space-between;direction:ltr;padding:max(12px,env(safe-area-inset-top)) var(--edge) 0;pointer-events:none}
+.tools,header label,.grade-identity{display:flex;align-items:center;gap:9px;pointer-events:auto}
+.grade-identity{gap:8px}.grade-marker{color:#b7cadd}.grade-identity b{font:800 clamp(13px,1.65vw,19px) Nunito,Arial,sans-serif;color:var(--paper)}
+button,a,select{touch-action:manipulation}
+.tool,.nav button{display:grid;place-items:center;color:var(--cyan);background:#0e2035e8;border:1px solid #31536a;border-radius:13px;width:44px;height:44px;padding:0;cursor:pointer;font:800 18px/1 Nunito,Arial,sans-serif;text-decoration:none}
+.tool:hover,.nav button:hover:not(:disabled){background:#18364e;border-color:var(--cyan)}
+.tool svg,.nav svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tool[disabled]{opacity:.3}.tool[data-playing="yes"]{color:#07111f;background:var(--cyan)}.tools{margin-right:112px}.tools #qrLaunch{position:fixed;right:13px;top:max(12px,env(safe-area-inset-top));width:98px;font:700 14px Heebo,Arial,sans-serif}
+#cycleBox{position:absolute;left:50%;transform:translateX(-50%);direction:rtl;font-weight:700;font-size:clamp(15px,1.5vw,21px);color:#bad1e4;cursor:pointer;gap:7px}
+#cycleBox bdi{font:800 1em Nunito,Arial,sans-serif}#jump{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
+#cycleBox:focus-within{outline:2px solid var(--cyan);outline-offset:5px}#cycleBox:after{content:"⌄";color:var(--cyan);line-height:1;transform:translateY(-.13em)}
+.slide{padding-inline:clamp(18px,4vw,80px)}.slide.active .frame{animation:none}.frame{width:min(1330px,100%);text-align:center}
+.prompt{color:var(--cyan);font:800 clamp(17px,min(2.3vw,3.5vh),30px)/1.45 Heebo,Arial,sans-serif;margin:0 auto clamp(12px,3.3vh,34px)}
+.sentence{margin:0 auto;text-align:center;unicode-bidi:isolate;text-wrap:balance;word-break:normal}
+.sentence[lang=en]{font:800 clamp(32px,min(6.35vw,10.5vh),95px)/1.2 Nunito,Arial,sans-serif;letter-spacing:-.012em}
+.sentence[lang=he]{font:800 clamp(29px,min(5.1vw,8.5vh),74px)/1.28 Heebo,Arial,sans-serif}
+.answer-slot{margin-top:clamp(15px,3.2vh,34px);min-height:0;padding:0;border:0}
+.answer-slot .sentence[lang=he]{font-size:clamp(26px,min(4.65vw,7.7vh),63px)}
+.answer-slot .sentence[lang=en]{font-size:clamp(31px,min(5.9vw,9.65vh),88px)}
+#repeat{position:fixed;bottom:calc(var(--nav-height) + 8px);z-index:15;left:50%;transform:translateX(-50%);white-space:nowrap;font:700 16px Heebo,Arial,sans-serif;color:var(--cyan);text-decoration:underline;text-underline-offset:5px}
+.nav{justify-content:center;gap:10px;bottom:max(15px,env(safe-area-inset-bottom));pointer-events:none}.nav>*{pointer-events:auto}.nav button{width:51px;height:48px;font-size:26px}.nav button:disabled{opacity:.32}
+#exerciseNumber{font:800 clamp(15px,1.65vw,21px)/1.4 Nunito,Arial,sans-serif;color:#bdd3e5;min-width:0;text-align:center;font-variant-numeric:tabular-nums}
+.progress-track{height:4px;direction:ltr}.progress-fill{background:var(--lime)}
+#status{position:fixed;z-index:15;bottom:22px;right:var(--edge);font:700 15px Heebo,Arial,sans-serif;color:var(--cyan);background:#07111f;border-radius:6px;padding:5px 10px;max-width:36vw}
+@media(max-width:850px){.tools{gap:6px;margin-right:116px}#cycleBox{top:70px}.grade-identity{gap:6px}:root{--top-height:105px}#status{bottom:78px;max-width:90vw}}
+@media(max-width:560px){
+ :root{--edge:12px;--top-height:112px;--nav-height:88px}
+ .tool{width:39px;height:40px;border-radius:11px}.tools{gap:5px;margin-right:110px}.tools #qrLaunch{font-size:13px}
+ .tools #share{position:fixed;left:12px;bottom:max(19px,env(safe-area-inset-bottom))}
+ #cycleBox{top:72px}.nav{gap:6px;left:3px;right:3px}.nav button{width:45px;height:45px}
+ .sentence[lang=en]{font-size:clamp(31px,8.6vw,46px)}.sentence[lang=he]{font-size:clamp(29px,7.6vw,42px)}.answer-slot .sentence[lang=he]{font-size:clamp(26px,7vw,39px)}.answer-slot .sentence[lang=en]{font-size:clamp(29px,8vw,42px)}
+}
+@media(max-height:510px) and (orientation:landscape){
+ :root{--top-height:58px;--nav-height:56px;--edge:14px}
+ header{padding-top:7px}.tool{height:38px;width:39px}.tools #qrLaunch{top:7px}.nav{bottom:8px}.nav button{height:38px;width:42px}#cycleBox{position:fixed;top:auto;left:16px;bottom:16px;transform:none}.prompt{font-size:16px;margin-bottom:8px}.answer-slot{margin-top:8px}.sentence[lang=en]{font-size:min(5vw,9.1vh)}.sentence[lang=he]{font-size:min(4.6vw,8.1vh)}.answer-slot .sentence[lang=en]{font-size:min(4.8vw,8.9vh)}.answer-slot .sentence[lang=he]{font-size:min(4.4vw,7.8vh)}#repeat{font-size:13px;left:auto;right:12px;bottom:16px;transform:none}
+}
+#play[data-attention]{background:var(--cyan);color:#07111f;border-color:var(--cyan)}
+#play[data-attention]:hover{background:#99f6ff}
+/* A single photograph introduces the match, on the two slides of its opening question. */
+.cover{background:linear-gradient(90deg,#030d1b94,transparent 72%),var(--cover) center center / cover no-repeat;justify-content:flex-start;direction:ltr;padding-inline:6vw}
+.cover .frame{width:48%;text-align:left}
+.cover .sentence,.cover .prompt{text-align:left;margin-inline:0;text-wrap:balance}
+.cover .sentence[lang=en]{font-size:clamp(42px,min(6.3vw,11vh),108px);line-height:1.09;font-weight:900;letter-spacing:-.024em}
+.cover .answer-slot .sentence[lang=he]{font-size:clamp(29px,min(4.1vw,7.8vh),72px)}
+.prompt,.tip{direction:rtl;unicode-bidi:isolate}
+.tip{font:600 clamp(18px,min(2vw,3.3vh),29px)/1.4 Heebo,Arial,sans-serif;color:#b5cbe0;max-width:92%;margin:clamp(12px,2.5vh,30px) auto 0;text-wrap:balance}
+.answer-slot{display:block!important;visibility:visible;opacity:1!important;min-height:0!important;box-sizing:border-box}
+.answer-slot[aria-hidden]{visibility:hidden}
+.answer-slot .sentence[lang=he]{color:#e2edf9}
+.sentence,.stack-text{font-synthesis:weight;overflow-wrap:normal}
+.sentence mark,.stack-text mark{font-weight:inherit}
+.question-build.compact-question{max-width:94%}
+.question-build-line.prior{color:#c2d1e2}
+.question-build-line .stack-text{line-height:inherit;letter-spacing:-.01em}
+.cumulative .answer-slot .sentence[lang=he]{font-size:clamp(27px,min(3.35vw,6.1vh),53px)}
+#cycleBox{white-space:nowrap}#cycleBox option{background:#07111f;color:white}
+#play:disabled{cursor:default}
+.progress-track{display:block}
+#status{max-width:min(30vw,370px);line-height:1.2;pointer-events:none}
+@media(max-width:960px){#cycleBox{left:42%}}
+@media(max-width:850px){#cycleBox{left:50%}}
+@media(max-width:680px) and (orientation:portrait){
+ .cover{background:linear-gradient(to top,#041021 3%,#041021f0 24%,#041021d6 41%,#05132120 65%,#051321aa),var(--cover) 77% 50% / cover no-repeat;align-items:flex-end!important}
+ .cover .frame{width:100%;padding-bottom:2.5vh}
+ .cover .sentence[lang=en]{font-size:clamp(35px,10.5vw,64px)}
+ .cover .answer-slot .sentence[lang=he]{font-size:clamp(25px,7.6vw,40px)}
+ .tip{font-size:clamp(16px,4.7vw,22px);max-width:100%;margin-top:16px}
+ .question-build.compact-question{max-width:100%}
+ .cumulative .answer-slot .sentence[lang=he]{font-size:clamp(23px,6.5vw,32px)}
+ #status{bottom:73px;max-width:95vw}
+ #repeat{bottom:68px}
+}
+@media(max-width:480px){
+ .tools #qrLaunch{width:82px;right:9px}
+ .tools{margin-right:89px;gap:4px}
+ .grade-identity{gap:5px}
+ header{padding-inline:9px}
+ .tool{width:36px;height:38px}
+}
+@media(max-width:365px){
+ .tools a{position:fixed;right:10px;bottom:19px}
+ .grade-identity{gap:4px}
+}
+@media(max-height:510px) and (orientation:landscape){
+ #cycleBox{left:12px;font-size:14px}
+ #cycleBox span{max-width:115px;white-space:normal}
+ .cover .sentence[lang=en]{font-size:min(5.4vw,10.5vh)}
+ .cover .answer-slot .sentence[lang=he]{font-size:min(4vw,7.2vh)}
+ .cumulative .answer-slot .sentence[lang=he]{font-size:min(3.1vw,6.2vh)}
+ .question-build.compact-question{gap:1px}
+ .question-build.compact-question .question-build-line{font-size:clamp(17px,min(3.3vw,6.9vh),30px);padding-block:1px}
+ .tip{font-size:15px;margin-top:5px}
+ #status{right:9px;bottom:6px;font-size:12px;max-width:27vw}
+ .tools #share{position:static}
+}
+
+.cover:after{content:none}
+.answer-slot{display:flow-root!important}
+/* A fixed column for tense names keeps the English left edge aligned. */
+.time-comparison .question-build-line{display:grid;grid-template-columns:minmax(0,1fr) 3em;gap:12px;align-items:baseline}
+.time-comparison .question-build-line>.time-label{text-align:right;font:700 clamp(16px,2.05vw,28px)/1.32 Heebo,Arial,sans-serif;color:var(--cyan);white-space:nowrap}
+.time-comparison .prior>.time-label{color:#a8c2d8}
+.cumulative .stack-text{overflow-wrap:normal}
+.time-comparison mark{white-space:nowrap}
+.cumulative.to-english .time-translation{margin:0 auto clamp(14px,3vh,34px)}
+.cumulative.to-english .time-translation .sentence{color:var(--paper);font-size:clamp(27px,min(4vw,6.7vh),60px)}
+@media(max-width:600px){
+ .time-comparison .question-build-line{grid-template-columns:minmax(0,1fr) 43px;gap:6px}
+ .time-comparison .question-build-line>.time-label{font-size:16px}
+ .cumulative.to-english .time-translation .sentence{font-size:clamp(24px,7vw,35px)}
+}
+@media(max-height:510px) and (orientation:landscape){
+ .cumulative.to-english .time-translation{margin-bottom:6px}
+ .cumulative.to-english .time-translation .sentence{font-size:min(4.4vw,7vh)}
+ .time-comparison .question-build-line>.time-label{font-size:15px}
+}
+/* The class follows one exercise across every example and translation. */
+#cycleBox{width:max-content;line-height:1.3}
+#exerciseMeter{display:flex;align-items:baseline;justify-content:center;min-width:124px;gap:.38em;white-space:nowrap;font:700 clamp(15px,1.55vw,20px)/1.2 Heebo,Arial,sans-serif;color:#bdd3e5}
+#exerciseNumber{color:#edf6ff;unicode-bidi:isolate}
+@media(max-width:560px){
+ #exerciseMeter{min-width:100px;font-size:14px}
+}
+@media(max-height:510px) and (orientation:landscape){
+ #exerciseMeter{min-width:104px}
+}
+#play[disabled]{display:none}
+#cycleBox{padding:4px 7px}
+.cover{background-image:linear-gradient(90deg,#030d1b95 6%,#0513264d 52%,transparent 77%),var(--cover);background-position:center,70% center}
+.cover .context{color:#acd7ea;font-size:clamp(14px,min(1.85vw,3.1vh),25px);letter-spacing:.12em}
+.cover .tip{text-align:left;margin-inline:0}
+.slide .learning-highlight{color:#ffe000;font-weight:inherit;background:none}
+.context,.keytext,.choices,.formula,.times,.sport,.call,.hour{font-family:Nunito,Arial,sans-serif;font-weight:800;direction:ltr}
+.context,.keytext{margin:0 auto clamp(9px,2.1vh,24px);line-height:1.22;letter-spacing:.02em;color:#b5cee0;font-size:clamp(17px,min(2.3vw,3.8vh),31px);text-wrap:balance}
+.keytext{font-size:clamp(14px,min(1.75vw,2.7vh),21px);margin:0 auto 1.9vh;font-weight:600}
+.prompt{margin-bottom:clamp(12px,2.45vh,22px);text-wrap:balance}
+.answer-slot{margin-top:clamp(12px,2.4vh,23px)}
+.answer-slot[aria-hidden]{visibility:hidden}
+.sentence,.stack-text,.choices,.times,.context,.translation{text-wrap:balance}
+.choices,.formula{font-size:clamp(24px,min(3.75vw,6vh),50px);color:#e3edf7;margin:auto;line-height:1.2;word-spacing:.12em}
+.formula{font-size:clamp(16px,min(2.2vw,3.6vh),29px);color:#9be1f5;margin:1.4vh auto 0;white-space:pre-wrap;line-height:1.24;word-spacing:normal}
+.translation{font:700 clamp(22px,min(3.3vw,5.5vh),52px)/1.28 Heebo,Arial,sans-serif;color:#dee9f7;margin-top:1.5vh}
+.tip{font-size:clamp(16px,min(2vw,3.2vh),27px);margin-top:clamp(9px,1.6vh,17px)}
+.slide.lengthy .sentence[lang=en]{font-size:clamp(30px,min(5.2vw,8.1vh),79px)}
+.slide.lengthy .sentence[lang=he]{font-size:clamp(26px,min(4.2vw,6.4vh),61px)}
+.slide.illustrated .sentence[lang=en]{font-size:clamp(29px,min(4.45vw,7.2vh),66px)}
+.slide.illustrated .sentence[lang=he]{font-size:clamp(24px,min(3.85vw,5.9vh),54px)}
+.slide.cumulative .sentence[lang=he]{font-size:clamp(23px,min(3.5vw,5.6vh),51px)}
+.slide[data-kind=apply] .prompt{color:#f3f6fc;font-size:clamp(25px,min(4vw,6.5vh),57px)}
+.slide[data-kind=apply] .answer-slot .sentence{font-size:clamp(29px,min(4.7vw,7.3vh),72px)}
+.slide:not(.illustrated):not(.cover):not(.cumulative) .answer-slot{margin-top:3.6vh}
+.question-build.compact-question{margin-inline:auto;max-width:min(100%,1170px);gap:clamp(4px,.72vh,9px)}
+.question-build.compact-question .question-build-line{display:flex;align-items:baseline;gap:1.1vw;font:800 clamp(24px,min(3.85vw,6.4vh),58px)/1.19 Nunito,Arial,sans-serif;padding-block:1px}
+.question-build .stack-text{flex:1;line-height:inherit;text-align:left;letter-spacing:-.018em}
+.question-build .time-label{font-size:.52em;font-weight:700;text-align:right;color:#6de6f7;min-width:4.1em;flex:none;white-space:nowrap}
+.question-build .prior,.question-build .prior .time-label{color:#a6bed0}
+.slide[data-exercise="37"] .question-build-line{font-size:clamp(22px,min(3.3vw,5.75vh),51px)}
+.slide[data-state=prompt][data-kind=correct] mark{text-decoration:underline wavy; text-underline-offset:.16em;text-decoration-thickness:2px}
+.fig{width:min(100%,83vh,810px);margin:0 auto 2vh;line-height:1.15}
+.bars{display:grid;gap:1.2vh;width:min(94%,910px);margin:2.1vh auto;font:700 clamp(16px,min(2.5vw,4vh),32px)/1.22 Nunito,Arial,sans-serif;font-variant-numeric:tabular-nums}
+.barrow{display:grid;grid-template-columns:5.7em 1fr 6.95em;gap:1.3vw;align-items:center;text-align:left}
+.rail{height:.63em;background:#354c67;border-radius:4px;position:relative;overflow:hidden}
+.lit{height:100%;position:absolute;top:0;background:#91e3fd}
+.value{font-size:.94em;text-align:right;color:#dbefff}
+.timeline{position:relative;width:min(880px,96%);margin:0 auto 2.6vh;display:grid;grid-template-columns:repeat(4,1fr);direction:ltr;text-align:center;line-height:1}
+.timeline:before{content:"";position:absolute;inset:5px 12.5% auto;height:2px;background:#608fac}
+.timeline span{position:relative;color:#cfe4f3;font:800 clamp(16px,min(2vw,3.6vh),28px)/1.3 Nunito,Arial,sans-serif}
+.timeline span:before{content:"";display:block;width:12px;height:12px;border-radius:50%;background:#86a5bf;margin:0 auto 4px}
+.timeline span.activeTime{color:#55e5f5}.timeline .activeTime:before{background:#55e5f5}
+.timeline small{display:block;color:#adc1d9;font-size:.75em}
+.poster{padding-inline:6vw;justify-content:flex-start;direction:ltr;background:#04101e;overflow:hidden;isolation:isolate}
+.art{position:absolute;right:0;top:50%;width:min(62vw,105vh);aspect-ratio:1;transform:translateY(-50%);background-image:none;background-size:201.8% 201.8%;mask-image:linear-gradient(to right,transparent,#000 38%);-webkit-mask-image:linear-gradient(to right,transparent,#000 38%)}
+.poster:after{content:"";position:absolute;inset:0;background:linear-gradient(#04101ec4,transparent 16%,transparent 76%,#04101ee0);pointer-events:none}
+.poster .frame{width:47%;text-align:left;text-shadow:0 1px 8px #04101ea1}
+.sport{font-size:clamp(14px,min(1.65vw,3vh),27px);letter-spacing:.075em;color:#a3e4f7}
+.hour{font-size:min(9vw,15vh);line-height:1.12;margin:1.8vh 0;letter-spacing:-.04em}
+.call{font-size:clamp(28px,min(4.2vw,7.2vh),72px);font-weight:900;line-height:1.07;letter-spacing:-.025em;text-wrap:balance}
+.times{color:#b5e1ef;font-size:clamp(15px,min(1.94vw,3.4vh),28px);line-height:1.26;white-space:pre-wrap;margin-top:3.5vh}
+.sportNote{font:700 clamp(16px,min(2.05vw,3.4vh),30px)/1.4 Heebo,Arial,sans-serif;color:#edf4fc;margin-top:1vh;text-align:left;text-wrap:balance}
+.poster-mode header{filter:drop-shadow(0 2px 4px #051326)}
+.poster-mode #signal,.poster-mode #level,.poster-mode #exerciseMeter,body:not(.poster-mode) #breakLabel{display:none}
+#breakLabel{font:800 17px Heebo,Arial,sans-serif;min-width:110px;text-align:center}
+#repeat{bottom:calc(var(--nav-height) - 4px)}
+@media(max-width:850px) and (min-height:511px){#cycleBox{top:58px}.grade-marker{font-size:14px}:root{--top-height:100px}}
+@media(max-width:680px) and (orientation:portrait){
+ .cover{background:linear-gradient(to top,#031023 6%,#041020fb 24%,#041021bf 48%,transparent 70%,#071123ab),var(--cover) 85% 0 / auto 62% no-repeat,#051021}
+ .cover .frame{padding-bottom:2.4vh;width:100%}.cover .sentence[lang=en]{font-size:clamp(35px,9.6vw,58px)}.cover .context{font-size:15px}
+ .illustrated .context{font-size:16px;margin-bottom:12px}.slide .prompt{font-size:clamp(16px,4.85vw,22px)}
+ .question-build.compact-question .question-build-line{font-size:clamp(20px,5.9vw,32px);line-height:1.2}
+ .question-build .time-label{font-size:clamp(12px,3.3vw,16px)}
+ .question-build .stack-text{text-wrap:initial}.slide .bars{width:100%;font-size:clamp(14px,4.05vw,20px)}
+ .slide .translation{font-size:6vw}.fig{margin-bottom:2.3vh}
+ .poster{align-items:flex-end!important;justify-content:center}
+ .art{width:100vw;top:0;right:0;transform:none;mask-image:linear-gradient(transparent,#000 18%,#000 66%,transparent 99%);-webkit-mask-image:linear-gradient(transparent,#000 18%,#000 66%,transparent 99%)}
+ .poster .frame{width:100%;text-align:center}.sportNote{text-align:center}.hour{font-size:min(14vw,8vh);margin:1vh auto}.call{font-size:min(9vw,4.4vh)}
+ .times{margin-top:2vh;font-size:clamp(13px,3.85vw,19px)}.sport{font-size:14px}
+ .tools a{position:static}.grade-identity{gap:4px}.tools #share{bottom:17px}
+ #repeat{bottom:68px;font-size:14px}#exerciseMeter{min-width:96px}
+}
+@media(max-height:510px) and (orientation:landscape){
+ .tools #share{position:static}.tools a{position:static}.context,.keytext{font-size:16px;margin-bottom:5px}
+ .slide .prompt{font-size:16px;margin-bottom:5px}
+ .slide .answer-slot{margin-top:6px!important}
+ .slide .sentence[lang=en],.slide.illustrated .sentence[lang=en],.slide.lengthy .sentence[lang=en]{font-size:min(4.45vw,8.5vh)}
+ .slide .sentence[lang=he],.slide.illustrated .sentence[lang=he],.slide.lengthy .sentence[lang=he]{font-size:min(4vw,7.6vh)}
+ .question-build.compact-question .question-build-line{font-size:min(3.7vw,6.1vh)}
+ .slide .tip,.formula{font-size:14px;margin-top:4px}
+ .fig{width:60vh}.timeline{margin-bottom:5px}.art{width:58vw}
+ .bars{margin:1vh auto}.sportNote,.times{font-size:14px}
+ .times{margin-top:1vh}.call{font-size:6.9vh}
+ .slide[data-kind=apply] .prompt{font-size:6.7vh}.choices{font-size:6vh}
+ #repeat{bottom:14px;right:10px;left:auto}
+}
+@media(max-width:370px) and (orientation:portrait){.tools #qrLaunch{width:72px}.tool{width:33px}.grade-marker{font-size:12px}#exerciseMeter{min-width:87px}.nav{gap:4px}.nav button{width:40px}}
+@media(max-height:590px) and (orientation:portrait){.nav button{height:39px}.slide .sentence[lang=he]{font-size:23px}.slide .sentence[lang=en]{font-size:27px}.slide .tip{font-size:15px}.slide .formula{font-size:14px}.question-build.compact-question .question-build-line{font-size:19.5px}.slide .prompt{font-size:16px}.slide .context{font-size:15px}.timeline{margin-bottom:8px}.slide .choices{font-size:20px}.poster .art{top:-20px}.poster .hour{font-size:35px}}
+.poster-mode header{filter:none}
+.poster-mode .grade-marker,.poster-mode #cycleBox{color:white;text-shadow:0 1px 6px #011021,0 1px 8px #011021}
+.crop{position:absolute;inset:0;overflow:hidden}
+.gap{color:transparent;text-shadow:none;border-bottom:.055em solid #cfdeed;user-select:none;-webkit-user-select:none;background:#c8e9ff0d}
+.question-build .gap{display:inline}
+.slide[data-kind="complete"] .gap{white-space:normal}
+@media(max-height:600px){.slide[data-exercise="8"] .tip{font-size:14px}}
+.answer-slot:has(>.sentence[lang=en]){padding-bottom:.13em}
+.slide[data-kind=produce]:not(.cumulative) .answer-slot{padding-bottom:1.4vh}
+@media (min-width:681px) and (max-width:850px) and (min-height:511px){:root{--top-height:108px}}
+/* Solar diagrams show lit hours on ordered, common scales. */
+@media(min-width:561px){.grade-identity{padding-left:2px}}
+
+/* The main clock, teams and scores always run from left to right. */
+.slide.broadcast{--g:clamp(14px,3vw,58px);padding:clamp(66px,9.2vh,115px) 0 clamp(83px,11.8vh,140px);overflow:hidden;isolation:isolate;background:#030a15}
+.broadcast .frame{height:100%;width:100%;max-width:none;direction:ltr;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;isolation:isolate}
+.tv-photo,.tv-shade{position:absolute;z-index:-2;pointer-events:none}
+.tv-photo{width:100%;aspect-ratio:16 / 9;left:50%;top:48%;transform:translate(-50%,-50%);background-size:201.8% 201.8%;background-repeat:no-repeat;background-color:#07182d}
+.tv-shade{inset:-35vh 0;z-index:-1;background:linear-gradient(to bottom,#020812 14%,#030913a6 22%,transparent 33%,transparent 55%,#0107105c 65%,#010913fc 79%)}
+.tv-bar{width:100%;display:flex;justify-content:space-between;align-items:flex-start;padding:0 var(--g);color:white;font:900 clamp(16px,min(2.1vw,3.45vh),38px)/1 Nunito,Arial,sans-serif;letter-spacing:.025em;font-variant-numeric:tabular-nums}
+.tv-bug,.tv-score,.tv-tally,.tv-clock,.side,.tv-live,.tv-ident{display:flex;align-items:center}
+.tv-bug{box-shadow:0 .15em .6em #00102562;align-items:stretch}
+.tv-score{background:#04142f;white-space:nowrap}
+.side{gap:.42em;padding:0 .56em;height:1.86em;position:relative}
+.side:after{content:'';position:absolute;inset:auto 0 0;height:4px;background:#f9fdff}
+.side.orange:after{background:#ff6f1a}
+.tv-flag{width:1.48em;height:1em;box-shadow:0 0 0 1px #ffffff53;flex:none}
+.tv-flag svg{display:block}
+.tv-tally{background:#fff;height:100%;color:#051936;font-weight:900;gap:.27em;padding:0 .53em}
+.tv-tally b{font-size:1.28em}
+.tv-tally span{color:#2787a9}
+.tv-clock{background:#0b3455;color:white;font-size:.96em;letter-spacing:.015em;white-space:nowrap}
+.clock-value{min-width:4.05em;padding:0 .38em;text-align:center;line-height:1.1;font-family:Arial,sans-serif;font-weight:700}
+.clock-extra{height:100%;padding:0 .42em;display:flex;align-items:center;background:#78f5ff;color:#001933}
+.tv-ident{flex-direction:column;gap:.36em;text-shadow:0 1px 4px black}
+.tv-live{padding:.38em .66em;gap:.4em;background:#ce1231;letter-spacing:.06em;font-size:.76em;line-height:1.1;text-shadow:none}
+.tv-live:before{content:"";background:white;height:.53em;width:.53em;border-radius:50%}
+.tv-replay .tv-live,.tv-end .tv-live{background:#05244a}
+.tv-replay .tv-live:before,.tv-end .tv-live:before{display:none}
+.tv-lower{display:flex;flex-direction:column;align-items:flex-start;max-width:calc(100% - 2 * var(--g));margin-left:var(--g);text-align:left;filter:drop-shadow(0 3px 8px #00112366)}
+.tv-badge{font:900 clamp(14px,min(1.5vw,2.4vh),28px)/1.1 Nunito,Arial,sans-serif;color:#03132b;letter-spacing:.065em;padding:.34em 1.55em .3em .85em;background:#55e5f5;clip-path:polygon(0 0,100% 0,calc(100% - .85em) 100%,0 100%);white-space:pre}
+.tv-copy{padding:.45em 1.2em .55em .8em;border-left:.18em solid #55e5f5;background:linear-gradient(110deg,#02132dfc,#071832f2);font-size:clamp(24px,min(3.15vw,5vh),58px);min-width:min(40vw,100%);max-width:100%}
+.tv-en,.tv-he{padding:0;margin:0;text-align:left;unicode-bidi:isolate;text-wrap:balance}
+.tv-en{font:900 1em/1.15 Nunito,Arial,sans-serif;letter-spacing:-.01em;color:#fff}
+.tv-he{font:700 .77em/1.25 Heebo,Arial,sans-serif;color:#e0edff;margin-top:.18em}
+.tv-he[aria-hidden="true"]{visibility:hidden;user-select:none;pointer-events:none}
+.tv-goal .tv-badge,.tv-goal .tv-tally{background:#b1fa4b;color:#061428}
+.tv-goal .tv-copy{border-left-color:#b1fa4b}
+.tv-end .tv-badge,.tv-end .tv-tally{background:#66efff;color:#061428}
+.tv-goal .tv-badge{font-size:clamp(19px,min(2vw,3vh),40px)}
+.match-mode #breakLabel{display:block;color:#ddf5ff;font-size:clamp(14px,1.5vw,19px);font-variant-numeric:tabular-nums}
+.match-mode #exerciseMeter,.match-mode #signal,.match-mode #level{display:none}
+.match-mode #breakLabel bdi{font-family:Nunito,Arial,sans-serif;direction:ltr}
+.match-mode header{background:linear-gradient(#03101be0,transparent)}
+.match-mode #cycleBox,.match-mode .grade-marker{color:white;text-shadow:0 1px 5px #000}
+.official-sign{display:none}
+@media(prefers-reduced-motion:no-preference){
+ .broadcast.active[data-state="prompt"] .tv-lower{animation:tvCaption .29s ease-out}
+ .tv-goal.active[data-state="prompt"] .tv-tally{animation:tvScored .7s ease-out}
+ .broadcast.active[data-state="answer"] .tv-he{animation:tvCaption .2s ease-out}
+ @keyframes tvCaption{from{opacity:.3}to{opacity:1}}
+ @keyframes tvScored{0%,45%{background:#fff}100%{background:#b1fa4b}}
+}
+@media(min-width:851px) and (max-aspect-ratio:3/2){.tv-photo{top:45%}}
+@media(max-width:850px) and (min-height:511px){.slide.broadcast{padding-top:104px}.tv-bar{font-size:clamp(16px,2.65vw,22px)}}
+@media(max-aspect-ratio:6/5) and (min-height:511px){
+ .slide.broadcast{padding:var(--top-height) 0 var(--nav-height);background:linear-gradient(160deg,#132943,#040c1b 76%)}
+ .broadcast .frame{height:auto;justify-content:center;align-items:center}
+ .tv-shade{display:none}
+ .tv-photo{display:block;position:relative;top:auto;left:auto;transform:none;z-index:0;flex:none}
+ .tv-bar{padding:0 var(--g) .66em;align-items:center;font-size:clamp(15px,4.22vw,24px)}
+ .tv-bug{flex-direction:column;align-items:flex-start;box-shadow:none}
+ .tv-clock{height:1.55em;font-size:.92em}
+ .tv-live{font-size:.82em}
+ .tv-lower{max-width:100%;width:100%;margin:0;filter:none}
+ .tv-badge,.tv-goal .tv-badge{font-size:clamp(14px,3.8vw,20px)}
+ .tv-copy{width:100%;font-size:clamp(22px,5.95vw,39px);padding:.48em .61em .58em;border-left-width:4px}
+ .tv-he{font-size:.87em;text-align:right;margin-top:.35em}
+ .side:after{height:3px}
+}
+@media(max-height:510px) and (orientation:landscape){
+ .slide.broadcast{padding:51px 0 55px}
+ .tv-bar{font-size:clamp(13px,3.9vh,20px)}
+ .tv-live{font-size:12px}
+ .tv-copy{font-size:clamp(17px,5.2vh,25px);padding:.24em .75em .32em}
+ .tv-badge,.tv-goal .tv-badge{font-size:clamp(12px,3.25vh,16px);padding:.24em 1.35em .24em .65em}
+ .tv-he{font-size:.9em;margin-top:.1em}
+ .side:after{height:2px}
+}
+@media(max-width:365px) and (orientation:portrait){.match-mode #breakLabel{min-width:87px}.tv-bar{font-size:14px}.tv-copy{font-size:21px}}
+.tv-photo{container-type:inline-size}
+.tv-photo .official-sign{position:absolute;display:block;left:51.5%;top:27%;transform:translate(-50%,-50%);color:#8dfc37;font:900 6.8cqw/1 monospace;text-shadow:0 0 10px #51ed17ab;letter-spacing:.085em}
+body.match-mode:not(.poster-mode) #breakLabel{display:block;white-space:nowrap;direction:rtl}
+@media(min-aspect-ratio:1201/1000),(max-height:510px){
+ .broadcast .frame{zoom:1!important}
+ .broadcast .tv-copy{font-size:clamp(19px,min(2.85vw,4.55vh),56px);padding:.36em .87em .42em .67em}
+ .tv-photo{max-width:197vh}
+}
+@media(max-height:510px) and (orientation:landscape){.broadcast .tv-copy{padding:.24em .66em .31em .55em;font-size:clamp(15px,4.9vh,23px)}.broadcast .tv-bar{font-size:clamp(13px,3.8vh,19px)}}
+.tv-window{display:contents}
+@media(min-aspect-ratio:1201/1000),(max-height:510px){
+ .slide.broadcast{--tvtop:clamp(66px,9.2vh,115px);--tvbase:clamp(83px,11.8vh,140px)}
+ .tv-window{display:block;position:absolute;inset:calc(-1 * var(--tvtop)) 0 calc(-1 * var(--tvbase));z-index:-1;overflow:hidden;pointer-events:none}
+ .tv-shade{inset:0;background:linear-gradient(#010916b8,transparent 22%,transparent 52%,#0108192d 70%,#010915d9 94%)}
+}
+@media(max-height:510px) and (orientation:landscape){.slide.broadcast{--tvtop:51px;--tvbase:55px}}
+@media(max-width:850px) and (min-height:511px){.slide.broadcast{--tvtop:104px}}
+
+.poster.checking{justify-content:center;align-items:center!important;background:radial-gradient(ellipse at center,#163752,#07121f)}
+.checking .frame{width:100%;text-align:center}.checking .sportNote{text-align:center}
+.checking .bars{margin-top:4vh}.checking .hour{margin:1vh auto;font-size:min(7.8vh,12vw)}
+.checking .times{display:none}.checking .call{font-size:clamp(25px,min(6vw,6.1vh),64px)}
+@media(max-height:510px){.checking .hour{font-size:6vh}.checking .call{font-size:6vh}.checking .bars{margin-top:2vh}}
+
+/* Keep the chapter menu and player independent at intermediate viewport widths. */
+@media(min-width:561px) and (max-width:660px) and (orientation:landscape){.tools{gap:4px;margin-right:98px}.tools #qrLaunch{width:89px}}
+@media(max-width:350px) and (orientation:portrait){.tools{margin-right:80px}.tools #qrLaunch{width:72px}}
+/* The matching word stays in the same position when the answer appears. */
+.gap{white-space:nowrap!important;display:inline-block!important;min-width:2.3em;line-height:.98;vertical-align:baseline;text-align:center}
+.stack-text,.question-build-line{margin:0}
+.stack-text mark,.sentence mark{white-space:normal}
+.question-build .question-build-line .time-label{min-width:5.5em}
+.question-build-line[aria-hidden="true"]{visibility:hidden}
+.slide.cover{background-image:linear-gradient(90deg,#031022f7 0%,#031022d9 33%,#03102250 70%,#03102222),linear-gradient(0deg,#030c1acf,transparent 40%),var(--cover);background-position:50% 37%;background-size:cover}
+.slide.cover .context,.slide.cover .prompt,.slide.cover .sentence,.slide.cover .tip{text-align:left;margin-left:0;text-shadow:0 .04em .15em #000b}
+.slide.cover .frame{width:56%}
+.side.white:after{background:#2874ee}.side.orange:after{background:#f63c50}
+.mediaBy{position:absolute;bottom:1.4vh;right:1.3vw;color:#c2d7e7;font:500 clamp(10px,1.05vw,16px)/1.2 Arial,sans-serif;direction:ltr;unicode-bidi:isolate;text-decoration:none;max-width:36vw;text-align:right;text-shadow:0 1px 3px #000;z-index:2}
+.mediaBy:hover{text-decoration:underline}
+.tv-photo{background-size:cover;background-color:transparent;background-position:50% 38%}
+body.match-mode.shortAnswer #signal{display:inline-flex}
+body.match-mode.shortAnswer #level{display:inline}
+body.match-mode #status{top:17%;bottom:auto;right:3%;text-align:right;max-width:min(74vw,510px);font-size:clamp(16px,2.3vw,27px);padding:.55em .8em;line-height:1.38;box-shadow:0 3px 20px #071124ac;border:1px solid #84dff3}
+.tv-he{color:#edf5ff}
+.tv-copy{box-shadow:0 1px 15px #0003}
+.tv-goal .tv-copy{background:linear-gradient(110deg,#01152afc,#08253af2)}
+.tv-goal .tv-badge{letter-spacing:.045em}
+.tv-pending .tv-badge{background:#ffe000}
+.tv-pending .tv-tally{background:#ffe000}
+.caption-note{font:700 clamp(14px,2.1vw,26px)/1.2 Nunito,Arial,sans-serif}
+.slide.poster{justify-content:center;align-items:center!important;isolation:isolate;background:radial-gradient(ellipse at center,#163752,#07121f);direction:ltr}
+.slide.poster .frame{width:min(1140px,100%);text-align:center}
+.poster.panelPic{background-image:linear-gradient(90deg,#031122fa 0%,#031020da 38%,#03102542 100%),var(--art);background-position:center 38%;background-size:cover}
+.poster.panelPic .frame{text-align:left;width:100%;padding-left:4vw}
+.slide.poster .call{margin:.2em 0;line-height:1.14;font-size:clamp(27px,min(4.7vw,7.3vh),72px)}
+.slide.poster .sportNote{text-align:inherit;margin-top:2.8vh}
+.poster .hour{font-size:clamp(28px,min(6vw,10vh),82px);margin:1.75vh 0}
+.poster [lang=he]{font-family:Heebo,Arial,sans-serif;letter-spacing:normal;direction:rtl}
+.poster .summary{display:grid;grid-template-columns:auto 1fr 1fr;font:800 clamp(16px,min(3vw,5.6vh),50px)/1.25 Nunito,Arial,sans-serif;max-width:100%;margin:3vh auto 1vh;align-items:center;text-align:left;gap:.2em .5em}
+.poster .summary p{padding:.22em 0;margin:0}
+.poster .summary b{font-size:.59em;color:#abcee4}
+.poster .summary .col{font-size:.6em;color:var(--cyan)}
+.poster .summary .ruleline{grid-column:1/-1;height:1px;background:#40718e}
+.slide.poster#slide-360 .frame{padding-bottom:4vh}
+#repeat{bottom:calc(var(--nav-height) - 1px)}
+@media(min-aspect-ratio:1201/1000),(max-height:510px){
+ .tv-window{background:radial-gradient(ellipse at 60% 35%,#1a5270,#050c1b)}
+ .tv-window .tv-photo{inset:0;width:100%;height:100%;max-width:none;transform:none;background-size:cover;background-position:50% var(--focal,38%)}
+ .tv-window .tv-shade{background:linear-gradient(180deg,#050b1dc4,transparent 25%,transparent 49%,#0211263d 65%,#000b1aee)}
+ .broadcast .tv-lower{position:relative}
+ .tv-copy .tv-en{font-weight:900}
+ .slide[data-shot="walla1"] .tv-photo,.slide[data-shot="y0"] .tv-photo{background-size:contain;background-position:center 42%;height:83%;top:0}
+ .slide[data-shot="walla1"] .tv-shade,.slide[data-shot="y0"] .tv-shade{background:linear-gradient(180deg,#01091a73,transparent 21%,transparent 61%,#020e21e0 83%,#020e21)}
+}
+@media(max-aspect-ratio:6/5) and (min-height:511px){
+ .mediaBy{max-width:42vw;font-size:10px;bottom:5px}
+ .tv-photo{max-height:40vh;background-position:50% var(--focal,35%)}
+}
+@media(max-width:680px) and (orientation:portrait){
+ .slide.cover{background:linear-gradient(0deg,#040e21 16%,#041021fb 40%,#04102199 57%,#04102122 73%,#04102198),var(--cover) center 5% / auto 53% no-repeat,#051021}
+ .slide.cover .frame{width:100%;padding-bottom:2vh}
+ .slide.cover .context{font-size:clamp(13px,3.5vw,17px)}
+ .slide.poster .call{font-size:min(7.5vw,4.5vh)}
+ .slide.poster .hour{font-size:min(10.4vw,7vh)}
+ .slide.poster .sportNote{font-size:clamp(16px,4.6vw,22px)}
+ .poster.panelPic{background-image:linear-gradient(0deg,#061127 10%,#061127eb 39%,#06112750 100%),var(--art)}
+ .slide.poster .summary{grid-template-columns:1.55fr 1fr;gap:.15em .4em;font-size:clamp(16px,5.3vw,26px)}
+ .poster .summary b{grid-column:1/-1;padding-top:.38em;font-size:.73em}
+ .poster .summary b:empty{display:none}
+ .poster .summary .col{font-size:.74em}
+ .slide.cover .prompt{font-size:16px}
+ .question-build .question-build-line .time-label{min-width:3.8em}
+ .mediaBy{max-width:80vw}
+ #repeat{bottom:69px}
+}
+@media(max-height:510px) and (orientation:landscape){
+ .mediaBy{font-size:9px;bottom:7px;max-width:28%}
+ .slide.poster .call{font-size:5.9vh}.slide.poster .hour{font-size:7.1vh}.slide.poster .sportNote{font-size:4vh}
+ #repeat{bottom:60px}
+}
+
+.shortReply{font:900 1.05em/1.17 Nunito,Arial,sans-serif;letter-spacing:-.01em;color:#fff;margin:.06em 0 0}
+.shortReply[aria-hidden=true]{visibility:hidden}
+.tv-answer .tv-he{font-size:.72em}
+@media(prefers-reduced-motion:no-preference){
+ @keyframes showAnswer{from{opacity:0;transform:translateY(.17em)}to{opacity:1;transform:translateY(0)}}
+ .active[data-state=answer] .shortReply,.active[data-state=answer] .answer-slot,.active[data-state=answer] .question-build-line:not(.prior):not([aria-hidden]),.active[data-state=answer][data-kind=complete] .sentence mark{animation:showAnswer .32s ease-out both}
+}
+.slide.cumulative .stack-text .gap{min-width:0;display:inline!important;line-height:inherit}
+.slide.cumulative .stack-text .learning-highlight{padding:0}
+@media(max-width:520px){
+ .slide.cumulative .prompt{font-size:clamp(15px,4.45vw,20px)}
+}
+
+</style>
+</head>
+<body>
+<header>
+ <div class="grade-identity" aria-label="כיתה ח׳"><span class="grade-marker" lang="en" aria-label="Grade 8">8TH</span><span id="signal" class="difficulty-signal" data-level="0" role="img"><i></i><i></i><i></i></span><b id="level"></b></div>
+ <label id="cycleBox" hidden><span>חלק</span><bdi dir="ltr" id="cycleNum"></bdi><select id="jump" aria-label="מעבר לחלק אחר"></select></label>
+ <div class="tools">
+  <button class="tool" id="share" title="העתקת קישור לשקף" aria-label="העתקת קישור לשקף"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.8 1.8M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.8-1.8"/></svg></button>
+  <a class="tool" href="../../#grade8" aria-label="חזרה לחומרי הלמידה של כיתה ח׳" title="חומרי למידה"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10l9-7 9 7v10H15v-7H9v7H3Z"/></svg></a>
+  <button class="tool" id="qrLaunch" dir="rtl" aria-label="חיבור שלט טלפון" title="שלט טלפון">שלט QR</button>
+ </div>
+</header>
+<main class="stage" aria-live="polite" aria-atomic="false">
+</main>
+<nav class="nav" aria-label="ניווט בשקפים">
+ <button id="up" data-step="-1" aria-label="השקף הקודם" title="השקף הקודם"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21V3M4 11l8-8 8 8"/></svg></button>
+ <output id="exerciseMeter" dir="rtl">תרגיל <bdi id="exerciseNumber" dir="ltr"></bdi></output>
+ <span id="breakLabel" dir="rtl">בדיקה</span>
+ <!-- The shared player and teacher's paired phone track individual steps. -->
+ <span id="counter" dir="ltr" hidden aria-hidden="true"></span>
+ <button id="down" data-step="1" aria-label="השקף הבא" title="השקף הבא"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M4 13l8 8 8-8"/></svg></button>
+</nav>
+<a id="repeat" href="#slide-1" hidden>חזרה להתחלה</a>
+<div class="progress-track"><div class="progress-fill"></div></div>
+<div id="status" role="status" hidden></div>
+<script type="application/json" id="items">[{"en":"**Is** he ready?","he":"האם הוא מוכן?","tip":"המילה ready מתארת איך הוא מרגיש.","level":1,"fromLang":"en","exercise":1,"clip":1,"pos":0},{"en":"**Does** he play?","he":"האם הוא משחק?","tip":"המילה play היא פועל. היא מספרת מה הוא עושה.","level":1,"fromLang":"en","exercise":1,"clip":2,"pos":1},{"en":"The player **is** ready.","he":"השחקן מוכן.","tip":"באנגלית צריך פועל גם לפני תואר. כאן הפועל הוא is.","level":1,"fromLang":"en","exercise":2,"clip":3,"pos":0},{"en":"**Is** the player ready?","he":"האם השחקן מוכן?","tip":"","level":1,"fromLang":"en","exercise":2,"clip":4,"pos":1},{"en":"**Why is** the player ready?","he":"למה השחקן מוכן?","tip":"בשאלה מעבירים את is לפני מי שמתארים.","level":2,"fromLang":"he","exercise":2,"clip":5,"pos":2},{"en":"He **is** happy today.","he":"הוא שמח היום.","tip":"","level":1,"fromLang":"en","exercise":3,"clip":6,"pos":0},{"en":"He **was** happy yesterday.","he":"הוא היה שמח אתמול.","tip":"התואר happy נשאר. הפועל משתנה לפי הזמן.","level":1,"fromLang":"en","question":"He ___ happy yesterday.","gap":"was","options":"is / was / did","exercise":3,"clip":7,"pos":1},{"en":"They **are** ready now.","he":"הם מוכנים עכשיו.","tip":"","level":1,"fromLang":"en","exercise":4,"clip":8,"pos":0},{"en":"They **were** ready then.","he":"הם היו מוכנים אז.","tip":"עם they משתמשים ב־are בהווה וב־were בעבר.","level":2,"fromLang":"he","exercise":4,"clip":9,"pos":1},{"en":"The fans **were** happy.","he":"האוהדים היו שמחים.","tip":"","level":1,"fromLang":"en","exercise":5,"clip":10,"pos":0},{"en":"**Were** the fans happy?","he":"האם האוהדים היו שמחים?","tip":"","level":2,"fromLang":"en","question":"___ the fans happy?","gap":"Were","options":"Did / Were / Was","exercise":5,"clip":11,"pos":1},{"en":"**Why were** the fans happy?","he":"למה האוהדים היו שמחים?","tip":"המילה happy היא תואר. אין צורך להוסיף did.","level":2,"fromLang":"he","exercise":5,"clip":12,"pos":2},{"en":"He **is fast**.","he":"הוא מהיר.","tip":"fast מתאר את השחקן.","level":1,"fromLang":"en","exercise":6,"clip":13,"pos":0},{"en":"He **runs** fast.","he":"הוא רץ מהר.","tip":"runs הוא פועל. כאן fast מתאר איך הוא רץ.","level":2,"fromLang":"en","exercise":6,"clip":14,"pos":1},{"en":"Dan **plays** after school.","he":"דן משחק אחרי הלימודים.","tip":"","level":1,"fromLang":"en","exercise":7,"clip":15,"pos":0},{"en":"**Does** Dan **play** after school?","he":"האם דן משחק אחרי הלימודים?","tip":"בשאלה עם does הפועל חוזר לצורת הבסיס play.","level":2,"fromLang":"en","exercise":7,"clip":16,"pos":1},{"en":"**When does** Dan **play**?","he":"מתי דן משחק?","tip":"כששואלים מתי, משמיטים את התשובה after school.","level":2,"fromLang":"he","exercise":7,"clip":17,"pos":2},{"en":"They **play** every day.","he":"הם משחקים בכל יום.","tip":"","level":1,"fromLang":"en","exercise":8,"clip":18,"pos":0},{"en":"They **played** yesterday.","he":"הם שיחקו אתמול.","tip":"במשפט חיובי בעבר הפועל עצמו מסמן את הזמן.","level":2,"fromLang":"en","question":"They ___ yesterday.","gap":"played","options":"play / played / plays","exercise":8,"clip":19,"pos":1},{"en":"Dan **played** in the park.","he":"דן שיחק בפארק.","tip":"","level":1,"fromLang":"en","exercise":9,"clip":20,"pos":0},{"en":"**Did** Dan play in the park?","he":"האם דן שיחק בפארק?","tip":"העבר כבר מופיע ב־did ולכן אומרים play.","level":2,"fromLang":"en","question":"___ Dan play in the park?","gap":"Did","options":"Was / Does / Did","exercise":9,"clip":21,"pos":1},{"en":"**Where did** Dan **play**?","he":"איפה דן שיחק?","tip":"","level":3,"fromLang":"he","exercise":9,"clip":22,"pos":2},{"en":"**Is** he fast?","he":"האם הוא מהיר?","tip":"fast מתאר אותו.","level":1,"fromLang":"en","question":"___ he fast?","gap":"Is","options":"Is / Does / Do","exercise":10,"clip":23,"pos":0},{"en":"**Does** he run fast?","he":"האם הוא רץ מהר?","tip":"run מספר מה הוא עושה.","level":2,"fromLang":"en","question":"___ he run fast?","gap":"Does","options":"Is / Does / Do","exercise":10,"clip":24,"pos":1},{"en":"He **was** tired.","he":"הוא היה עייף.","tip":"","level":1,"fromLang":"en","exercise":11,"clip":25,"pos":0},{"en":"**Was** he tired?","he":"האם הוא היה עייף?","tip":"","level":2,"fromLang":"en","question":"___ he tired?","gap":"Was","options":"Was / Did / Were","exercise":11,"clip":26,"pos":1},{"en":"**Why was** he tired?","he":"למה הוא היה עייף?","tip":"כדי לשאול למה, מוסיפים Why לפני was.","level":2,"fromLang":"he","exercise":11,"clip":27,"pos":2},{"en":"The ball **was high**.","he":"הכדור היה גבוה באוויר.","tip":"","level":1,"fromLang":"en","exercise":12,"clip":28,"pos":0},{"en":"The ball **hit** the bar.","he":"הכדור פגע במשקוף.","tip":"המילה high מתארת את הכדור. הפועל hit מספר מה קרה.","level":2,"fromLang":"en","exercise":12,"clip":29,"pos":1},{"en":"**Was** the ball high?","he":"האם הכדור היה גבוה?","tip":"","level":1,"fromLang":"en","question":"___ the ball high?","gap":"Was","options":"Did / Was / Were","exercise":13,"clip":30,"pos":0},{"en":"**Did** he kick the ball?","he":"האם הוא בעט בכדור?","tip":"kick הוא פועל. בשאלה על פעולה בעבר מתחילים ב־Did.","level":2,"fromLang":"en","question":"___ he kick the ball?","gap":"Did","options":"Was / Were / Did","exercise":13,"clip":31,"pos":1},{"en":"Dor **scored** a goal.","he":"דור הבקיע שער.","tip":"","level":1,"fromLang":"en","exercise":14,"clip":32,"pos":0},{"en":"Did Dor **score** a goal?","he":"האם דור הבקיע שער?","tip":"","level":2,"fromLang":"en","question":"Did Dor ___ a goal?","gap":"score","options":"scored / score / scores","exercise":14,"clip":33,"pos":1},{"en":"**When did** Dor **score**?","he":"מתי דור הבקיע?","tip":"דור פרץ הבקיע. דניאל פרץ הוא השוער.","level":3,"fromLang":"he","exercise":14,"clip":34,"pos":2},{"en":"**Was** Dor happy?","he":"האם דור היה שמח?","tip":"","level":1,"fromLang":"en","exercise":15,"clip":35,"pos":0},{"en":"Yes, he **was**.","he":"כן, הוא היה שמח.","tip":"בתשובה קצרה חוזרים על הפועל שפתח את השאלה.","level":2,"fromLang":"he","exercise":15,"clip":36,"pos":1},{"en":"**Are** you ready now?","he":"האם אתם מוכנים עכשיו?","tip":"","level":1,"fromLang":"en","exercise":16,"clip":37,"pos":0},{"en":"**Were** you ready before the game?","he":"האם הייתם מוכנים לפני המשחק?","tip":"המילה ready נשארת בשתי השאלות.","level":2,"fromLang":"he","exercise":16,"clip":38,"pos":1},{"en":"**Do** they play every week?","he":"האם הם משחקים בכל שבוע?","tip":"","level":1,"fromLang":"en","question":"___ they play every week?","gap":"Do","options":"Do / Does / Are","exercise":17,"clip":39,"pos":0},{"en":"**Did** they play last week?","he":"האם הם שיחקו בשבוע שעבר?","tip":"צורת הבסיס play נשארת אחרי do ואחרי did.","level":2,"fromLang":"en","question":"___ they play last week?","gap":"Did","options":"Were / Did / Do","exercise":17,"clip":40,"pos":1},{"en":"Daniel **saved** the first shot.","he":"דניאל עצר את הבעיטה הראשונה.","tip":"","level":2,"fromLang":"en","exercise":18,"clip":41,"pos":0},{"en":"**Did** Daniel **save** the first shot?","he":"האם דניאל עצר את הבעיטה הראשונה?","tip":"","level":2,"fromLang":"he","exercise":18,"clip":42,"pos":1},{"en":"**Which shot did** Daniel **save**?","he":"איזו בעיטה עצר דניאל?","tip":"במקום the first shot שואלים Which shot.","level":3,"fromLang":"he","exercise":18,"clip":43,"pos":2},{"en":"**Was** he quick?","he":"האם הוא היה זריז?","tip":"quick הוא תואר. בעבר עם he משתמשים ב־was.","level":2,"fromLang":"en","question":"Did he quick?","fix":true,"exercise":19,"clip":44,"pos":0},{"en":"**Did** he jump?","he":"האם הוא קפץ?","tip":"jump הוא פועל. משתמשים ב־did ובצורת הבסיס.","level":3,"fromLang":"en","question":"Was he jump?","fix":true,"exercise":19,"clip":45,"pos":1},{"en":"He **was** ready.","he":"הוא היה מוכן.","tip":"","level":1,"fromLang":"en","exercise":20,"clip":46,"pos":0},{"en":"He **stopped** the ball.","he":"הוא עצר את הכדור.","tip":"","level":2,"fromLang":"en","exercise":20,"clip":47,"pos":1},{"en":"Did he **stop** the ball?","he":"האם הוא עצר את הכדור?","tip":"במשפט חיובי אומרים stopped. אחרי did אומרים stop.","level":2,"fromLang":"en","question":"Did he ___ the ball?","gap":"stop","options":"stopped / stops / stop","exercise":20,"clip":48,"pos":2},{"en":"**Did** he stop the second shot?","he":"האם הוא עצר את הבעיטה השנייה?","tip":"","level":2,"fromLang":"en","exercise":21,"clip":49,"pos":0},{"en":"No, he **did not**.","he":"לא, הוא לא עצר אותה.","tip":"שאלה שמתחילה ב־Did מקבלת תשובה קצרה עם did.","level":2,"fromLang":"he","exercise":21,"clip":50,"pos":1},{"en":"The player **was** close to the goal.","he":"השחקן היה קרוב לשער.","tip":"","level":1,"fromLang":"en","exercise":22,"clip":51,"pos":0},{"en":"**Was** the player close to the goal?","he":"האם השחקן היה קרוב לשער?","tip":"","level":2,"fromLang":"en","question":"___ the player close to the goal?","gap":"Was","options":"Did / Was / Were","exercise":22,"clip":52,"pos":1},{"en":"**How close was** the player to the goal?","he":"עד כמה השחקן היה קרוב לשער?","tip":"close הוא תואר. צירוף השאלה הוא How close.","level":3,"fromLang":"he","exercise":22,"clip":53,"pos":2},{"en":"The player **was offside**.","he":"השחקן היה בנבדל.","tip":"כאן מתארים את המיקום של השחקן.","level":2,"fromLang":"en","exercise":23,"clip":54,"pos":0},{"en":"**Did** the goal count?","he":"האם השער נחשב?","tip":"count הוא פועל שפירושו כאן להיחשב.","level":2,"fromLang":"en","question":"___ the goal count?","gap":"Did","options":"Was / Did / Were","exercise":23,"clip":55,"pos":1},{"en":"No, it **did not**.","he":"לא, השער לא נחשב.","tip":"","level":2,"fromLang":"he","exercise":23,"clip":56,"pos":2},{"en":"**Was** the fan quiet?","he":"האם האוהד היה שקט?","tip":"","level":1,"fromLang":"en","question":"___ the fan quiet?","gap":"Was","options":"Were / Was / Did","exercise":24,"clip":57,"pos":0},{"en":"**Were** the fans quiet?","he":"האם האוהדים היו שקטים?","tip":"בזמן עבר מתאימים את was או were למי שמתארים.","level":1,"fromLang":"en","question":"___ the fans quiet?","gap":"Were","options":"Was / Did / Were","exercise":24,"clip":58,"pos":1},{"en":"**Does** he sing at games?","he":"האם הוא שר במשחקים?","tip":"","level":1,"fromLang":"en","exercise":25,"clip":59,"pos":0},{"en":"**Do** they sing at games?","he":"האם הם שרים במשחקים?","tip":"","level":2,"fromLang":"he","exercise":25,"clip":60,"pos":1},{"en":"**Did** they sing yesterday?","he":"האם הם שרו אתמול?","tip":"בשאלת פעולה בעבר משתמשים ב־did גם ביחיד וגם ברבים.","level":2,"fromLang":"he","exercise":25,"clip":61,"pos":2},{"en":"**Were** the players tired?","he":"האם השחקנים היו עייפים?","tip":"השחקנים הם רבים.","level":2,"fromLang":"en","question":"Was the players tired?","fix":true,"exercise":26,"clip":62,"pos":0},{"en":"Did the players **run**?","he":"האם השחקנים רצו?","tip":"גם כאשר צורת העבר היא ran, אחרי did באה צורת הבסיס run.","level":3,"fromLang":"en","question":"Did the players ran?","fix":true,"exercise":26,"clip":63,"pos":1},{"en":"The game **is** long.","he":"המשחק ארוך.","tip":"","level":1,"fromLang":"en","exercise":27,"clip":64,"pos":0},{"en":"**Is** the game long?","he":"האם המשחק ארוך.","tip":"","level":2,"fromLang":"he","exercise":27,"clip":65,"pos":1},{"en":"**How long is** the game?","he":"כמה זמן נמשך המשחק?","tip":"בשאלה על משך הזמן משתמשים ב־How long.","level":3,"fromLang":"he","exercise":27,"clip":66,"pos":2},{"en":"**Are** the fans happy now?","he":"האם האוהדים שמחים עכשיו?","tip":"","level":1,"fromLang":"en","question":"___ the fans happy now?","gap":"Are","options":"Are / Were / Do","exercise":28,"clip":67,"pos":0},{"en":"**Did** the fans shout a minute ago?","he":"האם האוהדים צעקו לפני דקה?","tip":"לפני דקה זה עבר. shout הוא פועל.","level":2,"fromLang":"en","question":"___ the fans shout a minute ago?","gap":"Did","options":"Are / Were / Did","exercise":28,"clip":68,"pos":1},{"en":"**Were** the players ready?","he":"האם השחקנים היו מוכנים?","tip":"","level":2,"fromLang":"he","exercise":29,"clip":69,"pos":0},{"en":"**Did** the players jump?","he":"האם השחקנים קפצו?","tip":"ready מתאר מצב. jump מספר על פעולה.","level":2,"fromLang":"he","exercise":29,"clip":70,"pos":1},{"en":"**Is** the game over now?","he":"האם המשחק נגמר עכשיו?","tip":"הביטוי is over מתאר מצב שבו המשחק כבר הסתיים.","level":1,"fromLang":"en","question":"___ the game over now?","gap":"Is","options":"Does / Is / Was","exercise":30,"clip":71,"pos":0},{"en":"**Did** Israel score again?","he":"האם ישראל הבקיעה שוב?","tip":"","level":2,"fromLang":"en","question":"___ Israel score again?","gap":"Did","options":"Was / Were / Did","exercise":30,"clip":72,"pos":1},{"en":"I **am** ready now.","he":"אני מוכן עכשיו.","tip":"","level":1,"fromLang":"en","exercise":31,"clip":73,"pos":0},{"en":"I **was** ready at seven yesterday.","he":"אתמול הייתי מוכן בשבע.","tip":"המילה ready מתארת מצב. אתמול הוא זמן עבר.","level":1,"fromLang":"en","question":"I ___ ready at seven yesterday.","gap":"was","options":"am / was / did","exercise":31,"clip":74,"pos":1},{"en":"The gate **is** open now.","he":"השער פתוח עכשיו.","tip":"","level":1,"fromLang":"en","exercise":32,"clip":75,"pos":0},{"en":"**Is** the gate open now?","he":"השער פתוח עכשיו?","tip":"כאן open מתאר את השער.","level":1,"fromLang":"en","question":"___ the gate open now?","gap":"Is","options":"Does / Is / Did","exercise":32,"clip":76,"pos":1},{"en":"**Why is** the gate open now?","he":"למה השער פתוח עכשיו?","tip":"","level":2,"fromLang":"he","exercise":32,"clip":77,"pos":2},{"en":"Dan **opens** the gate every day.","he":"דן פותח את השער בכל יום.","tip":"","level":1,"fromLang":"en","exercise":33,"clip":78,"pos":0},{"en":"**Does** Dan **open** the gate every day?","he":"האם דן פותח את השער בכל יום?","tip":"כאן open מציין פעולה. אחרי does הפועל חוזר לצורת הבסיס.","level":2,"fromLang":"he","exercise":33,"clip":79,"pos":1},{"en":"Dan **opened** the gate at seven.","he":"דן פתח את השער בשבע.","tip":"","level":1,"fromLang":"en","exercise":34,"clip":80,"pos":0},{"en":"**Did** Dan open the gate at seven?","he":"האם דן פתח את השער בשבע?","tip":"","level":2,"fromLang":"en","question":"___ Dan open the gate at seven?","gap":"Did","options":"Was / Does / Did","exercise":34,"clip":81,"pos":1},{"en":"**When did** Dan **open** the gate?","he":"מתי דן פתח את השער?","tip":"כששואלים מתי, משמיטים את השעה.","level":3,"fromLang":"he","exercise":34,"clip":82,"pos":2},{"en":"The boys **were** quiet.","he":"הבנים היו שקטים.","tip":"","level":1,"fromLang":"en","exercise":35,"clip":83,"pos":0},{"en":"**Were** the boys quiet?","he":"האם הבנים היו שקטים?","tip":"","level":2,"fromLang":"en","question":"___ the boys quiet?","gap":"Were","options":"Was / Were / Did","exercise":35,"clip":84,"pos":1},{"en":"**Why were** the boys quiet?","he":"למה הבנים היו שקטים?","tip":"המילה quiet מתארת את הבנים.","level":2,"fromLang":"he","exercise":35,"clip":85,"pos":2},{"en":"**Are** the children quiet now?","he":"הילדים שקטים עכשיו?","tip":"","level":1,"fromLang":"en","question":"___ the children quiet now?","gap":"Are","options":"Do / Are / Was","exercise":36,"clip":86,"pos":0},{"en":"**Did** the children talk in class yesterday?","he":"הילדים דיברו בכיתה אתמול?","tip":"המילה talk מציינת פעולה.","level":2,"fromLang":"en","question":"___ the children talk in class yesterday?","gap":"Did","options":"Did / Were / Do","exercise":36,"clip":87,"pos":1},{"en":"We **eat** lunch at school every day.","he":"אנחנו אוכלים ארוחת צהריים בבית הספר בכל יום.","tip":"","level":1,"fromLang":"en","exercise":37,"clip":88,"pos":0},{"en":"**Do** we eat lunch at school every day?","he":"האם אנחנו אוכלים ארוחת צהריים בבית הספר בכל יום?","tip":"","level":2,"fromLang":"en","question":"___ we eat lunch at school every day?","gap":"Do","options":"Are / Does / Do","exercise":37,"clip":89,"pos":1},{"en":"**Where do** we **eat** lunch every day?","he":"איפה אנחנו אוכלים ארוחת צהריים בכל יום?","tip":"כששואלים איפה, משמיטים את המקום.","level":3,"fromLang":"he","exercise":37,"clip":90,"pos":2},{"en":"**Were** you hungry after school?","he":"היית רעב אחרי הלימודים?","tip":"","level":1,"fromLang":"en","exercise":38,"clip":91,"pos":0},{"en":"No, I **was not** hungry.","he":"לא, לא הייתי רעב.","tip":"כשעונים על עצמנו אומרים I was.","level":2,"fromLang":"he","exercise":38,"clip":92,"pos":1},{"en":"Ben **ate** the last apple.","he":"בן אכל את התפוח האחרון.","tip":"","level":1,"fromLang":"en","exercise":39,"clip":93,"pos":0},{"en":"Did Ben **eat** the last apple?","he":"האם בן אכל את התפוח האחרון?","tip":"המילה did כבר מסמנת עבר.","level":2,"fromLang":"en","question":"Did Ben ___ the last apple?","gap":"eat","options":"ate / eat / eats","exercise":39,"clip":94,"pos":1},{"en":"**What did** Ben **eat**?","he":"מה בן אכל?","tip":"","level":3,"fromLang":"he","exercise":39,"clip":95,"pos":2},{"en":"The bus **is** late now.","he":"האוטובוס מאחר עכשיו.","tip":"","level":1,"fromLang":"en","question":"The bus ___ late now.","gap":"is","options":"is / does / were","exercise":40,"clip":96,"pos":0},{"en":"**Was** the bus late yesterday?","he":"האוטובוס איחר אתמול?","tip":"המילה late היא תואר.","level":2,"fromLang":"en","question":"Did the bus late yesterday?","fix":true,"exercise":40,"clip":97,"pos":1},{"en":"It **is** cold today.","he":"קר היום.","tip":"","level":1,"fromLang":"en","exercise":41,"clip":98,"pos":0},{"en":"It **was** cold yesterday.","he":"אתמול היה קר.","tip":"","level":1,"fromLang":"he","exercise":41,"clip":99,"pos":1},{"en":"**Did** it rain yesterday?","he":"האם ירד גשם אתמול?","tip":"המילה cold מתארת מצב. בשאלה הזאת rain הוא פועל.","level":2,"fromLang":"en","question":"___ it rain yesterday?","gap":"Did","options":"Was / Does / Did","exercise":41,"clip":100,"pos":2},{"en":"My books **are** wet.","he":"הספרים שלי רטובים.","tip":"","level":1,"fromLang":"en","exercise":42,"clip":101,"pos":0},{"en":"**Are** my books wet?","he":"האם הספרים שלי רטובים?","tip":"","level":2,"fromLang":"he","exercise":42,"clip":102,"pos":1},{"en":"**Why are** my books wet?","he":"למה הספרים שלי רטובים?","tip":"","level":2,"fromLang":"he","exercise":42,"clip":103,"pos":2},{"en":"My sister **is** happy today.","he":"אחותי שמחה היום.","tip":"","level":1,"fromLang":"en","exercise":43,"clip":104,"pos":0},{"en":"My sister **was** happy yesterday.","he":"אחותי הייתה שמחה אתמול.","tip":"","level":2,"fromLang":"he","exercise":43,"clip":105,"pos":1},{"en":"My sister **plays** the guitar at home.","he":"אחותי מנגנת בגיטרה בבית.","tip":"","level":1,"fromLang":"en","exercise":44,"clip":106,"pos":0},{"en":"**Does** my sister play the guitar at home?","he":"האם אחותי מנגנת בגיטרה בבית?","tip":"","level":2,"fromLang":"en","question":"___ my sister play the guitar at home?","gap":"Does","options":"Is / Does / Do","exercise":44,"clip":107,"pos":1},{"en":"**Where does** my sister **play** the guitar?","he":"איפה אחותי מנגנת בגיטרה?","tip":"","level":3,"fromLang":"he","exercise":44,"clip":108,"pos":2},{"en":"**Did** you play the guitar yesterday?","he":"ניגנת בגיטרה אתמול?","tip":"","level":1,"fromLang":"en","exercise":45,"clip":109,"pos":0},{"en":"Yes, I **did**.","he":"כן, ניגנתי.","tip":"בשאלה מופיע did, והוא חוזר בתשובה הקצרה.","level":2,"fromLang":"en","question":"Yes, I ___.","gap":"did","options":"was / do / did","exercise":45,"clip":110,"pos":1},{"en":"My friends **walked** home.","he":"החברים שלי הלכו הביתה ברגל.","tip":"","level":1,"fromLang":"en","exercise":46,"clip":111,"pos":0},{"en":"Did my friends **walk** home?","he":"האם החברים שלי הלכו הביתה ברגל?","tip":"","level":2,"fromLang":"en","question":"Did my friends ___ home?","gap":"walk","options":"walked / walk / walks","exercise":46,"clip":112,"pos":1},{"en":"**Where did** my friends **walk**?","he":"לאן החברים שלי הלכו ברגל?","tip":"","level":3,"fromLang":"he","exercise":46,"clip":113,"pos":2},{"en":"My friends **were** tired after school.","he":"החברים שלי היו עייפים אחרי הלימודים.","tip":"","level":1,"fromLang":"en","exercise":47,"clip":114,"pos":0},{"en":"**Were** my friends tired after school?","he":"האם החברים שלי היו עייפים אחרי הלימודים?","tip":"","level":2,"fromLang":"he","exercise":47,"clip":115,"pos":1},{"en":"**When were** my friends tired?","he":"מתי החברים שלי היו עייפים?","tip":"","level":3,"fromLang":"he","exercise":47,"clip":116,"pos":2},{"en":"**Is** your room clean now?","he":"החדר שלך נקי עכשיו?","tip":"כאן clean מתאר את החדר.","level":2,"fromLang":"en","question":"Does your room clean now?","fix":true,"exercise":48,"clip":117,"pos":0},{"en":"Did you **clean** your room yesterday?","he":"ניקית את החדר שלך אתמול?","tip":"כאן clean הוא פועל. אחרי did משתמשים בצורת הבסיס.","level":3,"fromLang":"en","question":"Did you cleaned your room yesterday?","fix":true,"exercise":48,"clip":118,"pos":1},{"en":"Avi **called** his friend last night.","he":"אבי התקשר לחבר שלו אתמול בערב.","tip":"","level":1,"fromLang":"en","exercise":49,"clip":119,"pos":0},{"en":"**Did** Avi **call** his friend last night?","he":"האם אבי התקשר לחבר שלו אתמול בערב?","tip":"","level":2,"fromLang":"he","exercise":49,"clip":120,"pos":1},{"en":"**Who did** Avi **call** last night?","he":"למי אבי התקשר אתמול בערב?","tip":"","level":3,"fromLang":"he","exercise":49,"clip":121,"pos":2},{"en":"**Was** Avi busy last night?","he":"אבי היה עסוק אתמול בערב?","tip":"","level":1,"fromLang":"en","question":"___ Avi busy last night?","gap":"Was","options":"Did / Was / Is","exercise":50,"clip":122,"pos":0},{"en":"He **did not play** last night.","he":"הוא לא שיחק אתמול בערב.","tip":"בשלילת פעולה בעבר משתמשים ב־did not ובפועל בצורת הבסיס.","level":2,"fromLang":"he","exercise":50,"clip":123,"pos":1},{"en":"**Is** the gate open now?","he":"השער פתוח עכשיו?","tip":"","level":1,"fromLang":"he","exercise":51,"clip":124,"pos":0},{"en":"**Was** the gate open yesterday?","he":"השער היה פתוח אתמול?","tip":"","level":2,"fromLang":"he","exercise":51,"clip":125,"pos":1},{"en":"**Did** you **open** the gate yesterday?","he":"פתחת את השער אתמול?","tip":"בשתי השאלות הראשונות open הוא תיאור. בשאלה האחרונה הוא פועל.","level":3,"fromLang":"he","exercise":51,"clip":126,"pos":2}]</script>
+<script>
+'use strict';
+const byId=id=>document.getElementById(id);
+const rows=JSON.parse(byId('items').textContent);
+const stage=document.querySelector('.stage'),jump=byId('jump');
+const memoryKey='teachers:8:was-he-ready:v1';
+const controller=new URLSearchParams(location.search).has('teacherRemote');
+const levels=['','A1.2','A1.3','A2.1'],exerciseCount=51,totalSlides=360;
+const groups=new Map();
+for(const r of rows){if(!groups.has(r.exercise))groups.set(r.exercise,[]);groups.get(r.exercise).push(r)}
+const parts=[{"start":1,"last":126,"label":"חלק א׳","name":"תיאור או פעולה"},{"start":127,"last":250,"label":"חלק ב׳","name":"הווה או עבר"},{"start":251,"last":360,"label":"חזרה","name":"אם יהיה זמן"}];
+const scenes={"1":"ISRAEL  v  AUSTRIA  ·  17 NOV 2026","2":"Before the game","3":"One player  ·  Two times","4":"Two players  ·  Two times","5":"At the stadium","6":"A fast player","7":"After school","8":"Every day  ·  Yesterday","9":"At the park","10":"Today  ·  A player and a ball","11":"Yesterday  ·  One player","12":"The ball in the air","13":"A chance for Israel","14":"Two players named Peretz","15":"Half-time  ·  Short answers","16":"Two ways to ask","17":"Every week  ·  Last week","18":"A quick save","19":"The keeper  ·  Yesterday","20":"The first shot  ·  Replay","21":"The second shot  ·  Replay","22":"A close call","23":"The referee","24":"One fan  ·  Many fans","25":"One fan  ·  Many fans","26":"One more chance","27":"The clock","28":"Five more minutes","29":"The last few minutes","30":"One last question","31":"Before school","32":"The school gate","33":"The school gate","34":"Yesterday at seven","35":"In class","36":"A quiet class?","37":"Lunchtime","38":"Hungry or not?","39":"The last apple","40":"At the bus stop","41":"The weather","42":"A wet bag","43":"At home","44":"Music at home","45":"A short answer","46":"After school","47":"A long day","48":"The bedroom","49":"A phone call","50":"A busy evening","51":"Back at the gate"};
+const labels={"2":[],"3":["Present","Past"],"4":["Present","Past"],"5":[],"6":["Description","Action"],"7":[],"8":["Present","Past"],"9":[],"10":[],"11":[],"12":["Description","Action"],"13":[],"14":[],"15":[],"16":["Present","Past"],"17":["Present","Past"],"18":[],"20":[],"21":[],"22":[],"23":[],"24":[],"25":[],"27":[],"28":[],"29":[],"30":[],"31":["Present","Past"],"32":[],"33":[],"34":[],"35":[],"37":[],"39":[],"42":[],"43":["Present","Past"],"44":[],"46":[],"47":[],"49":[],"51":[]};
+const moments={"8":["DESCRIPTION  ·  ACTION","Today","He **is** fast.","He **runs** fast.","איך הוא? מה הוא עושה?","wa17"],"15":["HALF-TIME  ·  FOUR QUESTIONS","Now and Then","**Was** he ready?","**Did** he **play**?","בהווה ובעבר, איך מתארים את השחקן ואיך שואלים מה הוא עושה?","y4"],"30":["REVIEW","חזרה – אם יהיה זמן","**Is** it cold today?","**Was** it cold yesterday?","חפשו את רמז הזמן. מה משתנה בשאלה?",""],"51":["ONE WORD  ·  TWO JOBS","Open","**Was** the gate **open**?","**Did** you **open** the gate?","מה היה מצב השער? איזו פעולה עשיתם?",""]};
+const photos={"kern16":{"src":"https://sportpictures.at/2026/11/israel-oesterreich-17-11-2026","credit":"Wolfgang Kern / Sportpictures.at","url":"https://sportpictures.at/wp-content/uploads/2026/11/Israel-Oesterreich-17112026-16-1024x683.jpg"},"kern22":{"src":"https://sportpictures.at/2026/11/israel-oesterreich-17-11-2026","credit":"Wolfgang Kern / Sportpictures.at","url":"https://sportpictures.at/wp-content/uploads/2026/11/Israel-Oesterreich-17112026-22-1024x683.jpg"},"kern27":{"src":"https://sportpictures.at/2026/11/israel-oesterreich-17-11-2026","credit":"Wolfgang Kern / Sportpictures.at","url":"https://sportpictures.at/wp-content/uploads/2026/11/Israel-Oesterreich-17112026-27-1024x683.jpg"},"laola":{"src":"https://www.laola1.com/en/editorial-tree/football/austria-national-team/a-team/match-report/sb-isr-aut-1711/","credit":"GEPA · LAOLA1","url":"https://www.laola1.com/storage/files/01/a1/eb/68-a211-7158-91bd-80e7035beabb.1280x720.jpg?v=1"},"orf2":{"src":"https://sport.orf.at/stories/3165057/","credit":"Bernadett Szabo / Reuters · ORF","url":"https://assets.orf.at/mims/2026/47/95/crops/w=1280,q=90/3253451_bigpicture_1262995_fus_nations_league_isr_aut_match_body_r.jpg?s=1a505a893b9b774cf7b5d85dd93a3a90495b8cf4"},"s29":{"src":"https://playbyplay.sport5.co.il/?FLNum=135&GameID=150026","credit":"אודי ציטיאט · ערוץ הספורט","url":"https://www.sport5.co.il/files/9/size475x318/196139.jpg"},"s42":{"src":"https://playbyplay.sport5.co.il/?FLNum=135&GameID=150026","credit":"אודי ציטיאט · ערוץ הספורט","url":"https://www.sport5.co.il/files/8/size475x318/196138.jpg"},"s63":{"src":"https://playbyplay.sport5.co.il/?FLNum=135&GameID=150026","credit":"אודי ציטיאט · ערוץ הספורט","url":"https://www.sport5.co.il/files/2/size475x318/196132.jpg"},"s80":{"src":"https://playbyplay.sport5.co.il/?FLNum=135&GameID=150026","credit":"אודי ציטיאט · ערוץ הספורט","url":"https://www.sport5.co.il/Sip_Storage/FILES/0/size624x514/1806920.jpg"},"s83":{"src":"https://playbyplay.sport5.co.il/?FLNum=135&GameID=150026","credit":"אודי ציטיאט · ערוץ הספורט","url":"https://www.sport5.co.il/Sip_Storage/FILES/6/size624x514/1806926.jpg"},"wa10":{"src":"https://sports.walla.co.il/item/3876540","credit":"אודי ציטיאט · Walla Sport","url":"https://images.wcdn.co.il/f_auto,q_auto,w_1200,t_54/4/1/2/0/4120201-46.jpg"},"wa11":{"src":"https://sports.walla.co.il/item/3876540","credit":"Reuters · Walla Sport","url":"https://images.wcdn.co.il/f_auto,q_auto,w_1200,t_54/4/1/2/0/4120165-46.jpg"},"wa12":{"src":"https://sports.walla.co.il/item/3876540","credit":"Reuters · Walla Sport","url":"https://images.wcdn.co.il/f_auto,q_auto,w_1200,t_54/4/1/2/0/4120168-46.jpg"},"wa13":{"src":"https://sports.walla.co.il/item/3876540","credit":"אודי ציטיאט · Walla Sport","url":"https://images.wcdn.co.il/f_auto,q_auto,w_1200,t_54/4/1/2/0/4120200-46.jpg"},"wa14":{"src":"https://sports.walla.co.il/item/3876540","credit":"אודי ציטיאט · Walla Sport","url":"https://images.wcdn.co.il/f_auto,q_auto,w_1200,t_54/4/1/2/0/4120199-46.jpg"},"wa15":{"src":"https://sports.walla.co.il/item/3876540","credit":"אודי ציטיאט · Walla Sport","url":"https://images.wcdn.co.il/f_auto,q_auto,w_1200,t_54/4/1/2/0/4120207-46.jpg"},"wa16":{"src":"https://sports.walla.co.il/item/3876540","credit":"אודי ציטיאט · Walla Sport","url":"https://images.wcdn.co.il/f_auto,q_auto,w_1200,t_54/4/1/2/0/4120212-46.jpg"},"wa17":{"src":"https://sports.walla.co.il/item/3876540","credit":"אודי ציטיאט · Walla Sport","url":"https://images.wcdn.co.il/f_auto,q_auto,w_1200,t_54/4/1/2/0/4120188-46.jpg"},"wa18":{"src":"https://sports.walla.co.il/item/3876540","credit":"אודי ציטיאט · Walla Sport","url":"https://images.wcdn.co.il/f_auto,q_auto,w_1200,t_54/4/1/2/0/4120240-46.jpg"},"wa19":{"src":"https://sports.walla.co.il/item/3876540","credit":"Reuters · Walla Sport","url":"https://images.wcdn.co.il/f_auto,q_auto,w_1200,t_54/4/1/2/0/4120198-46.jpg"},"wa20":{"src":"https://sports.walla.co.il/item/3876540","credit":"Reuters · Walla Sport","url":"https://images.wcdn.co.il/f_auto,q_auto,w_1200,t_54/4/1/2/0/4120226-46.jpg"},"wa21":{"src":"https://sports.walla.co.il/item/3876540","credit":"אודי ציטיאט · Walla Sport","url":"https://images.wcdn.co.il/f_auto,q_auto,w_1200,t_54/4/1/2/0/4120245-46.jpg"},"wa3":{"src":"https://sports.walla.co.il/item/3876540","credit":"Reuters · Walla Sport","url":"https://images.wcdn.co.il/f_auto,q_auto,w_1200,t_54/4/1/2/0/4120166-46.jpg"},"walla1":{"src":"https://sports.walla.co.il/item/3876540","credit":"Attila Kisbenedek / AFP via Getty Images · Walla Sport","url":"https://images.wcdn.co.il/f_auto,q_auto,w_1200,t_54/4/1/2/0/4120203-46.jpg"},"y0":{"src":"https://www.ynet.co.il/sport/israelisoccer/article/rjiequkagg","credit":"Attila Kisbenedek / AFP via Ynet","url":"https://ynet-pic1.yit.co.il/picserver6/crop_images/2026/11/17/BJllF4q0Me/BJllF4q0Me_0_0_3000_2000_0_x-large.jpg"},"y1":{"src":"https://www.ynet.co.il/sport/israelisoccer/article/rjiequkagg","credit":"Attila Kisbenedek / AFP via Ynet","url":"https://ynet-pic1.yit.co.il/picserver6/crop_images/2026/11/17/r1uizEc0Ge/r1uizEc0Ge_0_0_3000_2000_0_x-large.jpg"},"y2":{"src":"https://www.ynet.co.il/sport/israelisoccer/article/rjiequkagg","credit":"Attila Kisbenedek / AFP via Ynet","url":"https://ynet-pic1.yit.co.il/picserver6/crop_images/2026/11/17/rJkBMNqRfl/rJkBMNqRfl_0_0_3000_2000_0_x-large.jpg"},"y3":{"src":"https://www.ynet.co.il/sport/israelisoccer/article/rjiequkagg","credit":"Attila Kisbenedek / AFP via Ynet","url":"https://ynet-pic1.yit.co.il/picserver6/crop_images/2026/11/17/HJTBU4q0fe/HJTBU4q0fe_0_0_3000_1998_0_x-large.jpg"},"y4":{"src":"https://www.ynet.co.il/sport/israelisoccer/article/rjiequkagg","credit":"Attila Kisbenedek / AFP via Ynet","url":"https://ynet-pic1.yit.co.il/picserver6/crop_images/2026/11/17/r1giklScRMe/r1giklScRMe_0_0_3000_2000_0_x-large.jpg"},"y5":{"src":"https://www.ynet.co.il/sport/israelisoccer/article/rjiequkagg","credit":"Attila Kisbenedek / AFP via Ynet","url":"https://ynet-pic1.yit.co.il/picserver6/crop_images/2026/11/17/SkObGE5Rfx/SkObGE5Rfx_0_0_3000_1875_0_x-large.jpg"}};
+const broadcast=[{"id":1,"n":1,"t":"00:00","pic":"orf2","tag":"Debrecen  ·  Hungary","en":"Israel and Austria **are** on the field.","he":"ישראל ואוסטריה **על המגרש**.","score":"0-0","slide":5},{"id":2,"n":1,"t":"00:00","pic":"wa3","tag":"Anthem","en":"The players **sing** the anthem.","he":"השחקנים **שרים** את ההמנון.","score":"0-0","slide":7},{"id":3,"n":2,"t":"00:00","pic":"y5","tag":"Before kick-off","en":"**Are** they ready?","he":"**האם** הם מוכנים?","score":"0-0","slide":15},{"id":4,"n":2,"t":"00:00","pic":"y1","tag":"Kick-off","en":"Here we **go**!","he":"**מתחילים**!","score":"0-0","slide":17},{"id":5,"n":3,"t":"05:30","pic":"wa12","tag":"Corner","en":"Austria **has** a corner.","he":"אוסטריה **זוכה בקרן**.","score":"0-0","slide":23},{"id":6,"n":3,"t":"05:48","pic":"wa11","tag":"Close!","en":"The ball **goes over** the goal!","he":"הכדור **עובר מעל** השער!","score":"0-0","slide":25},{"id":7,"n":4,"t":"14:32","pic":"wa17","tag":"Israel","en":"Israel **moves** forward.","he":"ישראל **מתקדמת**.","score":"0-0","slide":31},{"id":8,"n":4,"t":"14:50","pic":"wa14","tag":"A chance","en":"The shot **misses** the goal.","he":"הבעיטה **מחטיאה** את השער.","score":"0-0","slide":33},{"id":9,"n":5,"t":"23:42","pic":"y2","tag":"Austria","en":"The ball **goes** across the goal.","he":"הכדור **חולף** לרוחב השער.","score":"0-0","slide":41},{"id":10,"n":6,"t":"28:22","pic":"y3","tag":"Israel","en":"Dor **gets** the ball.","he":"דור **מקבל** את הכדור.","score":"0-0","slide":47},{"id":11,"n":6,"t":"28:44","pic":"wa19","tag":"Defence","en":"A player **stops** him.","he":"שחקן **עוצר** אותו.","score":"0-0","slide":49},{"id":12,"n":7,"t":"31:28","pic":"laola","tag":"Austria","en":"Laimer **shoots**!","he":"ליימר **בועט**!","score":"0-0","slide":57},{"id":13,"n":7,"t":"31:47","pic":"wa11","tag":"So close!","en":"The ball **hits** the bar!","he":"הכדור **פוגע** במשקוף!","score":"0-0","slide":59},{"id":14,"n":8,"t":"32:31","pic":"wa14","tag":"Other end","en":"Now Israel **has** a chance.","he":"עכשיו לישראל **יש** הזדמנות.","score":"0-0","slide":66},{"id":15,"n":8,"t":"32:47","pic":"y1","tag":"A save","en":"The Austrian keeper **saves** the shot.","he":"השוער האוסטרי **עוצר** את הבעיטה.","score":"0-0","slide":68},{"id":16,"n":9,"t":"33:36","pic":"kern16","tag":"Austria","en":"Austria **tries** again.","he":"אוסטריה **מנסה** שוב.","score":"0-0","slide":76},{"id":17,"n":9,"t":"33:51","pic":"s80","tag":"Another save","en":"Daniel **stops** the ball.","he":"דניאל **עוצר** את הכדור.","score":"0-0","slide":78},{"id":18,"n":10,"t":"34:12","pic":"wa10","tag":"The fans","en":"**Are** the fans quiet?","he":"**האם** האוהדים שקטים?","score":"0-0","slide":84},{"id":19,"n":11,"t":"35:05","pic":"s63","tag":"Israel","en":"The coach **watches**.","he":"המאמן **צופה** במשחק.","score":"0-0","slide":92},{"id":20,"n":12,"t":"35:26","pic":"s42","tag":"On the right","en":"Dasa **sends** the ball high.","he":"דסה **מגביה** את הכדור.","score":"0-0","slide":98},{"id":21,"n":13,"t":"35:33","pic":"s42","tag":"Israel","en":"Is the ball too high for Dor?","he":"האם הכדור גבוה מדי בשביל דור? לא.","reply":"No, it **is not**.","level":1,"score":"0-0","slide":104},{"id":22,"n":13,"t":"35:36","pic":"walla1","tag":"Israel","en":"Dor Peretz **scores**!","he":"דור פרץ **מבקיע**!","goal":true,"score":"1-0","slide":106},{"id":23,"n":13,"t":"35:36","pic":"y0","tag":"Replay","en":"What a **kick**!","he":"איזו **בעיטה**!","score":"1-0","slide":108},{"id":24,"n":14,"t":"35:55","pic":"y4","tag":"Israel","en":"Dor and his friends **celebrate**.","he":"דור וחבריו **חוגגים**.","score":"1-0","slide":116},{"id":25,"n":14,"t":"38:42","pic":"s80","tag":"Double save","en":"Daniel **saves** two shots!","he":"דניאל **עוצר** שתי בעיטות!","score":"1-0","slide":118},{"id":26,"n":15,"t":"45:00","pic":"wa15","tag":"Half-time","en":"Israel **is** one goal ahead.","he":"ישראל **מובילה** בשער אחד.","score":"1-0","slide":125},{"id":27,"n":16,"t":"45:00","pic":"wa16","tag":"Second half","en":"Austria **changes** three players.","he":"אוסטריה **מחליפה** שלושה שחקנים.","score":"1-0","slide":131},{"id":28,"n":17,"t":"51:33","pic":"wa12","tag":"Pressure","en":"Austria **attacks** again.","he":"אוסטריה **תוקפת** שוב.","score":"1-0","slide":137},{"id":29,"n":17,"t":"52:36","pic":"s83","tag":"Israel","en":"Israel **makes** a change.","he":"ישראל **מבצעת** חילוף.","score":"1-0","slide":139},{"id":30,"n":18,"t":"59:29","pic":"kern27","tag":"Chance","en":"Austria **gets** another chance.","he":"אוסטריה **מקבלת** הזדמנות נוספת.","score":"1-0","slide":147},{"id":31,"n":18,"t":"59:45","pic":"s80","tag":"A save","en":"Daniel **saves** it!","he":"דניאל **מציל**!","score":"1-0","slide":149},{"id":32,"n":19,"t":"61:11","pic":"kern16","tag":"Austria","en":"Another **shot** from Austria!","he":"עוד **בעיטה** של אוסטריה!","score":"1-0","slide":155},{"id":33,"n":20,"t":"61:20","pic":"s80","tag":"First shot","en":"Daniel **stopped** the first shot.","he":"דניאל **עצר** את הבעיטה הראשונה.","score":"1-0","slide":163},{"id":34,"n":20,"t":"61:21","pic":"kern27","tag":"The first shot","en":"Did Daniel catch the ball?","he":"האם דניאל תפס את הכדור? לא.","reply":"No, he **did not**.","level":2,"score":"1-0","slide":165},{"id":35,"n":20,"t":"61:22","pic":"wa18","tag":"Austria","en":"Austria **scores** on the second shot!","he":"אוסטריה **מבקיעה** בבעיטה השנייה!","goal":true,"score":"1-1","slide":167},{"id":36,"n":21,"t":"62:15","pic":"s29","tag":"All level","en":"The score **is** one–one.","he":"התוצאה **היא** אחת–אחת.","score":"1-1","slide":173},{"id":37,"n":22,"t":"65:08","pic":"wa12","tag":"Corner","en":"Austria **takes** a corner.","he":"אוסטריה **מרימה** כדור קרן.","score":"1-1","slide":181},{"id":38,"n":22,"t":"65:14","pic":"wa19","tag":"Austria","en":"Do the players in white have the ball?","he":"האם הכדור אצל השחקנים בלבן? כן.","reply":"Yes, they **do**.","level":2,"score":"1-1","slide":183},{"id":39,"n":22,"t":"65:15","pic":"kern22","tag":"VAR check","en":"The ball **is in** the net again!","he":"הכדור שוב **ברשת**!","pending":true,"score":"1-1","slide":185},{"id":40,"n":22,"t":"65:38","pic":"wa20","tag":"Video check","en":"Was the player offside?","he":"האם השחקן היה בנבדל? כן.","reply":"Yes, he **was**.","level":2,"score":"1-1","slide":187},{"id":41,"n":22,"t":"65:58","pic":"wa20","tag":"No goal","en":"The goal **does not count**!","he":"השער **נפסל**!","decision":true,"score":"1-1","slide":189},{"id":42,"n":23,"t":"70:44","pic":"kern27","tag":"Close!","en":"Austria **misses** a chance.","he":"אוסטריה **מחמיצה** הזדמנות.","score":"1-1","slide":197},{"id":43,"n":24,"t":"74:44","pic":"y2","tag":"Defence","en":"Israel **stops** another shot.","he":"ישראל **עוצרת** עוד בעיטה.","score":"1-1","slide":203},{"id":44,"n":25,"t":"76:40","pic":"s63","tag":"New players","en":"Two players **come** on for Israel.","he":"שני שחקנים **נכנסים** לשחק בנבחרת ישראל.","score":"1-1","slide":211},{"id":45,"n":26,"t":"82:43","pic":"y1","tag":"Corner","en":"Another corner **for Israel**!","he":"עוד קרן **לישראל**!","score":"1-1","slide":217},{"id":46,"n":27,"t":"87:32","pic":"wa16","tag":"Danger","en":"Israel **blocks** a header.","he":"ישראל **חוסמת** נגיחה.","score":"1-1","slide":225},{"id":47,"n":28,"t":"90:00","pic":"wa13","tag":"Added time","en":"**Five** more minutes!","he":"עוד **חמש** דקות!","score":"1-1","slide":231},{"id":48,"n":29,"t":"91:51","pic":"y1","tag":"Corner","en":"Israel **wins** a corner.","he":"ישראל **זוכה** בקרן.","score":"1-1","slide":237},{"id":49,"n":29,"t":"92:34","pic":"wa10","tag":"One more","en":"Another **corner** for Israel!","he":"עוד **קרן** לישראל!","score":"1-1","slide":239},{"id":50,"n":30,"t":"94:18","pic":"y2","tag":"Last chance","en":"Israel **blocks** a shot!","he":"ישראל **חוסמת** בעיטה!","score":"1-1","slide":245},{"id":51,"n":30,"t":"94:49","pic":"kern27","tag":"Last seconds","en":"Israel **stops** a header too!","he":"ישראל **עוצרת** גם נגיחה!","score":"1-1","slide":247},{"id":52,"n":30,"t":"95:00","pic":"wa21","tag":"Full-time","en":"It **ends** in a draw. One–one!","he":"המשחק **מסתיים** בתיקו. אחת–אחת!","score":"1-1","slide":249}];
+document.documentElement.style.setProperty('--cover','url("'+photos.y5.url+'")');
+document.documentElement.style.setProperty('--fallback','url("'+photos.orf2.url+'")');
+const questionSets=Object.keys(labels).map(Number);
+const forms={7:'Does + Dan + play …?',9:'Did + Dan + play …?',16:'are  →  were',17:'do / does  →  did',20:'stopped  →  Did he stop …?'};
+function el(tag,cls,txt){const n=document.createElement(tag);n.className=cls;if(txt!=null)n.textContent=txt;return n}
+function textLine(raw,lang='en',cls='sentence',mark=true) {
+ const line=el('p',cls);line.lang=lang;line.dir=lang==='he'?'rtl':'ltr';
+ raw.split('**').forEach((s,i)=>line.append(i%2&&mark?el('mark','learning-highlight',s):s));
+ return line;
+}
+function gapLine(r,cls){
+ const line=textLine(r.question,'en',cls);
+ const node=[...line.childNodes].find(c=>c.nodeType===3&&c.data.includes('___'));
+ const [left,right]=node.data.split('___');
+ const space=el('span','gap',r.gap);
+ space.setAttribute('aria-hidden','true');node.replaceWith(left,space,right);
+ return line;
+}
+
+function promptText(r,stack){
+ if(r.fix)return 'מצאו את הטעות ותקנו את המשפט';
+ if(r.options)return 'בחרו את ההשלמה הנכונה';
+ if(r.clip===1)return 'תרגמו לעברית';
+ if(r.clip===2)return 'תרגמו לעברית';
+ if(r.fromLang==='he')return r.en.endsWith('?')?'שאלו באנגלית':'אמרו באנגלית';
+ return stack&&r.pos?'תרגמו לעברית את השורה החדשה':'תרגמו לעברית'
+}
+function sentenceSlide(r,reveal){
+ const n=r.exercise,g=groups.get(n),stack=n in labels;
+ const quiz=!!r.question,fromHebrew=!quiz&&r.fromLang==='he';
+ const slide=el('section','slide exercise'+(r.clip===1?' cover':'')+(stack?' cumulative':'')+(r.en.length>47?' lengthy':''));
+ slide.dataset.exercise=n;slide.dataset.task=r.clip;slide.dataset.pair=stack?'g'+n:'p'+r.clip;
+ slide.dataset.state=reveal?'answer':'prompt';slide.dataset.kind=r.fix?'correct':quiz?'complete':fromHebrew?'produce':'model';
+ const frame=el('div','frame'),slot=el('div','answer-slot');
+ const heading=el('div','context',scenes[n]);heading.lang='en';heading.dir='ltr';frame.append(heading);
+ if(r.clip===1)credit('y5',slide);
+ const cue=textLine(promptText(r,stack),'he','prompt',false);frame.append(cue);
+ if(stack){
+   const grid=el('div','question-build compact-question');
+   for(const entry of g){
+     const current=entry===r,prior=entry.pos<r.pos;
+     const line=el('div','question-build-line'+(prior?' prior':''));
+     const cloze=current&&quiz&&!reveal;
+     let raw=entry.en;
+     // Track the same verb across the statement and both questions, without exposing future rows.
+     const emphasize=true;
+     const sent=cloze?gapLine(r,'stack-text'):textLine(raw,'en','stack-text',emphasize);
+     line.append(sent);
+     const tag=labels[n][entry.pos];
+     if(tag)line.append(el('small','time-label',tag));
+     if(entry.pos>r.pos||current&&fromHebrew&&!reveal)line.setAttribute('aria-hidden','true');
+     grid.append(line);
+   }
+   frame.append(grid);
+   if(quiz&&!reveal)slot.append(textLine(r.options,'en','choices'));
+   else if(fromHebrew||reveal)slot.append(textLine(r.he,'he','sentence',!reveal));
+   else slot.setAttribute('aria-hidden','true');
+ }else if(quiz){
+   frame.append(reveal?textLine(r.en):r.fix?textLine(r.question):gapLine(r,'sentence'));
+   if(!reveal&&r.options)slot.append(textLine(r.options,'en','choices'));
+   else if(reveal)slot.append(textLine(r.he,'he','sentence',false));
+   else slot.setAttribute('aria-hidden','true')
+ }else{
+   frame.append(textLine(fromHebrew?r.he:r.en,r.fromLang,'sentence',!fromHebrew||!reveal));
+   if(reveal)slot.append(textLine(fromHebrew?r.en:r.he,fromHebrew?'en':'he','sentence',fromHebrew));
+   else slot.setAttribute('aria-hidden','true')
+ }
+ if(reveal&&r.tip){
+  const t=el('p','tip');
+  for(const word of r.tip.split(/([a-zA-Z]+(?: [a-zA-Z]+)*)/))t.append(/[A-Za-z]/.test(word)?el('bdi','',word):word);
+  slot.append(t)
+ }
+ if(reveal&&forms[n]&&r.pos===g.length-1)slot.append(textLine(forms[n],'en','formula',false));
+ frame.append(slot);slide.append(frame);return slide
+}
+function credit(key,parent){
+ const p=photos[key],a=el('a','mediaBy',p.credit);
+ a.href=p.src;a.rel='noopener noreferrer';a.target='_blank';a.dir='auto';
+ parent.append(a)
+}
+function poster(n){
+ const [kind,title,first,second,note,pic]=moments[n];
+ const s=el('section','slide poster'+(pic&&n!==15?' panelPic':''));
+ s.dataset.exercise=n;s.dataset.poster=n;
+ const frame=el('div','frame');frame.dir='ltr';
+ frame.append(textLine(kind,'en','sport'),textLine(title,n===30?'he':'en','hour'));
+ if(n===15){
+  const table=el('div','summary');
+  table.append(el('b','',''),el('b','col','Description · תיאור'),el('b','col','Action · פעולה'));
+  for(const [time,state,act] of [['Present','**Is** he ready?','**Does** he **play**?'],['Past',first,second]]){
+   table.append(el('div','ruleline'),el('b','',time),textLine(state,'en','stateLine'),textLine(act,'en','actionLine'))
+  }
+  frame.append(table)
+ }else frame.append(textLine(first,'en','call'),textLine(second,'en','call'));
+ if(pic&&n!==15){s.style.setProperty('--art','url("'+photos[pic].url+'")');credit(pic,s)}
+ frame.append(textLine(note,'he','sportNote'));s.append(frame);
+ return s
+}
+const episodeIndex=new Map();
+for(const cut of broadcast){
+ if(!episodeIndex.has(cut.n))episodeIndex.set(cut.n,[]);
+ episodeIndex.get(cut.n).push(cut)
+}
+function flag(team){
+ const holder=el('span','tv-flag');holder.setAttribute('role','img');
+ holder.setAttribute('aria-label',team==='ISR'?'Israel':'Austria');
+ const base='<svg width="100%" height="100%" viewBox="0 0 110 80" preserveAspectRatio="none" aria-hidden="true"><rect width="110" height="80" fill="white"/>';
+ holder.innerHTML=base+(team==='ISR'?'<path stroke="#0640a6" stroke-width="10" d="M0 12H110M0 68H110"/><path d="M55 21 38.55 49.5H71.45Z M55 59 38.55 30.5H71.45Z" fill="none" stroke="#0640a6" stroke-width="3.4"/>':'<path fill="#ed2939" d="M0 0h110v26.67H0zM0 53.33h110V80H0z"/>')+'</svg>';
+ return holder
+}
+function broadcastSlide(c,reveal){
+ const s=el('section','slide broadcast');s.dir='ltr';
+ Object.assign(s.dataset,{exercise:c.n,match:c.id,state:reveal?'answer':'prompt',score:c.score,kind:c.tag,time:c.t,shot:c.pic});
+ const frame=el('div','frame');
+ const photo=el('div','tv-photo');
+ photo.style.backgroundImage='url("'+photos[c.pic].url+'"),var(--fallback)';
+ photo.style.setProperty('--focal',({wa11:'38%',wa3:'35%',wa20:'29%',wa18:'28%',y4:'32%',y5:'30%',s80:'28%',wa21:'30%',laola:'40%',y1:'48%',wa17:'37%'})[c.pic]||'35%');
+ photo.setAttribute('aria-hidden','true');
+ const shade=el('div','tv-shade');
+ const top=el('div','tv-bar'),graphic=el('div','tv-bug'),score=el('div','tv-score');
+ const side1=el('span','side white'),side2=el('span','side orange');
+ side1.append(flag('ISR'),el('b','','ISR'));side2.append(el('b','','AUT'),flag('AUT'));
+ const tally=el('span','tv-tally');tally.append(el('b','',c.score[0]),el('span','','–'),el('b','',c.score[2]));
+ score.append(side1,tally,side2);
+ const tick=el('div','tv-clock'),time=el('span','clock-value',c.t);
+ tick.setAttribute('aria-live','off');tick.title='שעון המחשה לפי דקות המשחק המדווחות';tick.append(time);
+ const ht=c.tag==='Half-time',ft=c.tag==='Full-time',replay=c.tag==='Replay';
+ if(c.t>='90:00'&&!ft)tick.append(el('b','clock-extra','+5'));
+ if(ht||ft)tick.append(el('b','clock-extra',ft?'FT':'HT'));
+ graphic.append(score,tick);
+ graphic.setAttribute('aria-label','Israel '+c.score[0]+' · Austria '+c.score[2]+' · '+c.t);
+ const ident=el('div','tv-ident');
+ const signal=el('strong','tv-live',replay?'REPLAY':ft?'FT':ht?'HT':c.t.startsWith('65:')&&c.t>='65:15'?'VAR':'17 NOV 2026');ident.append(signal);
+ top.append(graphic,ident);
+ const lower=el('div','tv-lower');
+ const badge=el('div','tv-badge',c.goal?'GOAL!    '+c.tag.toUpperCase():c.tag.toUpperCase());
+ const txt=el('div','tv-copy');
+ const he=textLine(c.he,'he','tv-he');
+ if(!reveal)he.setAttribute('aria-hidden','true');
+ txt.append(textLine(c.en,'en','tv-en'),he);
+ if(c.reply){
+  s.classList.add('tv-answer');
+  const reply=textLine(c.reply,'en','shortReply');
+  if(!reveal)reply.setAttribute('aria-hidden','true');
+  txt.insertBefore(reply,he)
+ }
+ lower.append(badge,txt);
+ if(c.goal)s.classList.add('tv-goal');
+ if(c.pending)s.classList.add('tv-pending');
+ if(replay)s.classList.add('tv-replay');
+ if(ft)s.classList.add('tv-end');
+ const windowBox=el('div','tv-window');windowBox.append(photo,shade);frame.append(top,windowBox,lower);s.append(frame);credit(c.pic,s);
+ return s
+}
+let matchTimer,liveCut,liveClock;
+function setBroadcast(s){
+ const c=broadcast[Number(s.dataset.match)-1];document.body.classList.toggle('match-mode',!!c);
+ document.body.classList.toggle('shortAnswer',!!c?.reply);
+ if(c&&liveCut===c){
+  const newClock=s.querySelector('.clock-value');newClock.textContent=liveClock.textContent;
+  liveClock=newClock;return
+ }
+ clearInterval(matchTimer);liveCut=c;liveClock=null;
+ if(!c)return;
+ liveClock=s.querySelector('.clock-value');liveClock.textContent=c.t;
+ const seq=episodeIndex.get(c.n);
+ const label=byId('breakLabel');label.replaceChildren('שידור ',el('bdi','',String(seq.indexOf(c)+1)+' / '+seq.length));
+ const next=broadcast[c.id];
+ if(!next||c.reply||['Full-time','Replay','Half-time','Anthem','Before kick-off','Debrecen  ·  Hungary'].includes(c.tag))return;
+ const seconds=t=>Number(t.slice(0,2))*60+Number(t.slice(3));
+ let at=seconds(c.t);const stop=Math.min(seconds(next.t)-1,at+14,Math.floor(at/60)*60+59);
+ if(stop<=at||controller)return;
+ matchTimer=setInterval(()=>{
+  if(at>=stop){clearInterval(matchTimer);return}
+  if(document.hidden)return;
+  ++at;liveClock.textContent=String(Math.floor(at/60)).padStart(2,'0')+':'+String(at%60).padStart(2,'0');
+ },1000)
+}
+function addSlide(s){s.id='slide-'+(stage.children.length+1);s.hidden=true;stage.append(s)}
+for(const [n,g] of groups){
+ for(const r of g)for(const reveal of [false,true])addSlide(sentenceSlide(r,reveal));
+ if(moments[n]&&n!==30)addSlide(poster(n));
+ for(const cut of episodeIndex.get(n)||[]){
+  addSlide(broadcastSlide(cut,false));addSlide(broadcastSlide(cut,true))
+ }
+ if(n===30)addSlide(poster(n))
+}
+for(const part of parts)jump.add(new Option(part.label+'  ·  '+part.name,String(part.start)));
+const exercises=document.createElement('optgroup');exercises.label='מעבר לתרגיל';
+for(const n of groups.keys()){
+ const s=stage.querySelector('.exercise[data-exercise="'+n+'"]');
+ exercises.append(new Option('תרגיל '+n+'  ·  '+scenes[n],s.id.slice(6)))
+}
+jump.append(exercises);
+const telecast=document.createElement('optgroup');telecast.label='ישראל מול אוסטריה · רגעי המשחק';
+for(const [i,name] of [[1,'טקס הפתיחה'],[4,'שריקת הפתיחה'],[21,'דקה 36 · שאלת הכיתה'],[26,'מחצית'],[34,'דקה 62 · שאלת הכיתה'],[38,'דקה 66 · שאלת הכיתה'],[40,'בדיקת וידאו'],[47,'תוספת זמן'],[52,'שריקת הסיום']]){
+ telecast.append(new Option(name,broadcast[i-1].slide))
+}
+jump.append(telecast);
+jump.onchange=()=>{location.hash='slide-'+jump.value;jump.blur()};
+if(!controller&&!location.hash){
+ try{
+  const saved=Number(localStorage.getItem(memoryKey));
+  if(Number.isInteger(saved)&&saved>1&&saved<=totalSlides)history.replaceState(null,'','#slide-'+saved)
+ }catch{}
+}
+document.addEventListener('keydown',e=>{
+ if(e.target.closest?.('select,input,textarea'))return;
+ if(['ArrowRight','ArrowLeft'].includes(e.key)||(e.repeat&&['ArrowDown','ArrowUp',' '].includes(e.key)))e.stopImmediatePropagation();
+},true);
+let startTouch=null;
+stage.addEventListener('touchstart',e=>{startTouch=e.touches.length===1?e.touches[0]:null},{capture:true,passive:true});
+stage.addEventListener('touchmove',e=>{if(e.touches.length!==1)startTouch=null},{passive:true});
+stage.addEventListener('touchend',e=>{
+ const end=e.changedTouches[0];
+ if(!startTouch||!end||Math.abs(end.clientX-startTouch.clientX)>Math.abs(end.clientY-startTouch.clientY))e.stopImmediatePropagation();
+ startTouch=null;
+},{capture:true,passive:true});
+stage.addEventListener('wheel',e=>{if(Math.abs(e.deltaX)>Math.abs(e.deltaY))e.stopImmediatePropagation()},{capture:true,passive:true});
+</script>
+<script src="../../shared/deck/standard.js?v=20261217"></script>
+<script>
+const statusBox=byId('status');let active=null,noticeTimer;
+function notice(text){
+ clearTimeout(noticeTimer);statusBox.textContent=text;statusBox.hidden=false;
+ noticeTimer=setTimeout(()=>statusBox.hidden=true,3600)
+}
+function sync(){
+ const s=document.querySelector('.slide.active');if(!s)return;
+ const current=Number(s.id.slice(6)), part=parts.find(p=>current<=p.last);
+ const exercise=s.dataset.exercise;
+ document.querySelector('.progress-fill').style.width=(100*Number(exercise)/exerciseCount)+'%';
+ if(active===s)return;
+ byId('exerciseNumber').textContent=exercise+' / '+exerciseCount;
+ active=s;statusBox.hidden=true;
+
+ const poster=Boolean(s.dataset.poster);setBroadcast(s);if(poster)byId('breakLabel').textContent=s.dataset.poster==='30'?'חזרה':'סיכום';
+ document.body.classList.toggle('poster-mode',poster);
+ byId('cycleBox').hidden=false;
+ byId('cycleBox').firstElementChild.textContent=part.label;
+ byId('cycleNum').textContent='';
+ jump.value=part.start;byId('repeat').hidden=current!==totalSlides;
+ if(!controller)try{localStorage.setItem(memoryKey,String(current))}catch{}
+ byId('counter').textContent=current+' / '+totalSlides;
+ const signal=byId('signal');
+ const row=rows[Number(s.dataset.task)-1],cut=broadcast[Number(s.dataset.match)-1];
+ const level=row?.level||cut?.level||0;
+ byId('level').textContent=levels[level];signal.dataset.level=level;
+ if(level)signal.setAttribute('aria-label','רמת המשימה '+levels[level]);
+ else signal.removeAttribute('aria-label')
+}
+new MutationObserver(sync).observe(stage,{attributes:true,attributeFilter:['class'],subtree:true});
+// Keep the next event ready when the teacher advances.
+const loadedPhotos=new Map();
+function preload(key){
+ if(!key||loadedPhotos.has(key))return;
+ const item=new Image();item.referrerPolicy='no-referrer';item.decoding='async';item.src=photos[key].url;loadedPhotos.set(key,item)
+}
+for(const key of ['walla1','wa18','kern22','wa20','orf2','wa3'])preload(key);
+window.addEventListener('load',()=>{for(const key of Object.keys(photos))preload(key)},{once:true});
+byId('share').onclick=async()=>{
+ const u=new URL(location.href);u.hash=active.id;u.searchParams.delete('teacherRemote');
+ try{await navigator.clipboard.writeText(u.href);notice('הקישור לשקף הועתק')}
+ catch{window.prompt('העתקת קישור לשקף',u.href)}
+};
+function remote(){
+ const btn=byId('qrLaunch');if(btn.disabled)return;btn.disabled=true;
+ const js=document.createElement('script');js.src='../../shared/phone-remote/remote.js?v=20261217';
+ js.onload=()=>{
+   const root=byId('teachers-qr-remote-host')?.shadowRoot;
+   if(!root){btn.disabled=false;return}
+   btn.hidden=true;
+   if(!controller)root.getElementById('launch')?.click()
+ };
+ js.onerror=()=>{btn.disabled=false;notice('לא ניתן לטעון את השלט. נסו שוב.')};document.head.append(js);
+}
+byId('qrLaunch').onclick=remote;if(controller)remote();
+sync();
+</script>
+</body>
+</html>
