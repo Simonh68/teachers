@@ -498,6 +498,25 @@ mark{white-space:nowrap}
 #fullpic .filmClock{bottom:0;top:auto;border-radius:.5em 0 0 0}
 @media(max-aspect-ratio:4/5){.filmClock{font-size:clamp(12px,3.55vw,22px)}}
 @media(max-height:530px) and (orientation:landscape){.filmClock{font-size:clamp(11px,1.7vw,15px)}}
+#voice{
+ position:absolute;z-index:7;bottom:var(--lower);right:var(--side);height:calc(var(--btn) + 4px);
+ display:flex;align-items:center;justify-content:center;gap:.42em;min-width:calc(var(--btn) + 5px);
+ padding:0 .95em;color:var(--cyan);border-radius:12px;background:var(--section);border:1px solid #36657b;
+ font:760 clamp(14px,1.23vw,19px)/1.2 var(--he);white-space:nowrap;
+}
+#voice svg{width:calc(var(--btn)*.57);height:calc(var(--btn)*.57);stroke-width:2.05}
+#voice:is([data-status="playing"],[data-status="loading"]){background:var(--cyan);color:#042235;border-color:var(--cyan)}
+#voice[data-status="blocked"]{box-shadow:0 0 0 3px #55e5f533;border-color:var(--cyan)}
+#voice[data-status="ready"]{color:var(--ice)}
+#toast{white-space:normal;text-align:center;width:max-content;max-width:93vw}
+@media(max-width:680px){
+ #voice{width:calc(var(--btn) + 4px);min-width:0;padding:0;right:max(7px,env(safe-area-inset-right));border-radius:10px}
+ #voiceLabel{display:none}
+}
+@media(max-width:350px){
+ #voice{right:max(6px,env(safe-area-inset-right))}
+ nav{gap:7px}
+}
 </style>
 </head>
 <body>
@@ -516,6 +535,7 @@ mark{white-space:nowrap}
  <button id="count" dir="rtl" title="בחירת תרגיל" aria-haspopup="dialog"></button>
  <button id="next" aria-label="השקף הבא" title="השקף הבא"><svg viewBox="0 0 24 24"><path d="M12 3v18m-8-8 8 8 8-8"/></svg></button>
 </nav>
+<button type="button" id="voice" hidden dir="ltr" aria-label="השמעת ההקראה באנגלית"><svg aria-hidden="true" viewBox="0 0 24 24"></svg><span id="voiceLabel" lang="he"></span></button>
 <div class="track" dir="ltr"><div id="progress"></div></div>
 <aside id="swipe" hidden aria-hidden="true">
  <div class="gesture"><div class="hand"></div></div>
@@ -642,7 +662,7 @@ function fit(){
 }
 function show(k,save=true){
  if(!Number.isInteger(k))return;
- dismiss();index=Math.min(deck.length-1,Math.max(0,k));const d=deck[index];
+ discardVoice();dismiss();index=Math.min(deck.length-1,Math.max(0,k));const d=deck[index];
  document.body.dataset.kind=d.kind;
  document.body.toggleAttribute('data-opening',index<startPractice);
  $('rank').textContent=d.lvl?'A1.'+d.lvl:'';
@@ -655,7 +675,7 @@ function show(k,save=true){
  $('count').innerHTML=d.n?'תרגיל <bdi dir="ltr">'+d.n+' / 45</bdi>':d.film?'הסרטון':({cover:'פתיחה',word:'אוצר מילים',story:'הסיפור',model:'דוגמה',review:'15 תרגילים',finish:'סיכום',observe:'הסיפור',memory:'הסרטון'})[d.kind];
  $('next').innerHTML=index===deck.length-1?'<svg viewBox="0 0 24 24"><path d="M3 5v6h6M3 11a9 9 0 1 1 2 7"/></svg>':nextIcon;
  $('next').title=index===deck.length-1?'חזרה לפתיחה':'השקף הבא';$('next').setAttribute('aria-label',$('next').title);
- draw(d);fit();
+ draw(d);fit();scheduleVoice();
  if(save)try{history.replaceState(null,'','#slide-'+(index+1))}catch{}
  try{localStorage.setItem(key,''+(index+1))}catch{}
 }
@@ -666,6 +686,7 @@ function readHash(){
 function shift(delta){if(menu.open||zoom.open)return;if(index+delta>=0&&index+delta<deck.length)show(index+delta)}
 function go(i){if(menu.open)menu.close();if(zoom.open)zoom.close();show(i)}
 function pick(focus){
+ stopVoice();
  dismiss();const d=deck[index];
  $('num').value=index+1;
  $('choose').value=d.n||'';
@@ -675,6 +696,7 @@ function pick(focus){
  if(focus)$('choose').focus({preventScroll:true});
 }
 function enlarged(){
+ stopVoice();
  const d=deck[index];if(!d.pic)return;
  dismiss();$('fullpic').innerHTML=picture(d,true);zoom.showModal();
 }
@@ -721,7 +743,7 @@ addEventListener('hashchange',()=>{const n=readHash();if(n!==null)go(n)});
 addEventListener('keydown',e=>{
  dismiss();if(menu.open||e.altKey||e.metaKey||e.ctrlKey)return;
  if(zoom.open){if([' ','Enter'].includes(e.key)){e.preventDefault();zoom.close()}return}
- if(e.key==='Enter'&&e.target.closest('button'))return;
+ if((e.key==='Enter'||e.key===' '&&e.target===voiceButton)&&e.target.closest('button'))return;
  if(['ArrowDown','ArrowRight','PageDown',' ','Enter'].includes(e.key)){e.preventDefault();if(!e.repeat)shift(1)}
  else if(['ArrowUp','ArrowLeft','PageUp','Backspace'].includes(e.key)){e.preventDefault();if(!e.repeat)shift(-1)}
  else if(e.key==='Home')go(0);else if(e.key==='End')go(deck.length-1);else if(e.key==='g'||e.key==='G')pick(false);
@@ -747,6 +769,143 @@ document.addEventListener('wheel',e=>{
  const n=performance.now();if(n-wheelAt>340)shift(Math.sign(e.deltaY));wheelAt=n
 },{passive:true});
 addEventListener('resize',()=>requestAnimationFrame(fit));
+// Prerecorded classroom narration. A single active source owns the current slide.
+const narration={"list":[[0],[0],[1],[1],[2],[2],[3],[3],[4],[4],[5],[5],[6],[6],[7],[7],[8],[8],[9],[9],[10],[10],[11],[11],[12],[12],[13],[13],[],[4],[4],[14],[14],[15],[15],[16],[16],[17],[17],[18],[18],[4],[4],[19],[19],[20],[20],[21],[21],[22],[22],[23],[23],[0],[0],[24],[24],[25],[25],[26],[26],[27],[27],[28],[28],[29],[29],[30],[30],[31],[31],[32],[32],[31],[33],[20],[34],[35,31],[36],[37],[37],[38],[38],[39],[39],[40],[40],[],[41],[42],[43],[],[44],[45],[45],[0],[0],[46],[46],[47],[47],[48],[48],[31],[49],[],[50],[],[51],[52],[52],[53],[53],[54,55],[55],[56,57],[57],[57],[57],[],[58],[],[59],[60,61],[61],[45],[46],[45],[62],[63,61],[64],[65],[65],[66],[66],[67],[68],[69,70],[70],[71],[72],[50,73],[73],[],[74],[75],[75],[76],[76],[77],[77],[78],[78],[79],[79],[80],[81],[55],[57],[],[82],[83],[83],[84],[84],[85,86],[86],[87],[38],[88],[89],[90],[91],[92],[92],[93],[93],[94],[94],[95],[95],[],[96],[],[97],[98],[99],[100],[100],[73],[73],[70],[70],[101],[102],[],[103],[104],[104],[],[105],[106],[106],[107],[107],[108],[108],[109],[109],[110],[110],[],[111],[111],[112],[112],[113],[114],[113],[115],[116,117],[118],[119],[119],[120],[120],[39],[121],[],[50],[],[122],[123],[123],[113],[113],[124],[124],[70],[73],[],[125],[57],[57],[126],[126],[],[127],[],[128],[],[129],[119],[130],[],[131],[132],[133],[134],[134],[135],[135],[35,78,116,136,31,126,49,137]],"clips":["Where Is the Wave?","Ben learns about tsunamis at school.","He watches a video.","There is an earthquake.","The sea pulls back.","The beach looks quiet.","Ten minutes pass.","Ten more minutes pass.","Everything looks calm.","What is that white line?","Water rushes back.","A tsunami hits the beach.","Do not wait. Run uphill!","Now Ben is at the beach.","Just like the video!","Ben is sure.","Mum! Dad! A tsunami!","In a minute.","What does Ben remember?","The boat is on the sand.","The beach is quiet.","Everything is calm.","It is quiet.","But the beach is not safe.","Look! A wave!","This is a tsunami wave.","Now it is here!","More waves can come.","Do not wait for the wave.","Go up the hill now!","beach","The boy runs.","The fast boy runs.","boy","quiet","The boy is quiet.","The quiet boy runs.","rock","wet","The book is red.","The books are red.","The chair is red.","The rock is big.","The rocks are big.","The big rocks are wet.","His friends laugh.","laugh","The boy jumps.","The boys jump.","The boys run.","The boys play.","The young boys play.","busy","ready","The boys are ready.","The boys are not ready.","The boy is ready.","The boy is not ready.","The parents are busy.","The boys are not busy.","The boys shout.","The boy shouts.","His friend laughs.","The boy is young.","The young boy shouts.","Dan is sixteen. He listens.","listen","Is Ben sure?","Yes, he is.","The boy plays.","The boy does not play.","The boy laughs.","The boy does not laugh.","The boys do not play.","His friends do not listen.","Look! The water is far away.","I believe you.","near","The boy is not quiet.","The boy does not shout.","Is the sea near the big rock?","No, it is not.","Dan does not laugh.","Dan points.","point","The father points.","The fathers point.","Dan sees the wet rocks.","The sea is near the rock.","The sea is not near the rock.","The tall boy points.","The tall boys point.","Run uphill! Now!","safe","The people are quiet.","The people listen.","The people are ready.","The people are not safe.","Do the people run?","The people do not run.","People walk. They do not run.","The boy walks.","The boys walk.","The boys do not stop.","Ben warns another family.","The young boy does not run.","He is last.","Ben falls!","His friends pull him up.","The wave takes his bag.","Everyone is safe.","The book is small.","The small book is red.","The room is clean.","is","The rooms are clean.","The boys are quiet.","The boys read.","The quiet boys read.","The door is open.","I open the door.","The book is not red.","The boy does not read.","The boys clean the room.","I clean my room.","The red doors are not open.","The boy does not run.","The bags are small.","The boy is not tall.","The small boy does not read.","The boys open the door.","The doors are open.","The boy opens the door.","The quiet boys do not open the door.","The young boy reads.","The young boys read.","The boys are not quiet.","The boys do not run."],"parts":["voice-en-01.js","voice-en-01.js","voice-en-01.js","voice-en-01.js","voice-en-01.js","voice-en-01.js","voice-en-01.js","voice-en-01.js","voice-en-01.js","voice-en-01.js","voice-en-01.js","voice-en-01.js","voice-en-01.js","voice-en-01.js","voice-en-01.js","voice-en-01.js","voice-en-01.js","voice-en-01.js","voice-en-01.js","voice-en-01.js","voice-en-02.js","voice-en-02.js","voice-en-02.js","voice-en-02.js","voice-en-02.js","voice-en-02.js","voice-en-02.js","voice-en-02.js","voice-en-02.js","voice-en-02.js","voice-en-02.js","voice-en-02.js","voice-en-02.js","voice-en-02.js","voice-en-02.js","voice-en-02.js","voice-en-02.js","voice-en-02.js","voice-en-02.js","voice-en-02.js","voice-en-02.js","voice-en-02.js","voice-en-02.js","voice-en-02.js","voice-en-03.js","voice-en-03.js","voice-en-03.js","voice-en-03.js","voice-en-03.js","voice-en-03.js","voice-en-03.js","voice-en-03.js","voice-en-03.js","voice-en-03.js","voice-en-03.js","voice-en-03.js","voice-en-03.js","voice-en-03.js","voice-en-03.js","voice-en-03.js","voice-en-03.js","voice-en-03.js","voice-en-03.js","voice-en-03.js","voice-en-03.js","voice-en-03.js","voice-en-03.js","voice-en-04.js","voice-en-04.js","voice-en-04.js","voice-en-04.js","voice-en-04.js","voice-en-04.js","voice-en-04.js","voice-en-04.js","voice-en-04.js","voice-en-04.js","voice-en-04.js","voice-en-04.js","voice-en-04.js","voice-en-04.js","voice-en-04.js","voice-en-04.js","voice-en-04.js","voice-en-04.js","voice-en-04.js","voice-en-04.js","voice-en-04.js","voice-en-05.js","voice-en-05.js","voice-en-05.js","voice-en-05.js","voice-en-05.js","voice-en-05.js","voice-en-05.js","voice-en-05.js","voice-en-05.js","voice-en-05.js","voice-en-05.js","voice-en-05.js","voice-en-05.js","voice-en-05.js","voice-en-05.js","voice-en-05.js","voice-en-05.js","voice-en-05.js","voice-en-05.js","voice-en-05.js","voice-en-05.js","voice-en-06.js","voice-en-06.js","voice-en-06.js","voice-en-06.js","voice-en-06.js","voice-en-06.js","voice-en-06.js","voice-en-06.js","voice-en-06.js","voice-en-06.js","voice-en-06.js","voice-en-06.js","voice-en-06.js","voice-en-06.js","voice-en-06.js","voice-en-06.js","voice-en-06.js","voice-en-06.js","voice-en-06.js","voice-en-06.js","voice-en-07.js","voice-en-07.js","voice-en-07.js","voice-en-07.js","voice-en-07.js","voice-en-07.js","voice-en-07.js","voice-en-07.js","voice-en-07.js"]}, recordings=[];
+const voiceButton=$('voice'), voiceLabel=$('voiceLabel');
+const PLAY_WAIT=2500, AudioClass=window.AudioContext||window.webkitAudioContext;
+const loadingParts=new Map(),decoded=new Map();
+let ctx=null,voiceTimer=0,voiceTicket=0,voiceSource=null,voiceStatus='silent',voiceStarted=0,hiddenRestart=false;
+const voicePaths={
+ start:'<path d="M5 5V19L15.5 12Z" fill="currentColor" stroke="none"/><path d="M17 8.5a5 5 0 0 1 0 7M20 5.5a9.5 9.5 0 0 1 0 13"/>',
+ stop:'<rect x="5" y="5" width="14" height="14" rx="2.2" fill="currentColor" stroke="none"/>',
+ replay:'<path d="M3.5 10a8.5 8.5 0 1 1 2.5 8.2M3 4v6h6"/><path d="M10 8v8l6-4Z" fill="currentColor" stroke="none"/>'
+};
+function narrationText(i){return (narration.list[i]||[]).map(id=>narration.clips[id]).join(' ')}
+function audioState(){return {status:voiceStatus,index,text:narrationText(index),startedAt:voiceStarted}}
+function setVoice(status){
+ voiceStatus=status;
+ const active=status==='playing'||status==='loading';
+ const repeat=status==='ready'||status==='stopped';
+ const label=active?'עצירת ההקראה':repeat?'השמעה חוזרת':'השמעת ההקראה באנגלית';
+ voiceButton.hidden=status==='silent';
+ voiceButton.dataset.status=status;
+ voiceButton.title=label;voiceButton.setAttribute('aria-label',label);
+ voiceButton.querySelector('svg').innerHTML=voicePaths[active?'stop':repeat?'replay':'start'];
+ voiceLabel.textContent=active?'עצירה':repeat?'שוב':'הקראה';
+}
+function discardVoice(){
+ ++voiceTicket;clearTimeout(voiceTimer);voiceTimer=0;
+ const old=voiceSource;voiceSource=null;
+ if(old){old.onended=null;try{old.stop()}catch{}try{old.disconnect()}catch{}}
+ voiceStarted=0;
+}
+function stopVoice(){
+ discardVoice();
+ setVoice(narration.list[index]?.length?'stopped':'silent');
+}
+function audioContext(){
+ if(!ctx||ctx.state==='closed')ctx=new AudioClass({latencyHint:'interactive'});
+ return ctx;
+}
+function unlockVoice(){
+ try{
+  const c=audioContext();
+  if(c.state!=='running')c.resume().catch(()=>{});
+ }catch{}
+}
+['pointerdown','pointerup','touchend','keydown','click'].forEach(name=>document.addEventListener(name,unlockVoice,{capture:true,passive:true}));
+function getRecording(id){
+ if(recordings[id])return Promise.resolve(recordings[id]);
+ const part=narration.parts[id];
+ if(!loadingParts.has(part)){
+  const pending=new Promise((ok,fail)=>{
+   const s=document.createElement('script');
+   s.async=true;s.src='media/'+part;
+   s.onload=()=>{s.remove();ok()};
+   s.onerror=()=>{s.remove();loadingParts.delete(part);fail(Error('Missing recording pack'))};
+   document.head.appendChild(s);
+  });
+  loadingParts.set(part,pending);
+ }
+ return loadingParts.get(part).then(()=>{if(!recordings[id]){loadingParts.delete(part);throw Error('Missing clip')}return recordings[id]});
+}
+function decodeClip(id,c){
+ if(!decoded.has(id)){
+  const pending=getRecording(id).then(data=>{
+   const raw=atob(data),bytes=new Uint8Array(raw.length);
+   for(let j=0;j<raw.length;j++)bytes[j]=raw.charCodeAt(j);
+   return new Promise((ok,fail)=>c.decodeAudioData(bytes.buffer,ok,fail));
+  }).catch(e=>{decoded.delete(id);throw e});
+  decoded.set(id,pending);
+  if(decoded.size>20)decoded.delete(decoded.keys().next().value);
+ }
+ return decoded.get(id);
+}
+function readAllowed(ticket,i){
+ return ticket===voiceTicket&&index===i&&!document.hidden&&!menu.open&&!zoom.open;
+}
+function runClip(ticket,i,buffers,pos){
+ if(!readAllowed(ticket,i))return;
+ const src=ctx.createBufferSource();
+ src.buffer=buffers[pos];src.playbackRate.value=1;src.connect(ctx.destination);voiceSource=src;
+ src.onended=()=>{
+  if(voiceSource!==src||!readAllowed(ticket,i))return;
+  src.disconnect();voiceSource=null;
+  if(pos+1<buffers.length)voiceTimer=setTimeout(()=>runClip(ticket,i,buffers,pos+1),230);
+  else setVoice('ready');
+ };
+ src.start();voiceStarted=performance.now();setVoice('playing');
+}
+async function playVoice(){
+ const i=index,ids=narration.list[i];
+ if(!ids.length||document.hidden||menu.open||zoom.open)return;
+ discardVoice();const ticket=voiceTicket;
+ setVoice('loading');
+ try{
+  const c=audioContext();
+  if(c.state!=='running'){
+   await Promise.race([c.resume().catch(()=>{}),new Promise(ok=>setTimeout(ok,400))]);
+   if(!readAllowed(ticket,i))return;
+   if(c.state!=='running'){
+    setVoice('blocked');toast('להפעלת ההקראה לחצו על כפתור ההשמעה');return;
+   }
+  }
+  const buffers=await Promise.all(ids.map(id=>decodeClip(id,c)));
+  if(!readAllowed(ticket,i))return;
+  if(c.state!=='running'){setVoice('blocked');return}
+  runClip(ticket,i,buffers,0);
+ }catch{
+  if(readAllowed(ticket,i)){setVoice('blocked');toast('לחצו שוב על כפתור ההשמעה')}
+ }
+}
+function scheduleVoice(){
+ discardVoice();
+ const i=index,ticket=voiceTicket,ids=narration.list[i];
+ if(!ids.length){setVoice('silent');return}
+ if(document.hidden||menu.open||zoom.open){setVoice('stopped');return}
+ setVoice('scheduled');
+ voiceTimer=setTimeout(()=>{if(readAllowed(ticket,i))playVoice()},PLAY_WAIT);
+ for(const id of ids)getRecording(id).catch(()=>{});
+}
+voiceButton.addEventListener('click',()=>{
+ dismiss();
+ if(voiceStatus==='playing'||voiceStatus==='loading')stopVoice();
+ else playVoice();
+});
+function pauseForBackground(){
+ if(['scheduled','loading','playing'].includes(voiceStatus))hiddenRestart=true;
+ if(voiceStatus!=='silent')stopVoice();
+}
+function resumeFromBackground(){
+ if(hiddenRestart&&!document.hidden){
+  hiddenRestart=false;
+  if(!menu.open&&!zoom.open)scheduleVoice();
+ }
+}
+document.addEventListener('visibilitychange',()=>document.hidden?pauseForBackground():resumeFromBackground());
+addEventListener('pagehide',pauseForBackground);
+addEventListener('pageshow',resumeFromBackground);
+
 let saved=0;
 try{let n=Number(localStorage.getItem(key));if(!n){
  n=Number(localStorage.getItem('g7-where-is-the-wave-thailand-3'));
