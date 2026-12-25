@@ -23,17 +23,19 @@ dialog{width:min(560px,calc(100% - 28px));max-height:85dvh;background:#0d2035;co
 @media(max-aspect-ratio:5/4){.slide .en{font-size:clamp(27px,7.3vw,60px)}.slide .he{font-size:clamp(21px,5.8vw,42px)}.story .en{font-size:clamp(24px,5.6vw,45px)}.story .he{font-size:clamp(18px,4.7vw,33px)}.scene{width:min(100%,calc((100dvh - 260px)*1.777));max-height:52%}.cover{padding:7vw;justify-content:flex-end;padding-bottom:10vh}.cover:before{background-image:linear-gradient(180deg,#03102005 15%,#07111f90 49%,#07111ffb 81%),var(--art);background-size:cover,auto 200%;background-position:center, left top}.cover h1{font-size:clamp(48px,12vw,100px);max-width:96%}.cover .fiction{font-size:14px}.challenge .answer .en{font-size:clamp(25px,6vw,52px)}#chapter{max-width:34vw}}
 @media(orientation:landscape) and (max-height:540px){main{inset:calc(var(--btn) + 16px) var(--safe) calc(var(--btn) + 16px)}.story{flex-direction:row;gap:3vw}.story .scene{width:48%;max-height:100%;flex:0 0 48%}.story .caption{flex:1}.story .en{font-size:clamp(19px,3.9vw,34px)}.story .he{font-size:clamp(15px,2.5vw,24px)}.slide .cue{font-size:16px}.slide .en{font-size:clamp(22px,8.5vh,48px)}.slide .he{font-size:clamp(16px,5.9vh,28px)}.slide{gap:7px}.bars{height:23px;gap:3px}.bars i{width:5px;height:10px}.bars i:nth-child(2){height:14px}.bars i:nth-child(3){height:18px}.bars i:nth-child(4){height:22px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+#speak[hidden]{display:none}#speak.active{color:var(--lime);border-color:var(--lime)}@media(max-width:480px){.tools{gap:4px}.tools button{padding:0 7px;min-width:34px}}
 </style>
 </head>
 <body>
-<header><div class="grade"><b>8TH</b><div class="bars" id="bars"><i></i><i></i><i></i><i></i></div><span id="level"></span></div><div id="chapter"></div><div class="tools"><button id="copy" aria-label="העתקת קישור">↗</button><button id="menu" aria-label="תפריט">☰</button></div></header>
+<header><div class="grade"><b>8TH</b><div class="bars" id="bars"><i></i><i></i><i></i><i></i></div><span id="level"></span></div><div id="chapter"></div><div class="tools"><button id="speak" title="הקראה באנגלית" aria-label="הקראה באנגלית" hidden>▶</button><button id="copy" aria-label="העתקת קישור">↗</button><button id="menu" aria-label="תפריט">☰</button></div></header>
 <main id="stage" aria-live="polite"></main>
 <nav><button id="prev" aria-label="שקף קודם">↑</button><span id="count" dir="ltr"></span><button id="next" aria-label="שקף הבא">↓</button></nav><div class="progress"><i id="progress"></i></div>
 <div id="demo"><span class="hand">👆</span><span>החליקו למעלה לשקף הבא</span></div>
 <div id="toast" hidden></div>
 <dialog id="dialog" dir="rtl"><h2>מעבר במצגת</h2><div class="row"><button id="goHome">פתיחה</button><button id="goReview">בוא נתרגל</button><button id="goEnd">סיכום</button></div><div class="row"><label for="exercise">תרגיל</label><select id="exercise"></select><button id="jumpEx">מעבר</button></div><div class="row"><label for="slideNum">שקף</label><input id="slideNum" type="number" min="1" max="111"><button id="jumpSlide">מעבר</button></div><div class="row"><button id="modalCopy">העתקת קישור לשקף</button><button id="closeMenu">סגירה</button></div><details><summary>על הסיפור</summary><p>סיפור בדיוני בהשראת אסון מגדלי התאומים. הדמויות, האירועים האישיים והאיורים הומצאו לשם הלימוד; המצגת אינה תיעוד היסטורי או מדריך לפעולה בעת חירום.</p><p>המצגת מיועדת ללימוד פעלי העזר וערך העזרה לזולת. היא אינה מציגה תמונות תיעודיות של האסון.</p></details><p><a href="../">חזרה לחומרי כיתה ח׳</a></p></dialog>
+<script src="media/practice-recordings.js"></script>
 <script>
-const rows=[["A1.2", "CAN", "Ben and Dan are high in a tower.", "בן ודן נמצאים בקומה גבוהה במגדל.", "Ben can see the street.", "בן יכול לראות את הרחוב.", "דן יכול לראות את הבניין.", "Dan can see the building.", "0"], ["A1.3", "CAN", "The other tower is badly damaged. The boys think it will stay up.", "המגדל האחר נפגע קשה. הילדים חושבים שהוא יישאר עומד.", "We can hear the news.", "אנחנו יכולים לשמוע את החדשות.", "אנחנו לא יכולים לראות אותו.", "We cannot see it.", "0"], ["A2.1", "MAY", "Something is very wrong. Ben looks at Dan.", "משהו לא בסדר. בן מביט בדן.", "It may be dangerous.", "ייתכן שזה מסוכן.", "ייתכן שהם בסכנה.", "They may be in danger.", "1"], ["A2.2", "MUST", "Their tower is also in danger. They know it is an attack.", "גם המגדל שלהם בסכנה. הם מבינים שזה פיגוע.", "We must stay together.", "אנחנו חייבים להישאר יחד.", "הם חייבים להקשיב לאנשים שעוזרים.", "They must listen to the people who are helping.", "1"], ["A1.2", "SHOULD", "Dan wants to go home. Ben holds his hand.", "דן רוצה לחזור הביתה. בן אוחז בידו.", "We should go together.", "כדאי שנלך יחד.", "כדאי שנישאר רגועים.", "We should stay calm.", "1"], ["A1.3", "COULD", "Ben tries to call his father, but the phone does not work.", "בן מנסה להתקשר לאביו, אבל הטלפון לא עובד.", "He could call Dad yesterday.", "הוא היה יכול להתקשר לאבא אתמול.", "הוא לא היה יכול להתקשר לאבא.", "He could not call Dad.", "1"], ["A2.1", "MAY", "Then they see the other tower collapse. Dan cannot believe his eyes.", "ואז הם רואים את המגדל האחר מתמוטט. דן לא מאמין למראה עיניו.", "Our building may fall too.", "גם הבניין שלנו עלול להתמוטט.", "ייתכן שגם אנחנו בסכנה.", "We may be in danger too.", "1"], ["A2.2", "MUST", "They are frightened, but they decide to help each other.", "הם מפוחדים, אבל מחליטים לעזור זה לזה.", "We must not leave each other.", "אסור לנו לעזוב זה את זה.", "אנחנו חייבים לעזור זה לזה.", "We must help each other.", "1"], ["A1.2", "CAN", "An older man is sitting nearby. He cannot walk alone.", "אדם מבוגר יושב בקרבת מקום. הוא אינו יכול ללכת לבד.", "He cannot walk alone.", "הוא לא יכול ללכת לבד.", "האם אתם יכולים לעזור לו?", "Can you help him?", "2"], ["A1.3", "SHOULD", "Dan stops. The man looks at the two boys.", "דן עוצר. האיש מביט בשני הילדים.", "We should help him.", "כדאי שנעזור לו.", "כדאי שנלך איתו.", "We should go with him.", "2"], ["A2.1", "COULD", "The older man could go down with the boys' help.", "האיש המבוגר הצליח לרדת בעזרת הילדים.", "He could move with help.", "הוא היה יכול לנוע בעזרת אחרים.", "האם הוא היה יכול ללכת לבד?", "Could he walk alone?", "2"], ["A2.2", "MAY", "Ben sees a person who is there to help. He calls out.", "בן רואה אדם שבא לעזור. הוא קורא בקול.", "We may find help here.", "ייתכן שנמצא כאן עזרה.", "ייתכן שנוכל לצאת בשלום.", "We may get out safely.", "2"], ["A1.2", "MUST", "At last, all three reach a safe place outside.", "סוף סוף, שלושתם מגיעים למקום בטוח בחוץ.", "We must stay together.", "אנחנו חייבים להישאר יחד.", "אנחנו חייבים לעזור לאיש.", "We must help the man.", "3"], ["A1.3", "CAN", "Their tower falls just after they are safe. The man takes their hands.", "המגדל שלהם מתמוטט זמן קצר לאחר שהגיעו למקום בטוח. האיש אוחז בידיהם.", "You can call your family now.", "אתם יכולים להתקשר למשפחותיכם עכשיו.", "אנחנו יכולים לנשום לרווחה.", "We can breathe again.", "3"], ["A2.1", "SHOULD", "", "", "You should bring a coat.", "כדאי שתביא מעיל.", "כדאי לך לקחת מטרייה.", "You should take an umbrella.", "-1"], ["A2.2", "MAY", "", "", "Our bus may be late today.", "ייתכן שהאוטובוס שלנו יאחר היום.", "ייתכן שהמבחן יהיה קשה.", "The test may be difficult.", "-1"], ["A1.2", "CAN", "", "", "I can swim.", "אני יכול לשחות.", "אני לא יכול לרוץ.", "I cannot run.", "-1"], ["A1.3", "MUST", "", "", "You must finish your work.", "אתה חייב לסיים את העבודה שלך.", "האם אני חייב לחכות?", "Must I wait?", "-1"], ["A2.1", "COULD", "", "", "I could ride a bike when I was six.", "הייתי יכול לרכוב על אופניים כשהייתי בן שש.", "האם יכולת לקרוא כשהיית בן שש?", "Could you read when you were six?", "-1"], ["A2.2", "SHOULD", "", "", "We should ask politely before we enter.", "כדאי שנבקש בנימוס לפני שניכנס.", "האם כדאי לנו לעזור או לחכות?", "Should we help or wait?", "-1"]];
+const rows=[["A1.2","CAN","Ben and Dan are high in a tower.","בן ודן נמצאים בקומה גבוהה במגדל.","Ben can see the street.","בן יכול לראות את הרחוב.","דן יכול לראות את הבניין.","Dan can see the building.","0"],["A1.3","CAN","The other tower is badly damaged. The boys think it will stay up.","המגדל האחר נפגע קשה. הילדים חושבים שהוא יישאר עומד.","We can hear the news.","אנחנו יכולים לשמוע את החדשות.","אנחנו לא יכולים לראות אותו.","We cannot see it.","0"],["A2.1","MAY","Something is very wrong. Ben looks at Dan.","משהו לא בסדר. בן מביט בדן.","It may be dangerous.","ייתכן שזה מסוכן.","ייתכן שהם בסכנה.","They may be in danger.","1"],["A2.2","MUST","Their tower is also in danger. They know it is an attack.","גם המגדל שלהם בסכנה. הם מבינים שזה פיגוע.","We must stay together.","אנחנו חייבים להישאר יחד.","הם חייבים להקשיב לאנשים שעוזרים.","They must listen to the people who are helping.","1"],["A1.2","SHOULD","Dan wants to go home. Ben holds his hand.","דן רוצה לחזור הביתה. בן אוחז בידו.","We should go together.","כדאי שנלך יחד.","כדאי שנישאר רגועים.","We should stay calm.","1"],["A1.3","COULD","Ben tries to call his father, but the phone does not work.","בן מנסה להתקשר לאביו, אבל הטלפון לא עובד.","He could call Dad yesterday.","הוא היה יכול להתקשר לאבא אתמול.","הוא לא היה יכול להתקשר לאבא.","He could not call Dad.","1"],["A2.1","MAY","Then they see the other tower collapse. Dan cannot believe his eyes.","ואז הם רואים את המגדל האחר מתמוטט. דן לא מאמין למראה עיניו.","Our building may fall too.","גם הבניין שלנו עלול להתמוטט.","ייתכן שגם אנחנו בסכנה.","We may be in danger too.","1"],["A2.2","MUST","They are frightened, but they decide to help each other.","הם מפוחדים, אבל מחליטים לעזור זה לזה.","We must not leave each other.","אסור לנו לעזוב זה את זה.","אנחנו חייבים לעזור זה לזה.","We must help each other.","1"],["A1.2","CAN","An older man is sitting nearby. He cannot walk alone.","אדם מבוגר יושב בקרבת מקום. הוא אינו יכול ללכת לבד.","He cannot walk alone.","הוא לא יכול ללכת לבד.","האם אתם יכולים לעזור לו?","Can you help him?","2"],["A1.3","SHOULD","Dan stops. The man looks at the two boys.","דן עוצר. האיש מביט בשני הילדים.","We should help him.","כדאי שנעזור לו.","כדאי שנלך איתו.","We should go with him.","2"],["A2.1","COULD","The older man could go down with the boys' help.","האיש המבוגר הצליח לרדת בעזרת הילדים.","He could move with help.","הוא היה יכול לנוע בעזרת אחרים.","האם הוא היה יכול ללכת לבד?","Could he walk alone?","2"],["A2.2","MAY","Ben sees a person who is there to help. He calls out.","בן רואה אדם שבא לעזור. הוא קורא בקול.","We may find help here.","ייתכן שנמצא כאן עזרה.","ייתכן שנוכל לצאת בשלום.","We may get out safely.","2"],["A1.2","MUST","At last, all three reach a safe place outside.","סוף סוף, שלושתם מגיעים למקום בטוח בחוץ.","We must stay together.","אנחנו חייבים להישאר יחד.","אנחנו חייבים לעזור לאיש.","We must help the man.","3"],["A1.3","CAN","Their tower falls just after they are safe. The man takes their hands.","המגדל שלהם מתמוטט זמן קצר לאחר שהגיעו למקום בטוח. האיש אוחז בידיהם.","You can call your family now.","אתם יכולים להתקשר למשפחותיכם עכשיו.","אנחנו יכולים לנשום לרווחה.","We can breathe again.","3"],["A2.1","SHOULD","","","You should check your homework.","כדאי שתבדוק את שיעורי הבית שלך.","כדאי שהיא תסיים את העבודה שלה.","She should finish her project.","-1"],["A2.2","MAY","","","The library may close early today.","ייתכן שהספרייה תיסגר מוקדם היום.","ייתכן שהחנות תיפתח מאוחר יותר היום.","The shop may open later today.","-1"],["A1.2","CAN","","","I can play chess.","אני יכול לשחק שחמט.","אני לא יכול לשחק טניס.","I cannot play tennis.","-1"],["A1.3","MUST","","","We must clean our room.","אנחנו חייבים לנקות את החדר שלנו.","האם אנחנו חייבים לנקות את המטבח?","Must we clean the kitchen?","-1"],["A2.1","COULD","","","He could swim when he was seven.","הוא ידע לשחות כשהיה בן שבע.","האם היא ידעה לכתוב כשהייתה בת חמש?","Could she write when she was five?","-1"],["A2.2","SHOULD","","","They should speak quietly in the library.","כדאי שהם ידברו בשקט בספרייה.","האם כדאי לנו לשאול את המורה או לחפש בספר?","Should we ask the teacher or look in the book?","-1"]];
 const levels=["A1.2","A1.3","A2.1","A2.2"];
 const deck=[],starts=[],key="g8-can-we-get-out-v1";
 const add=(obj)=>deck.push(obj);
@@ -45,11 +47,11 @@ const overrides={
 9:{cue:"הפכו לשאלה",q:"You can help him.",kind:"en"},
 11:{cue:"הפכו לשאלה",q:"He could walk alone.",kind:"en"},
 13:{cue:"סדרו את המילים למשפט",q:"the man / must / help / We",kind:"en"},
-15:{cue:"תרגמו לעברית",q:"You should take an umbrella.",kind:"en",heAnswer:true},
-16:{cue:"השלימו את המשפט באנגלית",q:"The test ___ be difficult.",kind:"en"},
-18:{cue:"הפכו לשאלה",q:"I must wait.",kind:"en"},
-19:{cue:"הפכו לשאלה",q:"You could read when you were six.",kind:"en"},
-20:{cue:"תקנו את השגיאה",q:"Should we to help or wait?",kind:"en",wrong:true}
+15:{cue:"תרגמו לעברית",q:"She should finish her project.",kind:"en",heAnswer:true},
+16:{cue:"השלימו את המשפט באנגלית",q:"The shop ___ open later today.",kind:"en"},
+18:{cue:"תרגמו לאנגלית",q:"האם אנחנו חייבים לנקות את המטבח?",kind:"he"},
+19:{cue:"תרגמו לאנגלית",q:"האם היא ידעה לכתוב כשהייתה בת חמש?",kind:"he"},
+20:{cue:"תקנו את השגיאה",q:"Should we to ask the teacher or look in the book?",kind:"en",wrong:true}
 };
 rows.forEach((r,i)=>{
  let n=i+1,section=i<7?"Part 1":i<14?"Part 2":"Let's practice";
@@ -65,6 +67,63 @@ rows.forEach((r,i)=>{
 add({type:"finish"});
 const el=id=>document.getElementById(id),stage=el("stage"),dialog=el("dialog");
 let index=0;
+
+const speaker=el("speak");
+let voiceContext=null,voiceSource=null,voiceTimer=null,voiceToken=0;
+const voiceCache=new Map();
+function voiceFor(d){
+ if(!d.n||d.n<15)return null;
+ let prefix="r"+d.n+"_";
+ if(d.type==="model")return {id:prefix+"model",auto:!d.reveal};
+ if(d.type==="challenge"&&d.heAnswer)return {id:prefix+"answer",auto:!d.reveal};
+ if(d.type==="challenge"&&d.reveal)return {id:prefix+"answer",auto:true};
+ return null;
+}
+function setSpeaker(active=false){
+ let vo=voiceFor(deck[index]);
+ speaker.hidden=!vo||!window.PRACTICE_AUDIO?.[vo.id];
+ speaker.textContent=active?"■":"▶";
+ speaker.classList.toggle("active",active);speaker.title=speaker.ariaLabel=active?"עצירת הקראה":"הקראה באנגלית";
+}
+function stopVoice(){
+ voiceToken++;if(voiceTimer){clearTimeout(voiceTimer);voiceTimer=null}
+ if(voiceSource){try{voiceSource.onended=null;voiceSource.stop();voiceSource.disconnect()}catch{}voiceSource=null}
+ setSpeaker(false);
+}
+function activateVoice(){
+ try{const A=window.AudioContext||window.webkitAudioContext;if(!A)return null;if(!voiceContext)voiceContext=new A();if(voiceContext.state!=="running")voiceContext.resume().catch(()=>{});return voiceContext}catch{return null}
+}
+document.addEventListener("pointerdown",activateVoice,{capture:true,passive:true});
+document.addEventListener("keydown",activateVoice,{capture:true,passive:true});
+async function playVoice(){
+ const d=deck[index],vo=voiceFor(d),url=vo&&window.PRACTICE_AUDIO?.[vo.id];
+ if(!url||document.hidden||dialog.open)return;
+ stopVoice();let ticket=voiceToken,here=index;
+ try{
+  let ctx=activateVoice();if(!ctx)throw Error("Audio unavailable");
+  if(ctx.state!=="running")await ctx.resume();
+  if(ticket!==voiceToken||index!==here||document.hidden||dialog.open)return;
+  if(!voiceCache.has(vo.id)){
+    const binary=atob(url.split(",")[1]),buf=new Uint8Array(binary.length);
+    for(let i=0;i<binary.length;i++)buf[i]=binary.charCodeAt(i);
+    voiceCache.set(vo.id,ctx.decodeAudioData(buf.buffer));
+  }
+  const b=await voiceCache.get(vo.id);
+  if(ticket!==voiceToken||index!==here||document.hidden||dialog.open)return;
+  let src=ctx.createBufferSource();src.buffer=b;src.connect(ctx.destination);voiceSource=src;
+  src.onended=()=>{if(src===voiceSource){src.disconnect();voiceSource=null;setSpeaker(false)}};
+  src.start();setSpeaker(true);
+ }catch{if(ticket===voiceToken){setSpeaker(false);toast("לחצו שוב להפעלת ההקראה")}}
+}
+function scheduleVoice(){
+ stopVoice();let d=deck[index],vo=voiceFor(d),here=index;
+ if(!vo||!vo.auto||!window.PRACTICE_AUDIO?.[vo.id]||document.hidden||dialog.open)return;
+ voiceTimer=setTimeout(()=>{voiceTimer=null;if(index===here&&!document.hidden&&!dialog.open)playVoice()},2500);
+}
+speaker.addEventListener("click",()=>{if(voiceSource){stopVoice();return}playVoice()});
+document.addEventListener("visibilitychange",()=>{if(document.hidden)stopVoice()});
+window.addEventListener("pagehide",stopVoice);
+
 const esc=s=>String(s??"").replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;");
 function hiEN(s){return esc(s).replace(/\b(can(?:not)?|could(?: not)?|should(?: not)?|must(?: not)?|may(?: not)?)\b/gi,"<mark>$1</mark>")}
 function hiHE(s){
@@ -72,7 +131,7 @@ function hiHE(s){
  return t.replace(rx,"<mark>$1</mark>");
 }
 function show(i,save=true){
- index=Math.max(0,Math.min(deck.length-1,i));const d=deck[index];
+ stopVoice(); index=Math.max(0,Math.min(deck.length-1,i));const d=deck[index];
  let html="",cls="slide "+d.type;
  if(d.type==="cover")html='<h1>Can We<br>Get Out?</h1><p>CAN · COULD · SHOULD · MUST · MAY</p><div class="fiction">סיפור בדיוני בהשראת אסון מגדלי התאומים; איורי המחשה.</div>';
  else if(d.type==="review")html='<div class="en">Let\'s practice.</div><div class="he">בוא נתרגל.</div>';
@@ -95,6 +154,7 @@ function show(i,save=true){
  if(save){try{localStorage.setItem(key,index)}catch{} history.replaceState(null,"","#s="+(index+1));}
  // Only total slide count is shown; exercise count is stable through reveals.
  requestAnimationFrame(fit);
+ scheduleVoice();
 }
 function fit(){
  let s=stage.firstElementChild;if(!s)return;
@@ -106,7 +166,7 @@ async function copy(){let u=location.href.split("#")[0]+"#s="+(index+1);try{awai
 const dismiss=()=>el("demo").classList.remove("show");
 const next=()=>{dismiss();show(index+1)},prev=()=>{dismiss();show(index-1)};
 el("next").onclick=next;el("prev").onclick=prev;el("copy").onclick=copy;el("modalCopy").onclick=copy;
-el("menu").onclick=()=>{dismiss();dialog.showModal()};el("closeMenu").onclick=()=>dialog.close();
+el("menu").onclick=()=>{dismiss();stopVoice();dialog.showModal()};el("closeMenu").onclick=()=>{dialog.close();setSpeaker(false)};
 el("goHome").onclick=()=>{dialog.close();show(0)};
 el("goReview").onclick=()=>{dialog.close();show(deck.findIndex(d=>d.type==="review"))};
 el("goEnd").onclick=()=>{dialog.close();show(deck.length-1)};
