@@ -3,6 +3,13 @@
   "grade": 10,
   "materials": [
     {
+      "id": "the-split-cherry-tree-review",
+      "title": "The Split Cherry Tree · Exam Review",
+      "url": "grade10/group-a/the-split-cherry-tree/review/",
+      "unit": "כיתה י׳ · ספרות · הכנה למבחן",
+      "description": "למה אבא כועס, ומה משנה את דעתו? 61 שאלות, שמונה קטעי קריאה ותצלומים היסטוריים. בכל שלב אפשר לגלות את התרגום לעברית."
+    },
+    {
       "id": "the-split-cherry-tree-readalong",
       "title": "The Split Cherry Tree · Read-Along",
       "url": "grade10/group-a/the-split-cherry-tree/readalong/",
