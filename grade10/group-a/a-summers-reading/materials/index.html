@@ -38,10 +38,15 @@ summary{cursor:pointer;font-size:19px;font-weight:900}
 .note{font-size:15px;color:#b7cada;line-height:1.5;margin-top:20px}
 @media(max-width:650px){.item{grid-template-columns:43px 1fr 20px;padding:14px;gap:10px}.number{width:43px;height:43px;font-size:19px}.item span{font-size:15px}.group p{font-size:17px}}
 </style>
+<style data-course-navigation>
+a[data-grade]{pointer-events:auto;touch-action:manipulation;flex-shrink:0}
+a[data-grade]:focus-visible{outline:3px solid #ffe000;outline-offset:3px}
+a[data-grade]>svg[aria-hidden]{pointer-events:none;flex-shrink:0}
+</style>
 </head>
 <body>
 <main class="page">
-<a class="home" href="../../../../#grade10">⌂ חזרה לחומרי כיתה י׳</a>
+<a data-grade="10" aria-label="חזרה לחומרי כיתה י׳" title="חזרה לחומרי כיתה י׳" href="../../library/" class="home">⌂ חזרה לחומרי כיתה י׳</a>
 <header class="hero">
 <div class="eyebrow">GRADE 10 · 5 POINTS · LITERATURE · BERNARD MALAMUD</div>
 <h1>A Summer’s Reading</h1>

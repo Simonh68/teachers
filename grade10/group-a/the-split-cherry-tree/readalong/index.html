@@ -10,6 +10,11 @@
   <script src="story.js" defer></script>
   <script src="audio.js?v=2" defer></script>
   <script src="reader.js?v=2" defer></script>
+<style data-course-navigation>
+a[data-grade]{pointer-events:auto;touch-action:manipulation;flex-shrink:0}
+a[data-grade]:focus-visible{outline:3px solid #ffe000;outline-offset:3px}
+a[data-grade]>svg[aria-hidden]{pointer-events:none;flex-shrink:0}
+</style>
 </head>
 <body>
 <header>
@@ -21,7 +26,7 @@
     <a href="?part=1">Part 1</a><a href="?part=2">Part 2</a><a href="?part=3">Part 3</a>
   </nav>
   <div class="tools">
-    <a id="home" href="../../../../#grade10" aria-label="חזרה לחומרי הלמידה של כיתה י׳" title="כיתה י׳">
+    <a data-grade="10" aria-label="חזרה לחומרי כיתה י׳" title="חזרה לחומרי כיתה י׳" href="../../library/" id="home">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-8 9 8v11h-7v-7h-4v7H3Z"/></svg><span>10TH</span>
     </a>
     <button id="copy" type="button" title="העתקת קישור לקטע הזה" aria-label="העתקת קישור לקטע הזה">

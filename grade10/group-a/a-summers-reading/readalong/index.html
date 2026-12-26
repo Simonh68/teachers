@@ -24,9 +24,15 @@
 @media(max-width:940px){.card,.quiz,.listening{grid-template-columns:1fr}.visual,.listening .visual{min-height:260px;max-height:37vh}.copy{padding:24px}.transcript{padding:20px;gap:12px}.now{font-size:clamp(22px,5vw,37px);min-height:70px}.quiz{max-height:96vh;overflow:auto}.quiz .visual{min-height:190px}.quizBody{padding:20px}.chapterCards{grid-template-columns:1fr}.top .tabs{gap:5px}.tab{font-size:12px;padding:8px 9px}.bottom .hint{display:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
+<style data-course-navigation>
+a[data-grade]{pointer-events:auto;touch-action:manipulation;flex-shrink:0}
+a[data-grade]:focus-visible{outline:3px solid #ffe000;outline-offset:3px}
+a[data-grade]>svg[aria-hidden]{pointer-events:none;flex-shrink:0}
+a[data-grade]{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-height:36px;min-width:36px}
+</style>
 </head>
 <body>
-<header class="top"><a class="home" href="../../../../#grade10">⌂ כיתה י׳ · Grade 10</a><div class="tabs"><a class="tab" href="?" id="homeTab">תוכן העניינים</a><a class="tab" href="?part=1" id="tab1">Part 1 · שיעור 1</a><a class="tab" href="?part=2" id="tab2">Part 2 · שיעור 2</a><a class="tab" href="?part=3" id="tab3">Part 3 · שיעור 2</a><a class="tab" href="?worksheet=1" id="worksheet1" target="_blank">דף עבודה 1</a><a class="tab" href="?worksheet=2" id="worksheet2" target="_blank">דף עבודה 2</a></div></header>
+<header class="top"><a data-grade="10" aria-label="חזרה לחומרי כיתה י׳" title="חזרה לחומרי כיתה י׳" href="../../library/" class="home">⌂ כיתה י׳ · Grade 10</a><div class="tabs"><a class="tab" href="?" id="homeTab">תוכן העניינים</a><a class="tab" href="?part=1" id="tab1">Part 1 · שיעור 1</a><a class="tab" href="?part=2" id="tab2">Part 2 · שיעור 2</a><a class="tab" href="?part=3" id="tab3">Part 3 · שיעור 2</a><a class="tab" href="?worksheet=1" id="worksheet1" target="_blank">דף עבודה 1</a><a class="tab" href="?worksheet=2" id="worksheet2" target="_blank">דף עבודה 2</a></div></header>
 <div class="progress"><div id="progress"></div></div>
 <main class="main" id="main"><p id="loading">Opening original audio lesson…</p></main>
 <footer class="bottom" id="bottom" hidden><div class="act"><button class="btn" id="prev">→ קודם</button><button class="btn primary" id="next">הבא ←</button></div><div class="counter" id="count"></div><div class="hint">מקשי חצים · סווייפ · מילות עברית בלחיצה</div></footer>

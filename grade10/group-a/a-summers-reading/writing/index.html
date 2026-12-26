@@ -10,6 +10,11 @@
 <link rel="stylesheet" href="writing.css?v=20261219c">
 <script src="lesson.js?v=20261219d" defer></script>
 <script src="writing.js?v=20261219d" defer></script>
+<style data-course-navigation>
+a[data-grade]{pointer-events:auto;touch-action:manipulation;flex-shrink:0}
+a[data-grade]:focus-visible{outline:3px solid #ffe000;outline-offset:3px}
+a[data-grade]>svg[aria-hidden]{pointer-events:none;flex-shrink:0}
+</style>
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
@@ -26,7 +31,7 @@
 <header dir="ltr">
  <div class="grade-identity"><span class="grade-marker" aria-label="כיתה י׳">10TH</span><span class="difficulty-signal" id="signal" role="img"><i></i><i></i><i></i></span></div>
  <div class="story" lang="en">A Summer’s Reading</div>
- <a href="../../library/" aria-label="חומרי הלמידה לכיתה י׳" title="חומרי הלמידה לכיתה י׳"><svg><use href="#house"/></svg></a>
+ <a data-grade="10" aria-label="חזרה לחומרי כיתה י׳" title="חזרה לחומרי כיתה י׳" href="../../library/" ><svg><use href="#house"/></svg></a>
  <button id="guide" title="הערות למורה" aria-label="הערות למורה"><svg><use href="#notes"/></svg></button>
  <button id="copy" title="העתקת קישור לשקף" aria-label="העתקת קישור לשקף"><svg><use href="#chain"/></svg></button>
 </header>
