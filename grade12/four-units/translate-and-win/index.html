@@ -10,11 +10,16 @@
   <script defer src="content.js"></script>
   <script defer src="app.js"></script>
   <script defer src="../../../shared/phone-remote/remote.js"></script>
+<style data-course-navigation>
+a[data-grade]{pointer-events:auto;touch-action:manipulation;flex-shrink:0}
+a[data-grade]:focus-visible{outline:3px solid #ffe000;outline-offset:3px}
+a[data-grade]>svg[aria-hidden]{pointer-events:none;flex-shrink:0}
+</style>
 </head>
 <body>
   <a class="skip-link" href="#sourceSentence">Skip to the sentence</a>
   <header class="topbar">
-    <a id="backLink" class="back-link" href="../../../#grade12four">Class materials</a>
+    <a data-grade="12" aria-label="חזרה לחומרי כיתה י״ב" title="חזרה לחומרי כיתה י״ב" href="../../" id="backLink" class="back-link">Class materials</a>
     <nav class="tools" aria-label="Game controls">
       <button id="menuBtn" class="quiet" type="button" aria-haspopup="dialog" aria-controls="roundDialog">Rounds</button>
       <button id="copyBtn" class="quiet" type="button">Copy link</button>
