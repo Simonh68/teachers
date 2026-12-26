@@ -26,9 +26,28 @@
     @media(max-width:760px){.slide{padding:6vh 4vw 10vh}.cards,.roadmap{grid-template-columns:1fr}.roadmap{gap:8px}.goal{padding:9px}.goal .icon{font-size:25px}.card{min-height:auto}.privacy{grid-template-columns:1fr}.screen{height:56vh}.domain{white-space:normal}.footer{padding:0 2vw}.progressWrap{display:none}}
   </style>
 <style>body{overflow-y:auto}#deck{position:relative}</style>
+<style data-course-navigation>
+a[data-classes]{display:inline-flex;vertical-align:middle;align-items:center;justify-content:center;gap:9px;min-height:43px;width:auto;height:auto;box-sizing:border-box;padding:9px 15px;color:#83ebf6;background:#0d2237;border:1px solid #30546b;border-radius:12px;text-decoration:none;font:700 16px/1.25 Heebo,Arial,sans-serif;white-space:nowrap;direction:rtl}
+a[data-classes]:hover{background:#163452;border-color:#55e5f5;color:white}
+a[data-classes]:focus-visible,a[data-grade]:focus-visible{outline:3px solid #ffe000;outline-offset:3px}
+@media(max-width:430px){a[data-classes]{padding:8px 10px;font-size:14px;gap:6px}}
+
+html:not(.opening-lesson) #deck,html:not(.opening-lesson) .footer,html:not(.opening-lesson) .opening-up,html:not(.opening-lesson) #teachers-qr-remote-host,.opening-lesson #class-catalog{display:none!important}
+html:not(.opening-lesson),html:not(.opening-lesson) body{overflow:visible;height:auto;min-height:100%}
+.catalog-top{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px max(14px,4vw);position:sticky;top:0;z-index:40;background:#07111ff5;border-bottom:1px solid #193852;flex-wrap:wrap}
+#class-catalog a:focus-visible,.opening-up:focus-visible{outline:3px solid #ffe000;outline-offset:3px}
+.opening-card{position:relative;text-align:center;margin:20px auto 0;padding:0 0 40px}
+.opening-card a,.opening-up{display:inline-flex;align-items:center;gap:8px;min-height:44px;background:#0d2237;border:1px solid #31536a;border-radius:12px;padding:8px 14px;color:#83ebf6;text-decoration:none;font-weight:700}
+.opening-up{position:fixed;top:max(9px,env(safe-area-inset-top));left:max(12px,env(safe-area-inset-left));z-index:30}
+.opening-lesson .slide{padding-block:max(64px,6vh) max(68px,9vh)}
+@media(max-width:520px){.catalog-top{font-size:14px}.opening-up{font-size:14px}}
+</style>
 </head>
 <body>
-<section id="shortest-day-material" style="position:relative;z-index:11;padding:62px 16px 18px;background:linear-gradient(100deg,#07111f,#113554);border-bottom:2px solid #a3e635;text-align:center;color:white">
+<script>if(/^#slide-\d+$/.test(location.hash))document.documentElement.classList.add('opening-lesson');</script>
+<div id="class-catalog">
+<div class="catalog-top"><a data-classes href="../" aria-label="תפריט הכיתות" lang="he" dir="rtl"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="3" width="7" height="7" rx="1.7"/><rect x="14" y="3" width="7" height="7" rx="1.7"/><rect x="3" y="14" width="7" height="7" rx="1.7"/><rect x="14" y="14" width="7" height="7" rx="1.7"/></svg><span>תפריט הכיתות</span></a><strong>כיתה ט׳ · אנגלית</strong></div>
+<section id="shortest-day-material" style="position:relative;z-index:11;padding:24px 16px 18px;background:linear-gradient(100deg,#07111f,#113554);border-bottom:2px solid #a3e635;text-align:center;color:white">
 <strong lang="en" dir="ltr" style="display:block;font:900 clamp(22px,3vw,31px) Nunito,Arial,sans-serif">The Shortest Day · Jerusalem &amp; New York</strong>
 <p style="margin:7px auto 14px">כיתה ט׳ · היום הקצר בשנה · 64 תרגילים · שידור כדורגל דמיוני בין ישראל לניו יורק · חזרה<br><bdi dir="ltr">Simple &amp; Perfect · A2.1–A2.3</bdi></p>
 <a href="./the-shortest-day/" style="background:#a3e635;color:#07111f;display:inline-block;font-weight:900;text-decoration:none;padding:9px 28px;border-radius:10px">פתיחת המצגת</a>
@@ -53,11 +72,18 @@
   <a href="./noise-and-school-trips/grade9-noise-and-school-trips.pdf" type="application/pdf" target="_blank" rel="noopener" style="display:inline-block;color:#152d42;background:#ffe0a1;padding:10px 18px;border-radius:10px;text-decoration:none;font-weight:800">פתיחת דף העבודה להדפסה (PDF)</a>
 </section>
 <nav style="position:relative;z-index:8;padding:14px;background:#12364b;text-align:center;color:white"><strong>השוואות — שני שיעורים נפרדים</strong><p><a href="./comparatives-workshop/part1.html?lang=he">שיעור 1 — 55 שקפים</a> · <a href="./comparatives-workshop/part1.html?lang=en">English Only</a> · <a href="./comparatives-workshop/worksheet-part1.pdf">דף עבודה PDF</a></p><p><a href="./comparatives-workshop/part2.html?lang=he">שיעור 2 — 50 שקפים</a> · <a href="./comparatives-workshop/part2.html?lang=en">English Only</a> · <a href="./comparatives-workshop/worksheet-part2.pdf">דף עבודה PDF</a></p></nav>
-<a class="home" href="../#grade9" aria-label="חזרה לדף כיתה ט׳">⌂</a>
+
 <nav id="nov2026-nyc-unit" aria-label="New Grade 9 materials" style="position:relative;z-index:6;background:#102944;color:#f2fcff;border:2px solid #48d8e8;border-radius:16px;margin:15px auto 5px;padding:15px 18px;max-width:1150px;text-align:center;direction:rtl;font:800 19px Arial,sans-serif;display:flex;flex-wrap:wrap;gap:13px;align-items:center;justify-content:center"><span>🗽 חדש · ניו יורק וחמשת הרבעים</span><a style="color:#173349;background:#b8f2d1;padding:10px 15px;border-radius:10px;text-decoration:none" href="./nyc-five-boroughs/solutions/">✓ מצגת פתרון האנסין</a><a style="color:#152d42;background:#a9ecf7;padding:10px 15px;border-radius:10px;text-decoration:none" href="./nyc-five-boroughs/review/">▶ מצגת אינטראקטיבית</a><a style="color:#152d42;background:#ffe0a1;padding:10px 15px;border-radius:10px;text-decoration:none" href="./nyc-five-boroughs/">🖨 אנסין להדפסה: 2 עמודים</a></nav>
-<main class="deck" id="deck"></main>
+<div class="opening-card"><a href="./#slide-1">פתיחת השנה ואתר הלמידה</a></div>
+</div>
+<a data-grade="9" aria-label="חזרה לחומרי כיתה ט׳" title="חזרה לחומרי כיתה ט׳" href="./" class="opening-up"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7.5 9 7.5M5 9v11.5h5V14h4v6.5h5V9"/></svg>כיתה ט׳</a><main class="deck" id="deck"></main>
 <footer class="footer"><div class="counter" id="counter"></div><div class="progressWrap"><div class="progress" id="progress"></div></div><div class="nav"><button id="up" aria-label="Previous slide">↑</button><button id="prev" aria-label="Previous slide">←</button><button id="next" aria-label="Next slide">→</button><button id="down" aria-label="Next slide">↓</button></div></footer>
 <script>
+const inOpening=document.documentElement.classList.contains('opening-lesson');
+window.addEventListener('hashchange',()=>{
+ if(/^#slide-\d+$/.test(location.hash)!==inOpening)location.reload();
+});
+if(inOpening){
 const roadmap=(active=0)=>`<div class="roadmap">
   <div class="goal ${active===1?'active':''}"><div class="icon">📖</div><b>READING</b><small>A2 → B1</small></div>
   <div class="goal ${active===2?'active':''}"><div class="icon">🧰</div><b>VOCABULARY</b><small>Junior High</small></div>
@@ -141,13 +167,14 @@ add(`<div class="content"><div class="domain"><span class="english">ENGLISH</spa
 const deck=document.getElementById('deck');
 slides.forEach((s,i)=>{const el=document.createElement('section');el.className='slide '+s.cls;el.innerHTML=s.html;el.dataset.index=i;deck.appendChild(el)});
 let index=0,wheelLock=false,touchX=0,touchY=0;const all=[...document.querySelectorAll('.slide')];const prev=document.getElementById('prev'),next=document.getElementById('next'),up=document.getElementById('up'),down=document.getElementById('down');
-function show(n){index=Math.max(0,Math.min(all.length-1,n));all.forEach((s,i)=>s.classList.toggle('active',i===index));document.getElementById('counter').textContent=`${index+1} / ${all.length}`;document.getElementById('progress').style.width=`${(index+1)/all.length*100}%`;prev.disabled=up.disabled=index===0;next.disabled=down.disabled=index===all.length-1;location.hash=`slide-${index+1}`}
+function show(n){index=Math.max(0,Math.min(all.length-1,n));all.forEach((s,i)=>s.classList.toggle('active',i===index));document.getElementById('counter').textContent=`${index+1} / ${all.length}`;document.getElementById('progress').style.width=`${(index+1)/all.length*100}%`;prev.disabled=up.disabled=index===0;next.disabled=down.disabled=index===all.length-1;history.replaceState(null,"",`#slide-${index+1}`)}
 prev.onclick=up.onclick=()=>show(index-1);next.onclick=down.onclick=()=>show(index+1);
-document.addEventListener('keydown',e=>{if(['ArrowRight','ArrowDown','PageDown',' ','Enter'].includes(e.key)){e.preventDefault();show(index+1)}if(['ArrowLeft','ArrowUp','PageUp'].includes(e.key)){e.preventDefault();show(index-1)}if(e.key==='Home')show(0);if(e.key==='End')show(all.length-1)});
+document.addEventListener('keydown',e=>{if(e.target.closest('a,button,input,select,textarea'))return;if(['ArrowRight','ArrowDown','PageDown',' ','Enter'].includes(e.key)){e.preventDefault();show(index+1)}if(['ArrowLeft','ArrowUp','PageUp'].includes(e.key)){e.preventDefault();show(index-1)}if(e.key==='Home')show(0);if(e.key==='End')show(all.length-1)});
 document.addEventListener('wheel',e=>{if(wheelLock||Math.abs(e.deltaY)<18)return;wheelLock=true;show(index+(e.deltaY>0?1:-1));setTimeout(()=>wheelLock=false,500)},{passive:true});
 document.addEventListener('touchstart',e=>{touchX=e.touches[0].clientX;touchY=e.touches[0].clientY},{passive:true});document.addEventListener('touchend',e=>{const dx=touchX-e.changedTouches[0].clientX,dy=touchY-e.changedTouches[0].clientY;const d=Math.abs(dy)>Math.abs(dx)?dy:dx;if(Math.abs(d)>45)show(index+(d>0?1:-1))},{passive:true});
 const hash=Number((location.hash.match(/slide-(\d+)/)||[])[1]);show(hash?hash-1:0);
 document.querySelectorAll('.forgeBox').forEach(box=>box.addEventListener('click',e=>{const btn=e.target.closest('.forgeChoice');if(!btn)return;const blank=(box.querySelector('.forgePrompt').textContent.match(/_+/)||[''])[0];const completed=box.querySelector('.forgePrompt').textContent.replace(blank,btn.dataset.choice);const ok=completed.toLowerCase()===box.dataset.answer.toLowerCase();box.querySelectorAll('.forgeChoice').forEach(b=>b.classList.remove('correct','wrong'));btn.classList.add(ok?'correct':'wrong');const result=box.querySelector('.forgeResult');result.textContent=ok?`✓ ${box.dataset.answer} — ${box.dataset.meaning}`:'כמעט — נסו אפשרות אחרת';result.classList.toggle('show',ok)}));
+}
 </script>
 <!-- Teachers QR remote · shared · auto-attached -->
 <script defer src="../shared/phone-remote/remote.js?v=20261102-qrfix3"></script>
