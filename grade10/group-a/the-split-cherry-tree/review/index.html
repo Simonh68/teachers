@@ -906,18 +906,38 @@ locationAudio.onended=stopLocation;
 $('geo').addEventListener('click',e=>{let place=e.target.closest('[data-place]');if(place){e.stopPropagation();hearPlace(place.dataset.place)}});
 $('geo').addEventListener('keydown',e=>{if(e.target.closest('g[data-place]')&&['Enter',' '].includes(e.key)){e.preventDefault();e.stopPropagation();hearPlace(e.target.closest('[data-place]').dataset.place)}});
 document.addEventListener('visibilitychange',()=>{if(document.hidden)stopLocation()});window.addEventListener('pagehide',stopLocation);
+function revealLanguage(frame,bi){
+ stage.classList.toggle('bilingual',bi);
+ $('he').setAttribute('aria-hidden',String(!bi));
+ const m=archive[frame.pic];
+ $('cap').textContent=m&&frame.kind==='answer'?(bi?m.he:m.en):'';
+ $('cap').dir=bi?'rtl':'ltr';
+ $('toggle').setAttribute('aria-pressed',String(bi));
+ $('toggle').textContent=bi?'English':'עברית';
+ $('toggle').title=bi?'הסתרת התרגום בלי לעצור את ההקראה':'הצגת התרגום בלי לעצור את ההקראה';
+ $('up').disabled=page===1;$('down').disabled=page===limit;
+ $('hint').classList.toggle('show',page===1);
+ $('progress').style.width=100*page/limit+'%';
+ $('jump').title='שקף '+page+' מתוך '+limit+' · תוכן העניינים';
+ try{localStorage.setItem(storeKey,String(page))}catch{}
+ if(location.search.includes('slide=')||location.hash.includes('slide=')){
+  try{const url=new URL(location.href);url.searchParams.set('slide',page);url.searchParams.set('v','3');url.hash='';history.replaceState(null,'',url)}catch{}
+ }
+}
 function go(n){
  const target=Math.max(1,Math.min(limit,Math.round(Number(n))||1)),i=Math.floor((target-1)/2);
- const frame=slides[i],bi=target%2===0,reading=frame.kind==='reading',intro=frame.kind==='intro';
- const changed=idx!==i,unit=frame.kind==='accent'?+frame.id.slice(1):0;
- page=target;idx=i;
+ const frame=slides[i],bi=target%2===0;
+ page=target;
+ // Translating is only a visibility change. Never rebind media, reset the clock or queue another reading.
+ if(i===idx){revealLanguage(frame,bi);return}
+ idx=i;
+ const reading=frame.kind==='reading',intro=frame.kind==='intro';
+ const unit=frame.kind==='accent'?+frame.id.slice(1):0;
+ stopLocation();
+ if(unit!==3)stopVoice();
  stage.className=frame.kind+(bi?' bilingual':'');
  stage.dataset.unit=unit;
  $('voiceBar').hidden=unit!==3;
- if(changed)stopLocation();
- if(changed&&unit!==3)stopVoice();
- $('he').setAttribute('aria-hidden',String(!bi));
- if(changed){
   const names={M:'The United States',D:['','Pa’s Kentucky accent','Words to listen for','Listen to Pa'][unit],B:'Historical background',P:'The story',R:'Exam practice',L:'Passage '+num(+frame.id.slice(1)),T:'Exam practice'};
   $('topic').textContent=names[frame.id[0]];
   $('subject').textContent=unit?unit+' / 3':reading?frame.speaker:'';
@@ -940,21 +960,7 @@ function go(n){
   $('counter').hidden=intro;
   document.querySelector('#jump .sep').hidden=intro;
   fit();
- }
- const m=archive[frame.pic];
- $('cap').textContent=m&&frame.kind==='answer'?(bi?m.he:m.en):'';
- $('cap').dir=bi?'rtl':'ltr';
- $('toggle').setAttribute('aria-pressed',String(bi));
- $('toggle').textContent=bi?'English':'עברית';
- $('toggle').title=bi?'הסתרת התרגום':'הצגת התרגום';
- $('up').disabled=page===1;$('down').disabled=page===limit;
- $('hint').classList.toggle('show',page===1);
- $('progress').style.width=100*page/limit+'%';
- $('jump').title='שקף '+page+' מתוך '+limit+' · תוכן העניינים';
- try{localStorage.setItem(storeKey,String(page))}catch{}
- if(location.search.includes('slide=')||location.hash.includes('slide=')){
-  try{const url=new URL(location.href);url.searchParams.set('slide',page);url.searchParams.set('v','3');url.hash='';history.replaceState(null,'',url)}catch{}
- }
+ revealLanguage(frame,bi);
 }
 window.go=go;window.pos=()=>page;
 function addButton(parent,n,text,flag='',chapter=false){
@@ -979,9 +985,9 @@ $('jump').onclick=()=>{
  for(const el of $('toc').querySelectorAll('button'))el.removeAttribute('aria-current');
  const here=slides[idx].kind==='usmap'?21:slides[idx].kind==='accent'?143:2*slides.findIndex(s=>s.number===slides[idx].number && s.kind==='question')+1;
  if(slides[idx].kind!=='intro')$('toc').querySelector('button[data-goto="'+here+'"]')?.setAttribute('aria-current','true');
- if(voice&&!voice.paused)voice.pause();
- clearTimeout(waitVoice);
- stopLocation();stopLine();menu.showModal();menu.scrollTop=0;
+ // Browsing or selecting this line's translation must not interrupt a reading in progress.
+ clearTimeout(waitVoice);clearTimeout(delay);
+ menu.showModal();menu.scrollTop=0;
 };
 menu.addEventListener('click',e=>{const btn=e.target.closest('[data-goto]');if(btn){menu.close();go(btn.dataset.goto)}});
 $('jumper').onsubmit=e=>{e.preventDefault();menu.close();go($('page').value)};
@@ -1018,6 +1024,10 @@ document.addEventListener('keydown',e=>{
  if(e.target.closest?.('[data-place]')&&['Enter',' '].includes(e.key))return;
  if(menu.open||light.open||e.ctrlKey||e.altKey||e.metaKey||e.target.matches('input'))return;
  if(e.key==='Enter'&&e.target.closest('a,button'))return;
+ // While an English line is playing, Space reveals its translation even when Play still has focus.
+ if(e.key===' ' && page%2 && (!audioLine.paused || (voice&&!voice.paused) || !locationAudio.paused)){
+  e.preventDefault();if(!e.repeat)go(page+1);return;
+ }
  if(e.key===' '&&e.target.closest('#voiceBar,#lessonAudio'))return;
  const cmd={ArrowDown:1,ArrowRight:1,PageDown:1,' ':1,Enter:1,ArrowUp:-1,ArrowLeft:-1,PageUp:-1,Home:1-page,End:limit-page,h:page%2?1:-1};
  if(Object.hasOwn(cmd,e.key)){e.preventDefault();if(!e.repeat)go(page+cmd[e.key])}
