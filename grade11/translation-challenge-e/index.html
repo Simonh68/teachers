@@ -10,12 +10,18 @@
   <script defer src="content.js?v=20261123"></script>
   <script defer src="app.js?v=20261123"></script>
   <script defer src="../../shared/phone-remote/remote.js"></script>
+<style data-course-navigation>
+a[data-grade]{pointer-events:auto;touch-action:manipulation;flex-shrink:0}
+a[data-grade]:focus-visible{outline:3px solid #ffe000;outline-offset:3px}
+a[data-grade]>svg[aria-hidden]{pointer-events:none;flex-shrink:0}
+a[data-grade]{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-height:36px;min-width:36px}
+</style>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to the game</a>
   <div class="app-shell">
     <header class="topbar">
-      <a id="backToClass" class="back-link" href="../five-units/" data-i18n="backToClass">Grade 11 materials</a>
+      <a data-grade="11" aria-label="חזרה לחומרי כיתה י״א" title="חזרה לחומרי כיתה י״א" href="../five-units/" id="backToClass" class="back-link" data-i18n="backToClass">Grade 11 materials</a>
       <div class="brand" aria-label="Module E"><span class="brand-icon" aria-hidden="true">E</span><span>TRANSLATION LAB</span></div>
       <nav class="utility-bar" aria-label="Presentation controls">
         <button type="button" id="languageToggle" class="button subtle language-button" aria-pressed="false">עברית</button>

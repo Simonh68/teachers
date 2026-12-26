@@ -259,9 +259,16 @@ header .brand{direction:rtl;letter-spacing:0}
 @media(max-width:780px){.chunkPanel{padding:13px}.chunkPanel h3{font-size:20px}.chunkPanel p{font-size:15px}.chunk{font-size:18px;padding:10px 12px}.chunkLink{font-size:17px}}
 /* Grade 11 projection and mobile sizes */.page .questionHe{font-size:clamp(22px,2.1vw,34px)}.sentenceCard{max-height:none}@media(max-width:780px){.page .questionHe{font-size:21px}.sentence{font-size:clamp(22px,5.8vw,35px)}}
 .examModel{background:#172e42;border:2px solid #96d6b5;border-radius:15px;padding:16px 20px;line-height:1.55}.examModel strong{font-size:19px;color:#c2ffe0}.examModel div{margin:7px 0;font-size:clamp(20px,2vw,29px);font-weight:800;line-height:1.5;unicode-bidi:isolate}.examModel small{color:#c7dae8;font-size:14px}@media(max-width:760px){.examModel{padding:13px}.examModel div{font-size:20px}}</style>
+<style data-course-navigation>
+a[data-grade]{pointer-events:auto;touch-action:manipulation;flex-shrink:0}
+a[data-grade]:focus-visible{outline:3px solid #ffe000;outline-offset:3px}
+a[data-grade]>svg[aria-hidden]{pointer-events:none;flex-shrink:0}
+@media(max-width:425px){body:not(.remote-controller) header{display:grid;grid-template-columns:auto 1fr;grid-template-rows:30px 30px;gap:1px;padding:2px 12px}body:not(.remote-controller) .headBtns{grid-column:1/-1;justify-content:space-between}header .smallBtn{padding:5px 8px}body:not(.remote-controller) header .brand[data-grade]{min-height:30px}}
+a[data-grade]{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-height:36px;min-width:36px}
+</style>
 </head>
 <body>
-<header><a class="brand" href="../../#grade11" aria-label="חזרה לעמוד כיתה י״א">⌂ &nbsp; כיתה י״א · 5 יח״ל</a><div class="headMid"><span id="pill" class="pill">READING STRATEGIES</span><span id="counter" class="counter">1 / 35</span><span id="syncBadge" class="syncBadge" data-tone="waiting" role="status" aria-live="polite">📱 שלט מתכונן…</span></div><div class="headBtns"><button id="teacherToggle" class="smallBtn" title="הערות למורה">למורה</button><button id="remoteToggle" class="smallBtn" type="button" title="צימוד טלפון באמצעות QR">📱 QR / שלט</button><button id="full" class="smallBtn" title="מסך מלא">⛶ מלא</button></div></header>
+<header><a data-grade="11" aria-label="חזרה לחומרי כיתה י״א" title="חזרה לחומרי כיתה י״א" href="../five-units/" class="brand">⌂ &nbsp; כיתה י״א · 5 יח״ל</a><div class="headMid"><span id="pill" class="pill">READING STRATEGIES</span><span id="counter" class="counter">1 / 35</span><span id="syncBadge" class="syncBadge" data-tone="waiting" role="status" aria-live="polite">📱 שלט מתכונן…</span></div><div class="headBtns"><button id="teacherToggle" class="smallBtn" title="הערות למורה">למורה</button><button id="remoteToggle" class="smallBtn" type="button" title="צימוד טלפון באמצעות QR">📱 QR / שלט</button><button id="full" class="smallBtn" title="מסך מלא">⛶ מלא</button></div></header>
 <main id="main"><article class="page" id="page" aria-live="polite"></article></main>
 <div class="progress"><i id="progress"></i></div>
 <footer><div class="footLeft"><button id="prev" class="navBtn" aria-label="השקף הקודם">← הקודם</button><button id="reset" class="navBtn" title="התחלת השקף מחדש">↻</button></div><div class="footRight"><button id="reading" class="readonlyBtn" hidden>קטע הקריאה</button><button id="reveal" class="navBtn primary">גלה רמז ←</button><button id="next" class="navBtn" aria-label="השקף הבא">הבא →</button></div></footer>

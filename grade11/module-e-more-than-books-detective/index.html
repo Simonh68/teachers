@@ -50,9 +50,15 @@ h1,h2,h3,p{margin:0}h1{font-size:clamp(48px,6vw,94px);line-height:1.04}h2{font-s
 @media(max-height:790px){.grammarSentence{font-size:clamp(25px,2.9vw,45px);line-height:1.48;padding:14px 20px}.grammarTip{padding:12px 17px}.diagnostic{padding:10px 14px}}
 @media(max-width:780px){header{gap:6px;flex-wrap:wrap;height:auto;min-height:65px}#versionSelect{font-size:14px;padding:5px}.grammarSentence{font-size:clamp(22px,5.4vw,34px)}}
 </style>
+<style data-course-navigation>
+a[data-grade]{pointer-events:auto;touch-action:manipulation;flex-shrink:0}
+a[data-grade]:focus-visible{outline:3px solid #ffe000;outline-offset:3px}
+a[data-grade]>svg[aria-hidden]{pointer-events:none;flex-shrink:0}
+a[data-grade]{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-height:36px;min-width:36px}
+</style>
 </head>
 <body>
-<header><a href="../../#grade11" aria-label="Grade 11 home">⌂ כיתה י״א</a><span class="head-title" id="headTitle">Sentence Detective · More Than Just Books · Module E</span><label class="tag" for="versionSelect">גרסת מבחן / Version</label><select id="versionSelect" aria-label="Exam version"><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option></select><a href="https://drive.google.com/file/d/1zMe2DLTLu2peG1lX-zHtCaPBsAxxtloZ/view" target="_blank" rel="noopener noreferrer">PDF המבחן</a></header>
+<header><a data-grade="11" aria-label="חזרה לחומרי כיתה י״א" title="חזרה לחומרי כיתה י״א" href="../five-units/" >⌂ כיתה י״א</a><span class="head-title" id="headTitle">Sentence Detective · More Than Just Books · Module E</span><label class="tag" for="versionSelect">גרסת מבחן / Version</label><select id="versionSelect" aria-label="Exam version"><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option></select><a href="https://drive.google.com/file/d/1zMe2DLTLu2peG1lX-zHtCaPBsAxxtloZ/view" target="_blank" rel="noopener noreferrer">PDF המבחן</a></header>
 <main id="stage" tabindex="-1"></main>
 <div id="tip" role="status"></div>
 <div id="progress"><div id="bar"></div></div>

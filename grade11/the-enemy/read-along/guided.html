@@ -30,7 +30,15 @@ footer .play{background:#247e91;color:#fff}
 #count{font-weight:800;color:#e7ecf1;white-space:nowrap}
 small{color:var(--soft)}a.readtext{font-size:14px}
 @media(max-width:800px){main{grid-template-columns:1fr}#illustration{min-height:90px;max-height:130px;grid-row:1;border-left:0;border-bottom:1px solid #ffffff28}#scene{font-size:64px}#theme{font-size:16px;bottom:10px}#stage{min-height:58dvh;padding:24px}#sentence{font-size:clamp(30px,8vw,45px)}#he{font-size:clamp(24px,6.3vw,32px)}header{gap:7px}header select{max-width:48vw;font-size:14px}}
-@media(prefers-reduced-motion:reduce){#fill{transition:none}}</style></head><body><a style="display:block;padding:.55em 1em;background:#fff6dd;color:#143d3d;font-weight:bold" href="./">Original recording · Part 1 Read-Along</a><header><a href="../../five-units/">GRADE 11</a><select id="chapters" aria-label="Select story part"></select><a class="readtext" href="https://philosoft.blob.core.windows.net/krakal/467.html" target="_blank" rel="noopener">Original story text</a></header><div id="track"><div id="fill"></div></div>
+@media(prefers-reduced-motion:reduce){#fill{transition:none}}</style><style data-course-navigation>
+a[data-grade]{pointer-events:auto;touch-action:manipulation;flex-shrink:0}
+a[data-grade]:focus-visible{outline:3px solid #ffe000;outline-offset:3px}
+a[data-grade]>svg[aria-hidden]{pointer-events:none;flex-shrink:0}
+header a[data-grade]{display:inline-flex;align-items:center;min-height:38px}
+body{grid-template-rows:auto auto 4px auto 1fr auto;grid-template-columns:minmax(0,1fr)}#audioTools label,#audioTools input,#audioTools audio{max-width:100%;min-width:0}
+a[data-grade]{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-height:36px;min-width:36px}
+</style>
+</head><body><a style="display:block;padding:.55em 1em;background:#fff6dd;color:#143d3d;font-weight:bold" href="./">Original recording · Part 1 Read-Along</a><header><a data-grade="11" aria-label="חזרה לחומרי כיתה י״א" title="חזרה לחומרי כיתה י״א" href="../../five-units/" >GRADE 11</a><select id="chapters" aria-label="Select story part"></select><a class="readtext" href="https://philosoft.blob.core.windows.net/krakal/467.html" target="_blank" rel="noopener">Original story text</a></header><div id="track"><div id="fill"></div></div>
 <section id="audioTools" style="padding:10px clamp(14px,3vw,35px);background:#0d2034;border-bottom:1px solid #365775;color:#c4d7e7;font:14px Arial;display:flex;gap:12px;align-items:center;flex-wrap:wrap">
  <label style="font-weight:800;color:#f9dc85">🎧 Original narration: <input id="originalFile" type="file" accept="audio/*,video/mp4" style="max-width:245px;font:inherit"></label>
  <audio id="originalRecording" controls preload="metadata" style="width:min(420px,90vw);height:38px"></audio>
