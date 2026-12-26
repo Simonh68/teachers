@@ -204,6 +204,11 @@ button,a,select{touch-action:manipulation}
  .poster-slogan{margin-top:2dvh}
 }
 </style>
+<style data-course-navigation>
+a[data-grade]{pointer-events:auto;touch-action:manipulation;flex-shrink:0}
+a[data-grade]:focus-visible{outline:3px solid #ffe000;outline-offset:3px}
+a[data-grade]>svg[aria-hidden]{pointer-events:none;flex-shrink:0}
+</style>
 </head>
 <body>
 <header>
@@ -212,7 +217,7 @@ button,a,select{touch-action:manipulation}
  <div class="tools">
   <button class="tool" id="play" aria-label="השמעה" disabled>▶</button>
   <button class="tool" id="share" title="העתקת קישור לשקף" aria-label="העתקת קישור לשקף"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.8 1.8M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.8-1.8"/></svg></button>
-  <a class="tool" href="../" aria-label="חזרה לחומרי הלמידה של כיתה ח׳" title="חומרי למידה"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10l9-7 9 7v10H15v-7H9v7H3Z"/></svg></a>
+  <a data-grade="8" aria-label="חזרה לחומרי כיתה ח׳" title="חזרה לחומרי כיתה ח׳" href="../" class="tool"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10l9-7 9 7v10H15v-7H9v7H3Z"/></svg></a>
   <button class="tool" id="qrLaunch" dir="rtl" aria-label="חיבור שלט טלפון" title="שלט טלפון">שלט QR</button>
  </div>
 </header>

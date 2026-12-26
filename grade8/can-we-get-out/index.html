@@ -534,6 +534,26 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
 
 -->
+<style data-course-navigation>
+a[data-grade]{pointer-events:auto;touch-action:manipulation;flex-shrink:0}
+a[data-grade]:focus-visible{outline:3px solid #ffe000;outline-offset:3px}
+a[data-grade]>svg[aria-hidden]{pointer-events:none;flex-shrink:0}
+
+dialog .course-path{display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin:.65em 0 .8em}
+dialog .course-path a:is([data-grade],[data-classes]){display:flex;align-items:center;justify-content:center;gap:6px;flex:1 0 auto;width:auto;min-height:42px;white-space:nowrap;padding:7px 10px;font:700 15px/1.25 Heebo,Arial,sans-serif;text-decoration:none;color:#78e9f6;background:#102a41;border:1px solid #34546c;border-radius:10px;box-sizing:border-box}
+dialog .course-path a:hover{border-color:#55e5f5}
+dialog .course-path a svg{color:inherit;width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.9}
+dialog .course-path a:focus-visible{outline:3px solid #ffe000;outline-offset:2px}
+
+#mark a.grade-up{font:inherit;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:var(--unit);text-decoration:none;color:var(--c);box-sizing:border-box;border-radius:10px}
+#mark a.grade-up:hover{color:white}
+#mark .grade-up svg{width:1.1em;height:1.1em}
+#opening .filmnav a.film-home{display:grid;place-items:center;color:#fff;background:#04101edd;border:1px solid #e7f3ff55;border-radius:50%;width:42px;height:42px;pointer-events:auto;font-size:21px}
+#opening .filmnav a.film-home svg{stroke:currentColor;fill:none;stroke-width:1.9}
+#opening .filmnav #filmResume{margin-inline-start:auto}
+@media(max-width:390px){#top #mark{gap:4px}#mark a.grade-up{gap:3px}#app #top #toolbar{gap:4px}#top{--unit:39px}}
+@media(max-width:345px){#top{--unit:36px}#top #mark{gap:3px}#app #top #toolbar{gap:3px}#mark .grade-up svg{width:14px;height:17px}#opening .filmnav{flex-wrap:wrap}#opening .filmnav #filmResume{order:3;margin:0}}
+</style>
 </head>
 <body>
 <section id="opening" hidden aria-label="סרטון פתיחה על אסון מגדלי התאומים" dir="rtl">
@@ -545,11 +565,12 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
  <div class="filmnav">
   <button type="button" id="filmSkip"><span id="skipText">דילוג למצגת</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4H6.5V20H4ZM20 4L8 12 20 20Z"/></svg></button>
   <button type="button" id="filmResume" hidden></button>
+  <a data-grade="8" aria-label="חזרה לחומרי כיתה ח׳" title="חזרה לחומרי כיתה ח׳" href="../" class="film-home"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7.5 9 7.5M5 9v11.5h5V14h4v6.5h5V9"/></svg></a>
  </div>
 </section>
 <div id="app" class="cover">
 <header id="top">
-<div id="mark" class="en" lang="en"><span>8TH</span><span id="bars" hidden aria-hidden="true"><i></i><i></i><i></i></span><span id="level"></span></div>
+<div id="mark" class="en" lang="en"><a data-grade="8" aria-label="חזרה לחומרי כיתה ח׳" title="חזרה לחומרי כיתה ח׳" href="../" class="grade-up" dir="ltr"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7.5 9 7.5M5 9v11.5h5V14h4v6.5h5V9"/></svg><span>8TH</span></a><span id="bars" hidden aria-hidden="true"><i></i><i></i><i></i></span><span id="level"></span></div>
 <div id="toolbar"><button id="autoplay" aria-pressed="true"></button><button id="speak"></button><button id="link" title="העתקת קישור לשקף" aria-label="העתקת קישור לשקף"></button><button id="menu" aria-label="תפריט המצגת" title="תפריט המצגת"></button></div>
 </header>
 <main id="stage" aria-live="polite" aria-atomic="true"><div id="inside"></div></main>
@@ -566,7 +587,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 <div id="menuTop"><h2>מעבר בין התרגילים</h2><button id="close" title="סגירה" aria-label="סגירה"></button></div>
 <div id="options"><form id="jump"><label for="num">שקף</label><input type="number" required id="num" min="1" dir="ltr" inputmode="numeric"><span id="count"></span><button>מעבר</button></form>
 <details id="tip"><summary id="tipname">הצעה למורה</summary><p id="hint"></p><div id="levels"></div></details>
-<a class="classlink" href="https://simonh68.github.io/teachers/grade8/">כל חומרי הלמידה לכיתה ח׳</a><button type="button" id="introReplay"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 3Q5 1 7 2L22 11Q23.5 12 22 13L7 22Q5 23 5 21Z"/></svg>צפייה חוזרת בפתיח</button><div id="shortcuts"></div><div id="chapters"></div></div>
+<div class="course-path" dir="rtl" lang="he"><a data-grade="8" aria-label="חזרה לחומרי כיתה ח׳" title="חזרה לחומרי כיתה ח׳" href="../" ><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7.5 9 7.5M5 9v11.5h5V14h4v6.5h5V9"/></svg>כיתה ח׳</a><a data-classes href="../../" aria-label="תפריט הכיתות" lang="he" dir="rtl"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="3" width="7" height="7" rx="1.7"/><rect x="14" y="3" width="7" height="7" rx="1.7"/><rect x="3" y="14" width="7" height="7" rx="1.7"/><rect x="14" y="14" width="7" height="7" rx="1.7"/></svg><span>תפריט הכיתות</span></a></div><button type="button" id="introReplay"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 3Q5 1 7 2L22 11Q23.5 12 22 13L7 22Q5 23 5 21Z"/></svg>צפייה חוזרת בפתיח</button><div id="shortcuts"></div><div id="chapters"></div></div>
 </dialog>
 <script src="media/narration-v6-1.js"></script>
 <script src="media/narration-v6-2.js"></script>
