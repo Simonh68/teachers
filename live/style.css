@@ -63,7 +63,7 @@ button:active:not(:disabled) { filter: brightness(.85) }
   text-align: right; letter-spacing: .065em;
 }
 h1 { font-size: clamp(29px,7vw,36px); line-height: 1.1; letter-spacing: -.035em; margin-top: 3px }
-#login, #panel { margin-top: 28px }
+#panel { margin-top: 28px }
 label { display: block; font-weight: 700; font-size: .94rem; color: #d6e7f7; margin-bottom: 7px }
 .picker { position: relative; margin-bottom: 17px }
 .picker svg { position: absolute; left: 13px; top: calc(50% - 10px); color: var(--muted); pointer-events: none }
@@ -74,8 +74,8 @@ option { background: #081625 }
   color: #041a27; min-height: 54px; margin-top: 6px; font-size: 1.09rem;
   background: linear-gradient(110deg, #7ceadc, var(--cyan)); border-color: transparent;
 }
-#password { font-size: 18px }
-#login .primary { margin-top: 21px }
+#retry { margin-top: 18px }
+#classes { display: inline-block; margin-top: 18px; color: var(--cyan); font-weight: 700 }
 .invite { border-top: 1px solid #284158; margin-top: 24px; padding-top: 20px }
 #link {
   display: block; width: 100%; text-align: left; padding: 0 2px; resize: none; overflow-wrap: anywhere;

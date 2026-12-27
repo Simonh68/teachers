@@ -3,7 +3,7 @@
   const root=new URL('../',document.currentScript.src);
   const api='https://teachers-class-live.simonhalevi.chatgpt.site/sync/';
   const $=id=>document.getElementById(id);
-  const teacher=!!$('login');
+  const teacher=!!$('panel');
   const grades={'7':'ז׳','8':'ח׳','9':'ט׳','10':'י׳','11':'י״א','12four':'י״ב · 4 יחידות','12speakers':'י״ב · דוברי אנגלית'};
   const isGrade=r=>Object.hasOwn(grades,r);
   const studentLink=r=>new URL('live/?class='+r,root).href;
@@ -145,7 +145,7 @@
   }
 
   function presenter(){
-    const key='teachers.live.auth.v1';
+    const key='teachers.live.auth.v2';
     const read=(k,fallback='')=>{try{return sessionStorage.getItem(k)||fallback}catch{return fallback}};
     const remember=(k,v)=>{try{if(v)sessionStorage.setItem(k,v);else sessionStorage.removeItem(k)}catch{}};
     let token=read(key), room, decks=[], turn=0, streaming=false, session='', seq=0, pending, posting=false, last;
@@ -154,9 +154,11 @@
     const notice=s=>label('notice',s);
     const controls=['end','count','pause','replay','share'];
     for(const id of controls)show(id);
-    function logout(text=''){
-      token='';remember(key,'');show('login');show('panel',false);
-      $('password').value='';notice(text);
+    const privateOnly='לניהול השיעור יש לפתוח את הקישור הפרטי של המורה.';
+    let attemptId=0;
+    function logout(text=privateOnly){
+      ++attemptId;token='';remember(key,'');show('panel',false);
+      $('retry').onclick=null;show('retry',false);show('classes');notice(text);
     }
     function cleanup(text=''){
       clearInterval(pulseTimer);clearTimeout(retryTimer);
@@ -166,7 +168,7 @@
       notice(text);document.title='שיעור חי · כניסת מורה';
     }
     function issue(e){
-      if(e.status===401){cleanup();logout('הכניסה פגה. הזינו שוב את קוד המורה.');return true}
+      if(e.status===401){cleanup();logout('פג תוקף הכניסה. פתחו מחדש את הקישור הפרטי של המורה.');return true}
       if(e.status===409){cleanup('השידור הסתיים או הוחלף ממכשיר אחר.');return true}
       if(!stalled){message('הקשר לשידור נקטע. מנסים להתחבר שוב…',5000);stalled=true}
       return false;
@@ -242,7 +244,7 @@
       }catch(e){
         if(attempt)send('end',{},true).catch(()=>{});
         cleanup(e.status===409?'נפתח שידור אחר בכיתה. נסו שוב.':'לא ניתן לפתוח את השידור. בדקו את החיבור ונסו שוב.');
-        if(e.status===401)logout('הכניסה פגה. הזינו שוב את קוד המורה.');
+        if(e.status===401)logout('פג תוקף הכניסה. פתחו מחדש את הקישור הפרטי של המורה.');
       }finally{busy('logout',false)}
     }
     async function choose(){
@@ -267,7 +269,7 @@
       }
     }
     function dashboard(){
-      show('login',false);show('panel');
+      $('retry').onclick=null;show('retry',false);show('classes',false);show('panel');
       const prev=read(key+'.room');
       if(isGrade(prev))$('grade').value=prev;
       choose();
@@ -277,18 +279,36 @@
       try{await navigator.clipboard.writeText(text);message('קישור התלמידים הועתק')}
       catch{prompt('קישור קבוע לתלמידים',text)}
     }
-    $('login').onsubmit=async e=>{
-      e.preventDefault();const btn=e.currentTarget.querySelector('button');btn.disabled=true;
-      notice('בודקים את הקוד…');
+    async function enter(invite){
+      const id=++attemptId;
+      $('retry').onclick=null;show('retry',false);show('classes',false);
+      if(!invite && !token)return logout();
+      if(invite && !/^[A-Za-z0-9_-]{43}$/.test(invite))return logout(privateOnly);
+      notice('מתחברים…');
       try{
-        const result=await request('login','',{password:$('password').value.replace(/\s/g,'').toUpperCase()});
-        token=result.token;remember(key,token);$('password').value='';dashboard();
-      }catch(e){notice(e.status===401?'קוד המורה שגוי. נסו שוב.':errorText)}
-      finally{btn.disabled=false}
-    };
+        const result=invite ? await request('enter','',{invite}) : await send('verify');
+        if(id!==attemptId)return;
+        if(invite){
+          if(!result.token)return logout();
+          token=result.token;remember(key,token);
+        }
+        dashboard();
+      }catch(e){
+        if(id!==attemptId)return;
+        if(e.status===401||e.status===403)return logout('הקישור אינו תקף. פתחו את קישור המורה העדכני.');
+        notice(errorText);show('retry');$('retry').onclick=()=>enter(invite);
+      }
+    }
+    function openPrivateLink(){
+      // The reusable invite stays out of the request URL, shared links and storage.
+      const invite=location.hash.slice(1);
+      if(invite)history.replaceState(null,'',location.pathname+location.search);
+      if(self!==top)return logout('יש לפתוח את קישור המורה בחלון נפרד.');
+      if(!streaming&&!starting)enter(invite);
+    }
     for(const [v,g] of Object.entries(grades))$('grade').add(new Option('כיתה '+g,v));
     $('grade').onchange=choose;
-    $('logout').onclick=()=>logout();
+    $('logout').onclick=()=>logout('יצאת מלוח המורה. לכניסה חוזרת יש לפתוח את הקישור הפרטי.');
     $('copy').onclick=$('share').onclick=copy;
     $('start').onclick=begin;
     $('end').onclick=end;
@@ -302,10 +322,8 @@
     addEventListener('online',()=>{pulse();flush()});
     document.addEventListener('visibilitychange',()=>{if(!document.hidden)pulse()});
     addEventListener('pagehide',()=>{if(streaming){send('end',{},true).catch(()=>{});cleanup()}});
-    if(token){
-      notice('מתחברים…');
-      send('verify').then(dashboard).catch(e=>logout(e.status===401?'':errorText));
-    }else logout();
+    addEventListener('hashchange',openPrivateLink);
+    openPrivateLink();
   }
   if(teacher)presenter();else student();
 })();

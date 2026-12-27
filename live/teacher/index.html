@@ -7,7 +7,7 @@
   <meta name="robots" content="noindex,nofollow">
   <meta name="referrer" content="no-referrer">
   <title>כניסת מורה · שיעור חי · English · Teachers</title>
-  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="../style.css?v=2">
 </head>
 <body>
   <main id="home">
@@ -25,14 +25,6 @@
           <h1>שיעור חי</h1>
         </div>
       </header>
-      <form id="login" method="post" hidden>
-        <label for="password">קוד מורה</label>
-        <input id="password" type="password" dir="ltr" autocomplete="current-password" autocapitalize="characters" spellcheck="false" required enterkeyhint="go">
-        <button type="submit" class="primary">
-          כניסת מורה
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>
-        </button>
-      </form>
       <section id="panel" aria-label="ניהול שיעור" hidden>
         <label for="grade">כיתה</label>
         <div class="picker">
@@ -57,7 +49,9 @@
         </div>
         <button type="button" id="logout">יציאה</button>
       </section>
-      <p id="notice" role="status" aria-live="polite"></p>
+      <p id="notice" role="status" aria-live="polite">מתחברים…</p>
+      <button type="button" id="retry" hidden>ניסיון נוסף</button>
+      <a id="classes" href="../../" hidden>לחומרי הלמידה</a>
     </div>
   </main>
   <section id="viewer" aria-label="שיעור חי" hidden>
@@ -87,6 +81,6 @@
   </section>
   <div id="toast" role="status" aria-live="polite" hidden></div>
 <script src="../bridge.js"></script>
-<script src="../live.js"></script>
+<script src="../live.js?v=2"></script>
 </body>
 </html>
