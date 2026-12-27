@@ -742,18 +742,18 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 #stage.storybook #he .pageSpeaker{font-family:StoryHebrew,serif}
 #stage.storybook :is(.pageHeading,.pageSpeaker):before,#stage.storybook :is(.pageHeading,.pageSpeaker):after{content:"";width:min(2.5vw,2.15em);height:1px;background:#8c704d}
 #stage.storybook #en .q,#stage.storybook #he .q{
- grid-row:2;display:flex;align-items:center;justify-content:center;width:100%;height:100%;min-width:0;min-height:0;
- color:var(--ink);font:400 var(--qsize)/1.32 StoryRoman,Georgia,serif;letter-spacing:-.021em;text-align:center;padding:0 1.37em;text-wrap:balance;
+ grid-row:2;display:flex;align-items:center;justify-content:flex-start;width:100%;height:100%;min-width:0;min-height:0;
+ color:var(--ink);font:400 var(--qsize)/1.32 StoryRoman,Georgia,serif;letter-spacing:-.021em;text-align:left;padding:0 1.37em;text-wrap:pretty;
 }
-#stage.storybook #he .q{font:400 calc(1.1 * var(--qsize))/1.36 StoryHebrew,"Times New Roman",serif;letter-spacing:0}
+#stage.storybook #he .q{text-align:right;font:400 calc(1.1 * var(--qsize))/1.36 StoryHebrew,"Times New Roman",serif;letter-spacing:0}
 #stage.storybook #en .q>span,#stage.storybook #he .q>span,#stage.storybook .q>.inside{width:100%;position:relative;display:block;padding:0;margin:0;max-width:100%}
-#stage.storybook .q>:is(span,.inside):before,#stage.storybook .q>:is(span,.inside):after{
+#stage.storybook .q>:is(span,.inside):before,#stage.storybook .q>span:after,#stage.storybook .q>.inside>.phrase:last-child:after{
  position:absolute;display:block;font:bold 1.75em/.7 Georgia,"Times New Roman",serif;color:var(--mark);letter-spacing:0;pointer-events:none;direction:ltr;
 }
 #stage.storybook .q>:is(span,.inside):before{content:"“";left:-.57em;top:.07em}
-#stage.storybook .q>:is(span,.inside):after{content:"”";right:-.57em;bottom:-.025em}
+#stage.storybook .q>span:after,#stage.storybook .q>.inside>.phrase:last-child:after{content:"”";display:inline;bottom:-.025em;margin-left:.08em}
 #stage.storybook #he .q>:is(span,.inside):before{left:auto;right:-.55em;content:"”"}
-#stage.storybook #he .q>:is(span,.inside):after{right:auto;left:-.55em;content:"“"}
+#stage.storybook #he .q>span:after,#stage.storybook #he .q>.inside>.phrase:last-child:after{margin-left:0;margin-right:.08em;content:"“"}
 #stage.storybook .innerQuote{display:inline;font-style:inherit;font-size:0;letter-spacing:0}
 #stage.storybook .innerQuote.nested{font-size:1em}
 #stage.storybook .innerQuote.nested u{font-size:0;letter-spacing:0}
@@ -1308,7 +1308,7 @@ function revealLanguage(frame,bi){
  $('jump').title='שקף '+page+' מתוך '+limit+' · תוכן העניינים';
  try{localStorage.setItem(storeKey,String(page))}catch{}
  if(location.search.includes('slide=')||location.hash.includes('slide=')){
-  try{const url=new URL(location.href);url.searchParams.set('slide',page);url.searchParams.set('v','8');url.hash='';history.replaceState(null,'',url)}catch{}
+  try{const url=new URL(location.href);url.searchParams.set('slide',page);url.searchParams.set('v','9');url.hash='';history.replaceState(null,'',url)}catch{}
  }
 }
 function go(n){
@@ -1425,7 +1425,7 @@ document.addEventListener('keydown',e=>{
 });
 function toast(msg){$('toast').textContent=msg;$('toast').hidden=false;clearTimeout(timer);timer=setTimeout(()=>$('toast').hidden=true,1900)}
 $('copy').onclick=async()=>{
- const link=base+'?slide='+page+'&v=8';
+ const link=base+'?slide='+page+'&v=9';
  try{await navigator.clipboard.writeText(link);toast('הקישור לשקף הועתק')}
  catch{const box=document.createElement('textarea');document.body.append(box);box.value=link;box.select();let ok=false;try{ok=document.execCommand('copy')}catch{}box.remove();if(ok)toast('הקישור לשקף הועתק');else prompt('העתקת קישור לשקף',link)}
 };
