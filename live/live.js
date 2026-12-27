@@ -6,7 +6,13 @@
   const teacher=!!$('panel');
   const grades={'7':'ז׳','8':'ח׳','9':'ט׳','10':'י׳','11':'י״א','12four':'י״ב · 4 יחידות','12speakers':'י״ב · דוברי אנגלית'};
   const isGrade=r=>Object.hasOwn(grades,r);
-  const studentLink=r=>new URL('live/?class='+r,root).href;
+  // Fixed lesson shortcuts contain no user-provided URLs or presenter credentials.
+  const query=new URLSearchParams(location.search);
+  const lesson=query.get('lesson')==='the-split-cherry-tree'
+    ? {room:'10',id:'the-split-cherry-tree-review',title:'The Split Cherry Tree',path:'grade10/group-a/the-split-cherry-tree/review/'}
+    : null;
+  const studentLink=r=>new URL('live/'+(lesson && lesson.room===r && $('material')?.value===lesson.id
+    ? '?lesson=the-split-cherry-tree' : '?class='+r),root).href;
   const classLink=r=>new URL(isGrade(r)?'#grade'+r:'',root).href;
   const wait=ms=>new Promise(done=>setTimeout(done,ms));
   const busy=(id,v)=>$(id).disabled=v;
@@ -62,12 +68,47 @@
   document.addEventListener('visibilitychange',stayAwake);
 
   async function student(){
-    const room=new URLSearchParams(location.search).get('class');
+    const room=lesson?.room||query.get('class');
     if(!isGrade(room))return location.replace(root.href);
     const viewerId=crypto.randomUUID();
     let current=null, revision=0, loopId=0, sound=false, ready=false, pingTimer, loading=false;
-    let failedAt=0, fetchTime=0;
+    let failedAt=0, fetchTime=0, studying=false;
     viewer(room);
+    if(lesson){
+      show('bar',false);
+      label('loading','פותחים את המצגת…');
+      document.title=lesson.title+' · כיתה י׳';
+    }
+    function replaceFrame(){
+      const target=$('frame');
+      const next=target.cloneNode(false);
+      for(const attr of ['src','style','tabindex','srcdoc'])next.removeAttribute(attr);
+      next.onload=null;
+      target.replaceWith(next);
+      return next;
+    }
+    function study(){
+      if(studying)return;
+      studying=true;
+      clearInterval(pingTimer);presence(true);current=null;revision=0;ready=false;loading=false;
+      bridge?.destroy();bridge=null;
+      show('bar',false);show('loading');label('loading','המצגת בטעינה…');
+      document.title=lesson.title+' · כיתה י׳';
+      const frame=replaceFrame();
+      frame.onload=()=>{
+        if(!studying||frame!==$('frame'))return;
+        const doc=frame.contentDocument;
+        for(const a of doc?.querySelectorAll('a[href]:not([target])')||[])a.target='_top';
+        show('loading',false);
+      };
+      frame.src=new URL(lesson.path,root).href;
+    }
+    function liveView(){
+      if(studying){
+        studying=false;replaceFrame();
+      }
+      show('bar');show('loading');label('loading','מצטרפים לשידור החי…');
+    }
     show('sound');busy('sound',true);
     function onSound(mode){
       sound=mode==='on';
@@ -121,17 +162,24 @@
           const start=performance.now();
           const snapshot=await request('state',room,null,current?{session:current.session,after:revision}:{});
           if(call!==loopId)return;
-          if(!snapshot.live)return leave();
+          if(!snapshot.live){
+            if(!lesson)return leave();
+            failedAt=0;study();await wait(3500);continue;
+          }
           if(failedAt){message('החיבור חודש');failedAt=0}
           const fresh=current?.session!==snapshot.session;
           if(fresh||snapshot.seq>revision){
             fetchTime=performance.now(); current=snapshot;revision=snapshot.seq;
-            if(fresh)open(snapshot);else apply();
+            if(fresh){liveView();open(snapshot)}else apply();
           }else if(performance.now()-start<500)await wait(350);
         }catch{
           if(call!==loopId)return;
+          if(lesson&&!current){study();await wait(5000);continue}
           if(!failedAt){failedAt=Date.now();message('מנסים להתחבר לשידור…')}
-          if(!current||Date.now()-failedAt>45000)return leave();
+          if(!current||Date.now()-failedAt>45000){
+            if(!lesson)return leave();
+            study();await wait(5000);continue;
+          }
           await wait(1500);
         }
       }
@@ -251,7 +299,7 @@
       const rev=++turn;
       room=$('grade').value;
       remember(key+'.room',room);
-      $('link').value=studentLink(room);
+      $('link').value='';busy('copy',true);
       busy('start',true);busy('material',true);
       notice('');decks=[];$('material').replaceChildren(new Option('טעינת מצגות…',''));
       try{
@@ -260,6 +308,11 @@
         if(!list.length)throw Error('No decks');
         decks=list;
         $('material').replaceChildren(...list.map(x=>new Option(x.title,x.id)));
+        if(lesson?.room===room){
+          if(!list.some(x=>x.id===lesson.id))throw Error('Requested lesson unavailable');
+          $('material').value=lesson.id;
+        }
+        updateLink();
         busy('material',false);busy('start',false);
       }catch{
         if(rev===turn){
@@ -271,8 +324,14 @@
     function dashboard(){
       $('retry').onclick=null;show('retry',false);show('classes',false);show('panel');
       const prev=read(key+'.room');
-      if(isGrade(prev))$('grade').value=prev;
+      if(lesson)$('grade').value=lesson.room;
+      else if(isGrade(prev))$('grade').value=prev;
       choose();
+    }
+    function updateLink(){
+      $('link').value=studentLink(room);
+      busy('copy',false);
+      if(lesson)document.title=$('material').value===lesson.id ? lesson.title+' · כניסת מורה' : 'שיעור חי · כניסת מורה';
     }
     async function copy(){
       const text=studentLink(room);
@@ -308,6 +367,7 @@
     }
     for(const [v,g] of Object.entries(grades))$('grade').add(new Option('כיתה '+g,v));
     $('grade').onchange=choose;
+    $('material').onchange=updateLink;
     $('logout').onclick=()=>logout('יצאת מלוח המורה. לכניסה חוזרת יש לפתוח את הקישור הפרטי.');
     $('copy').onclick=$('share').onclick=copy;
     $('start').onclick=begin;
