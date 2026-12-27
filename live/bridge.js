@@ -16,6 +16,30 @@
     const byId = id => d?.getElementById(id);
     const is = fragment => path?.includes('/'+fragment+'/');
     const cherry = () => is('the-split-cherry-tree') && is('review');
+    const football = () => path?.endsWith('/grade9/football-demo/');
+    let previousFootball='', footballObserver;
+    // In this deck each answer is a second step on the same slide number.
+    function footballState(){
+      const exercise=d.querySelector('.slide.active[data-exercise]');
+      const answer=exercise ? (exercise.classList.contains('show') ? 'answer' : 'question') : '';
+      return answer+(byId('sound').getAttribute('aria-pressed')==='true'?':quiet':'');
+    }
+    function syncFootball(value){
+      // The shared pager updates the DOM before the deck's MutationObserver runs.
+      // Use the deck's own transitions so the visible step gets the matching recording.
+      w.sync();
+      const exercise=d.querySelector('.slide.active[data-exercise]');
+      const reveal=value.split(':')[0]==='answer';
+      if(exercise && exercise.classList.contains('show')!==reveal) w.changeAnswer(exercise,reveal);
+      const crowd=byId('crowd');
+      const quiet=value.endsWith(':quiet');
+      if(crowd.muted && !quiet && soundEnabled && !hold && previousFootball.endsWith(':quiet') && crowd.paused)w.roar();
+      crowd.muted=!soundEnabled || quiet;
+      previousFootball=value;
+    }
+    function muted(audio) {
+      return !soundEnabled || (!teacher && football() && audio.id==='crowd' && activeState?.value?.endsWith(':quiet')===true);
+    }
     const grade8Have = () => path?.includes('/grade8/have-has-there-is-are/');
     const haveState = () => JSON.parse(w.localStorage.getItem('teachers-grade8-have-has-v4') || '{}');
     const film = () => byId('introFilm');
@@ -87,11 +111,15 @@
         value='film'+Math.floor(film().currentTime*1000);
       } else if (!hasAuto() && action==='page') action='mute';
       if (grade8Have()) value=haveState().he?'he':'en';
+      if (football()) {
+        previousFootball=value=footballState();
+        if(action==='page')hold=false;
+      }
       onChange({slide:current, action, seq:++seq, value});
     }
     function poll() {
       if (!ready || !teacher) return;
-      if (current!==page() || visibleIntro!==intro()) emit();
+      if (current!==page() || visibleIntro!==intro() || (football() && previousFootball!==footballState())) emit();
     }
     function pauseMedia() {
       for (const a of media) if (!a.paused) a.pause();
@@ -108,6 +136,7 @@
         w.stopLine(); w.stopLocation(); w.stopVoice();
       } else if (is('where-is-the-wave')) w.stopVoice();
       else if (is('can-we-get-out')) w.silence();
+      else if (football()) w.cancelVoice();
       else if (typeof w.stopAudio==='function') w.stopAudio();
       else if (typeof w.cancel==='function') w.cancel();
       pauseMedia();
@@ -123,6 +152,7 @@
         else w.playAt(0);
       } else if (is('where-is-the-wave')) w.playVoice();
       else if (is('can-we-get-out')) w.play();
+      else if (football()) w.narrate();
       else {
         const b=byId('play')||byId('audioBtn');
         if (!b || b.disabled || b.hidden) return;
@@ -145,7 +175,7 @@
     function sound(enabled=true) {
       soundEnabled=!!enabled;
       if (soundEnabled) unlock();
-      for(const a of media) a.muted=!soundEnabled;
+      for(const a of media) a.muted=muted(a);
       if (!soundEnabled) {
         for (const src of sources) try {src.disconnect()} catch{}
       }
@@ -164,8 +194,10 @@
         if (!teacher && this.id==='introFilm' && activeState?.action!=='intro') {
           return Promise.reject(new DOMException('Waiting for teacher','AbortError'));
         }
+        // A goal cue starts synchronously before the navigation observer can clear pause.
+        if (teacher && football() && current!==page()) hold=false;
         if (hold && this.tagName!=='VIDEO') return Promise.reject(new DOMException('Paused','AbortError'));
-        this.muted=!soundEnabled;
+        this.muted=muted(this);
         const p=originalPlay.apply(this,args);
         p?.catch(err=>{
           if (marker===generation && err.name==='NotAllowedError' && soundEnabled) onSound('blocked');
@@ -211,6 +243,12 @@
       // Only the room link should be shared. Ordinary links bypass the live room.
       const style=d.createElement('style');
       style.textContent='button#link,button#share,button#copy,button#copySmall,a[data-grade]{display:none!important}';
+      if(football()){
+        style.textContent+='#qrLaunch,.tools a{display:none!important}';
+        footballObserver=new w.MutationObserver(poll);
+        footballObserver.observe(d.querySelector('.stage'),{subtree:true,attributes:true,attributeFilter:['class']});
+        footballObserver.observe(byId('sound'),{attributes:true,attributeFilter:['aria-pressed']});
+      }
       d.head.appendChild(style);
       // Each part of these courses is a separate item in the live picker.
       // Keep a swipe at the boundary from navigating this frame out of the room.
@@ -235,6 +273,7 @@
           e.preventDefault(); return;
         }
         const id=button.id;
+        if(football() && (id==='again'||id==='jump'))return;
         if (id==='he' && grade8Have()) {
           queueMicrotask(()=>emit());
         } else if (button.hasAttribute('data-place')) {
@@ -279,6 +318,7 @@
       }
       const style=d.createElement('style');
       style.textContent='button:not(.art,#chapter,#count,#cycleBox,#where,#jump):not(:has(img)),a[data-grade],select,input[type=range],#swipe,#demo,#hint.show,#filmPrompt,#teachers-qr-remote-host,[data-play-clip],#qrLaunch{visibility:hidden!important} #introFilm{pointer-events:none}';
+      if(football()) style.textContent+='.swipe-guide,.tools{visibility:hidden!important}';
       d.head.appendChild(style);
       if (film()) film().addEventListener('ended',e=>e.stopImmediatePropagation(),true);
     }
@@ -310,6 +350,7 @@
       hold=action==='mute' || action==='pause' || age>4800;
       delayCredit=age;
       if (changed) jump(slide);
+      if (football()) syncFootball(value);
       if (grade8Have() && ['he','en'].includes(value) && haveState().he!==(value==='he')) byId('he').click();
       queueMicrotask(()=>{delayCredit=0});
       if (hold) pause();
@@ -333,6 +374,7 @@
     function reset() {
       ready=false; generation++; epoch++;
       clearInterval(timer);
+      footballObserver?.disconnect();footballObserver=null;previousFootball='';
       abortSetup?.(); abortSetup=null;
       fetcher?.abort();
       pauseMedia();media.clear();

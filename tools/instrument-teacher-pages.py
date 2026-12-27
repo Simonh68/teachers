@@ -6,8 +6,11 @@ from urllib.parse import unquote, urlsplit
 
 root = Path("public").resolve()
 tracked = set()
+# Live entry is independent of teacher visit tracking. Keep the unlisted demo unlisted.
+follow = {root / 'grade9/football-demo/index.html': ('9', 'grade9-football-demo')}
 for manifest in sorted((root / "data").glob("grade*.json")):
-    for item in json.loads(manifest.read_text())["materials"]:
+    data = json.loads(manifest.read_text())
+    for item in data["materials"]:
         url = urlsplit(item["url"])
         if url.scheme or url.netloc or url.path.startswith("/"):
             continue
@@ -16,6 +19,15 @@ for manifest in sorted((root / "data").glob("grade*.json")):
             continue
         if path.is_dir():
             path = path / "index.html"
+        if item.get("live") is True:
+            room = str(data["grade"])
+            if room == "12":
+                room += "speakers" if item["unit"] == "speakers" else "four"
+            value = (room, item["id"])
+            # When several lessons share a file, fall back to the class entrance.
+            if path in follow and follow[path]!=value:
+                value = (room, '') if follow[path][0]==room else ('','')
+            follow[path] = value
         if path.suffix.lower() not in {".html", ".htm"} or not path.is_file() or path in tracked:
             continue
         source = path.read_text(encoding="utf-8")
@@ -40,9 +52,12 @@ entries.update({"grade10/group-a":"10", "grade10/group-a/library":"10",
                 "grade12/english-speakers":"12speakers"})
 for directory, room in entries.items():
     path = root / directory / "index.html"
-    if path.is_file():
+    follow.setdefault(path, (room, ''))
+for path, (room, lesson) in follow.items():
+    if room and path.is_file() and path.suffix.lower() == '.html':
         source = path.read_text(encoding="utf-8")
-        tag = f'<script defer src="/teachers/live/follow.js" data-class="{room}"></script>'
+        topic = f' data-lesson="{html.escape(lesson, quote=True)}"' if lesson else ''
+        tag = f'<script defer src="/teachers/live/follow.js?v=4" data-class="{room}"{topic}></script>'
         if "live/follow.js" not in source and "</body>" in source.lower():
             at = source.lower().rfind("</body>")
             path.write_text(source[:at]+tag+source[at:], encoding="utf-8")

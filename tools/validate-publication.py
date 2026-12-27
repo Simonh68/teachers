@@ -18,6 +18,12 @@ for n in range(7,13):
   if not all(isinstance(item.get(k),str) and item[k].strip() for k in ('id','title','url','unit')):err(f'grade {n}: missing fields');continue
   if item['id'] in ids:err(f'grade {n}: duplicate {item["id"]}')
   ids.add(item['id'])
+  if item.get('live') is True:
+   # The source stays local. Only the generated student URLs enter public navigation.
+   src=urllib.parse.urlsplit(item['url'])
+   if not re.fullmatch(r'[-A-Za-z0-9_.]{1,140}',item['id']):err(f'grade {n}: invalid live id {item["id"]}')
+   if src.scheme or src.netloc or not re.fullmatch(rf'grade{n}/[A-Za-z0-9._/-]+(?:/|\.html)',src.path):
+    err(f'grade {n}: unsupported live deck source for {item["id"]}')
   for key in ('url','worksheet'):
    if key not in item:continue
    u=urllib.parse.urlsplit(item[key])

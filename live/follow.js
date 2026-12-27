@@ -3,6 +3,7 @@
   if (self !== top || window.teachersFollowing) return;
   window.teachersFollowing = true;
   const fixed = document.currentScript.dataset.class;
+  const fixedLesson = document.currentScript.dataset.lesson;
   const root = new URL('.', document.currentScript.src);
   const room = () => fixed || (/^#grade(7|8|9|10|11|12four|12speakers)$/.exec(location.hash)?.[1] || '');
   let timer, generation = 0;
@@ -17,7 +18,9 @@
           credentials:'omit', cache:'no-store', referrerPolicy:'no-referrer', signal:AbortSignal.timeout(9000)
         });
         if (res.ok && (await res.json()).live && key === room() && thisCall === generation && !document.hidden) {
-          location.replace(new URL('?class='+key,root));
+          const target=new URL('?class='+key,root);
+          if(fixedLesson)target.searchParams.set('lesson',fixedLesson);
+          location.replace(target);
           return;
         }
       } catch {} // A disconnected live service must not prevent independent study.
