@@ -1,5 +1,9 @@
 # Repository instructions
 
+## Live broadcast links for every new teaching presentation (2026-12-27)
+
+Follow the [central charter](https://github.com/Simonh68/teachers/blob/main/PROJECT_CHARTER.md) and [live classroom delivery instructions](https://github.com/Simonh68/teachers/blob/main/AGENTS.md) on main. They supersede the legacy QR pairing requirement below for new decks. Register each new listed deck in the grade manifest with `"live": true`, a stable unique ID and the original relative deck path. Preserve unlisted distribution when requested. Give Simon the private teacher link separately, with class and deck preselected and no code to type. Never commit the teacher invite. Use only the permanent student link in public materials. Check automatic live priority, slide and answer synchronization, approved audio and independent resume in separate teacher and student windows. Keep the same two links for the audio release.
+
 ## Mandatory QR phone remote in every Teachers HTML presentation
 
 As of 2026-11-01, **every current and newly published teaching slide deck** in the Teachers site must offer a working bilingual QR phone remote, with explicit computer-side approval and no teacher sign-up. The shared implementation and automatic rollout live under `shared/phone-remote/` and `tools/rollout-phone-remote.py`. Do not mistake a QR opening the deck for a real remote. Preserve each presentation's text/audio/layout, respect existing Sentence Detective integrations, and keep English for Noar untouched. Before marking done verify actual pairing/approval/navigation and published deployment; report any exclusions.
