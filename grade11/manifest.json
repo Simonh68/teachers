@@ -3,6 +3,14 @@
   "grade": 11,
   "materials": [
     {
+      "id": "e-think-50",
+      "title": "Learning How to Think · Lesson 3 — Exam Challenge",
+      "url": "grade11/e-think-50/",
+      "unit": "כיתה י״א · שאלון E",
+      "description": "50 תרגילי הבנת הנקרא בשלוש רמות. בכל תרגיל קוראים את השאלה, מקבלים עזרה במילים או תרגום, ואז בודקים את התשובה מול הקטע.",
+      "live": true
+    },
+    {
       "id": "module-e-skills-1",
       "title": "Module E · Lesson 1 — Learning How to Think",
       "url": "grade11/module-e-skills-1/",
