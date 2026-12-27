@@ -737,23 +737,18 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 #stage.storybook #he:before{display:none}
 #stage.storybook .pageHeading,#stage.storybook .pageSpeaker{white-space:nowrap;display:flex;align-items:center;gap:.8em;justify-content:center;color:#4e3928;max-width:92%;line-height:1.24}
 #stage.storybook .pageHeading{grid-row:1;font:850 var(--rubric)/1.2 Nunito,sans-serif;letter-spacing:.15em;text-transform:uppercase;padding-top:1.4%}
-#stage.storybook #he .pageHeading{font:700 calc(1.15 * var(--rubric))/1.24 Heebo,Arial,sans-serif;letter-spacing:0}
 #stage.storybook .pageSpeaker{grid-row:3;font:400 var(--byline)/1.32 StoryRoman,Georgia,serif;color:#483424;padding-bottom:1.4%}
-#stage.storybook #he .pageSpeaker{font-family:StoryHebrew,serif}
 #stage.storybook :is(.pageHeading,.pageSpeaker):before,#stage.storybook :is(.pageHeading,.pageSpeaker):after{content:"";width:min(2.5vw,2.15em);height:1px;background:#8c704d}
 #stage.storybook #en .q,#stage.storybook #he .q{
  grid-row:2;display:flex;align-items:center;justify-content:flex-start;width:100%;height:100%;min-width:0;min-height:0;
  color:var(--ink);font:400 var(--qsize)/1.32 StoryRoman,Georgia,serif;letter-spacing:-.021em;text-align:left;padding:0 1.37em;text-wrap:pretty;
 }
-#stage.storybook #he .q{text-align:right;font:400 calc(1.1 * var(--qsize))/1.36 StoryHebrew,"Times New Roman",serif;letter-spacing:0}
 #stage.storybook #en .q>span,#stage.storybook #he .q>span,#stage.storybook .q>.inside{width:100%;position:relative;display:block;padding:0;margin:0;max-width:100%}
-#stage.storybook .q>:is(span,.inside):before,#stage.storybook .q>span:after,#stage.storybook .q>.inside>.phrase:last-child:after{
+#stage.storybook #en .q>:is(span,.inside):before,#stage.storybook #en .q>span:after,#stage.storybook #en .q>.inside>.phrase:last-child:after{
  position:absolute;display:block;font:bold 1.75em/.7 Georgia,"Times New Roman",serif;color:var(--mark);letter-spacing:0;pointer-events:none;direction:ltr;
 }
-#stage.storybook .q>:is(span,.inside):before{content:"“";left:-.57em;top:.07em}
-#stage.storybook .q>span:after,#stage.storybook .q>.inside>.phrase:last-child:after{content:"”";display:inline;bottom:-.025em;margin-left:.08em}
-#stage.storybook #he .q>:is(span,.inside):before{left:auto;right:-.55em;content:"”"}
-#stage.storybook #he .q>span:after,#stage.storybook #he .q>.inside>.phrase:last-child:after{margin-left:0;margin-right:.08em;content:"“"}
+#stage.storybook #en .q>:is(span,.inside):before{content:"“";left:-.57em;top:.07em}
+#stage.storybook #en .q>span:after,#stage.storybook #en .q>.inside>.phrase:last-child:after{content:"”";display:block;bottom:-.025em;left:var(--lastWord,0px);margin-left:.08em}
 #stage.storybook .innerQuote{display:inline;font-style:inherit;font-size:0;letter-spacing:0}
 #stage.storybook .innerQuote.nested{font-size:1em}
 #stage.storybook .innerQuote.nested u{font-size:0;letter-spacing:0}
@@ -809,6 +804,36 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 }
 
 @media(max-width:900px),(max-height:560px){#stage.storybook{--ink:#7b2d00}}
+
+/* Translation and Standard English share the ordinary classroom type and blue ink. */
+#stage.storybook #he{--blue:#104272;direction:rtl}
+#stage.storybook #he[lang=en]{direction:ltr;font-family:Nunito,Arial,sans-serif}
+#stage.storybook #he .q{
+ color:var(--blue);font:700 calc(.92 * var(--qsize))/1.31 Heebo,Arial,sans-serif;
+ padding:0 1.32em;letter-spacing:0;text-align:right
+}
+#stage.storybook #he[lang=en] .q{font-family:Nunito,Heebo,Arial,sans-serif;text-align:left;letter-spacing:-.012em}
+#stage.storybook #he .pageHeading{color:var(--blue);font:700 calc(1.1 * var(--rubric))/1.2 Heebo,Arial,sans-serif;letter-spacing:0;text-transform:none}
+#stage.storybook #he .pageHeading.choice{direction:ltr;gap:.65em;padding:0;max-width:96%;font-size:var(--rubric)}
+#stage.storybook #he .pageHeading.choice:before,#stage.storybook #he .pageHeading.choice:after{display:none}
+#stage.storybook #he .pageHeading button{
+ position:relative;color:#51402c;font:800 1em/1.2 Nunito,Heebo,sans-serif;letter-spacing:.01em;
+ padding:.38em .35em;white-space:nowrap
+}
+#stage.storybook #he .pageHeading button[lang=he]{font:700 1.12em/1.1 Heebo,Arial,sans-serif}
+#stage.storybook #he .pageHeading button[aria-pressed=true]{color:var(--blue)}
+#stage.storybook #he .pageHeading button[aria-pressed=true]:after{content:"";position:absolute;bottom:.04em;left:.32em;right:.32em;border-bottom:2px solid}
+#stage.storybook #he .pageHeading button:focus-visible{outline:2px solid var(--blue);outline-offset:1px}
+#stage.storybook #he .pageSpeaker{font:600 calc(.94 * var(--byline))/1.26 Nunito,Heebo,Arial,sans-serif;color:var(--blue)}
+#stage.storybook #he :is(.pageHeading,.pageSpeaker):before,#stage.storybook #he :is(.pageHeading,.pageSpeaker):after{background:#36536c88}
+#stage.storybook.accent #he .phrase.active{color:var(--blue);text-decoration:none}
+#stage.storybook.accent #he[lang=en] .phrase.active{text-decoration:underline;text-decoration-color:#10427288;text-decoration-thickness:.055em;text-underline-offset:.14em}
+/* The two teaching examples sit on a dark photograph. */
+#stage.accent[data-unit="1"] #he .translated,#stage.accent[data-unit="1"] #en .standardExample{color:#94d3ff;font-size:.9em}
+#stage.accent[data-unit="1"] #he .translated mark{color:inherit}
+#stage #he .litRow.ev .litLine.translated{color:#94d3ff;font-family:Heebo,Arial,sans-serif;font-size:clamp(18px,min(2.12vw,3.75vh),65px)}
+@media(max-aspect-ratio:1/1){#stage #he .litRow.ev .litLine.translated{font-size:min(4.6vw,2.32dvh)}}
+@media(max-height:450px) and (orientation:landscape){#stage.storybook #he .pageHeading.choice button{padding-block:.2em}}
 
 </style></head>
 <body>
@@ -896,7 +921,10 @@ function literaryRows(frame){
    const line=document.createElement('div');line.className='litRow '+types[k];
    const label=document.createElement('div');label.className='litTerm';label.textContent=labels[k];
    const text=document.createElement('div');text.className='litLine';text.textContent=sentence;
-   if(k===1&&/^[“״]/u.test(sentence))text.classList.add('sourceEvidence');
+   if(k===1&&/^[“״]/u.test(sentence)){
+    if(container===fields[3]){text.classList.add('translated');text.textContent=sentence.replace(/[״“”]/gu,'')}
+    else text.classList.add('sourceEvidence');
+   }
    line.append(label,text);container.append(line);
   });
  }
@@ -969,28 +997,73 @@ function typesetExcerpt(box,hebrew){
   leaf.replaceWith(parts);
  }
 }
+// The source stays in the left pane. Only the study text changes, never the audio nodes.
+const paEnglish=new Map([["It jist didn't look fair to me! Work one and let th' rest out because they got th' money. I don't see what bugs has got to do with a high school! It don't look good to me nohow!", ["It just didn't look fair to me!", "You make one boy work and let the others go because they have the money.", "I don't see what bugs have to do with high school!", "It doesn't look good to me at all!"]], ["“Ashamed of your old Pap are you, Dave,” says Pa, “atter th' way I've worked to raise you!”", "Are you ashamed of your old dad, Dave, after all the work I've done to raise you?"], ["“Tryin' to send you to school so you can make a better livin' than I've made.”", "I'm trying to send you to school so you can make a better living than I have."], ["“I'll straighten this thing out myself! I'll take keer o' Professor Herbert myself!”", "I'll straighten this thing out myself! I'll take care of Professor Herbert myself!"], ["“He ain't got no right to keep you in and let the other boys off jist because they've got th' money!”", "He has no right to keep you after school and let the other boys go just because they have the money!"], ["“I'm a poor man. A bullet will go in a professor same as it will any man.”", "I'm a poor man. A bullet can go into a professor just as easily as it can go into any other man."], ["“It will go in a rich man same as it will a poor man.”", "It can go into a rich man just as easily as it can go into a poor man."], ["“I jist don't know what you could a-done with 'im,” says Pa, “only a-larruped 'im with a withe! That's what he needed!”", "I just don't know what else you could have done except whip him with a thin branch! That's what he needed!"], ["“He's not too big fer me to whip,” says Pa. “They ain't too big until they're over twenty-one!”", "He's not too big for me to whip. Boys aren't too big until they're over twenty-one!"], ["“It jist didn't look fair to me!”", "It just didn't look fair to me!"], ["“Work one and let th' rest out because they got th' money.”", "You make one boy work and let the others go because they have the money."], ["“I see 'im,” says Pa. “Who'd a ever thought that?”", "I can see it! Who would have thought that?"], ["“Right on a body's teeth! Right in a body's mouth.”", "Right on a person's teeth! Right in a person's mouth."], ["“You're right certain they ain't no fake to this, Professor Herbert?”", "Are you absolutely sure this isn't a trick, Professor Herbert?"], ["“I jist don't want to see you kill the black snake. I never kill one.”", "I just don't want to see you kill the black snake. I never kill one."], ["“They are good mousers and a lot o' help to us on the farm.”", "They're good at catching mice and help us a lot on the farm."], ["“I like black snakes. I jist hate to see people kill 'em.”", "I like black snakes. I just hate to see people kill them."], ["“I don't allow 'em killed on my place.”", "I don't let anyone kill them on my farm."], ["Pa says, “Ain't you got two hours o' sweepin' yet to do?”", "Don't you still have two hours of sweeping to do?"], ["“No,” says Pa. “You are goin' to do as he says.”", "No. You're going to do as he says."], ["“I'll hep you pay it. I'll ast 'im and see if he won't let me hep you.”", "I'll help you pay it. I'll ask him if he'll let me help you."], ["“I understand,” says Pa, “and since I understand he must pay his debt fer th' tree and I'm goin' to hep 'im.”", "I understand, and because I understand, he must pay his debt for the tree. I'm going to help him."], ["“We don't do things like that,” says Pa, “we're just and honest people. We don't want somethin' fer nothin'.”", "We don't do things like that. We're fair and honest people. We don't want something for nothing."], ["“Professor Herbert, you're wrong now and I'm right. You'll haf to listen to me.”", "Professor Herbert, you're wrong now and I'm right. You'll have to listen to me."], ["“I've larned a lot from you. My boy must go on.”", "I've learned a lot from you. My boy must go on."], ["“Th' world has left me. It changed while I've raised my family and plowed th' hills.”", "The world has left me behind. It changed while I was raising my family and plowing the hills."], ["“I'm a just and honest man. I don' skip debts.”", "I'm a fair and honest man. I don't avoid paying my debts."], ["“I ain't larned 'em to do that.”", "I never taught my children to do that."], ["“I ain't got much larnin' myself but I do know right from wrong atter I see through a thing.”", "I haven't had much schooling myself, but once I understand a situation, I know right from wrong."]]);
+function hasPaEnglish(frame){
+ return frame.speaker==='Pa'&&paEnglish.has(frame.q);
+}
+function showStudyText(frame,lang){
+ const side=$('he'),plain=lang==='en'&&hasPaEnglish(frame);
+ side.lang=plain?'en':'he';
+ side.dir=plain?'ltr':'rtl';
+ side.querySelector('.pageSpeaker').textContent=plain?frame.speaker:(storyNames[frame.speaker]||frame.speaker);
+ for(const b of side.querySelectorAll('[data-lang]'))b.setAttribute('aria-pressed',String(b.dataset.lang===side.lang));
+ if(frame.id==='D3'){
+  const lines=plain?paEnglish.get(frame.q):accent.he;
+  transNodes.forEach((node,i)=>{node.textContent=lines[i]});
+ }else{
+  fields[2].firstElementChild.textContent=plain?paEnglish.get(frame.q):frame.hq.replace(/[“”״]/gu,'');
+ }
+}
+function prepareStudyText(frame){
+ const head=$('he').querySelector('.pageHeading');
+ head.classList.toggle('choice',hasPaEnglish(frame));
+ if(!hasPaEnglish(frame)){
+   head.textContent='תרגום לעברית';
+   head.removeAttribute('role');head.removeAttribute('aria-label');
+   showStudyText(frame,'he');return;
+ }
+ head.replaceChildren();
+ head.setAttribute('role','group');head.setAttribute('aria-label','בחירת שפת ההשוואה');
+ for(const [lang,label] of [['en','Standard English'],['he','עברית']]){
+  const b=document.createElement('button');
+  b.type='button';b.dataset.lang=lang;b.lang=lang;b.dir=lang==='en'?'ltr':'rtl';
+  b.textContent=label;
+  b.onclick=e=>{
+   e.stopPropagation();
+   if($('he').lang===lang)return;
+   showStudyText(frame,lang);
+   fitOpenBook(true);
+  };
+  head.append(b);
+ }
+ showStudyText(frame,'en');
+}
+
 function setBook(frame,unit){
  const yes=frame.kind==='reading'||unit===3;
  if(!yes){
-   if(unit===1)for(const side of [fields[0],fields[2]])side.querySelector('.say')?.classList.add('verbatim');
+   if(unit===1)fields[0].querySelector('.say')?.classList.add('verbatim');
    return;
  }
  stage.classList.add('storybook');
  if(frame.kind==='reading'&&Math.max(frame.q.length,frame.hq.length)>79)stage.classList.add('longpass');
  const en=$('en'),he=$('he');
  en.querySelector('.pageSpeaker').textContent=frame.speaker;
- he.querySelector('.pageSpeaker').textContent=storyNames[frame.speaker]||frame.speaker;
+ prepareStudyText(frame);
  if(frame.kind==='reading'){
    typesetExcerpt(fields[0],false);
-   typesetExcerpt(fields[2],true);
+
  }
 }
-function fitOpenBook(){
- for(const side of [fields[0],fields[2]]){
+function fitOpenBook(studyOnly=false){
+ if(!studyOnly)fields[0].style.removeProperty('--lastWord');
+ for(const side of (studyOnly?[fields[2]]:[fields[0],fields[2]])){
   const t=side.firstElementChild;
   side.style.removeProperty('font-size');
   if(!t||!side.clientHeight)continue;
   let top=parseFloat(getComputedStyle(side).fontSize);
+  if(side===fields[2])top=Math.min(top,.92*parseFloat(getComputedStyle(fields[0]).fontSize));
   const sizeOK=sz=>{
    side.style.fontSize=sz+'px';
    const r=t.getBoundingClientRect();
@@ -1003,6 +1076,20 @@ function fitOpenBook(){
     if(sizeOK(mid))lo=mid;else hi=mid;
   }
   sizeOK(Math.floor(lo*10)*.1);
+ }
+ // Anchor the mark to the last visible word, even if the next inline box would wrap.
+ if(!studyOnly){
+   const body=fields[0].firstElementChild;
+   if(!body)return;
+   const tail=document.createRange();
+   tail.selectNodeContents(body.querySelector('.phrase:last-child')||body);
+   const rects=Array.from(tail.getClientRects()).filter(r=>r.width>.1&&r.height>1);
+   const end=rects.at(-1);
+   if(end){
+    const center=end.top+end.height/2;
+    const right=Math.max(...rects.filter(r=>r.top<=center&&r.bottom>=center).map(r=>r.right));
+    fields[0].style.setProperty('--lastWord',(right-body.getBoundingClientRect().left)+'px');
+   }
  }
 }
 
@@ -1054,8 +1141,8 @@ function fitAccent(){
 function renderAccent(frame,u){
  let en='',he='';
  if(u===1){
-  en='<div class="explain">'+frame.q+'</div><h4>Pa’s words</h4><div class="say">“It <mark>jist</mark> didn’t look fair to me!”</div><h4>Standard spelling</h4><div class="say">“It <mark>just</mark> didn’t look fair to me!”</div>';
-  he='<div class="explain">'+frame.hq+'</div><h4>המשמעות בשני הנוסחים</h4><div class="say">״זה <mark>פשוט</mark> לא נראה לי הוגן!״</div><h4>מה שומעים במבטא של אבא?</h4><div class="say" style="font-size:.84em">שימו לב לתנועה במילה <bdi lang="en">just</bdi>.</div>';
+  en='<div class="explain">'+frame.q+'</div><h4>Pa’s words</h4><div class="say">“It <mark>jist</mark> didn’t look fair to me!”</div><h4>Standard spelling</h4><div class="say standardExample">It <mark>just</mark> didn’t look fair to me!</div>';
+  he='<div class="explain">'+frame.hq+'</div><h4>המשמעות בשני הנוסחים</h4><div class="say translated">זה <mark>פשוט</mark> לא נראה לי הוגן!</div><h4>מה שומעים במבטא של אבא?</h4><div class="say" style="font-size:.84em">שימו לב לתנועה במילה <bdi lang="en">just</bdi>.</div>';
  }else if(u===2){
   const arrow='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg>';
   en='<div class="vocabulary">'+accent.words.map(([pa,plain])=>'<div class="vline"><b>'+pa+'</b><div class="meaning">'+arrow+plain+'</div></div>').join('')+'</div>';
@@ -1300,15 +1387,16 @@ function revealLanguage(frame,bi){
  $('cap').textContent=m&&frame.kind==='answer'?(bi?m.he:m.en):'';
  $('cap').dir=bi?'rtl':'ltr';
  $('toggle').setAttribute('aria-pressed',String(bi));
- $('toggle').textContent=bi?'English':'עברית';
- $('toggle').title=bi?'הסתרת התרגום בלי לעצור את ההקראה':'הצגת התרגום בלי לעצור את ההקראה';
+ const compare=hasPaEnglish(frame);
+ $('toggle').textContent=compare?(bi?'הסתר':'השוואה'):(bi?'English':'עברית');
+ $('toggle').title=compare?(bi?'הסתרת ההשוואה':'הצגת דברי אבא באנגלית תקנית או בעברית'):(bi?'הסתרת התרגום בלי לעצור את ההקראה':'הצגת התרגום בלי לעצור את ההקראה');
  $('up').disabled=page===1;$('down').disabled=page===limit;
  $('hint').classList.toggle('show',page===1);
  $('progress').style.width=100*page/limit+'%';
  $('jump').title='שקף '+page+' מתוך '+limit+' · תוכן העניינים';
  try{localStorage.setItem(storeKey,String(page))}catch{}
  if(location.search.includes('slide=')||location.hash.includes('slide=')){
-  try{const url=new URL(location.href);url.searchParams.set('slide',page);url.searchParams.set('v','9');url.hash='';history.replaceState(null,'',url)}catch{}
+  try{const url=new URL(location.href);url.searchParams.set('slide',page);url.searchParams.set('v','10');url.hash='';history.replaceState(null,'',url)}catch{}
  }
 }
 function go(n){
@@ -1318,6 +1406,7 @@ function go(n){
  // Translating is only a visibility change. Never rebind media, reset the clock or queue another reading.
  if(i===idx){revealLanguage(frame,bi);return}
  idx=i;
+ $('he').lang='he';$('he').dir='rtl';
  const reading=frame.kind==='reading',intro=frame.kind==='intro';
  const unit=frame.kind==='accent'?+frame.id.slice(1):0;
  stopLocation();
@@ -1419,13 +1508,13 @@ document.addEventListener('keydown',e=>{
  if(e.key===' ' && page%2 && (!audioLine.paused || (voice&&!voice.paused) || !locationAudio.paused)){
   e.preventDefault();if(!e.repeat)go(page+1);return;
  }
- if(e.key===' '&&e.target.closest('#voiceBar,#lessonAudio'))return;
+ if(e.key===' '&&e.target.closest('#voiceBar,#lessonAudio,[data-lang]'))return;
  const cmd={ArrowDown:1,ArrowRight:1,PageDown:1,' ':1,Enter:1,ArrowUp:-1,ArrowLeft:-1,PageUp:-1,Home:1-page,End:limit-page,h:page%2?1:-1};
  if(Object.hasOwn(cmd,e.key)){e.preventDefault();if(!e.repeat)go(page+cmd[e.key])}
 });
 function toast(msg){$('toast').textContent=msg;$('toast').hidden=false;clearTimeout(timer);timer=setTimeout(()=>$('toast').hidden=true,1900)}
 $('copy').onclick=async()=>{
- const link=base+'?slide='+page+'&v=9';
+ const link=base+'?slide='+page+'&v=10';
  try{await navigator.clipboard.writeText(link);toast('הקישור לשקף הועתק')}
  catch{const box=document.createElement('textarea');document.body.append(box);box.value=link;box.select();let ok=false;try{ok=document.execCommand('copy')}catch{}box.remove();if(ok)toast('הקישור לשקף הועתק');else prompt('העתקת קישור לשקף',link)}
 };
