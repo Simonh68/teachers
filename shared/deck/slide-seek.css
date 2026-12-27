@@ -1,0 +1,37 @@
+.slide-seek {
+  position:relative; direction:ltr; z-index:4; touch-action:none;
+  user-select:none; -webkit-user-select:none; -webkit-tap-highlight-color:transparent;
+  cursor:pointer; background:#081321; --seek-at:0%; --seek-color:var(--cyan,#64dfed);
+}
+.slide-seek::before,.slide-seek .progress-fill {
+  position:absolute; left:0; top:calc(50% - 2px); height:4px; pointer-events:none;
+}
+.slide-seek::before { content:""; right:0; background:#415670; }
+.slide-seek .progress-fill { background:var(--seek-color); }
+.slide-seek::after {
+  content:""; position:absolute; left:clamp(7px,var(--seek-at),calc(100% - 7px)); top:50%;
+  width:12px; height:12px; border-radius:50%; background:var(--seek-color);
+  box-shadow:0 0 0 2px #081321; transform:translate(-50%,-50%); pointer-events:none;
+}
+.slide-seek.is-seeking { cursor:grabbing; }
+.slide-seek.is-seeking::after { width:16px; height:16px; background:white; }
+.slide-seek:focus-visible { outline:2px solid #ffdb54; outline-offset:-2px; }
+.slide-seek-tip {
+  display:none; position:absolute; left:clamp(54px,var(--seek-at),calc(100% - 54px));
+  bottom:calc(100% + 22px); transform:translateX(-50%); pointer-events:none;
+  background:#081321; border:1px solid var(--seek-color); padding:6px 10px; border-radius:12px;
+  color:#fff; white-space:nowrap; font:700 16px/1.2 system-ui,sans-serif;
+  font-variant-numeric:tabular-nums; box-shadow:0 3px 12px #0005;
+}
+.slide-seek.is-seeking .slide-seek-tip { display:block; }
+@media print { .slide-seek { display:none } }
+/* Keep the track above the buttons and outside the swipe area on the starter deck. */
+body.with-slide-seek {
+  --seek-height:clamp(24px,4.2dvh,36px);
+  --nav-base:calc(66px + env(safe-area-inset-bottom,0px));
+  --nav-height:calc(var(--nav-base) + var(--seek-height) + 6px);
+}
+.with-slide-seek > .nav { bottom:calc(8px + env(safe-area-inset-bottom,0px)); }
+.with-slide-seek > .slide-seek {
+  position:fixed; bottom:var(--nav-base); left:0; right:0; height:var(--seek-height); z-index:15;
+}

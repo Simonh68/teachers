@@ -11,6 +11,9 @@ const teacherDeckText = (he, en) => document.documentElement.dataset.essayLangua
   const naturalLayout = document.documentElement.dataset.deckLayout === 'natural';
   let suppressTouchClickUntil = 0;
   let current = -1, wheelTime = 0, wheelSum = 0, touchStart = null;
+  const seekBar = document.querySelector('.with-slide-seek > #slideSeek');
+  const updateSeek = seekBar && typeof bindSlideSeek === 'function'
+    ? bindSlideSeek(seekBar, slides.length, () => current + 1, n => show(n - 1)) : null;
   function fit() {
     const slide = slides[current];
     if (!slide) return;
@@ -59,7 +62,8 @@ const teacherDeckText = (he, en) => document.documentElement.dataset.essayLangua
     const slide = slides[current];
     slide.hidden = false; slide.classList.add('active'); slide.scrollTop = 0;
     counter.textContent = `${current + 1} / ${slides.length}`;
-    progress.style.width = `${100 * (current + 1) / slides.length}%`;
+    if (updateSeek) updateSeek(current + 1);
+    else progress.style.width = `${100 * (current + 1) / slides.length}%`;
     navButtons.forEach(b => { b.disabled = Number(b.dataset.step) < 0 ? current === 0 : current === slides.length - 1; });
     sectionButtons.forEach(b => b.setAttribute('aria-current', String(b.dataset.jump === slide.dataset.section)));
     if (updateHash) history.replaceState(null, '', '#slide-' + (current + 1));

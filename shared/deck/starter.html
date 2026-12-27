@@ -5,8 +5,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Teachers Deck</title>
 <link rel="stylesheet" href="/teachers/shared/deck/standard.css?v=1">
+<link rel="stylesheet" href="/teachers/shared/deck/slide-seek.css?v=1">
 </head>
-<body>
+<body class="with-slide-seek">
 <a class="home" href="../" aria-label="חזרה">⌂</a>
 <nav class="section-nav" aria-label="חלקי המצגת"></nav>
 <main class="stage">
@@ -22,7 +23,8 @@
   <div class="nav-group"><button data-step="-1" aria-label="הקודם">←</button><button data-step="1" aria-label="הבא">→</button></div>
   <span class="progress" id="counter"></span>
 </nav>
-<div class="progress-track"><div class="progress-fill"></div></div>
-<script src="/teachers/shared/deck/standard.js?v=1"></script>
+<div id="slideSeek" class="slide-seek" role="slider" tabindex="0" dir="ltr" lang="he" aria-label="מעבר לשקף"><div id="progress" class="progress-fill" aria-hidden="true"></div><span class="slide-seek-tip" aria-hidden="true"></span></div>
+<script src="/teachers/shared/deck/slide-seek.js?v=1"></script>
+<script src="/teachers/shared/deck/standard.js?v=2"></script>
 </body>
 </html>

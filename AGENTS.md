@@ -1,5 +1,9 @@
 # Repository instructions
 
+## Interactive slide progress for every new teaching deck, all grades (2026-12-27)
+
+Use a touch-friendly slide progress bar in every new lesson, including silent, narrated, custom and standalone decks. Use the slider in shared/deck/starter.html or connect shared/deck/slide-seek.js and its CSS to the deck's normal navigation. Allow taps, clicks and dragging in both directions. Preview the target slide number during a drag and navigate once on release. Cancel without moving. Preserve language reveals, playback, resume, sharing, swipes and keyboard navigation. Keep the recording timeline separate. The teacher controls a live session and live students follow. Restore independent navigation in self-study. Test both directions in portrait and landscape. Leave previous decks unchanged unless requested.
+
 ## Live classroom delivery for every new teaching deck, all grades (2026-12-27)
 
 Follow “שידור חי בכל מצגת חדשה בכל הכיתות” in the opening section of PROJECT_CHARTER.md, even when the brief does not mention live mode. For new decks this takes precedence over earlier phone remote and QR pairing rules. Preserve existing lessons and links unless a change is requested.
