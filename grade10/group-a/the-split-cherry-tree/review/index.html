@@ -219,7 +219,7 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var
 button:disabled{opacity:.28;cursor:default}
 svg{display:block;flex:none;width:1.3em;height:1.3em;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 [hidden]{display:none!important}
-#app{display:grid;height:100vh;height:100dvh;grid-template-rows:auto minmax(0,1fr) auto;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+#app{display:grid;height:100vh;height:100dvh;grid-template-rows:auto minmax(0,1fr) clamp(24px,4.2dvh,36px) auto;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
 header,footer,.row,.ctl,#title,#meta,.identity{display:flex;align-items:center}
 header,footer{padding:0 var(--pad);gap:clamp(12px,1.8vw,32px);justify-content:space-between;z-index:3;background:#081321;position:relative}
 header{height:clamp(58px,9.1vh,96px);border-bottom:1px solid var(--line)}
@@ -272,8 +272,34 @@ header{height:clamp(58px,9.1vh,96px);border-bottom:1px solid var(--line)}
 #readpos i{display:flex;gap:4px}
 #readpos b{width:clamp(7px,1.3vw,20px);height:4px;background:#415268;border-radius:5px}
 #readpos b.done{background:var(--cyan)}
-footer{border-top:1px solid var(--line);height:clamp(70px,11vh,110px)}
-#progress{position:absolute;top:-2px;background:var(--cyan);height:3px;left:0}
+footer{height:clamp(70px,11vh,110px)}
+.slide-seek {
+  position:relative; direction:ltr; z-index:4; touch-action:none;
+  user-select:none; -webkit-user-select:none; -webkit-tap-highlight-color:transparent;
+  cursor:pointer; background:#081321; --seek-at:0%; --seek-color:var(--cyan,#64dfed);
+}
+.slide-seek::before,.slide-seek .progress-fill {
+  position:absolute; left:0; top:calc(50% - 2px); height:4px; pointer-events:none;
+}
+.slide-seek::before { content:""; right:0; background:#415670; }
+.slide-seek .progress-fill { background:var(--seek-color); }
+.slide-seek::after {
+  content:""; position:absolute; left:clamp(7px,var(--seek-at),calc(100% - 7px)); top:50%;
+  width:12px; height:12px; border-radius:50%; background:var(--seek-color);
+  box-shadow:0 0 0 2px #081321; transform:translate(-50%,-50%); pointer-events:none;
+}
+.slide-seek.is-seeking { cursor:grabbing; }
+.slide-seek.is-seeking::after { width:16px; height:16px; background:white; }
+.slide-seek:focus-visible { outline:2px solid #ffdb54; outline-offset:-2px; }
+.slide-seek-tip {
+  display:none; position:absolute; left:clamp(54px,var(--seek-at),calc(100% - 54px));
+  bottom:calc(100% + 22px); transform:translateX(-50%); pointer-events:none;
+  background:#081321; border:1px solid var(--seek-color); padding:6px 10px; border-radius:12px;
+  color:#fff; white-space:nowrap; font:700 16px/1.2 system-ui,sans-serif;
+  font-variant-numeric:tabular-nums; box-shadow:0 3px 12px #0005;
+}
+.slide-seek.is-seeking .slide-seek-tip { display:block; }
+@media print { .slide-seek { display:none } }
 #jump{padding:0;gap:1em;font-size:clamp(15px,1.25vw,28px);text-align:left}
 #jump:hover{color:var(--cyan);background:none}
 #jump svg{color:var(--cyan);width:1.45em;height:1.45em}
@@ -870,8 +896,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 <button class="ctl icon" id="zoom" title="הגדלת התמונה" aria-label="הגדלת התמונה"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6m-3-3v6"/></svg></button>
 <div id="hint" dir="rtl" lang="he"><svg viewBox="0 0 36 43"><path d="M12 26V6a3 3 0 0 1 6 0v13-3a3 3 0 0 1 5.5 0v4-2a3 3 0 0 1 5.5 0v4-1a2.6 2.6 0 0 1 5 .3v7c0 4-3 7-3 11H13L3 25c-2-4 1-6 4-4z" fill="#112843"/></svg>החליקו למעלה לשקף הבא</div>
 </main>
+<div id="slideSeek" class="slide-seek" role="slider" tabindex="0" dir="ltr" lang="he" aria-label="מעבר לשקף"><div id="progress" class="progress-fill" aria-hidden="true"></div><span class="slide-seek-tip" aria-hidden="true"></span></div>
 <footer>
-<div id="progress"></div>
 <button class="ctl" id="jump" aria-label="תוכן העניינים ומעבר לשקף" title="תוכן העניינים ומעבר לשקף"><svg viewBox="0 0 24 24"><path d="M9 5h12M9 12h12M9 19h12M3 5h1m-1 7h1m-1 7h1"/></svg><span id="chapter"></span><span class="sep"></span><span id="counter"></span></button>
 <div id="lessonAudio" role="group" aria-label="English reading controls">
 <button class="ctl" id="speak" title="השמעה" aria-label="השמעה">
@@ -1380,6 +1406,76 @@ locationAudio.onended=stopLocation;
 $('geo').addEventListener('click',e=>{let place=e.target.closest('[data-place]');if(place){e.stopPropagation();hearPlace(place.dataset.place)}});
 $('geo').addEventListener('keydown',e=>{if(e.target.closest('g[data-place]')&&['Enter',' '].includes(e.key)){e.preventDefault();e.stopPropagation();hearPlace(e.target.closest('[data-place]').dataset.place)}});
 document.addEventListener('visibilitychange',()=>{if(document.hidden)stopLocation()});window.addEventListener('pagehide',stopLocation);
+// One-based slide numbers. Preview locally, then use the deck's normal navigation once.
+function bindSlideSeek(bar, count, read, navigate) {
+  const fill = bar.querySelector('.progress-fill');
+  const tip = bar.querySelector('.slide-seek-tip');
+  let pointer = null;
+  bar.setAttribute('aria-valuemin', '1');
+  bar.setAttribute('aria-valuemax', String(count));
+  const clamp = n => Math.max(1, Math.min(count, n));
+  function render(n) {
+    const ratio = count > 1 ? (n - 1) / (count - 1) : 1;
+    bar.style.setProperty('--seek-at', (ratio * 100) + '%');
+    fill.style.width = (ratio * 100) + '%';
+    bar.setAttribute('aria-valuenow', String(n));
+    bar.setAttribute('aria-valuetext', 'שקף ' + n + ' מתוך ' + count);
+    tip.textContent = n + ' / ' + count;
+  }
+  function target(e) {
+    const box = bar.getBoundingClientRect();
+    return clamp(1 + Math.round((e.clientX - box.left) / Math.max(1, box.width) * (count - 1)));
+  }
+  function jump(n) {
+    if (n !== read()) navigate(n);
+    render(read());
+  }
+  function cancel() {
+    if (pointer === null) return;
+    const id = pointer;
+    pointer = null;
+    bar.classList.remove('is-seeking');
+    if (bar.hasPointerCapture(id)) bar.releasePointerCapture(id);
+    render(read());
+  }
+  bar.addEventListener('pointerdown', e => {
+    if (pointer !== null || !e.isPrimary || e.button !== 0) return;
+    e.preventDefault();
+    bar.setPointerCapture(e.pointerId);
+    pointer = e.pointerId;
+    if (e.pointerType === 'mouse') bar.focus({preventScroll:true});
+    bar.classList.add('is-seeking');
+    render(target(e));
+  });
+  bar.addEventListener('pointermove', e => {
+    if (pointer === e.pointerId) render(target(e));
+  });
+  bar.addEventListener('pointerup', e => {
+    if (pointer !== e.pointerId) return;
+    const n = target(e);
+    cancel();
+    jump(n);
+  });
+  for (const name of ['pointercancel', 'lostpointercapture']) {
+    bar.addEventListener(name, e => { if (pointer === e.pointerId) cancel(); });
+  }
+  window.addEventListener('blur', cancel);
+  document.addEventListener('visibilitychange', cancel);
+  bar.addEventListener('keydown', e => {
+    if (e.altKey || e.ctrlKey || e.metaKey) return;
+    if (e.key === 'Escape') { cancel(); return; }
+    const n = read();
+    const keys = {Home:1, End:count, ArrowRight:n+1, ArrowDown:n+1,
+      ArrowLeft:n-1, ArrowUp:n-1, PageDown:n+10, PageUp:n-10};
+    if (!Object.hasOwn(keys, e.key)) return;
+    e.preventDefault();
+    e.stopPropagation();
+    cancel();
+    jump(clamp(keys[e.key]));
+  });
+  return n => { if (pointer === null) render(n); };
+}
+const updateSlideSeek=bindSlideSeek($('slideSeek'),limit,()=>page,go);
 function revealLanguage(frame,bi){
  stage.classList.toggle('bilingual',bi);
  $('he').setAttribute('aria-hidden',String(!bi));
@@ -1392,11 +1488,11 @@ function revealLanguage(frame,bi){
  $('toggle').title=compare?(bi?'הסתרת ההשוואה':'הצגת דברי אבא באנגלית תקנית או בעברית'):(bi?'הסתרת התרגום בלי לעצור את ההקראה':'הצגת התרגום בלי לעצור את ההקראה');
  $('up').disabled=page===1;$('down').disabled=page===limit;
  $('hint').classList.toggle('show',page===1);
- $('progress').style.width=100*page/limit+'%';
+ updateSlideSeek(page);
  $('jump').title='שקף '+page+' מתוך '+limit+' · תוכן העניינים';
  try{localStorage.setItem(storeKey,String(page))}catch{}
  if(location.search.includes('slide=')||location.hash.includes('slide=')){
-  try{const url=new URL(location.href);url.searchParams.set('slide',page);url.searchParams.set('v','10');url.hash='';history.replaceState(null,'',url)}catch{}
+  try{const url=new URL(location.href);url.searchParams.set('slide',page);url.searchParams.set('v','11');url.hash='';history.replaceState(null,'',url)}catch{}
  }
 }
 function go(n){
@@ -1514,7 +1610,7 @@ document.addEventListener('keydown',e=>{
 });
 function toast(msg){$('toast').textContent=msg;$('toast').hidden=false;clearTimeout(timer);timer=setTimeout(()=>$('toast').hidden=true,1900)}
 $('copy').onclick=async()=>{
- const link=base+'?slide='+page+'&v=10';
+ const link=base+'?slide='+page+'&v=11';
  try{await navigator.clipboard.writeText(link);toast('הקישור לשקף הועתק')}
  catch{const box=document.createElement('textarea');document.body.append(box);box.value=link;box.select();let ok=false;try{ok=document.execCommand('copy')}catch{}box.remove();if(ok)toast('הקישור לשקף הועתק');else prompt('העתקת קישור לשקף',link)}
 };
