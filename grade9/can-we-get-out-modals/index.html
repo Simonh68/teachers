@@ -196,6 +196,17 @@ details p{line-height:1.6;color:#d8e9ff}
 .end .herotxt h1{font-size:min(8vw,14vh)}
 @media(orientation:portrait){.end .herotxt h1{font-size:min(13.6vw,8.4vh)}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+#play.attention{color:#ffe000;background:#24304c}
+#autoplay[aria-pressed="false"]{color:#b3c7db}
+@media(max-width:480px){
+ #tools>*{padding:0 .2em;min-width:clamp(31px,9vw,42px)}
+ #tools .dash{min-width:1px;margin:0 2px}
+ #brand{gap:4px}#top{gap:3px}
+}
+@media(max-width:355px){
+ #brand{font-size:14px;gap:2px}#tools .dash{display:none}
+ #tools>*{min-width:9vw;padding:0}
+}
 </style><!--
 Copyright 2014 The Nunito Project Authors (https://github.com/googlefonts/nunito)
 
@@ -398,7 +409,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 <nav id="tools" aria-label="כלים וקישורים">
 <a id="home" data-grade="9" href="https://simonh68.github.io/teachers/" target="_blank" rel="noopener"></a>
 <a id="classroom" data-grade="9" href="https://simonh68.github.io/teachers/grade9/" target="_blank" rel="noopener"></a>
-<span class="dash"></span><button id="copy"></button><button id="menu"></button>
+<span class="dash"></span><button id="autoplay"></button><button id="play"></button><button id="copy"></button><button id="menu"></button>
 </nav></header>
 <main id="stage" aria-live="polite" aria-atomic="true"></main>
 <div id="swipe" hidden aria-hidden="true"><b>☝🏻</b><span>החליקו למעלה לשקף הבא</span></div>
@@ -495,12 +506,109 @@ function fit(){
  if(hero){hero.style.fontSize='';const h=hero.querySelector('h1');h.style.fontSize='';let size=parseFloat(getComputedStyle(h).fontSize);for(let j=0;j<12&&(hero.offsetHeight>stage.clientHeight*.97||h.scrollWidth>hero.offsetWidth+2);j++){size*=.94;h.style.fontSize=size+'px'}}
 }
 function hideHand(){$('swipe').hidden=true}
+// Each entry pairs a recording with a flag for a newly visible spoken line.
+// The same line remains available for manual replay on its translation.
+const voicePlan=[[0,0],[1,1],[1,0],[2,1],[2,0],[0,0],[3,1],[4,1],[4,0],[0,0],[5,1],[5,0],[0,0],[6,1],[6,0],[7,1],[7,0],[8,1],[8,0],[9,1],[10,1],[10,0],[11,1],[11,0],[0,0],[12,1],[12,0],[13,1],[13,0],[13,1],[14,1],[14,0],[15,1],[15,0],[16,1],[16,0],[17,1],[18,1],[18,0],[18,1],[18,0],[19,1],[20,1],[20,0],[20,1],[21,1],[21,0],[22,1],[22,0],[22,1],[23,1],[23,0],[24,1],[24,0],[0,0],[22,1],[22,0],[24,1],[25,1],[25,0],[0,0],[26,1],[25,1],[27,1],[27,0],[28,1],[28,0],[0,0],[29,1],[29,0],[0,0],[30,1],[30,0],[31,1],[31,0],[32,1],[33,1],[33,0],[33,1],[34,1],[34,0],[35,1],[35,0],[0,0],[36,1],[36,0],[37,1],[37,0],[38,1],[39,1],[39,0],[39,1],[40,1],[40,0],[41,1],[42,1],[42,0],[43,1],[43,0],[44,1],[44,0],[44,1],[45,1],[45,0],[46,1],[46,0],[0,0],[46,1],[46,0],[47,1],[47,0],[48,1],[48,0],[49,1],[50,1],[50,0],[51,1],[0,0],[52,1],[52,0],[22,1],[26,1],[26,0],[53,1],[53,0],[54,1],[54,0],[55,1],[56,1],[56,0],[57,1],[57,0],[0,0],[58,1],[58,0],[58,1],[59,1],[59,0],[60,1],[61,1],[61,0],[61,1],[62,1],[62,0],[63,1],[63,0],[0,0],[64,1],[64,0],[0,0],[65,1],[65,0],[66,1],[66,0],[67,1],[68,1],[68,0],[69,1],[70,1],[70,0],[71,1],[71,0],[0,0],[60,1],[72,1],[72,0],[73,1],[74,1],[74,0],[57,1],[57,0],[75,1],[76,1],[76,0],[76,1],[77,1],[77,0],[78,1],[78,0],[79,1],[80,1],[80,0],[81,1],[81,0],[0,0],[82,1],[82,0],[83,1],[83,0],[84,1],[85,1],[85,0],[86,1],[86,0],[87,1],[87,0],[88,1],[89,1],[89,0],[90,1],[90,0],[91,1],[92,1],[92,0],[93,1],[94,1],[94,0],[95,1],[95,0],[96,1],[97,1],[97,0],[98,1],[98,0],[0,0],[99,1],[100,1],[100,0],[0,0],[101,1],[101,0],[0,0],[102,1],[102,0],[103,1],[103,0],[104,1],[105,1],[105,0],[0,0],[106,1],[106,0],[0,0],[107,1],[108,1],[108,0],[109,1],[110,1],[110,0],[111,1],[111,0],[112,1],[113,1],[113,0],[114,1],[114,0],[0,0],[115,1],[115,0],[116,1],[116,0],[117,1],[118,1],[118,0],[119,1],[119,0],[120,1],[121,1],[121,0],[122,1],[122,0],[0,0],[123,1],[124,1],[124,0],[0,0],[125,1],[126,1],[126,0],[127,1],[128,1],[128,0],[129,1],[129,0],[0,0],[130,1],[131,1],[131,0],[132,1],[133,1],[133,0],[134,1],[134,0],[135,1],[136,1],[136,0],[137,1],[137,0],[0,0],[138,1],[138,0],[139,1],[139,0],[140,1],[141,1],[141,0],[142,1],[142,0],[143,1],[144,1],[144,0],[145,1],[145,0],[0,0],[146,1],[147,1],[147,0],[148,1],[149,1],[149,0],[150,1],[150,0],[151,1],[152,1],[152,0],[153,1],[154,1]];
+const player=$('play'),autoButton=$('autoplay');
+const liveContext=window.AudioContext||window.webkitAudioContext;
+const context=liveContext?new liveContext():null;
+const packs=new Map(),decoded=new Map();
+let sequence=0, timerVoice=0, source=null, reading=false, automatic=true;
+const speakerIcon='<path d="M3 9h4l5-4v14l-5-4H3z"/>';
+function voiceLabel(btn,label,svg){
+ btn.setAttribute('aria-label',label);btn.title=label;
+ btn.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+svg+'</svg>';
+}
+function voiceButtons(){
+ const canPlay=!!voicePlan[index]?.[0];
+ player.disabled=!canPlay;
+ voiceLabel(player,!canPlay?'אין הקראה בשלב זה':reading?'עצירת ההקראה':'השמעה חוזרת',
+  reading?'<path d="M6 5h4v14H6zm8 0h4v14h-4z" fill="currentColor"/>':'<path d="M7 4v16l13-8z" fill="currentColor"/>');
+ autoButton.setAttribute('aria-pressed',String(automatic));
+ voiceLabel(autoButton,automatic?'כיבוי הקראה אוטומטית':'הפעלת הקראה אוטומטית',speakerIcon+
+  (automatic?'<path d="M15 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/>':'<path d="m16 9 6 6m0-6-6 6"/>'));
+}
+function primeVoice(){
+ if(context&&context.state!=='running')context.resume().catch(()=>{});
+}
+for(const event of ['pointerdown','touchend','keydown','click'])window.addEventListener(event,primeVoice,{capture:true,passive:true});
+function stopAudio(){
+ ++sequence;clearTimeout(timerVoice);
+ if(source){source.onended=null;try{source.stop();source.disconnect()}catch{}source=null}
+ reading=false;player.classList.remove('attention');voiceButtons();
+}
+function packFor(id){
+ const group=Math.floor((id-1)/16);
+ if(!packs.has(group)){
+  const file=new URL('audio/michael-'+group+'.json',location.href);
+  const request=fetch(file,{signal:AbortSignal.timeout(20000)}).then(res=>{
+   if(!res.ok)throw Error('voice');
+   return res.json()
+  }).catch(e=>{packs.delete(group);throw e});
+  packs.set(group,request);
+ }
+ return packs.get(group);
+}
+function recorded(id){
+ if(!decoded.has(id)){
+  const audio=packFor(id).then(data=>{
+   const bytes=Uint8Array.from(atob(data[id]),c=>c.charCodeAt(0));
+   return context.decodeAudioData(bytes.buffer)
+  }).catch(e=>{decoded.delete(id);throw e});
+  if(decoded.size>11)decoded.delete(decoded.keys().next().value);
+  decoded.set(id,audio);
+ }
+ return decoded.get(id);
+}
+async function readCurrent(manual){
+ const id=voicePlan[index]?.[0];
+ if(!id||screenBox.open||nav.open||document.hidden||!context)return;
+ stopAudio();
+ const token=sequence;
+ if(manual)primeVoice();
+ reading=true;voiceButtons();
+ try{
+  const buffer=await recorded(id);
+  if(token!==sequence||document.hidden||screenBox.open||nav.open)return;
+  if(context.state!=='running'){
+   reading=false;voiceButtons();player.classList.add('attention');
+   if(manual)tell('לחצו על כפתור ההשמעה כדי לאפשר שמע');
+   return;
+  }
+  const item=context.createBufferSource();item.buffer=buffer;item.playbackRate.value=1;
+  item.connect(context.destination);source=item;
+  item.onended=()=>{
+   if(token!==sequence)return;
+   item.disconnect();source=null;reading=false;voiceButtons();
+  };
+  item.start();
+ }catch{
+  if(token!==sequence)return;
+  reading=false;voiceButtons();player.classList.add('attention');
+  if(manual)tell('הטעינה נקטעה. לחצו להשמעה חוזרת');
+ }
+}
+function planVoice(){
+ stopAudio();
+ const [id,first]=voicePlan[index];
+ if(context&&id)recorded(id).catch(()=>{});
+ if(automatic&&first&&id)timerVoice=setTimeout(()=>readCurrent(false),2500);
+ // Warm the next recording even when a prompt must stay silent.
+ const next=voicePlan[index+1]?.[0];
+ if(next&&next!==id)packFor(next).catch(()=>{});
+}
+player.onclick=()=>{if(reading)stopAudio();else readCurrent(true)};
+autoButton.onclick=()=>{automatic=!automatic;stopAudio();if(automatic&&voicePlan[index][0])readCurrent(true)};
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stopAudio()});
+window.addEventListener('pagehide',stopAudio);
+
 function show(i){
  if(!Number.isFinite(i))return;
  i=Math.max(0,Math.min(N-1,Math.round(i)));
  if(i===index)return;
  const forward=i===index+1,old=index;
  index=i;
+ stopAudio();
  if(old>=0)hideHand();
  const s=slides[index],t=slides[index+1];
  const hasLevel=!['end','cover','divider'].includes(s.k),grade=(s.n-1)%3;
@@ -520,6 +628,7 @@ function show(i){
  try{localStorage.setItem(key,String(i))}catch{}
  try{history.replaceState(null,'','#slide-'+(i+1))}catch{}
  fit();
+ planVoice();
 }
 function move(dir){
  if(nav.open||screenBox.open)return;
@@ -556,6 +665,7 @@ function jumpButton(target,i,text,cls=''){
 });
 stories.forEach((title,j)=>jumpButton($('moments'),slides.findIndex(s=>s.beat===j+1),'<bdi>'+(j+1)+'</bdi>'+title));
 function openNav(){
+ stopAudio();
  $('num').value=index+1;
  for(const b of nav.querySelectorAll('button[data-index]')){const t=slides[+b.dataset.index];b.classList.toggle('now',b.closest('#chapters')?t.part===slides[index].part:t.n===slides[index].n)}
  nav.showModal();nav.scrollTop=0;
@@ -564,6 +674,7 @@ $('menu').onclick=$('where').onclick=openNav;
 $('back').onclick=()=>move(-1);$('next').onclick=()=>move(1);
 nav.addEventListener('click',e=>{if(e.target===nav){const b=nav.getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)nav.close()}});
 function openIntro(){
+ stopAudio();
  if(!film.hasAttribute('src'))film.src=film.dataset.src;
  film.muted=true;
  screenBox.hidden=false;
