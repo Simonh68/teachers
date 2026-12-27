@@ -207,6 +207,7 @@ header{position:relative;border-bottom:1px solid #ffffff12;background:#050b14cc;
 const buttons=[...document.querySelectorAll('.grade')];
 const panels=[...document.querySelectorAll('.grade-panel')];
 function showGrade(target){
+  window.dispatchEvent(new Event('teachers:grade'));
   const selected=buttons.find(btn=>btn.dataset.target===target)||buttons[0];
   buttons.forEach(btn=>{const active=btn===selected;btn.classList.toggle('active',active);btn.setAttribute('aria-pressed',String(active));});
   panels.forEach(panel=>panel.classList.toggle('hidden',panel.id!==selected.dataset.target));
@@ -259,5 +260,6 @@ showGrade(location.hash.slice(1));
 </script>
 
 <!-- Grade 9 Simple or Continuous: publish upper-right LEVEL indicator. Classroom revision fb42df78692ac434e0ab1411bff34ef7e78efd22 -->
+<script defer src="live/follow.js"></script>
 </body>
 </html>

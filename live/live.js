@@ -1,0 +1,311 @@
+(() => {
+  'use strict';
+  const root=new URL('../',document.currentScript.src);
+  const api='https://teachers-class-live.simonhalevi.chatgpt.site/sync/';
+  const $=id=>document.getElementById(id);
+  const teacher=!!$('login');
+  const grades={'7':'ז׳','8':'ח׳','9':'ט׳','10':'י׳','11':'י״א','12four':'י״ב · 4 יחידות','12speakers':'י״ב · דוברי אנגלית'};
+  const isGrade=r=>Object.hasOwn(grades,r);
+  const studentLink=r=>new URL('live/?class='+r,root).href;
+  const classLink=r=>new URL(isGrade(r)?'#grade'+r:'',root).href;
+  const wait=ms=>new Promise(done=>setTimeout(done,ms));
+  const busy=(id,v)=>$(id).disabled=v;
+  const show=(id,v=true)=>$(id).hidden=!v;
+  const label=(id,s)=>$(id).textContent=s;
+  const errorText='אין כרגע קשר לשירות השידור. בדקו את החיבור ונסו שוב.';
+  let toastTimer, bridge, wake;
+  function message(s,duration=3200){
+    clearTimeout(toastTimer); label('toast',s); show('toast');
+    toastTimer=setTimeout(()=>show('toast',false),duration);
+  }
+  async function stayAwake(){
+    if(document.hidden || $('viewer').hidden || !navigator.wakeLock || (wake&&!wake.released))return;
+    try{wake=await navigator.wakeLock.request('screen')}catch{}
+  }
+  async function request(op,room,body,query={},keepalive=false){
+    const url=new URL(op,api);
+    if(room)url.searchParams.set('room',room);
+    for(const [k,v] of Object.entries(query))url.searchParams.set(k,v);
+    const res=await fetch(url,{
+      credentials:'omit',redirect:'error',cache:'no-store',referrerPolicy:'no-referrer',keepalive,
+      signal:AbortSignal.timeout(op==='state'?16000:13000),
+      ...(body?{method:'POST',body:JSON.stringify(body)}:{})
+    });
+    if(!res.ok)throw Object.assign(new Error('Request rejected'),{status:res.status});
+    return res.json();
+  }
+  // Keep unrelated guides, readers, worksheets and external content out of class playback.
+  // Each supported family has a bridge adapter. New matching engines may opt in via live:true.
+  const engines=/(?:^|\/)(?:where-is-the-wave|the-fast-player-runs|a-winter-day|a-day-at-school|have-has-there-is-are|can-we-get-out|was-he-ready|the-yellow-tag|the-missing-bag|the-shortest-day|what-happened|simple-or-continuous|the-split-cherry-tree\/review|a-summers-reading\/writing|learning-how-to-think|module-e-skills-[1-3]|module-c-writing-spiral|boost-basic-speaking|rewards-at-home-essay|rewards-at-home-one-sided)\/(?:part-b\.html)?$/;
+  async function catalog(room){
+    const grade=parseInt(room,10);
+    const res=await fetch(new URL('data/grade'+grade+'.json',root),{cache:'no-cache',signal:AbortSignal.timeout(16000)});
+    if(!res.ok)throw Error('Catalogue unavailable');
+    const data=await res.json();
+    if(data.grade!==grade || !Array.isArray(data.materials))throw Error('Wrong class');
+    return data.materials.filter(item=>{
+      const path=new URL(item.url,root);
+      return path.origin===location.origin && path.pathname.startsWith(root.pathname+'grade'+grade+'/') &&
+        (grade!==12 || ((item.unit==='speakers')===(room==='12speakers'))) &&
+        (engines.test(path.pathname)||item.live===true) && /^[-a-zA-Z0-9_.]{1,140}$/.test(item.id);
+    });
+  }
+  function viewer(room){
+    show('home',false);show('viewer');show('loading');
+    label('liveLabel',teacher?'כיתה '+grades[room].split(' · ')[0]:'שידור חי · '+grades[room]);
+    stayAwake();
+  }
+  function close(){
+    bridge?.destroy();bridge=null;wake?.release().catch(()=>{});wake=null;
+    show('viewer',false);show('home');
+  }
+  document.addEventListener('visibilitychange',stayAwake);
+
+  async function student(){
+    const room=new URLSearchParams(location.search).get('class');
+    if(!isGrade(room))return location.replace(root.href);
+    const viewerId=crypto.randomUUID();
+    let current=null, revision=0, loopId=0, sound=false, ready=false, pingTimer, loading=false;
+    let failedAt=0, fetchTime=0;
+    viewer(room);
+    show('sound');busy('sound',true);
+    function onSound(mode){
+      sound=mode==='on';
+      label('sound',sound?'השתקה':'הפעלת שמע');
+      $('sound').setAttribute('aria-pressed',String(sound));
+      if(mode==='blocked')message('לחצו על הפעלת שמע כדי לשמוע את ההקראה');
+    }
+    $('sound').onclick=()=>bridge?.sound(!sound);
+    function presence(gone=false){
+      if(!current || (!gone&&(!ready||document.hidden)))return;
+      request('presence',room,{viewer:viewerId,session:current.session,gone},{},gone).catch(()=>{});
+    }
+    function leave(){
+      ++loopId; clearInterval(pingTimer); presence(true); current=null;
+      bridge?.destroy();location.replace(classLink(room));
+    }
+    function apply(){
+      if(current&&bridge)bridge.apply(current.state,current.age+Math.max(0,performance.now()-fetchTime));
+    }
+    async function open(item){
+      const session=item.session;
+      loading=true; ready=false; busy('sound',true);show('loading');
+      bridge?.destroy(); bridge=null;
+      try{
+        const deck=(await catalog(room)).find(x=>x.id===item.deck);
+        if(session!==current?.session)return;
+        if(!deck)throw Error('Course list changed');
+        label('loading','המצגת בטעינה…');
+        document.title=deck.title+' · שיעור חי';
+        bridge=LiveBridge($('frame'),{
+          teacher:false,onSound,
+          onReady(){
+            ready=true;busy('sound',false);show('loading',false);
+            if(sound)bridge.sound(true);
+            presence();clearInterval(pingTimer);pingTimer=setInterval(()=>presence(),9000);
+          }
+        });
+        const task=bridge.load(new URL(deck.url,root).href); apply();
+        if(!await task)throw Error('Load failed');
+      }catch{
+        if(session===current?.session){
+          label('loading','החיבור למצגת נקטע. מנסים שוב…');
+          setTimeout(()=>{if(current?.session===session&&!ready&&!loading)open(current)},3600);
+        }
+      }finally{if(session===current?.session)loading=false}
+    }
+    async function watch(){
+      const call=++loopId;
+      while(call===loopId && !document.hidden){
+        try{
+          const start=performance.now();
+          const snapshot=await request('state',room,null,current?{session:current.session,after:revision}:{});
+          if(call!==loopId)return;
+          if(!snapshot.live)return leave();
+          if(failedAt){message('החיבור חודש');failedAt=0}
+          const fresh=current?.session!==snapshot.session;
+          if(fresh||snapshot.seq>revision){
+            fetchTime=performance.now(); current=snapshot;revision=snapshot.seq;
+            if(fresh)open(snapshot);else apply();
+          }else if(performance.now()-start<500)await wait(350);
+        }catch{
+          if(call!==loopId)return;
+          if(!failedAt){failedAt=Date.now();message('מנסים להתחבר לשידור…')}
+          if(!current||Date.now()-failedAt>45000)return leave();
+          await wait(1500);
+        }
+      }
+    }
+    function reconnect(){if(!document.hidden){presence();watch()}else{++loopId;presence(true)}}
+    document.addEventListener('visibilitychange',reconnect);
+    addEventListener('online',reconnect);
+    addEventListener('pageshow',e=>{if(e.persisted)reconnect()});
+    addEventListener('pagehide',()=>{++loopId;presence(true)});
+    watch();
+  }
+
+  function presenter(){
+    const key='teachers.live.auth.v1';
+    const read=(k,fallback='')=>{try{return sessionStorage.getItem(k)||fallback}catch{return fallback}};
+    const remember=(k,v)=>{try{if(v)sessionStorage.setItem(k,v);else sessionStorage.removeItem(k)}catch{}};
+    let token=read(key), room, decks=[], turn=0, streaming=false, session='', seq=0, pending, posting=false, last;
+    let pulseTimer,retryTimer,starting=false,stopRequested=false,stalled=false;
+    const send=(name,payload={},keepalive=false)=>request(name,room,{token,session,...payload},{},keepalive);
+    const notice=s=>label('notice',s);
+    const controls=['end','count','pause','replay','share'];
+    for(const id of controls)show(id);
+    function logout(text=''){
+      token='';remember(key,'');show('login');show('panel',false);
+      $('password').value='';notice(text);
+    }
+    function cleanup(text=''){
+      clearInterval(pulseTimer);clearTimeout(retryTimer);
+      streaming=false;stopRequested=false;session='';pending=null;posting=false;last=null;
+      starting=false;stalled=false;close();busy('end',false);
+      show('panel');busy('start',!decks.length);busy('grade',false);busy('material',!decks.length);
+      notice(text);document.title='שיעור חי · כניסת מורה';
+    }
+    function issue(e){
+      if(e.status===401){cleanup();logout('הכניסה פגה. הזינו שוב את קוד המורה.');return true}
+      if(e.status===409){cleanup('השידור הסתיים או הוחלף ממכשיר אחר.');return true}
+      if(!stalled){message('הקשר לשידור נקטע. מנסים להתחבר שוב…',5000);stalled=true}
+      return false;
+    }
+    function recovered(){if(stalled){message('החיבור חודש');stalled=false}}
+    async function pulse(){
+      if(!streaming||stopRequested)return;
+      const id=session;
+      try{
+        const data=await send('pulse');
+        if(id===session){label('count',data.count===1?'מחובר אחד':data.count+' מחוברים');recovered()}
+      }catch(e){if(id===session)issue(e)}
+    }
+    async function flush(){
+      if(!streaming || posting || !pending || stopRequested)return;
+      const data=pending, id=session;
+      posting=true;pending=null;
+      let delay=0;
+      try{await send('step',data);if(id===session)recovered()}
+      catch(e){
+        if(id!==session || issue(e))return;
+        pending??=data;delay=800;
+      }finally{
+        if(id===session){
+          posting=false;
+          if(pending)retryTimer=setTimeout(flush,delay);
+        }
+      }
+    }
+    function change(state){
+      last=state;
+      if(!streaming)return;
+      pending={seq:++seq,state};flush();
+    }
+    async function end(){
+      if(!streaming||stopRequested)return;
+      stopRequested=true;busy('end',true);
+      try{await send('end',{},true);cleanup('השידור הסתיים. התלמידים חזרו לחומרי הלמידה.')}
+      catch(e){
+        if(issue(e))return;
+        // Stop extending the room on a lost connection; it expires automatically.
+        clearInterval(pulseTimer);streaming=false;
+        cleanup('אישור הסיום לא התקבל. השידור ייסגר אוטומטית תוך פחות משתי דקות.');
+      }
+    }
+    async function begin(){
+      const deck=decks.find(d=>d.id===$('material').value);
+      if(!deck||starting||streaming)return;
+      starting=true;notice('מתחברים לשידור…');
+      for(const id of ['grade','material','start'])busy(id,true);
+      busy('logout',true);
+      const id=crypto.randomUUID();
+      let attempt=false;
+      try{
+        const previous=await request('state',room);
+        if(previous.live&&!confirm('כבר מתקיים שיעור חי בכיתה הזו. להחליף אותו במצגת שבחרת?')){
+          cleanup();return;
+        }
+        session=id;last=null;seq=1;pending=null;
+        viewer(room);busy('end',true);label('count','מתחבר…');label('loading','פתיחת השידור…');
+        bridge=LiveBridge($('frame'),{teacher:true,onChange:change,
+          onSound:mode=>{if(mode==='blocked')message('לחצו על השמעה חוזרת כדי להפעיל את השמע') }
+        });
+        const loaded=await Promise.race([bridge.load(new URL(deck.url,root).href),wait(50000).then(()=>false)]);
+        if(!loaded||!last)throw Error('Presentation unavailable');
+        const first=last;
+        attempt=true;
+        await send('start',{deck:deck.id,state:first,replace:previous.session||''});
+        streaming=true;starting=false;busy('end',false);show('loading',false);
+        document.title=deck.title+' · בשידור חי';label('count','0 מחוברים');
+        if(first!==last)change(last);
+        pulseTimer=setInterval(pulse,6500);pulse();
+      }catch(e){
+        if(attempt)send('end',{},true).catch(()=>{});
+        cleanup(e.status===409?'נפתח שידור אחר בכיתה. נסו שוב.':'לא ניתן לפתוח את השידור. בדקו את החיבור ונסו שוב.');
+        if(e.status===401)logout('הכניסה פגה. הזינו שוב את קוד המורה.');
+      }finally{busy('logout',false)}
+    }
+    async function choose(){
+      const rev=++turn;
+      room=$('grade').value;
+      remember(key+'.room',room);
+      $('link').value=studentLink(room);
+      busy('start',true);busy('material',true);
+      notice('');decks=[];$('material').replaceChildren(new Option('טעינת מצגות…',''));
+      try{
+        const list=await catalog(room);
+        if(rev!==turn)return;
+        if(!list.length)throw Error('No decks');
+        decks=list;
+        $('material').replaceChildren(...list.map(x=>new Option(x.title,x.id)));
+        busy('material',false);busy('start',false);
+      }catch{
+        if(rev===turn){
+          $('material').replaceChildren(new Option('אין כרגע מצגות זמינות',''));
+          notice('לא הצלחנו לטעון מצגות לכיתה. בחרו שוב בכיתה או רעננו את הדף.');
+        }
+      }
+    }
+    function dashboard(){
+      show('login',false);show('panel');
+      const prev=read(key+'.room');
+      if(isGrade(prev))$('grade').value=prev;
+      choose();
+    }
+    async function copy(){
+      const text=studentLink(room);
+      try{await navigator.clipboard.writeText(text);message('קישור התלמידים הועתק')}
+      catch{prompt('קישור קבוע לתלמידים',text)}
+    }
+    $('login').onsubmit=async e=>{
+      e.preventDefault();const btn=e.currentTarget.querySelector('button');btn.disabled=true;
+      notice('בודקים את הקוד…');
+      try{
+        const result=await request('login','',{password:$('password').value.replace(/\s/g,'').toUpperCase()});
+        token=result.token;remember(key,token);$('password').value='';dashboard();
+      }catch(e){notice(e.status===401?'קוד המורה שגוי. נסו שוב.':errorText)}
+      finally{btn.disabled=false}
+    };
+    for(const [v,g] of Object.entries(grades))$('grade').add(new Option('כיתה '+g,v));
+    $('grade').onchange=choose;
+    $('logout').onclick=()=>logout();
+    $('copy').onclick=$('share').onclick=copy;
+    $('start').onclick=begin;
+    $('end').onclick=end;
+    $('replay').onclick=()=>{if(streaming)bridge?.replay()};
+    $('pause').onclick=()=>{if(streaming)bridge?.pause()};
+    addEventListener('keydown',e=>{
+      if(streaming&&['ArrowDown','ArrowUp'].includes(e.key)){
+        e.preventDefault();bridge.step(e.key==='ArrowDown'?1:-1);
+      }
+    });
+    addEventListener('online',()=>{pulse();flush()});
+    document.addEventListener('visibilitychange',()=>{if(!document.hidden)pulse()});
+    addEventListener('pagehide',()=>{if(streaming){send('end',{},true).catch(()=>{});cleanup()}});
+    if(token){
+      notice('מתחברים…');
+      send('verify').then(dashboard).catch(e=>logout(e.status===401?'':errorText));
+    }else logout();
+  }
+  if(teacher)presenter();else student();
+})();
