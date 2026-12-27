@@ -703,8 +703,12 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
  --book-edge:5.5%; --book-top:10.5%; --book-foot:10.5%;
  --paperH:calc(100% - var(--book-top) - var(--book-foot)); --paperW:calc(50% - var(--book-edge));
  --rubric:clamp(12px,min(1.39vw,2.43dvh),34px); --byline:clamp(16px,min(1.78vw,3.3dvh),46px);
- --endband:19%;--qsize:min(3.32vw,6.5dvh);--ink:#b14804;--mark:#c4530c;
- --stack:0 .14vh #bdaa8a,0 .35vh #f7efd9,0 .51vh #b29a77,0 .75vh #e7d5b6,0 .9vh #ad9878,0 1.11vh #f6ebcb,0 1.43vh #593a2b,0 1.6vh #39271c;
+ --endband:19%;--qsize:min(3.32vw,6.5dvh);--ink:#893200;--mark:#a64406;
+ /* Grain sits below the type and stays fixed while the translation appears. */
+ --vellum:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0NjAiIGhlaWdodD0iNDYwIiB2aWV3Qm94PSIwIDAgNDYwIDQ2MCI+CiA8ZmlsdGVyIGlkPSJmaWJlciIgeD0iMCUiIHk9IjAlIiB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBjb2xvci1pbnRlcnBvbGF0aW9uLWZpbHRlcnM9InNSR0IiPgogIDxmZVR1cmJ1bGVuY2UgdHlwZT0iZnJhY3RhbE5vaXNlIiBiYXNlRnJlcXVlbmN5PSIuMDEyIC4wMTYiIG51bU9jdGF2ZXM9IjUiIHN0aXRjaFRpbGVzPSJzdGl0Y2giIHNlZWQ9IjciIHJlc3VsdD0ibW90dGxlIi8+CiAgPGZlVHVyYnVsZW5jZSB0eXBlPSJmcmFjdGFsTm9pc2UiIGJhc2VGcmVxdWVuY3k9Ii41MyAuNjkiIG51bU9jdGF2ZXM9IjMiIHN0aXRjaFRpbGVzPSJzdGl0Y2giIHNlZWQ9IjExIiByZXN1bHQ9ImdyYWluIi8+CiAgPGZlQ29tcG9zaXRlIGluPSJtb3R0bGUiIGluMj0iZ3JhaW4iIG9wZXJhdG9yPSJhcml0aG1ldGljIiBrMj0iLjQ4IiBrMz0iLjUyIiByZXN1bHQ9InJvdWdoIi8+CiAgPGZlQ29sb3JNYXRyaXggaW49InJvdWdoIiB0eXBlPSJtYXRyaXgiIHZhbHVlcz0iMCAwIDAgMCAuMjggIDAgMCAwIDAgLjE0ICAwIDAgMCAwIC4wMjggIC4xOSAuMjMgLjEwIDAgLS4xNyIvPgogPC9maWx0ZXI+CiA8cGF0aCBmaWxsPSIjZmZmIiBmaWx0ZXI9InVybCgjZmliZXIpIiBkPSJNMCAwaDQ2MHY0NjBIMHoiLz4KPC9zdmc+Cg==");
+ --wear:radial-gradient(ellipse 99% 94% at 50% 51%,transparent 34%,#78421408 58%,#7a421329 77%,#61340852 100%);
+ --edges:inset 0 0 min(1.4vw,2.1vh) #61340e2b,inset 0 0 3px #56300857;
+ --stack:var(--edges),0 .14vh #90754f,0 .35vh #c9b288,0 .51vh #80623c,0 .75vh #bea175,0 .9vh #8b6b48,0 1.11vh #bba57e,0 1.43vh #593a2b,0 1.6vh #39271c;
  display:block;isolation:isolate;background:#102037
 }
 #stage.storybook #hero{inset:0;width:100%;height:100%;background:#081624}
@@ -713,8 +717,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 #stage.storybook #photo{object-position:center 43%;filter:saturate(.7)}
 #sheets,.pageHeading,.pageSpeaker{display:none}
 #stage.storybook #sheets{display:block;position:absolute;inset:var(--book-top) var(--book-edge) var(--book-foot);filter:drop-shadow(0 .9vh 1.3vh #0007);pointer-events:none}
-#sheets:before,#sheets:after{content:"";position:absolute;inset:0 50% 0 0;background:linear-gradient(92deg,#e5d5b8 0%,#f9f1de 2.5%,#fffaf0 42%,#fef9ec 79%,#f5eddb 92%,#e5d9c2 98%,#ac9b7e);border-radius:1.8% 11% 9% 1.7%/2% 5% 4% 1.8%;box-shadow:var(--stack)}
-#sheets:after{inset:0 0 0 50%;background:linear-gradient(88deg,#ad9c7e,#e5d8be 3%,#faf2df 9%,#fffaf0 53%,#fcf5e6 96%,#e7d9bb);border-radius:11% 1.8% 1.7% 9%/5% 2% 1.8% 4%}
+#sheets:before,#sheets:after{content:"";position:absolute;inset:0 50% 0 0;background:var(--vellum) 0 0 / 460px 460px,var(--wear),linear-gradient(92deg,#b99d72,#d7c39e 4%,#decdac 30%,#ddcba9 75%,#d5c19e 91%,#c9b591 95%,#927755 99%,#7f6547);border-radius:1.8% 11% 9% 1.7%/2% 5% 4% 1.8%;box-shadow:var(--stack)}
+#sheets:after{inset:0 0 0 50%;background:var(--vellum) 63px -123px / 460px 460px,var(--wear),linear-gradient(88deg,#816647,#bda27e 3%,#d8c59f 10%,#deccab 53%,#dac7a4 91%,#d3bd95 97%,#b49970);border-radius:11% 1.8% 1.7% 9%/5% 2% 1.8% 4%}
 #sheets i{position:absolute;z-index:1;left:46.2%;width:2.05%;top:-.8%;height:23%;background:linear-gradient(90deg,#71242c,#ac4046 20%,#902531 81%,#6b1624);clip-path:polygon(0 0,100% 2%,100% 100%,50% 83%,0 100%)}
 #stage.storybook #meta{left:var(--book-edge);top:calc(var(--book-top) / 2);transform:translateY(-50%);font-size:clamp(11px,min(1.1vw,2.1dvh),24px);text-shadow:0 1px 4px #061323;letter-spacing:.115em}
 #stage.storybook.reading #subject{display:none}
@@ -731,12 +735,12 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 }
 #stage.storybook #he{left:50%}
 #stage.storybook #he:before{display:none}
-#stage.storybook .pageHeading,#stage.storybook .pageSpeaker{white-space:nowrap;display:flex;align-items:center;gap:.8em;justify-content:center;color:#60584b;max-width:92%;line-height:1.24}
+#stage.storybook .pageHeading,#stage.storybook .pageSpeaker{white-space:nowrap;display:flex;align-items:center;gap:.8em;justify-content:center;color:#4e3928;max-width:92%;line-height:1.24}
 #stage.storybook .pageHeading{grid-row:1;font:850 var(--rubric)/1.2 Nunito,sans-serif;letter-spacing:.15em;text-transform:uppercase;padding-top:1.4%}
 #stage.storybook #he .pageHeading{font:700 calc(1.15 * var(--rubric))/1.24 Heebo,Arial,sans-serif;letter-spacing:0}
-#stage.storybook .pageSpeaker{grid-row:3;font:400 var(--byline)/1.32 StoryRoman,Georgia,serif;color:#554f42;padding-bottom:1.4%}
+#stage.storybook .pageSpeaker{grid-row:3;font:400 var(--byline)/1.32 StoryRoman,Georgia,serif;color:#483424;padding-bottom:1.4%}
 #stage.storybook #he .pageSpeaker{font-family:StoryHebrew,serif}
-#stage.storybook :is(.pageHeading,.pageSpeaker):before,#stage.storybook :is(.pageHeading,.pageSpeaker):after{content:"";width:min(2.5vw,2.15em);height:1px;background:#b7a988}
+#stage.storybook :is(.pageHeading,.pageSpeaker):before,#stage.storybook :is(.pageHeading,.pageSpeaker):after{content:"";width:min(2.5vw,2.15em);height:1px;background:#8c704d}
 #stage.storybook #en .q,#stage.storybook #he .q{
  grid-row:2;display:flex;align-items:center;justify-content:center;width:100%;height:100%;min-width:0;min-height:0;
  color:var(--ink);font:400 var(--qsize)/1.32 StoryRoman,Georgia,serif;letter-spacing:-.021em;text-align:center;padding:0 1.37em;text-wrap:balance;
@@ -769,8 +773,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
  #stage.storybook{--book-edge:5.3%;--book-top:8.3%;--book-foot:6%;--paperW:calc(100% - 2 * var(--book-edge));--endband:19.5%;--rubric:clamp(11px,min(3.2vw,1.92dvh),23px);--byline:clamp(14px,min(4.5vw,2.34dvh),32px);--qsize:min(6.78vw,4.8dvh)}
  #stage.storybook #en,#stage.storybook #he{height:calc(var(--paperH) / 2)}
  #stage.storybook #he{left:var(--book-edge);top:calc(var(--book-top) + var(--paperH) / 2)}
- #sheets:before,#sheets:after{inset:0 0 50%;border-radius:5px 5px 0 0;background:linear-gradient(91deg,#e9ddc6,#fcf6e5 5%,#fffaf0 60%,#fcf6e7 97%,#f0e6d4);box-shadow:none}
- #sheets:after{inset:50% 0 0;border-radius:0 0 5px 5px;box-shadow:0 2px #b8a179,0 4px #f5e8d1,0 6px #6b4b38;border-top:1px solid #c4b291}
+ #sheets:before,#sheets:after{inset:0 0 50%;border-radius:5px 5px 0 0;background:var(--vellum) 0 0 / 380px 380px,var(--wear),linear-gradient(91deg,#c3a87c,#d9c6a2 5%,#deccab 60%,#d9c6a2 96%,#c4a97d);box-shadow:var(--edges)}
+ #sheets:after{inset:50% 0 0;border-radius:0 0 5px 5px;background-position:84px -53px,center,center;box-shadow:var(--edges),0 2px #947553,0 4px #c4a87b,0 6px #6b4b38;border-top:1px solid #9a805c}
  #sheets i{left:87%;width:4.45%;height:13%;top:-.35%}
  #stage.storybook #meta{max-width:59%;font-size:clamp(11px,2.75vw,19px)}
  #stage.storybook #meta:before{width:1.1em}
@@ -803,6 +807,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
  #stage.storybook #readpos{right:calc(3.1vw + clamp(28px,4.2dvh,48px) + 2.25vw)}
  #stage.storybook #readpos b{width:min(1.82vw,16px)}
 }
+
+@media(max-width:900px),(max-height:560px){#stage.storybook{--ink:#7b2d00}}
 
 </style></head>
 <body>
@@ -1302,7 +1308,7 @@ function revealLanguage(frame,bi){
  $('jump').title='שקף '+page+' מתוך '+limit+' · תוכן העניינים';
  try{localStorage.setItem(storeKey,String(page))}catch{}
  if(location.search.includes('slide=')||location.hash.includes('slide=')){
-  try{const url=new URL(location.href);url.searchParams.set('slide',page);url.searchParams.set('v','7');url.hash='';history.replaceState(null,'',url)}catch{}
+  try{const url=new URL(location.href);url.searchParams.set('slide',page);url.searchParams.set('v','8');url.hash='';history.replaceState(null,'',url)}catch{}
  }
 }
 function go(n){
@@ -1419,7 +1425,7 @@ document.addEventListener('keydown',e=>{
 });
 function toast(msg){$('toast').textContent=msg;$('toast').hidden=false;clearTimeout(timer);timer=setTimeout(()=>$('toast').hidden=true,1900)}
 $('copy').onclick=async()=>{
- const link=base+'?slide='+page+'&v=7';
+ const link=base+'?slide='+page+'&v=8';
  try{await navigator.clipboard.writeText(link);toast('הקישור לשקף הועתק')}
  catch{const box=document.createElement('textarea');document.body.append(box);box.value=link;box.select();let ok=false;try{ok=document.execCommand('copy')}catch{}box.remove();if(ok)toast('הקישור לשקף הועתק');else prompt('העתקת קישור לשקף',link)}
 };
