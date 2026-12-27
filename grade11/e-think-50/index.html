@@ -363,7 +363,17 @@ function bindSlideSeek(bar, count, read, navigate) {
 (()=>{
 'use strict';
 const $=id=>document.getElementById(id),items=JSON.parse($('exercises').textContent),steps=[],starts=[null],parts=[];
-const publicLink="https://simonh68.github.io/teachers/live/?class=11&lesson=e-think-50";
+const publicLink=(()=>{
+ try{
+  if(parent!==self){
+   const p=new URL(parent.location.href),room=p.searchParams.get('pair');
+   if(p.origin===location.origin&&/^\/teachers\/grade11\/e-think-50\/live\/(teacher\/)?$/.test(p.pathname)&&/^[a-f0-9]{32}$/.test(room||'')){
+    return p.origin+'/teachers/grade11/e-think-50/live/?pair='+room;
+   }
+  }
+ }catch{}
+ return "https://simonh68.github.io/teachers/live/?class=11&lesson=e-think-50";
+})();
 const prefix='g11.E.think.50.v1.',root=$('slide'),menu=$('nav'),stage=$('stage');
 const read=(k,d='')=>{try{return localStorage.getItem(prefix+k)??d}catch{return d}};
 const keep=(k,v)=>{try{localStorage.setItem(prefix+k,String(v))}catch{}};
@@ -418,7 +428,7 @@ function currentLink(){
  if(local!==null)return local;
  const query=Number(new URLSearchParams(location.search).get('slide'));
  if(query>0)return bound(query-1);
- try{if(parent!==self&&parent.location.pathname.endsWith('/live/')&&new URLSearchParams(parent.location.search).get('lesson')==='e-think-50'&&parent.document.getElementById('bar')?.hidden)return anchor(parent.location.hash)}catch{}
+ try{if(parent!==self&&parent.location.pathname.endsWith('/live/')&&(new URLSearchParams(parent.location.search).get('lesson')==='e-think-50'||publicLink.includes('/e-think-50/live/?pair='))&&parent.document.getElementById('bar')?.hidden)return anchor(parent.location.hash)}catch{}
  return null;
 }
 function toast(t){clearTimeout(toastId);$('toast').textContent=t;$('toast').hidden=false;toastId=setTimeout(()=>$('toast').hidden=true,1900)}
@@ -492,7 +502,7 @@ function show(n,enter=true){
  const hash='#slide-'+(page+1);
  if(location.hash!==hash)try{history.replaceState(null,'',hash)}catch{}
  try{
-  if(parent!==self && parent.location.pathname.endsWith('/live/') && new URLSearchParams(parent.location.search).get('lesson')==='e-think-50' && parent.document.getElementById('bar')?.hidden && anchor(parent.location.hash)!==null && parent.location.hash!==hash)
+  if(parent!==self && parent.location.pathname.endsWith('/live/') && (new URLSearchParams(parent.location.search).get('lesson')==='e-think-50'||publicLink.includes('/e-think-50/live/?pair=')) && parent.document.getElementById('bar')?.hidden && anchor(parent.location.hash)!==null && parent.location.hash!==hash)
    parent.history.replaceState(parent.history.state,'',parent.location.pathname+parent.location.search+hash)
  }catch{}
  keep('manualPage',page);
