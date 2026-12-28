@@ -410,6 +410,13 @@ section("Let's practice.",'בוא נתרגל.');
 scene('plain practice','35 – 50',"Let's practice.",'','בוא נתרגל.','single');
 block(35,50);
 const N=steps.length,stepWords=['Read','Listen','Support','Answer','Listen'];
+// The Hebrew reveal belongs to the same recording as its preceding Listen step.
+// Track numbers are 1-based. A reveal can carry or replay a clip, never launch one.
+const voiceStep=steps.map((s,i)=>{
+ if(s.listen)return i+1;
+ if((s.phase===2||s.reveal)&&steps[i-1]?.listen)return i;
+ return 0;
+});
 const routes=[
  ['סיבה ותוצאה',[1,2,4,16,17,22,34,44,50]],
  ['בדיקת טענות מול ראיות',[3,6,20,26,32,33,36,40,48,49,50]],
@@ -495,7 +502,9 @@ function display(same=false){
 }
 function show(n,enter=true){
  const to=bound(n),old=steps[page],s=steps[to],changed=page!==to;
- hideHand();stopAudio();
+ const track=voiceStep[to],sameRecording=track!==0&&track===voiceStep[page];
+ hideHand();
+ if(!sameRecording)stopAudio();
  page=to;
  const same=enter&&old.x===s.x&&s.p===old.p&&old.type===s.type&&old.reveal===s.reveal&&old.title===s.title;
  display(same);
@@ -506,12 +515,12 @@ function show(n,enter=true){
    parent.history.replaceState(parent.history.state,'',parent.location.pathname+parent.location.search+hash)
  }catch{}
  keep('manualPage',page);
- const canPlay=!!s.listen&&!!tracks[page+1];
+ const canPlay=!!track&&!!tracks[track];
  $('play').hidden=!canPlay;$('play').classList.remove('attention');
  // History observers in the classroom bridge must see the new page before play().
- if(enter&&changed&&canPlay){
+ if(enter&&changed&&s.listen&&canPlay&&!clip){
   const token=cue;
-  queueMicrotask(()=>{if(cue===token&&page===to&&!document.hidden&&!menu.open)startAudio()});
+  queueMicrotask(()=>{if(cue===token&&voiceStep[page]===track&&!document.hidden&&!menu.open)startAudio()});
  }
 }
 window.deckShow=show;
@@ -579,7 +588,7 @@ stage.addEventListener('pointercancel',()=>start=null);
 window.addEventListener('hashchange',()=>{const n=anchor(location.hash);if(n!==null)show(n)});
 window.addEventListener('resize',requestFit);
 new ResizeObserver(requestFit).observe(stage);
-// Only new English material is narrated. A translation or a repeated line stays silent.
+// Only a listening step cues new English. Reveals keep the current recording.
 const speechPlan=steps.map(s=>{
  if(!s.listen)return '';
  if(!s.x){return (s.type==='press'?s.title+'. ':'')+s.lead}
@@ -604,9 +613,10 @@ function stopAudio(){
  buttonState(false);
 }
 function startAudio(){
- stopAudio();if(!tracks[page+1]||document.hidden||menu.open)return;
+ const source=tracks[voiceStep[page]];
+ stopAudio();if(!source||document.hidden||menu.open)return;
  const n=cue,a=clip=(player??=new Audio());
- if(a.src!==tracks[page+1])a.src=tracks[page+1];
+ if(a.src!==source)a.src=source;
  a.playbackRate=1;
  const fail=err=>{if(a!==clip||n!==cue)return;stopAudio();if(err?.name==='AbortError')return;$('play').classList.add('attention');toast('לחצו על ▶ כדי להפעיל את ההקראה')};
  a.onended=()=>{if(n===cue&&a===clip)stopAudio()};a.onerror=fail;
