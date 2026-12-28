@@ -33,6 +33,9 @@ a[data-classes]:focus-visible,a[data-grade]:focus-visible{outline:3px solid #ffe
 @media(max-width:430px){a[data-classes]{padding:8px 10px;font-size:14px;gap:6px}}
 
 </style>
+<link rel="stylesheet" href="four-units/c-think-20/pairui.css">
+<script defer src="four-units/c-think-20/make.js"></script>
+<script defer src="four-units/c-think-20/pairui.js"></script>
 </head>
 <body>
 <header class="top"><div class="bar"><a data-classes href="../" aria-label="תפריט הכיתות" lang="he" dir="rtl"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="3" width="7" height="7" rx="1.7"/><rect x="14" y="3" width="7" height="7" rx="1.7"/><rect x="3" y="14" width="7" height="7" rx="1.7"/><rect x="14" y="14" width="7" height="7" rx="1.7"/></svg><span>תפריט הכיתות</span></a><span class="brand">12TH · ENGLISH</span></div></header>
@@ -40,6 +43,8 @@ a[data-classes]:focus-visible,a[data-grade]:focus-visible{outline:3px solid #ffe
 <h1>חומרי הלמידה לכיתה י״ב</h1>
 <nav aria-label="בחירת מסלול"><a href="#four-units">4 יחידות לימוד</a><a href="#speakers">דוברי אנגלית</a></nav>
 <section id="four-units"><h2>4 יחידות לימוד</h2><div class="list">
+<a class="entry" id="c-think-20" href="../live/?class=12four&amp;lesson=c-think-20"><div><h3 dir="ltr">Learning How to Think · Module C</h3><p dir="rtl">מדוע האוהדים עזבו במחצית? 20 תרגילים בהבנת הנקרא וביסוס תשובה מתוך הקטע. נוצר בי״ח בטבת תשפ״ז, 28.12.2026</p></div><span aria-hidden="true">←</span></a>
+<div id="lesson-pairs"></div>
 <a class="entry" href="../grade12/four-units/module-c-writing-spiral/?lesson=1"><div><h3 dir="auto">Module C · Learn to Write · שיעור 1 מתוך 4</h3><p dir="auto">27 יחידות לימוד, 20 אתגרי ניסוח · עבודה, אנגלית, התנדבות, טיולים וחופשה</p></div><span aria-hidden="true">←</span></a>
 <a class="entry" href="../grade12/four-units/module-c-writing-spiral/?lesson=2"><div><h3 dir="auto">Module C · Learn to Write · שיעור 2 מתוך 4</h3><p dir="auto">27 יחידות לימוד, 20 אתגרי ניסוח · לימודים בבית ובבית הספר, שעות לימודים, שיפור בית הספר והסביבה</p></div><span aria-hidden="true">←</span></a>
 <a class="entry" href="../grade12/four-units/module-c-writing-spiral/?lesson=3"><div><h3 dir="auto">Module C · Learn to Write · שיעור 3 מתוך 4</h3><p dir="auto">27 יחידות לימוד, 20 אתגרי ניסוח · טיול שנתי, שפה נוספת, ילדות, מבחנים והרצאה</p></div><span aria-hidden="true">←</span></a>
@@ -84,11 +89,27 @@ fetch('../data/grade12.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{
    const url=new URL(item.url,new URL('../',location.href));
    if(!['https:','http:'].includes(url.protocol))continue;
    const a=document.createElement('a'),box=document.createElement('div'),h=document.createElement('h3'),arrow=document.createElement('span');
-   a.className='entry';a.href=url.href;h.dir='auto';h.textContent=item.title;box.append(h);
+   a.className='entry';a.href=url.href;
+   if(item.id==='c-think-20' && track==='four-units'){
+     a.id='c-think-20';a.href='../live/?class=12four&lesson=c-think-20';
+   }
+   h.dir='auto';h.textContent=item.title;box.append(h);
    if(item.description){const p=document.createElement('p');p.dir='auto';p.textContent=item.description;box.append(p)}
    arrow.setAttribute('aria-hidden','true');arrow.textContent='←';a.append(box,arrow);links.append(a);
+
   }
-  if(links.childElementCount)document.querySelector('#'+track+' .list').replaceChildren(links);
+  if(!links.childElementCount)continue;
+  const container=document.querySelector('#'+track+' .list');
+  if(track==='four-units'){
+    const host=document.getElementById('lesson-pairs');
+    const card=links.querySelector('#c-think-20');
+    if(!card)continue;
+    // Keep the dialog attached if a new pair is being created while the list loads.
+    for(const row of [...container.children])if(row!==host)row.remove();
+    while(links.firstChild!==card)host.before(links.firstChild);
+    host.before(card);
+    host.after(links);
+  }else container.replaceChildren(links);
  }
 }).catch(()=>{});
 </script>
