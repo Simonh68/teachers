@@ -97,7 +97,7 @@
       }
       show('bar');show('loading');label('loading','מצטרפים לשידור החי…');
     }
-    show('sound',false);busy('sound',true);
+    show('sound');busy('sound',true);
     function onSound(mode){
       sound=mode==='on';
       label('sound',sound?'השתקה':'הפעלת שמע');
@@ -196,7 +196,7 @@
     let pulseTimer,retryTimer,starting=false,stopRequested=false,stalled=false;
     const send=(name,payload={},keepalive=false)=>request(name,room,{token,session,...payload},{},keepalive);
     const notice=s=>label('notice',s);
-    const controls=['end','count','share'];
+    const controls=['end','count','pause','replay','share'];
     for(const id of controls)show(id);
     const privateOnly='לניהול השיעור יש לפתוח את הקישור הפרטי של המורה.';
     let attemptId=0;
