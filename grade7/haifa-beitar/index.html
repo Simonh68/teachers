@@ -1,4 +1,4 @@
-<!doctype html><html lang="he" dir="rtl"><head>
+<!doctype html><html data-release="silent" lang="he" dir="rtl"><head>
 <meta charset="utf-8"><title>כיתה ז׳ · Maccabi Haifa v Beitar Jerusalem | Who will score?</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#07111f"><meta name="robots" content="noindex,nofollow">
@@ -773,7 +773,11 @@ const goals=data.filter(r=>r.g), nav=$('nav'), film=$('introFilm'), crowd=$('cro
 const key='z7.haifa.20261202.'+pack.edition+'.', framed=window!==window.top;
 const onAir=framed&&/\/live\/stage\.html(?:[?#]|$)/.test(window.frameElement?.getAttribute("src")||"");
 if(onAir)document.body.classList.add("casting");
-const studentLink="https://simonh68.github.io/teachers/live/?class=7&lesson=grade7-haifa-beitar-20261202";
+
+const pairKey=new URLSearchParams(location.search).get('pair');
+const parentPair=(()=>{try{return framed?new URLSearchParams(parent.location.search).get('pair'):null}catch{return null}})();
+const roomKey=pairKey||parentPair;
+const studentLink=/^[a-f0-9]{32}$/.test(roomKey||'')?'https://simonh68.github.io/teachers/grade7/haifa-beitar/live/?pair='+roomKey:'https://simonh68.github.io/teachers/live/?class=7&lesson=grade7-haifa-beitar-20261202';
 const read=(k,def)=>{try{return JSON.parse(localStorage.getItem(key+k))??def}catch{return def}};
 const save=(k,v)=>{try{localStorage.setItem(key+k,JSON.stringify(v));return true}catch{return false}};
 const original=()=>document.documentElement.outerHTML;
@@ -867,9 +871,9 @@ function viewExercise(s,forward){
   if(translated)row(item.h,'gloss',false,item.heF,s.he)
  }else{
    root.className='task';
-   if(t.context)row(t.context,'context');
+   const lead=t.context?row(t.context,'context'):null;
    const question=row(t.q,'question'+(t.err?' error':''),!reveal&&!t.context);
-   if(t.err){const cross=document.createElement('b');cross.textContent='✗';cross.setAttribute('aria-label','משפט שגוי');question.prepend(cross)}
+   if(lead&&!reveal)voiceWords=[...lead.querySelectorAll('.readWord'),...question.querySelectorAll('.readWord')];if(t.err){const cross=document.createElement('b');cross.textContent='✗';cross.setAttribute('aria-label','משפט שגוי');question.prepend(cross)}
    if(t.questionHE&&(mode==='both'||s.he&&!reveal))row(t.questionHE,'qlang',false,'',s.he&&!reveal)
    if(reveal){
     row(t.a,'solution',true,t.focus,!s.he);
