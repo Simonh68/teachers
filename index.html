@@ -255,6 +255,13 @@ showGrade(location.hash.slice(1));
         desc.textContent=item.description||'פתיחת חומר הלימוד';
         arrow.className='arrow';arrow.textContent='←';
         content.append(tag,heading,desc);card.append(content,arrow);fragment.append(card);
+        if(item.id==='grade7-haifa-beitar-20261202'){
+          const pairLink=document.createElement('a');
+          pairLink.id="z7-pair-launch";pairLink.href="grade7/#create-haifa-pair";
+          pairLink.textContent='שידור לכיתה';
+          pairLink.style.cssText='display:inline-flex;align-items:center;align-self:start;justify-self:start;width:fit-content;margin:0 6px 12px;padding:10px 19px;background:#55e5f5;color:#07111f;font-size:16px;border-radius:10px;text-decoration:none;font-weight:800';
+          fragment.append(pairLink);
+        }
       }
       if(fragment.childNodes.length)replacements.set(panel,fragment);
     }
