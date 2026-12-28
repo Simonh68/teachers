@@ -1,0 +1,84 @@
+#turner-pairs {
+  --tp-text:#f5f8ff;
+  --tp-cyan:#67e4f6;
+  --tp-dim:#b8ccdd;
+  --tp-lime:#dfff5b;
+  color:var(--tp-text);
+  font:500 16px/1.4 Heebo,Arial,sans-serif;
+  min-width:0;
+}
+#turner-pairs [hidden] {display:none!important}
+#turner-pairs :where(button,input) {font:inherit}
+#turner-pairs button {
+  cursor:pointer;
+  min-height:44px;
+  padding:9px 15px;
+  border:1px solid #365974;
+  color:var(--tp-text);
+  background:#112940;
+  border-radius:12px;
+  font-weight:800;
+  line-height:1.25;
+  touch-action:manipulation;
+}
+#turner-pairs button:not(:disabled):hover {color:#fff;background:#1b405d;border-color:var(--tp-cyan)}
+#turner-pairs button:focus-visible,#tp-text:focus-visible {outline:3px solid #ffe000;outline-offset:3px}
+#turner-pairs button:disabled {opacity:.65;cursor:wait}
+#turner-pairs .tp-key {color:#061622;background:var(--tp-cyan);border-color:transparent}
+#turner-pairs .tp-key:not(:disabled):hover {color:#061622;background:#a6f5ff}
+#turner-pairs .tp-bar {
+  display:flex;align-items:center;gap:8px 12px;flex-wrap:wrap;
+  margin:3px 0 9px;padding-inline:clamp(0px,2vw,24px);
+}
+#turner-pairs .tp-live {display:inline-flex;gap:7px;align-items:center;font-weight:800;color:var(--tp-cyan)}
+#turner-pairs #tp-last {color:var(--tp-dim);background:transparent;border-color:transparent;text-decoration:underline;text-underline-offset:4px}
+#turner-pairs #tp-dialog {
+  color:var(--tp-text);background:#091725;
+  margin:auto;padding:clamp(18px,4vw,28px);
+  width:min(570px,calc(100vw - 24px));max-width:none;
+  max-height:calc(100vh - 30px);max-height:calc(100dvh - 30px);
+  border:1px solid #3d5c75;border-radius:22px;
+  overflow:auto;overscroll-behavior:contain;box-shadow:0 28px 88px #0009;
+}
+#tp-dialog::backdrop {background:rgb(0 7 16 / 82%)}
+#tp-dialog .tp-head,#tp-dialog .tp-row,#tp-dialog .tp-foot {display:flex;gap:14px;align-items:center;justify-content:space-between}
+#tp-dialog .tp-head {align-items:flex-start}
+#tp-dialog :where(h2,h3,p) {margin:0}
+#tp-dialog .tp-head span {font:800 12px Manrope,Arial,sans-serif;color:var(--tp-cyan);letter-spacing:.04em}
+#tp-dialog h2 {font-size:clamp(24px,5vw,31px);line-height:1.25;margin-top:5px}
+#tp-dialog h3 {font-size:21px}
+#tp-dialog p {color:var(--tp-dim)}
+#turner-pairs #tp-close {min-width:44px;padding:0;font-size:27px}
+#tp-description {margin:14px 0 16px}
+#tp-dialog .tp-row {padding:16px 0;border-top:1px solid #28435c}
+#tp-dialog .tp-row p {max-width:24ch;font-size:15px;margin-top:4px}
+#tp-dialog .tp-actions {display:grid;gap:8px;min-width:190px}
+#tp-dialog .tp-row:first-child .tp-key {color:#f6fbff;background:#193653;border-color:#5682a3}
+#tp-dialog .tp-row:first-child .tp-key:hover {background:#29516e}
+#tp-dialog #tp-status {color:var(--tp-lime);font-size:15px;min-height:1.5em}
+#tp-dialog #tp-manual {padding-top:8px}
+#tp-dialog #tp-text {display:block;width:100%;padding:10px;border-radius:8px;border:1px solid #5682a3;color:white;background:#0e2236;margin-top:10px}
+#tp-dialog .tp-foot {border-top:1px solid #28435c;margin-top:12px;padding-top:16px}
+#tp-dialog .tp-foot button {flex-shrink:0}
+#tp-dialog .tp-foot p {font-size:14px}
+@media (max-width:530px) {
+  #turner-pairs .tp-bar {padding:0;gap:6px 10px}
+  #tp-dialog .tp-row,#tp-dialog .tp-foot {display:grid;gap:10px;grid-template-columns:minmax(0,1fr)}
+  #tp-dialog .tp-row p {max-width:none}
+  #tp-dialog .tp-actions {grid-template-columns:minmax(0,2fr) minmax(0,3fr);min-width:0}
+  #tp-dialog .tp-actions button {padding:7px 4px;font-size:15px}
+  #tp-dialog .tp-row {padding:12px 0}
+}
+
+#tp-room {color:var(--tp-cyan);font-size:16px}
+#grade8-turner-2026 {scroll-margin-top:16px}
+
+#turner-pairs {position:relative;z-index:3;width:fit-content;max-width:100%}
+#turner-pairs .tp-bar {padding:0;margin:2px 0 18px}
+#turner-pairs #tp-create {display:inline-flex;align-items:center;gap:9px}
+.cwgo-entry {color:inherit;text-decoration:none}
+.cwgo-entry::after {content:'';position:absolute;inset:0;z-index:1}
+#grade8-turner-2026 .open {pointer-events:none}
+#grade8-turner-2026:has(dialog[open]) {transform:none}
+#tp-dialog p {font-weight:500;line-height:1.4}
+#tp-dialog .tp-row:first-child button.tp-key {color:#fff;background:#193653;border-color:#5682a3}
