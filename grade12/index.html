@@ -32,6 +32,9 @@ a[data-classes]:hover{background:#163452;border-color:#55e5f5;color:white}
 a[data-classes]:focus-visible,a[data-grade]:focus-visible{outline:3px solid #ffe000;outline-offset:3px}
 @media(max-width:430px){a[data-classes]{padding:8px 10px;font-size:14px;gap:6px}}
 
+#c-think-20 h3 bdi{white-space:nowrap}
+#c-think-20 h3 i{font-style:normal}
+@media(max-width:460px){#c-think-20 h3 i{font-size:0}#c-think-20 h3 bdi{display:block;margin-top:3px}}
 </style>
 <link rel="stylesheet" href="four-units/c-think-20/pairui.css">
 <script defer src="four-units/c-think-20/make.js"></script>
@@ -43,7 +46,7 @@ a[data-classes]:focus-visible,a[data-grade]:focus-visible{outline:3px solid #ffe
 <h1>חומרי הלמידה לכיתה י״ב</h1>
 <nav aria-label="בחירת מסלול"><a href="#four-units">4 יחידות לימוד</a><a href="#speakers">דוברי אנגלית</a></nav>
 <section id="four-units"><h2>4 יחידות לימוד</h2><div class="list">
-<a class="entry" id="c-think-20" href="../live/?class=12four&amp;lesson=c-think-20"><div><h3 dir="ltr">Learning How to Think | <bdi dir="rtl" lang="he">י״ב</bdi> | <bdi dir="rtl" lang="he">4 יחידות</bdi></h3><p dir="rtl">מדוע האוהדים עזבו במחצית? 20 תרגילים בהבנת הנקרא וביסוס תשובה מתוך הקטע. נוצר בי״ח בטבת תשפ״ז, 28.12.2026</p></div><span aria-hidden="true">←</span></a>
+<a class="entry" id="c-think-20" href="../live/?class=12four&amp;lesson=c-think-20"><div><h3 dir="ltr">Learning How to Think <i aria-hidden="true">| </i><bdi dir="rtl" lang="he">י״ב | 4 יחידות</bdi></h3><p dir="rtl">מדוע האוהדים עזבו במחצית? 20 תרגילים בהבנת הנקרא וביסוס תשובה מתוך הקטע. נוצר בי״ח בטבת תשפ״ז, 28.12.2026</p></div><span aria-hidden="true">←</span></a>
 <div id="lesson-pairs"></div>
 <a class="entry" href="../grade12/four-units/module-c-writing-spiral/?lesson=1"><div><h3 dir="auto">Module C · Learn to Write · שיעור 1 מתוך 4</h3><p dir="auto">27 יחידות לימוד, 20 אתגרי ניסוח · עבודה, אנגלית, התנדבות, טיולים וחופשה</p></div><span aria-hidden="true">←</span></a>
 <a class="entry" href="../grade12/four-units/module-c-writing-spiral/?lesson=2"><div><h3 dir="auto">Module C · Learn to Write · שיעור 2 מתוך 4</h3><p dir="auto">27 יחידות לימוד, 20 אתגרי ניסוח · לימודים בבית ובבית הספר, שעות לימודים, שיפור בית הספר והסביבה</p></div><span aria-hidden="true">←</span></a>
@@ -93,7 +96,12 @@ fetch('../data/grade12.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{
    if(item.id==='c-think-20' && track==='four-units'){
      a.id='c-think-20';a.href='../live/?class=12four&lesson=c-think-20';
    }
-   h.dir='auto';h.textContent=item.title;box.append(h);
+   h.dir='auto';h.textContent=item.title;
+   if(a.id==='c-think-20'){
+     const original=document.querySelector('#c-think-20 h3');
+     if(original?.textContent===item.title)h.replaceChildren(...original.cloneNode(true).childNodes);
+   }
+   box.append(h);
    if(item.description){const p=document.createElement('p');p.dir='auto';p.textContent=item.description;box.append(p)}
    arrow.setAttribute('aria-hidden','true');arrow.textContent='←';a.append(box,arrow);links.append(a);
 
