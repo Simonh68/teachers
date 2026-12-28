@@ -3,6 +3,15 @@
   "grade": 9,
   "materials": [
     {
+      "id": "grade9-france-england-2026",
+      "title": "France v England · World Cup 2026",
+      "unit": "כיתה ט׳ · מונדיאל 2026 · המשחק על המקום השלישי",
+      "url": "grade9/france-england-2026/",
+      "live": true,
+      "description": "צרפת מול אנגליה · 54 רגעי מפתח בתצלומי המשחק · תוצאה ושעון, זוויות נוספות ותרגום לעברית · שידור לכיתה וצפייה עצמאית",
+      "created": "2026-12-28"
+    },
+    {
       "id": "grade9-can-we-get-out-modals",
       "title": "Can We Get Out? · Modals & Modal Perfect",
       "unit": "Grammar · כיתה ט׳ · A2.2–B1.1",
