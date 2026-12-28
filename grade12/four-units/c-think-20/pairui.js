@@ -22,7 +22,7 @@
     </div>
     <dialog id="lp-dialog" aria-labelledby="lp-title" aria-describedby="lp-description">
       <div class="lp-head">
-        <div><span lang="en" dir="ltr">LEARNING HOW TO THINK · MODULE C</span><h2 id="lp-title">שידור לכיתה</h2><b id="lp-room" hidden></b></div>
+        <div><span lang="en" dir="ltr">Learning How to Think | <bdi dir="rtl" lang="he">י״ב</bdi> | <bdi dir="rtl" lang="he">4 יחידות</bdi></span><h2 id="lp-title">שידור לכיתה</h2><b id="lp-room" hidden></b></div>
         <button type="button" id="lp-close" aria-label="סגירה" autofocus>×</button>
       </div>
       <p id="lp-description">שני הקישורים מובילים לאותו שיעור. שתפו בכיתה רק את הקישור לתלמידים.</p>

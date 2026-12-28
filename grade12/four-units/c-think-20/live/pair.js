@@ -13,7 +13,7 @@
   const room='pair12-'+pair;
   const roomName='חדר '+pair.slice(-6).toUpperCase();
   const grades={[room]:'י״ב'};
-  const lesson={room,id:'c-think-20',url:'grade12/four-units/c-think-20/',title:'Learning How to Think · Module C'};
+  const lesson={room,id:'c-think-20',url:'grade12/four-units/c-think-20/',title:'Learning How to Think | י״ב | 4 יחידות'};
   const studentLink=()=>new URL('grade12/four-units/c-think-20/live/?pair='+pair,root).href;
   const classLink=()=>new URL('grade12/#c-think-20',root).href;
   const wait=ms=>new Promise(done=>setTimeout(done,ms));
