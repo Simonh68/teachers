@@ -852,7 +852,19 @@ $('jump').onsubmit=ev=>{ev.preventDefault();unlock();const j=Number($('num').val
 $('back').onclick=()=>move(-1);$('next').onclick=()=>move(1);
 $('speak').onclick=()=>{unlock();if(playing)silence();else play()};
 $('autoplay').onclick=()=>{unlock();auto=!auto;remember('.auto',+auto);silence();if(auto)schedule();toast(auto?'הקראה אוטומטית פועלת':'הקראה ידנית בלבד')};
-$('link').onclick=async()=>{if(linked){try{await navigator.clipboard.writeText('https://simonh68.github.io/teachers/grade8/can-we-get-out/?v=10#s='+(ix+1));toast('הקישור לשקף הועתק')}catch{toast('אפשר להעתיק את הכתובת משורת הדפדפן.')}}};
+$('link').onclick=async()=>{
+ if(!linked)return;
+ let student=new URL('https://simonh68.github.io/teachers/live/?class=8&lesson=can-we-get-out-20261224');
+ try{
+   if(parent!==window&&parent.location.pathname==='/teachers/grade8/can-we-get-out/live/'){
+     const room=new URLSearchParams(parent.location.search).get('pair');
+     if(/^[a-f0-9]{32}$/.test(room||''))student=new URL('./live/?pair='+room,location.href);
+   }
+ }catch{}
+ student.hash='s='+(ix+1);
+ try{await navigator.clipboard.writeText(student.href);toast('הקישור לשקף הועתק')}
+ catch{prompt('קישור לתלמידים',student.href)}
+};
 for(const id of ['menu','close','link'])$(id).innerHTML=icon(id);$('back').innerHTML=icon('up');
 document.addEventListener('keydown',ev=>{
  if(inIntro){
@@ -886,7 +898,17 @@ window.addEventListener('pageshow',ev=>{if(ev.persisted)schedule()});
 window.addEventListener('pagehide',()=>{if(inIntro)pauseIntro();else silence()});window.addEventListener('hashchange',()=>{let j=numHash();if(j===null)return;if(inIntro){if(j>0)finishIntro(j)}else if(j!==ix)show(j)});
 window.addEventListener('resize',()=>requestAnimationFrame(fit));document.fonts?.ready.then(fit);
 const opening=$('opening'), film=$('introFilm'), promptBox=$('filmPrompt');
-const saved=Number(read('.slide')),initial=numHash();
+function sharedSlide(){
+ if(numHash()!==null)return numHash();
+ try{
+  if(self!==parent&&parent.location.pathname==='/teachers/live/'&&new URLSearchParams(parent.location.search).get('lesson')==='can-we-get-out-20261224'){
+   const slide=Number(/^#s=(\d+)$/.exec(parent.location.hash)?.[1]);
+   if(slide>0&&slide<=deck.length&&parent.document.getElementById('bar')?.hidden)return slide-1;
+  }
+ }catch{}
+ return null;
+}
+const saved=Number(read('.slide')),initial=sharedSlide();
 let inIntro=false, destination=0, attempt=0;
 function offerStart(failed=false){
  if(!inIntro)return;

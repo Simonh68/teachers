@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#07111f">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="referrer" content="no-referrer">
+  <title>Can We Get Out? · כיתה ח׳</title>
+  <link rel="stylesheet" href="../../../live/style.css?v=4">
+</head>
+<body>
+  <main id="home" hidden></main>
+  <section id="viewer" aria-label="שיעור חי" hidden>
+    <header id="bar">
+      <div class="now">
+        <span class="signal" aria-label="בשידור חי" role="img"></span>
+        <span id="liveLabel"></span>
+      </div>
+      
+      <div class="spacer"></div>
+      <button type="button" id="sound" hidden>הפעלת שמע</button>
+    </header>
+    <div class="stage">
+      <iframe id="frame" title="מצגת השיעור" allow="autoplay; fullscreen" ></iframe>
+      <div id="loading" role="status" hidden>המצגת בטעינה…</div>
+    </div>
+  </section>
+  <div id="toast" role="status" aria-live="polite" hidden></div>
+<script src="../../../live/bridge.js?v=4"></script>
+<script src="pair.js"></script>
+</body>
+</html>
