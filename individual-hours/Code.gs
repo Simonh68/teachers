@@ -8,8 +8,8 @@
  * 5. שתפו רק עם הצוות את הקישור המלא מתפריט ״שעות פרטניות״ בגיליון.
  *    הכתובת לבדה, בלי החלק שאחרי הסולמית, אינה מספיקה לכניסה ראשונה.
  * 6. בחרו בתפריט ״קישור וקוד למנהל״. מסרו לכל מנהל את הקישור האישי והקוד שלו בנפרד.
- * הכניסה הרגילה תמיד נותנת הרשאת מורה בלבד. כניסת מנהל דורשת קישור אישי וקוד בן שמונה ספרות.
- * כל שינוי בשעות הצלצול או בקוד מחייב עדכון גרסה בפריסה הקיימת.
+ * הכניסה הרגילה תמיד נותנת הרשאת מורה בלבד. מנהל נכנס בקישור אישי ויכול לשנות קוד ל־6 עד 8 ספרות.
+ * החלפת קוד אישי אינה משנה את הקישור. במקרה של שכחה אפשר לאפס את פרטי הכניסה בגיליון.
  */
 const TZ_ = 'Asia/Jerusalem';
 const HEADERS_ = {
@@ -193,7 +193,8 @@ function hash_(s) {
 }
 function profile_(t) { return {id: t.id, name: t.name, quota: t.quota, role: t.role}; }
 function authFail_() { fail_('AUTH', 'יש להיכנס שוב דרך קישור הצוות.'); }
-// נוצר בגיליון הפרטי בלבד. פרטי הכניסה אינם נכללים ב-HTML של האתר.
+// קוד ראשוני נוצר בגיליון הפרטי בלבד. אחרי החלפה אישית נשמרת רק טביעת הקוד.
+const MANAGER_CODE_ = /^[0-9]{6,8}$/;
 function managerProperty_(t) { return 'manager:' + hash_(t.id); }
 function binding_(t) {
   return hash_(JSON.stringify([props_().getProperty('TEAM_KEY'), t.id, t.pin]));
@@ -201,8 +202,13 @@ function binding_(t) {
 function readManager_(t) {
   if (t.role !== 'coordinator') return null;
   const item = JSON.parse(props_().getProperty(managerProperty_(t)) || 'null');
-  return item && item.binding === binding_(t) && /^[a-f0-9]{64}$/.test(item.key) &&
-    /^[0-9]{8}$/.test(item.code) ? item : null;
+  if (!item || item.binding !== binding_(t) || !/^[a-f0-9]{64}$/.test(item.key)) return null;
+  if (typeof item.code === 'string' && MANAGER_CODE_.test(item.code)) return item;
+  return /^[a-f0-9]{64}$/.test(item.salt) && /^[\w-]{43}$/.test(item.digest) ? item : null;
+}
+function matchesManagerCode_(item, code) {
+  if (!item || typeof code !== 'string' || !MANAGER_CODE_.test(code)) return false;
+  return item.code ? item.code === code : item.digest === hash_(item.salt + ':' + code);
 }
 function managerCredentials_(t, reset = false) {
   if (t.role !== 'coordinator') throw Error('לא הוגדרה הרשאת ניהול.');
@@ -228,8 +234,9 @@ function managerLinks_() {
       '<p>קישור אישי למנהל</p><textarea readonly dir="ltr" onclick="this.select()" ' +
       'style="box-sizing:border-box;width:100%;height:98px;padding:8px;word-break:break-all">' +
       base + '?view=manager#' + item.key + '</textarea>' +
-      '<p>קוד כניסה אישי <bdi style="font:700 22px monospace;letter-spacing:2px">' + item.code +
-      '</bdi></p></section>';
+      (item.code ? '<p>קוד כניסה ראשוני <bdi style="font:700 22px monospace;letter-spacing:2px">' + item.code + '</bdi></p>' :
+        '<p>המנהל בחר קוד אישי. אם שכח אותו, בחרו ״החלפת פרטי הכניסה למנהל״ בתפריט והעבירו לו את הקישור והקוד החדשים.</p>') +
+      '</section>';
   }));
   if (!cards.length) return ui.alert('יש להגדיר תחילה מנהל בלשונית Teachers בתפקיד coordinator.');
   const html = '<div dir="rtl" style="font:16px Arial;color:#123d62;padding:8px">' +
@@ -258,8 +265,8 @@ function sessionKey_(t, key = props_().getProperty('TEAM_KEY')) {
 function sessionHash_(t, token, manager) {
   const item = manager ? readManager_(t) : null;
   if (manager && !item) authFail_();
-  // שימור כניסות קיימות של מורים בלבד. הרשאות ניהול ישנות אינן עוברות לגרסה זו.
-  const scope = manager ? ['manager', item.key, item.code] : t.role === 'coordinator' ? 'personal' : '';
+  // הקוד הראשוני נשאר תקף עד להחלפתו. לכל שינוי טביעה ייחודית, גם אם חוזרים לקוד קודם.
+  const scope = manager ? ['manager', item.key, item.digest || item.code] : t.role === 'coordinator' ? 'personal' : '';
   return hash_(JSON.stringify([token, t.pin, t.role, scope]));
 }
 function sessions_(key) {
@@ -316,6 +323,27 @@ function loginBudget_(device, manager) {
   };
 }
 
+function changeManagerCode(token, currentCode, newCode) {
+  return api_(() => locked_(() => {
+    const {t, key} = authorize_(token, true);
+    const item = readManager_(t);
+    const budget = loginBudget_('change:' + t.id, true);
+    if (!matchesManagerCode_(item, currentCode)) {
+      budget.bad('INVALID', 'הקוד הנוכחי שגוי. בדקו אותו ונסו שוב.');
+    }
+    if (typeof newCode !== 'string' || !MANAGER_CODE_.test(newCode) || currentCode === newCode) {
+      fail_('PIN', 'בחרו קוד חדש ושונה בן 6 עד 8 ספרות.');
+    }
+    const salt = random_();
+    const updated = {key: item.key, binding: item.binding, salt, digest: hash_(salt + ':' + newCode)};
+    budget.clear();
+    props_().setProperty(managerProperty_(t), JSON.stringify(updated));
+    // ביטול כל הכניסות לניהול, בלי לפגוע בחשבון המורה של אותו אדם.
+    props_().setProperty(key, JSON.stringify(sessions_(key).filter(s => !s.manager)));
+    return true;
+  }));
+}
+
 function signIn(request) {
   return api_(() => {
     const r = request || {};
@@ -324,15 +352,15 @@ function signIn(request) {
       if (typeof r.device !== 'string' || !/^[a-f0-9]{32}$/.test(r.device)) authFail_();
       const budget = loginBudget_(r.device, manager);
       const invalid = () => budget.bad('INVALID', manager
-        ? 'הקישור או קוד המנהל אינם תקינים. בדקו את שמונה הספרות ואת הקישור האישי.'
+        ? 'הקישור או קוד המנהל אינם תקינים. בדקו את הקוד ואת הקישור האישי.'
         : 'פרטי הכניסה לא זוהו. בדקו את הפרטים ונסו שוב.');
       if (manager) {
         if (typeof r.key !== 'string' || !/^[a-f0-9]{64}$/.test(r.key) ||
-            typeof r.digits !== 'string' || !/^\d{8}$/.test(r.digits)) invalid();
+            typeof r.digits !== 'string' || !MANAGER_CODE_.test(r.digits)) invalid();
         const db = db_(), list = teachers_(db, true);
         const t = list.find(person => {
           const saved = readManager_(person);
-          return saved && saved.key === r.key && saved.code === r.digits;
+          return saved && saved.key === r.key && matchesManagerCode_(saved, r.digits);
         });
         if (!t) invalid();
         budget.clear();
@@ -408,23 +436,51 @@ function one_(rows) {
   if (rows.length > 1) fail_('CONFLICT', 'יש יותר מדיווח אחד לאותו חודש. יש לפנות למנהל לבדיקת הגיליון.');
   return rows[0];
 }
+function ownReports_(sheet, t, month) {
+  return reportRows_(sheet).filter(r => r.id === t.id && MONTH_.test(r.month) && r.month <= month);
+}
+function previousMonth_(month) {
+  const n = Number(month.slice(5));
+  return n === 1 ? (Number(month.slice(0,4)) - 1) + '-12' : month.slice(0,5) + ('0' + (n - 1)).slice(-2);
+}
+function copySource_(rows, month) {
+  const row = one_(rows.filter(r => r.month === month));
+  if (!row) return null;
+  const {slots, revision, approved} = unpack_(row);
+  if (!slots.length) return null;
+  return {month, revision, approved, slots: slots.map(s => ({...s, note:''}))};
+}
+function personalView_(t, month, report, rows) {
+  let previous = null, copyError = '';
+  try {
+    previous = copySource_(rows, previousMonth_(month));
+    // אין כתיבה בפתיחה. אם בחודש הקודם לא דווח, מציגים את החודש האחרון בשמו המפורש.
+    if (!report.revision) {
+      let source = previous;
+      if (!source) {
+        const older = [...new Set(rows.map(r => r.month).filter(m => m < previousMonth_(month)))].sort().reverse();
+        for (const m of older) {
+          source = copySource_(rows, m);
+          if (source) break;
+        }
+      }
+      if (source) {
+        report.source = source.month;
+        report.slots = source.slots.map(s => ({...s}));
+      }
+    }
+  } catch (e) {
+    // תקלה בחודש ישן אינה חוסמת דיווח חדש או עריכת הדיווח הנוכחי.
+    if (!['CORRUPT','CONFLICT'].includes(e.publicCode)) throw e;
+    copyError = 'לא ניתן לטעון את השיבוצים הקודמים. פנו למנהל לבדיקת הדיווח.';
+  }
+  return {user: profile_(t), month, report, previous, copyError, bells: BELLS_};
+}
 function personal_(db, t, month) {
-  const rows = reportRows_(sheet_(db, 'Reports')).filter(r => r.id === t.id && r.month <= month && MONTH_.test(r.month));
+  const rows = ownReports_(sheet_(db, 'Reports'), t, month);
   const current = one_(rows.filter(r => r.month === month));
   const report = current ? unpack_(current) : {slots: [], approved: false, updatedAt: '', source: '', revision: ''};
-  if (!current) {
-    // אין כתיבה בפתיחה בלבד. הערות מסוג שיעור קודם ואישורו אינם עוברים לחודש הבא.
-    rows.sort((a, b) => b.month.localeCompare(a.month));
-    for (const row of rows) {
-      const previous = unpack_(row);
-      if (!previous.slots.length) continue;
-      one_(rows.filter(r => r.month === row.month));
-      report.source = row.month;
-      report.slots = previous.slots.map(s => ({day: s.day, period: s.period, student: s.student, note: ''}));
-      break;
-    }
-  }
-  return {user: profile_(t), month, report, bells: BELLS_};
+  return personalView_(t, month, report, rows);
 }
 function getMonth(token, month) {
   return api_(() => {
@@ -434,19 +490,36 @@ function getMonth(token, month) {
 }
 
 function saveMonth(token, month, payload) {
+  return writeMonth_(token, month, payload, false);
+}
+function copyPreviousMonth(token, month, payload) {
+  return writeMonth_(token, month, payload, true);
+}
+function writeMonth_(token, month, payload, copying) {
   return api_(() => locked_(() => {
     const {db, t} = authorize_(token);
     if (!month || !payload || typeof payload.approved !== 'boolean' || typeof payload.revision !== 'string') {
       fail_('DATA', 'בקשת השמירה אינה תקינה.');
     }
     month_(month);
-    const slots = cleanSlots_(payload.slots);
-    if (payload.approved && !slots.length) fail_('EMPTY', 'יש להוסיף לפחות שעה אחת לפני האישור.');
     const sheet = sheet_(db, 'Reports');
-    const current = one_(reportRows_(sheet).filter(r => r.month === month && r.id === t.id));
+    const rows = ownReports_(sheet, t, month);
+    const current = one_(rows.filter(r => r.month === month));
     if ((current ? unpack_(current).revision : '') !== payload.revision) {
       fail_('CONFLICT', 'הדיווח השתנה במכשיר אחר. יש לטעון מחדש לפני העריכה.');
     }
+    let slots;
+    if (copying) {
+      // המקור והיעד נבדקים תחת אותה נעילה. הנתונים להעתקה נקראים רק מהגיליון של המשתמש.
+      const previous = copySource_(rows, previousMonth_(month));
+      if (!previous || previous.revision !== payload.sourceRevision) {
+        fail_('CONFLICT', 'השיבוצים בחודש הקודם השתנו או אינם זמינים. טענו מחדש ובדקו אותם לפני ההעתקה.');
+      }
+      slots = previous.slots;
+    } else {
+      slots = cleanSlots_(payload.slots);
+    }
+    if (payload.approved && !slots.length) fail_('EMPTY', 'יש להוסיף לפחות שעה אחת לפני האישור.');
     const row = current ? current.row : sheet.getLastRow() + 1;
     if (row > sheet.getMaxRows()) sheet.insertRowsAfter(sheet.getMaxRows(), 100);
     const target = sheet.getRange(row, 1, 1, 6);
@@ -456,7 +529,7 @@ function saveMonth(token, month, payload) {
     SpreadsheetApp.flush();
     // קריאה חוזרת אחרי השמירה מונעת פערי דיוק בתאריך בין Sheets ל-JavaScript.
     const report = unpack_({row, values: target.getValues()[0]});
-    return {user: profile_(t), month, report, bells: BELLS_};
+    return personalView_(t, month, report, rows);
   }));
 }
 
