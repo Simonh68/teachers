@@ -78,9 +78,22 @@
     .pin span{border:1px solid var(--border);border-radius:14px;display:grid;place-items:center;height:70px;
       font-size:30px;font-weight:700;background:var(--tint);color:var(--ink)}
     .pin span:empty:before{content:'';height:2px;width:17px;border-radius:10px;background:var(--border)}
-    .pin.managerPin{grid-template-columns:repeat(8,minmax(0,1fr));gap:5px}
-    .pin.managerPin span{height:55px;border-radius:9px;font-size:21px}
-    .managerPin span:empty:before{width:11px}
+    .pin.managerPin{display:block}
+    .pin.managerPin span{display:none}
+    .pin.managerPin input{position:static;opacity:1;height:55px;text-align:center;letter-spacing:.26em;background:var(--tint)}
+    .managerLine{display:flex;align-items:center;flex-wrap:wrap;gap:6px 14px}
+    #changeCode{font-size:14px;padding:6px 10px}
+    #codeForm input[inputmode=numeric]{letter-spacing:.2em;font-size:18px}
+    .loginSuccess{color:var(--green);background:var(--mint);border-radius:10px;padding:11px 14px;margin-bottom:14px}
+    .copyBar{flex-wrap:wrap;align-items:center}
+    .copyBar>div{flex:1 1 225px}
+    .copyBar button{background:var(--paper);flex:auto}
+    .copyBar button:hover{border-color:var(--blue)}
+    .copyList{max-height:36vh;overflow:auto;border-block:1px solid var(--border)}
+    .copyActions{flex-wrap:wrap}
+    .copyActions button{flex-grow:1}
+    .modalfoot.copyActions .solid{flex:1 1 145px}
+    .replaceNotice{padding:12px 14px;color:var(--amber);background:var(--sand);border-radius:12px}
     .pin:focus-within span.active{border-color:var(--blue);box-shadow:0 0 0 3px var(--wash);background:var(--paper)}
     .remember{display:flex;align-items:center;gap:9px;color:var(--quiet);font-size:15px;margin:0 0 19px;cursor:pointer}
     .remember input{width:18px;height:18px;min-height:0;margin:0;accent-color:var(--primary)}
@@ -260,6 +273,11 @@
       .nav #help{padding:6px}
     }
     @media(max-width:460px){
+      .copyActions{display:grid;grid-template-columns:1fr}
+      .copyActions button{width:100%;min-height:44px}
+      .copyBar button{margin-top:5px}
+      .managerLine{justify-content:space-between}
+      .intro>div:first-child{width:100%}
       header .shell.management{flex-wrap:wrap}
       .management .nav{width:100%;border-top:1px solid var(--border);padding-top:6px}
       #toggle{margin-inline-end:auto}
@@ -337,6 +355,7 @@
         </div>
         <label id="idBox" hidden class="field">מזהה מורה<input id="teacherId" maxlength="100" autocomplete="off"></label>
         <label class="remember" id="rememberBox"><input id="remember" type="checkbox" checked> לזכור אותי במכשיר הפרטי שלי</label>
+        <div class="loginSuccess" id="loginSuccess" role="status" hidden></div>
         <div class="error" id="loginError" role="alert"></div>
         <button class="solid wide" id="enter">כניסה למערכת</button>
         <div class="privacy inline" id="privacy"></div>
@@ -399,7 +418,8 @@
     </section>
     <section id="workspace" hidden>
       <div class="intro between">
-        <div><h1 id="greeting"></h1><p id="introText" class="muted"></p></div>
+        <div><h1 id="greeting"></h1><div class="managerLine"><p id="introText" class="muted"></p>
+          <button id="changeCode" class="soft" hidden>שינוי קוד מנהל</button></div></div>
         <div class="month" role="group" aria-label="בחירת חודש">
           <button id="prev" aria-label="חודש קודם"></button>
           <button class="pick" id="choose"></button>
@@ -421,6 +441,8 @@
     const $ = id => document.getElementById(id);
     const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
     const paths = {
+      copy:'M9 9h12v12H9zM15 6V3H3v12h3',
+      key:'M14 14a6 6 0 1 0-4-4L3 17v4h4v-3h3v-3l1.5-1.5M16 8h.01',
       cal:'M5 5h14q2 0 2 2v12q0 2-2 2H5q-2 0-2-2V7q0-2 2-2ZM7 3v4m10-4v4M3 10h18M8 15h2m4 0h2',
       left:'M15 6l-6 6 6 6',right:'M9 6l6 6-6 6',arrow:'M20 12H4m7 7-7-7 7-7',
       check:'M5 12l4 4L19 6',close:'M6 6l12 12M18 6 6 18',plus:'M5 12h14M12 5v14',
@@ -535,18 +557,20 @@
         'אם מופיעה בקשה למזהה נוסף, פונים למנהל לקבלת מזהה המורה. אין לשלוח מספר תעודת זהות מלא.'
       ],
       manager: [
-        'קישור זה מיועד למנהל בלבד. מזינים את קוד הניהול האישי בן שמונה הספרות שנמסר בנפרד.',
+        'קישור זה מיועד למנהל בלבד. מזינים את קוד הניהול האישי בן 6 עד 8 ספרות. אם הקוד נשכח, פונים לבעל הגיליון לאיפוס פרטי הכניסה.',
         'עם הכניסה נפתח דוח הצוות. כדי לדווח שעות אישיות לוחצים על ״הדיווח שלי״.',
         'הכניסה כמנהל נפרדת מכניסת המורה. בסיום לוחצים על ״יציאה מניהול״. בפתיחה מחדש יש להזין את הקוד שוב.'
       ],
       personal: [
         '<strong>בחרו חודש.</strong> אפשר לדפדף בחצים או ללחוץ על שם החודש. בחודש חדש נטענים השיבוצים האחרונים בלי ההערות ובלי אישור קודם.',
+        '<strong>העתקת החודש הקודם.</strong> בחרו את חודש היעד ולחצו על ״העתקת החודש הקודם״. בדקו את הרשימה ובחרו ״העתקה ואישור״ או ״העתקה לטיוטה״. אם כבר שמרתם דיווח, ההעתקה תחליף אותו במלואו.',
         '<strong>בדקו את השיבוצים.</strong> להחלפת תלמיד בלבד לחצו על ״החלף תלמיד״. לשינוי יום, שעה או הערה ולמחיקה לחצו על העיפרון.',
         '<strong>הוסיפו שעה</strong> לכל מפגש קבוע. כל שיבוץ נספר כשעה אחת. השתמשו בשם פרטי, באות הראשונה של שם המשפחה ובכיתה בלבד.',
         '<strong>אשרו את המערכת.</strong> כל שמירת שינוי יוצרת טיוטה שהמנהל רואה. שכפול שטרם נשמר מוצג רק לכם. אחרי עריכת דיווח שאושר יש לאשר שוב.'
       ],
       team: [
         '<strong>בחרו חודש</strong> ובדקו את היקף הדיווח ואת מספר האישורים. הסכומים כוללים טיוטות שמורות. שיבוצים שהועתקו וטרם נשמרו אינם נספרים.',
+        '<strong>שינוי קוד מנהל.</strong> ליד שמכם לחצו על ״שינוי קוד מנהל״. הזינו את הקוד הנוכחי ובחרו קוד בן 6 עד 8 ספרות. לאחר השמירה נכנסים מחדש באותו קישור עם הקוד החדש.',
         '<strong>סננו לפי מצב</strong> או חפשו שם. ״הושלם״ מתייחס למספר השעות. ״אושר״ מציין שהמורה אישר את הדיווח.',
         '<strong>לחצו על שם מורה</strong> לצפייה בפירוט. דיווחים לחודש הנבחר מופיעים בראש הרשימה, מהעדכני ביותר. הרשימה מתעדכנת מדי דקה כשהמסך פתוח. אפשר גם לרענן מיד.',
         '<strong>הוספת מורה.</strong> בחרו ״הוספת מורה״ והזינו שם מלא וארבע ספרות אחרונות של תעודת הזהות. אפשר למלא מכסה כעת או בהמשך. החשבון החדש מיועד לדיווח אישי דרך קישור המורים.',
@@ -578,7 +602,8 @@
     };
     $('login').onsubmit=e=>{
       e.preventDefault();
-      if($('digits').value.length!==pinLength || !/^\d+$/.test($('digits').value))return;
+      if(!(managerPortal?/^\d{6,8}$/:/^\d{4}$/).test($('digits').value))return;
+      $('loginSuccess').hidden=true;
       remember=!managerPortal && $('remember').checked;
       const req={device,key:teamKey,digits:$('digits').value,teacherId:$('teacherId').value.trim(),portal:managerPortal?'manager':'teacher'};
       action('signIn',[req],res=>{
@@ -589,6 +614,7 @@
     function signedOut(msg=''){
       if(!managerPortal)write(keyName,null);
       session=''; remember=false; data=null; team=false;
+      $('changeCode').hidden=true;$('loginSuccess').hidden=true;
       $('modal').close(); $('body').textContent=''; $('content').textContent='';
       $('introText').textContent='';$('greeting').textContent='';$('workspace').hidden=true;
       $('loading').hidden=true; $('welcome').hidden=false; $('toggle').hidden=true; $('logout').hidden=true;
@@ -636,6 +662,7 @@
       $('loading').hidden=true;$('welcome').hidden=true;$('workspace').hidden=false;
       $('brandTitle').textContent='שעות פרטניות';$('school').textContent='קרית הרצוג – בני ברק';
       $('logout').hidden=false;$('toggle').hidden=u.role!=='coordinator';
+      $('changeCode').hidden=!(managerPortal && team && u.role==='coordinator');
       $('toggle').innerHTML=team?icon('cal')+'הדיווח שלי':icon('group')+'תצוגת מנהל';
       $('greeting').textContent=team?'מעקב צוות ההוראה':'שלום, '+u.name;
       $('introText').textContent=team?'תצוגת מנהל · '+u.name:'הדיווח החודשי שלי';
@@ -663,9 +690,15 @@
       const pct=defined?Math.min(100,Math.round(n/q*100)):0;
       const count=defined?`${n} מתוך ${q} שעות`:hours(n);
       const sub=q===null?'טרם הוגדרה מכסה':q===0?'ללא מכסת חובה':n===q?'הגעת למכסה החודשית':n>q?hours(n-q)+' מעבר למכסה':gapText(q-n);
-      const status=r.approved?tag('ok','אושר'):r.source?tag('neutral','הועתק'):r.revision?tag('warn','טיוטה'):tag('neutral','טרם דווח');
-      const note=r.source?`<div class="info">${icon('refresh')}<div><b>השיבוצים נטענו מ${label(r.source)}</b>
-        <p>אפשר להחליף תלמיד או לאשר ללא שינוי. רק לאחר שמירה או אישור יופיע הדיווח אצל המנהל.</p></div></div>`:'';
+      const status=r.approved?tag('ok','אושר'):r.source?tag('neutral','טרם נשמר'):r.revision?tag('warn','טיוטה'):tag('neutral','טרם דווח');
+      const prev=data.previous, ready=prev && r.source===prev.month;
+      const note=prev?`<div class="info copyBar">
+        <div><b>${prev.approved?'שיבוצים מ':'טיוטה מ'}${label(prev.month)} · ${hours(prev.slots.length)}</b>
+          <p>${ready?'אפשר לערוך או לאשר מיד. ההערות לא הועתקו.':'אפשר לבדוק את הרשימה לפני ההעתקה.'}</p></div>
+        <button id="copyPrevious">${icon('copy')}העתקת החודש הקודם</button></div>`:
+        r.source?`<div class="info">${icon('info')}<div><b>השיבוצים נטענו מ${label(r.source)}</b>
+          <p>בחודש הקודם אין שיבוצים. מוצגת המערכת האחרונה שדווחה. בדקו אותה לפני האישור.</p></div></div>`:
+        `<p class="small" style="margin-bottom:12px">${esc(data.copyError || 'אין שיבוצים להעתקה מהחודש הקודם.')}</p>`;
       $('content').innerHTML=`<div class="personal">
         <aside>
           <div class="meter card">
@@ -681,7 +714,7 @@
             </div>
             <div class="approve ${r.approved?'':'fixed'}">
               ${r.approved?`<div class="approved">${icon('check')} הדיווח ל${label(data.month)} אושר</div>`:
-                `<button class="solid wide" id="approve" ${n?'':'disabled'}>${icon('check')} אשר מערכת לחודש זה</button>`}
+                `<button class="solid wide" id="approve" ${n?'':'disabled'}>${icon('check')}${ready?'העתקה ואישור ל'+label(data.month):'אשר מערכת לחודש זה'}</button>`}
               ${r.updatedAt?`<div class="saved">${icon('clock')}נשמר ב־<bdi dir="ltr">${esc(r.updatedAt)}</bdi></div>`:''}
             </div>
           </div>
@@ -698,16 +731,41 @@
         </div>
       </div>`;
       $('add').onclick=()=>editSlot(-1,false);
-      if($('approve'))$('approve').onclick=()=>save(r.slots,true);
+      if(prev)$('copyPrevious').onclick=previewPrevious;
+      if($('approve'))$('approve').onclick=()=>ready?copyPrevious(true):save(r.slots,true);
       document.querySelectorAll('[data-edit]').forEach(btn=>btn.onclick=()=>editSlot(+btn.dataset.edit,false));
       document.querySelectorAll('[data-swap]').forEach(btn=>btn.onclick=()=>editSlot(+btn.dataset.swap,true));
     }
+    function previewPrevious(){
+      const {previous:prev,report:r,month}=data;
+      if(!prev)return;
+      const replacing=!!r.revision && r.slots.length>0;
+      openModal('העתקת החודש הקודם',`
+        <p><strong>מ${label(prev.month)} ל${label(month)}</strong><br>
+          ${hours(prev.slots.length)} · ${prev.approved?'דיווח מאושר':'טיוטה'} · ללא ההערות מהחודש הקודם</p>
+        ${replacing?`<p class="replaceNotice"><strong>כבר יש ${r.approved?'דיווח מאושר':'טיוטה'} ל${label(month)}.</strong>
+          ההעתקה תחליף את כל השיבוצים וההערות בחודש זה. אם תבחרו בטיוטה, יהיה עליכם לאשר אותה בהמשך.</p>`:''}
+        <div class="copyList" tabindex="0" aria-label="השיבוצים להעתקה">${prev.slots.map((s,i)=>entry(s,i,false)).join('')}</div>
+        <div class="modalfoot copyActions">
+          <button id="copyApprove" class="solid">${icon('check')}${replacing?'החלפה ואישור':'העתקה ואישור'}</button>
+          <button id="copyDraft">${replacing?'החלפה ושמירה כטיוטה':'העתקה לטיוטה'}</button>
+          <button id="cancelCopy" class="ghost">ביטול</button>
+        </div>`);
+      $('copyApprove').onclick=()=>copyPrevious(true);
+      $('copyDraft').onclick=()=>copyPrevious(false);
+      $('cancelCopy').onclick=closeModal;
+    }
+    function copyPrevious(approved){
+      const payload={approved,revision:data.report.revision,sourceRevision:data.previous.revision};
+      action('copyPreviousMonth',[session,data.month,payload],afterSave);
+    }
     function save(slots,approved){
-      action('saveMonth',[session,data.month,{slots,approved,revision:data.report.revision}],res=>{
-        closeModal();show(res,false);
-        toast(approved?'הדיווח אושר ונשמר אצל המנהל':'הטיוטה נשמרה. בסיום יש לאשר את החודש.');
-        if(approved)window.scrollTo(0,0);
-      });
+      action('saveMonth',[session,data.month,{slots,approved,revision:data.report.revision}],afterSave);
+    }
+    function afterSave(res){
+      closeModal();show(res,false);
+      toast(res.report.approved?'הדיווח אושר ונשמר אצל המנהל':'הטיוטה נשמרה. בסיום יש לאשר את החודש.');
+      if(res.report.approved)window.scrollTo(0,0);
     }
     function editSlot(index,swap){
       const r=data.report, old=r.slots[index];
@@ -818,6 +876,43 @@
       };
       filterRows();
     }
+    $('changeCode').innerHTML=icon('key')+'שינוי קוד מנהל';
+    $('changeCode').onclick=()=>{
+      if(!team || !managerPortal || data?.user.role!=='coordinator')return;
+      const field=(id,title)=>`<label class="field">${title}
+        <input id="${id}" type="password" inputmode="numeric" dir="ltr" required pattern="[0-9]{6,8}"
+          autocomplete="${id==='currentCode'?'current-password':'new-password'}"></label>`;
+      openModal('שינוי קוד מנהל',`<form id="codeForm" novalidate>
+        <p>בחרו קוד אישי בן 6 עד 8 ספרות. מומלץ להימנע מרצפים ומספרות חוזרות.</p>
+        ${field('currentCode','הקוד הנוכחי')}
+        ${field('newCode','הקוד החדש')}
+        ${field('repeatCode','הקלידו שוב את הקוד החדש')}
+        <label class="remember"><input id="showCodes" type="checkbox"> הצגת הקודים</label>
+        <p class="small">הקישור האישי יישאר בתוקף. לאחר השמירה תצאו מהניהול בכל המכשירים ותוכלו להיכנס שוב עם הקוד החדש.</p>
+        <div class="modalfoot"><button id="saveCode" class="solid" type="submit">${icon('check')}שמירת הקוד החדש</button>
+          <button id="cancelCode" type="button">ביטול</button></div>
+      </form>`);
+      $('currentCode').focus();
+      $('cancelCode').onclick=closeModal;
+      $('showCodes').onchange=()=>{
+        for(const id of ['currentCode','newCode','repeatCode'])$(id).type=$('showCodes').checked?'text':'password';
+      };
+      $('codeForm').onsubmit=e=>{
+        e.preventDefault();
+        const old=$('currentCode').value, next=$('newCode').value;
+        const error=(id,msg)=>{$('modalError').textContent=msg;$(id).focus();$(id).select();$('modalError').scrollIntoView({block:'nearest'})};
+        if(!/^\d{6,8}$/.test(old))return error('currentCode','הזינו את הקוד הנוכחי בן 6 עד 8 ספרות.');
+        if(!/^\d{6,8}$/.test(next))return error('newCode','הקוד החדש צריך להכיל 6 עד 8 ספרות בלבד.');
+        if(old===next)return error('newCode','בחרו קוד שונה מהקוד הנוכחי.');
+        if(next!==$('repeatCode').value)return error('repeatCode','הקודים אינם תואמים. הקלידו שוב את הקוד החדש.');
+        action('changeManagerCode',[session,old,next],()=>{
+          signedOut();
+          $('loginSuccess').textContent='קוד המנהל שונה בהצלחה. היכנסו עם הקוד החדש.';
+          $('loginSuccess').hidden=false;
+          $('digits').focus();
+        });
+      };
+    };
     function teacherForm(person){
       const adding=!person;
       openModal(adding?'הוספת מורה':'עדכון מכסה חודשית',`
@@ -955,11 +1050,11 @@
         pinLength=8;
         $('loginTitle').textContent='כניסת מנהל';
         $('loginHint').textContent='שעות פרטניות · מעקב אחר דיווחי הצוות';
-        $('pinLabel').textContent='הזינו קוד ניהול אישי בן 8 ספרות';
+        $('pinLabel').textContent='קוד ניהול אישי (6 עד 8 ספרות)';
         $('pin').classList.toggle('managerPin',true);
         $('digits').maxLength=pinLength;
-        $('digits').pattern='[0-9]{8}';
-        for(let i=0;i<4;i++){const box=document.createElement('span');box.setAttribute('aria-hidden','true');$('pin').append(box)}
+        $('digits').pattern='[0-9]{6,8}';
+        $('digits').autocomplete='current-password';
         $('rememberBox').hidden=true;
         $('enter').innerHTML='כניסה לניהול '+icon('arrow');
         $('logout').innerHTML=icon('back')+'יציאה מניהול';
