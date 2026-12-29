@@ -318,10 +318,71 @@
       .entry .actions{gap:8px}
     }
     @supports not (inset:0) {
-      button svg:first-child,.remember input,.brand img,.info>svg,.progressbody>.radial,.filters input,.kicker svg,.privacy svg,.badge:before{margin-left:7px}
-      button svg:last-child{margin-right:6px}button svg:only-child{margin:0}
+      button svg:first-child,.remember input,.brand img,.info>svg,.progressbody>.radial,.filters input,.kicker svg,.privacy svg,.badge:before{margin-inline-end:7px}
+      button svg:last-child{margin-inline-start:6px}button svg:only-child{margin:0}
+      .teamTools button+button,.managerLine button{margin-inline-start:6px}
       .intro .month,.nav .ghost,.panelhead .inline{margin-top:6px}
       th,td{border-top:1px solid var(--border)}
+    }
+    /* The language control is always available, including before sign-in. */
+    #language{font-size:14px;min-height:40px;padding:7px 12px;border-radius:22px;white-space:nowrap;gap:6px}
+    .brand,.intro>div,.personal>aside,.personal>div{min-width:0}
+    .intro h1,.intro p,.modalhead h2,.stat span,.stat small{overflow-wrap:anywhere}
+    .month,.nav{flex-shrink:0}
+    [dir=ltr] #enter .icon,[dir=ltr] #logout .icon{transform:scaleX(-1)}
+    html[lang=en] .roster,html[lang=en] .roster button,html[lang=en] #teacherForm input[dir=ltr]{text-align:left}
+    html[lang=en] .steps{padding:0 0 12px 20px}
+    html[lang=en] .meter>.between,.modalfoot{flex-wrap:wrap}
+    html[lang=en] .entry{grid-template-columns:170px minmax(0,1fr) auto}
+    html[lang=en] .when b{white-space:normal}
+    html[lang=en] .modalbody .entry{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+    html[lang=en] .modalfoot .solid{min-width:120px}
+    @media(max-width:1000px){
+      html[lang=en] .personal .entry{grid-template-columns:minmax(130px,1fr) minmax(0,1fr)}
+      html[lang=en] .entry .actions{grid-column:1/-1;justify-content:space-between}
+      html[lang=en] .stat{padding:14px}
+    }
+    @media(max-width:850px){
+      .nav .long{display:none}
+      .intro{flex-wrap:wrap}
+      .nav{gap:4px}
+      #language{padding:6px 10px}
+    }
+    @media(max-width:690px){
+      header .shell.management,header .shell.signedIn{flex-wrap:wrap}
+      .management .nav,.signedIn .nav{width:100%;border-top:1px solid var(--border);padding-top:5px;justify-content:space-between;flex-wrap:wrap}
+      .signedIn #language{margin-inline-end:auto}
+      .management #language,.management #toggle{margin-inline-end:0}
+      #language{font-size:14px;min-height:40px}
+      .brand strong{font-size:15px}
+      .brand small{font-size:13px}
+      .month .pick{min-width:0}
+    }
+    @media(max-width:460px){
+      .brand img{width:41px;height:40px}
+      .brand{gap:6px}
+      #language{font-size:13px;padding:6px 9px}
+      .management #language .icon,.management #toggle .icon,.management #logout .icon{display:none}
+      html[lang=en] .personal .entry{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+      html[lang=en] .roster tr[data-person]{grid-template-columns:minmax(0,1fr) auto auto}
+      html[lang=en] .roster td,html[lang=en] .roster small{font-size:12px}
+      html[lang=en] .roster td:nth-child(3){padding-inline-end:2px}
+      html[lang=en] .roster .badge{font-size:12px;white-space:normal}
+      html[lang=en] .stat{padding:12px}
+      html[lang=en] .meter>.between{gap:5px}
+      html[lang=en] .meter .wide{font-size:16px}
+      html[lang=en] .entry .actions{gap:6px}
+      html[lang=en] .teamTools button{font-size:13px}
+      html[lang=en] .modalbody .inline{flex-wrap:wrap}
+    }
+    @media(max-width:360px){
+      #language{padding:6px 8px}
+      #language .icon{display:none}
+      .management .nav button{padding-inline:4px}
+      html[lang=en] .roster .badge{font-size:11px;padding:4px 6px}
+      html[lang=en] .roster tr[data-person]{padding-inline:8px;gap:4px}
+      html[lang=en] .roster .quickQuota{padding:2px}
+      html[lang=en] .stat{padding:10px}
     }
     @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
   </style>
@@ -335,6 +396,7 @@
         <div><strong id="brandTitle">ישיבת בני עקיבא קרית הרצוג</strong><small id="school">בני ברק</small></div>
       </div>
       <nav class="nav" aria-label="כלים">
+        <button id="language" class="language" type="button" lang="en" aria-label="Switch to English">English</button>
         <button id="toggle" hidden class="soft"></button>
         <button id="logout" hidden class="ghost">החלף משתמש</button>
         <button id="help" class="ghost" aria-label="הוראות שימוש"></button>
@@ -344,7 +406,7 @@
   <main class="shell" id="main">
     <div id="loading">טוען את המערכת…</div>
     <section class="welcome card" id="welcome" hidden>
-      <form id="login" class="login">
+      <form id="login" class="login" novalidate>
         <div class="kicker" id="loginMonth"></div>
         <h1 id="loginTitle">שעות פרטניות</h1>
         <p class="hint" id="loginHint">דיווח חודשי לצוות ההוראה</p>
@@ -353,8 +415,8 @@
           <span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span>
           <input id="digits" type="password" inputmode="numeric" dir="ltr" autocomplete="off" pattern="[0-9]{4}" required maxlength="4" enterkeyhint="go" aria-describedby="loginError">
         </div>
-        <label id="idBox" hidden class="field">מזהה מורה<input id="teacherId" maxlength="100" autocomplete="off"></label>
-        <label class="remember" id="rememberBox"><input id="remember" type="checkbox" checked> לזכור אותי במכשיר הפרטי שלי</label>
+        <label id="idBox" hidden class="field"><span id="teacherIdLabel">מזהה מורה</span><input id="teacherId" maxlength="100" autocomplete="off"></label>
+        <label class="remember" id="rememberBox"><input id="remember" type="checkbox" checked><span id="rememberText">לזכור אותי במכשיר הפרטי שלי</span></label>
         <div class="loginSuccess" id="loginSuccess" role="status" hidden></div>
         <div class="error" id="loginError" role="alert"></div>
         <button class="solid wide" id="enter">כניסה למערכת</button>
@@ -431,7 +493,7 @@
     </section>
   </main>
   <dialog id="modal" aria-labelledby="modalTitle">
-    <div class="between modalhead"><h2 id="modalTitle"></h2><button id="close" class="ghost" aria-label="סגירה"></button></div>
+    <div class="between modalhead"><h2 id="modalTitle" dir="auto"></h2><button id="close" class="ghost" aria-label="סגירה"></button></div>
     <div class="modalbody"><div id="body"></div><div class="error" id="modalError" role="alert"></div></div>
   </dialog>
   <div id="toast" role="status" hidden></div>
@@ -441,6 +503,7 @@
     const $ = id => document.getElementById(id);
     const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
     const paths = {
+      globe:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M3 12h18M12 3c-5 5-5 13 0 18 5-5 5-13 0-18Z',
       copy:'M9 9h12v12H9zM15 6V3H3v12h3',
       key:'M14 14a6 6 0 1 0-4-4L3 17v4h4v-3h3v-3l1.5-1.5M16 8h.01',
       cal:'M5 5h14q2 0 2 2v12q0 2-2 2H5q-2 0-2-2V7q0-2 2-2ZM7 3v4m10-4v4M3 10h18M8 15h2m4 0h2',
@@ -459,8 +522,9 @@
       trash:'M3 6h18M6 6l1 15h10l1-15M9 6V3h6v3m-5 4v7m4-7v7'
     };
     const icon = (name, cls='') => `<svg class="icon ${cls}" aria-hidden="true" viewBox="0 0 24 24"><path d="${paths[name]}"/></svg>`;
-    const days = ['','ראשון','שני','שלישי','רביעי','חמישי','שישי'];
-    const months = ['ינואר','פברואר','מרץ','אפריל','מאי','יוני','יולי','אוגוסט','ספטמבר','אוקטובר','נובמבר','דצמבר'];
+    let days, months;
+    const heDays = ['','ראשון','שני','שלישי','רביעי','חמישי','שישי'];
+    const heMonths = ['ינואר','פברואר','מרץ','אפריל','מאי','יוני','יולי','אוגוסט','ספטמבר','אוקטובר','נובמבר','דצמבר'];
     const label = month => months[Number(month.slice(5))-1]+' '+month.slice(0,4);
     const ym = (y,m) => y+'-'+('0'+m).slice(-2);
     const now = new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Jerusalem',year:'numeric',month:'2-digit'}).formatToParts(new Date());
@@ -474,6 +538,10 @@
     function write(name, val) {
       try { if(val) localStorage.setItem(name,val); else localStorage.removeItem(name); return true; } catch { return false; }
     }
+    let language=read(keyName+'.language')==='en'?'en':'he';
+    const isEN=()=>language==='en';
+    const tr=(he,en)=>isEN()?en:he;
+    let lastLoginIssue=null, lastReportIssue=null;
     const device = read(keyName+'.device') || Array.from(crypto.getRandomValues(new Uint8Array(16)),b=>b.toString(16).padStart(2,'0')).join('');
     write(keyName+'.device',device);
     let managerPortal=false, pinLength=4;
@@ -520,10 +588,77 @@
         if(!value && el.dataset.wait){el.disabled=false;delete el.dataset.wait}
       });
     }
+    function copyIssue(){
+      return tr('לא ניתן לטעון את השיבוצים הקודמים. פנו למנהל לבדיקת הדיווח.',
+        'Could not load earlier slots. Ask the manager to check the report.');
+    }
+    function serverMessage(e){
+      const msg=e?.message || '';
+      if(!isEN())return msg || 'לא התקבלה תשובה מהשרת.';
+      const row=msg.match(/\d+/)?.[0];
+      // Several actions share an error code. Only use fixed English text and validated row numbers.
+      switch(e?.code){
+        case 'SERVER': return 'Could not complete the request. Try again or contact the manager.';
+        case 'BUSY': return 'The system is busy. Try again in a few seconds.';
+        case 'SETUP': return 'The spreadsheet is not set up yet. Contact the manager.';
+        case 'SCHEMA': return 'Check the column headings on the '+(msg.includes('Teachers')?'Teachers':'Reports')+' tab.';
+        case 'ROSTER': return 'Check '+(row?'row '+row+' on ':'')+'the Teachers tab. Each teacher needs a unique ID.';
+        case 'AUTH': return managerPortal?'Your manager session expired. Sign in again with your manager code.':'Please sign in again using the staff link.';
+        case 'FORBIDDEN': return 'Use your personal manager link to view staff reports.';
+        case 'LIMIT': return 'Too many attempts. Try again in 10 minutes.';
+        case 'INVALID':
+          if(msg.includes('הקוד הנוכחי'))return 'The current code is incorrect. Please try again.';
+          if(msg.includes('קוד המנהל'))return 'Check your manager code and personal link, then try again.';
+          return 'Sign-in details not recognized. Check your details and try again.';
+        case 'ID': return 'Enter the teacher ID provided by the manager as well.';
+        case 'LINK': return 'This link is incomplete or out of date. Open the full link from the manager.';
+        case 'PIN': return msg.includes('קוד חדש')?'Choose a different code with 6 to 8 digits.':'Enter only the last 4 digits of the national ID number.';
+        case 'MONTH': return 'Select a valid month.';
+        case 'SLOTS': return 'Check the schedule. It can contain up to 48 slots.';
+        case 'SLOT': return msg.includes('כיתה')?'Enter a shortened student name and class (up to 100 characters). Notes can be up to 180 characters.':'Select a day and period.';
+        case 'DUPLICATE':
+          if(msg.includes('ארבע הספרות'))return 'Those 4 digits already belong to an account. Check “Removed teachers” too. If two people share the same digits, ask the spreadsheet owner to assign an additional ID.';
+          if(msg.includes('דיווחים כפולים'))return 'Duplicate reports for this month. Check '+(row?'row '+row+' on ':'')+'the Reports tab.';
+          return 'This day and period are already taken.';
+        case 'CORRUPT': return 'Ask the manager to check '+(row?'row '+row+' on ':'')+'the Reports tab. No data was changed.';
+        case 'CONFLICT':
+          if(msg.includes('יותר מדיווח'))return 'There are multiple reports for the same month. Ask the manager to check the spreadsheet.';
+          if(msg.includes('במכשיר אחר'))return 'The report changed on another device. Reload before editing.';
+          if(msg.includes('בחודש הקודם'))return 'Last month’s slots changed or are unavailable. Reload and review them before copying.';
+          if(msg.includes('מזהה ייחודי'))return 'Could not assign a unique ID. Please try again.';
+          if(msg.includes('לפני ההוספה'))return 'The teacher list changed. Reload before adding a teacher.';
+          if(msg.includes('המכסה'))return 'The teacher details or quota changed. Reload and check the row before saving.';
+          if(msg.includes('את השם'))return 'The teacher list changed. Reload and check the name before continuing.';
+          return 'The teacher list changed. Reload before saving.';
+        case 'DATA': return msg.includes('חשבון מורה')?'You can only add teacher accounts. The ID is assigned automatically.':'Invalid save request. Please try again.';
+        case 'EMPTY': return 'Add at least one slot before approving the schedule.';
+        case 'QUOTA': return 'Enter a whole number from 0 to 48 or leave the field blank.';
+        case 'NAME': return 'Enter a valid full name of up to 160 characters.';
+        case 'ROLE': return 'The manager account cannot be removed.';
+        default: return 'No response from the server. Please try again.';
+      }
+    }
+    function issueText(e){
+      if(!e)return '';
+      if(e.code==='DIGITS')return managerPortal?
+        tr('יש להזין קוד בן 6 עד 8 ספרות.','Enter a 6–8 digit code.'):
+        tr('יש להזין 4 ספרות אחרונות של תעודת הזהות.','Enter the last 4 digits of your ID number.');
+      if(e.code==='TEACHER_ID')return tr('הזינו את מזהה המורה שקיבלתם מהמנהל.','Enter the teacher ID provided by your manager.');
+      if(e.code==='AUTH' && managerPortal)return tr('תוקף הכניסה לניהול פג. יש להזין את קוד המנהל מחדש.','Your manager session expired. Sign in again with your manager code.');
+      if(e.code==='NETWORK')return tr('לא התקבל אישור מהשרת. בדקו את החיבור וטענו מחדש לפני ניסיון נוסף.','The server did not confirm the action. Check your connection and reload before trying again.');
+      if(e.code==='NO_LINK')return managerPortal?
+        tr('נדרש הקישור האישי המלא למנהל, כולל החלק שאחרי הסולמית.','Open the full personal manager link, including the part after the # sign.'):
+        tr('יש לפתוח את הקישור המלא שקיבלתם מהמנהל, כולל החלק שאחרי הסולמית.','Open the full staff link from your manager, including the part after the # sign.');
+      if(e.code==='OFFLINE')return tr('כדי לדווח יש לפתוח בדפדפן את קישור הצוות שקיבלתם מהמנהל.','Open the staff link in your browser to report your hours.');
+      if(e.code==='LOGOUT')return tr('המכשיר נותק מקומית. לא התקבל אישור לניתוק מהשרת.','Signed out on this device. The server did not confirm sign-out.');
+      return serverMessage(e);
+    }
     function retry(error,root) {
-      root.textContent=error.message || 'לא ניתן להשלים את הפעולה.';
+      if(root===$('loginError'))lastLoginIssue=error;
+      if(root===$('error'))lastReportIssue=error;
+      root.textContent=issueText(error);
       if(['CONFLICT','NETWORK'].includes(error.code) && session) {
-        const b=document.createElement('button'); b.textContent='טעינה מחדש';
+        const b=document.createElement('button'); b.textContent=tr('טעינה מחדש','Reload');
         b.onclick=()=>{closeModal(); loadMonth(data?.month||'',team)};
         root.append(' ',b);
       }
@@ -537,14 +672,14 @@
         busy(false); done(result);
       } catch(e) {
         busy(false);
-        if(e.code==='AUTH' || e.code==='FORBIDDEN') {signedOut(e.message);return}
+        if(e.code==='AUTH' || e.code==='FORBIDDEN') {signedOut(e);return}
         if(fn==='signIn') {
           if(e.code==='ID'){$('idBox').hidden=false;$('teacherId').required=true;$('teacherId').focus()}
           else { $('digits').focus(); $('digits').select(); }
         }
         if(!data && session) {
           $('loading').hidden=true; $('workspace').hidden=false; $('logout').hidden=false;
-          $('greeting').textContent='לא הצלחנו לטעון את הדיווח';
+          $('greeting').textContent=tr('לא הצלחנו לטעון את הדיווח','Unable to load the report');
         }
         retry(e,$($('modal').open?'modalError':fn==='signIn'?'loginError':'error'));
         if($('modal').open) $('modalError').scrollIntoView?.({block:'nearest'});
@@ -580,15 +715,96 @@
         '<strong>ייצוא לאקסל</strong> כולל את כל הצוות לחודש הנבחר, גם כשיש סינון. הקובץ מכיל פרטי תלמידים ויש לשמור אותו במקום מורשה בלבד.'
       ]
     };
-    function steps(view){return '<ol class="steps">'+guides[view].map(t=>'<li>'+t+'</li>').join('')+'</ol>'}
+    const englishGuides = {
+      login: [
+        'Open the full staff link from your manager and enter the last four digits of your ID number, including any leading zeros.',
+        'On a shared device, uncheck <strong>Remember me</strong>. Choose <strong>Switch user</strong> when you finish.',
+        'If asked for a teacher ID, contact your manager. Never send your full ID number.'
+      ],
+      manager: [
+        'Use your personal manager link and your 6–8 digit code. If you forget the code, ask the spreadsheet owner to reset your sign-in details.',
+        'You’ll see the staff overview first. Select <strong>My report</strong> to enter your own hours.',
+        'Select <strong>Sign out</strong> when you finish. You’ll need your code each time you open the manager link.'
+      ],
+      personal: [
+        '<strong>Choose the month</strong> with the arrows or tap the month name. A new month shows your most recent schedule without the notes or approval.',
+        '<strong>Copy previous month.</strong> Review the slots and choose <strong>Copy and approve</strong> or <strong>Copy as draft</strong>. Copying replaces any existing report for the selected month.',
+        '<strong>Check the schedule.</strong> Choose <strong>Change student</strong> to keep the day and period. Use the pencil to edit or delete a slot.',
+        '<strong>Add a slot</strong> for each regular session. Each slot counts as one hour. Enter only a first name, surname initial and class.',
+        '<strong>Approve the report.</strong> Your manager can see saved drafts. Only you can see the unsaved preview. After editing an approved report, approve it again.'
+      ],
+      team: [
+        '<strong>Choose a month</strong> to review hours and approvals. Totals include saved drafts. Unsaved previews are private to the teacher.',
+        '<strong>Change manager code.</strong> Select this option next to your name. Enter your current code, choose a new 6–8 digit code, then sign in again using the same link.',
+        '<strong>Search by name or filter by status.</strong> Complete means the teacher has met the quota. Approved means they confirmed the report.',
+        '<strong>Select a teacher</strong> to view the details. Teachers who reported this month appear first, most recent first. The list refreshes every minute or when you select Refresh.',
+        '<strong>Add teacher.</strong> Enter the full name and last four ID digits. Set the quota now or later. The new teacher can use the staff link.',
+        '<strong>Update quota.</strong> Select the quota or pencil, or open a teacher’s details. Enter a whole number from 0 to 48. This applies to all months and keeps existing reports and approvals.',
+        '<strong>Remove teacher.</strong> Open the teacher’s details, choose Remove teacher and confirm. This blocks access and hides the teacher from all monthly totals. Reports are kept. Select Removed teachers to restore access.',
+        '<strong>A blank quota</strong> means no quota has been set. Enter 0 if no hours are required. Missing hours are calculated individually for teachers with known quotas.',
+        '<strong>Export to Excel (CSV)</strong> includes all staff for the month, even when filters are active. The file contains student information. Store it only in an approved location.'
+      ]
+    };
+    function steps(view){return '<ol class="steps">'+tr(guides,englishGuides)[view].map(t=>'<li>'+t+'</li>').join('')+'</ol>'}
     function guide(view,title){return `<details class="guide card"><summary>${title}</summary>${steps(view)}</details>`}
-    $('help').onclick=()=>openModal('הוראות שימוש',steps(!data?(managerPortal?'manager':'login'):team?'team':'personal'));
-    $('help').innerHTML=icon('help')+'<span class="long">הוראות שימוש</span>';
+    $('help').onclick=()=>openModal(tr('הוראות שימוש','Help'),steps(!data?(managerPortal?'manager':'login'):team?'team':'personal'));
     $('close').innerHTML=icon('close');
-    $('loginMonth').innerHTML=icon('cal')+label(today);
-    $('enter').innerHTML='כניסה למערכת '+icon('arrow');
-    $('logout').innerHTML=icon('back')+'החלף משתמש';
-    $('privacy').innerHTML=icon('shield')+'הכניסה מיועדת לצוות הישיבה בלבד';
+    function renderLanguage(){
+      document.documentElement.lang=language;
+      document.documentElement.dir=tr('rtl','ltr');
+      document.body.dir=document.documentElement.dir;
+      document.title=tr('שעות פרטניות | ישיבת בני עקיבא קרית הרצוג – בני ברק','Individual tutoring | Kiryat Herzog Yeshiva, Bnei Brak');
+      days=tr(heDays,['','Sunday','Monday','Tuesday','Wednesday','Thursday','Friday']);
+      months=tr(heMonths,['January','February','March','April','May','June','July','August','September','October','November','December']);
+      const aria=(el,he,en)=>el.setAttribute('aria-label',tr(he,en));
+      $('language').lang=tr('en','he');
+      $('language').innerHTML=icon('globe')+'<bdi>'+tr('English','עברית')+'</bdi>';
+      $('language').title=tr('מעבר לאנגלית','Switch to Hebrew');
+      aria($('language'),'Switch to English','מעבר לעברית');
+      aria(document.querySelector('.nav'),'כלים','Tools');
+      aria($('help'),'הוראות שימוש','Help');
+      aria($('busy'),'הפעולה מתבצעת','Working…');
+      aria($('close'),'סגירה','Close');
+      aria(document.querySelector('.month'),'בחירת חודש','Choose month');
+      aria($('prev'),'חודש קודם','Previous month');
+      aria($('next'),'חודש הבא','Next month');
+      $('prev').innerHTML=icon(tr('right','left'));
+      $('next').innerHTML=icon(tr('left','right'));
+      $('help').innerHTML=icon('help')+'<span class="long">'+tr('הוראות שימוש','Help')+'</span>';
+      $('loading').textContent=tr('טוען את המערכת…','Loading…');
+      document.querySelector('.brand img').alt=tr('סמל ישיבת בני עקיבא קרית הרצוג','Bnei Akiva Kiryat Herzog Yeshiva logo');
+      $('brandTitle').textContent=tr('ישיבת בני עקיבא קרית הרצוג','Bnei Akiva Kiryat Herzog Yeshiva');
+      $('school').textContent=tr('בני ברק','Bnei Brak');
+      $('loginMonth').innerHTML=icon('cal')+label(today);
+      $('loginTitle').textContent=managerPortal?tr('כניסת מנהל','Manager sign-in'):tr('שעות פרטניות','Individual tutoring');
+      $('loginHint').textContent=managerPortal?tr('שעות פרטניות · מעקב אחר דיווחי הצוות','Individual tutoring · Staff reports'):tr('דיווח חודשי לצוות ההוראה','Monthly reporting for teachers');
+      $('pinLabel').textContent=managerPortal?tr('קוד ניהול אישי (6 עד 8 ספרות)','Personal manager code (6–8 digits)'):tr('הזינו 4 ספרות אחרונות של תעודת הזהות','Enter the last 4 digits of your ID number');
+      $('teacherIdLabel').textContent=tr('מזהה מורה','Teacher ID');
+      $('rememberText').textContent=tr('לזכור אותי במכשיר הפרטי שלי','Remember me on this private device');
+      $('loginSuccess').textContent=tr('קוד המנהל שונה בהצלחה. היכנסו עם הקוד החדש.','Manager code changed. Sign in with your new code.');
+      $('enter').innerHTML=(managerPortal?tr('כניסה לניהול','Sign in as manager'):tr('כניסה למערכת','Sign in'))+icon('arrow');
+      $('logout').innerHTML=icon('back')+(managerPortal?tr('יציאה מניהול','Sign out'):tr('החלף משתמש','Switch user'));
+      $('privacy').innerHTML=icon('shield')+(managerPortal?tr('הקוד נדרש בכל כניסה לניהול','Enter your code each time you sign in'):tr('הכניסה מיועדת לצוות הישיבה בלבד','For yeshiva staff only'));
+      if(!data && session && !$('workspace').hidden)$('greeting').textContent=tr('לא הצלחנו לטעון את הדיווח','Unable to load the report');
+      if($('loginError').textContent && lastLoginIssue)$('loginError').textContent=issueText(lastLoginIssue);
+      if($('error').textContent && lastReportIssue)retry(lastReportIssue,$('error'));
+    }
+    $('language').onclick=()=>{
+      if(pending || $('modal').open)return;
+      const opened=document.querySelector('.guide')?.open;
+      const q=$('search')?.value, f=$('filter')?.value;
+      language=tr('en','he');
+      write(keyName+'.language',language);
+      $('toast').hidden=true;
+      renderLanguage();
+      if(data) {
+        renderWorkspace();
+        if(team){
+          $('search').value=q||'';$('filter').value=f||'';filterRows();
+        }
+        if(opened)document.querySelector('.guide').open=true;
+      }
+    };
     function drawPin(){
       const n=$('digits').value.length;
       document.querySelectorAll('#pin span').forEach((el,i)=>{
@@ -602,7 +818,13 @@
     };
     $('login').onsubmit=e=>{
       e.preventDefault();
-      if(!(managerPortal?/^\d{6,8}$/:/^\d{4}$/).test($('digits').value))return;
+      if($('enter').disabled)return;
+      if(!(managerPortal?/^\d{6,8}$/:/^\d{4}$/).test($('digits').value)){
+        retry({code:'DIGITS'},$('loginError'));$('digits').focus();return;
+      }
+      if($('teacherId').required&&!$('teacherId').value.trim()){
+        retry({code:'TEACHER_ID'},$('loginError'));$('teacherId').focus();return;
+      }
       $('loginSuccess').hidden=true;
       remember=!managerPortal && $('remember').checked;
       const req={device,key:teamKey,digits:$('digits').value,teacherId:$('teacherId').value.trim(),portal:managerPortal?'manager':'teacher'};
@@ -611,23 +833,25 @@
         $('login').reset(); drawPin(); show(res,managerPortal);
       });
     };
-    function signedOut(msg=''){
+    function signedOut(issue=null){
       if(!managerPortal)write(keyName,null);
       session=''; remember=false; data=null; team=false;
       $('changeCode').hidden=true;$('loginSuccess').hidden=true;
       $('modal').close(); $('body').textContent=''; $('content').textContent='';
       $('introText').textContent='';$('greeting').textContent='';$('workspace').hidden=true;
       $('loading').hidden=true; $('welcome').hidden=false; $('toggle').hidden=true; $('logout').hidden=true;
-      $('topbar').classList.toggle('management',false);$('main').classList.toggle('withApprove',false);
-      $('brandTitle').textContent='ישיבת בני עקיבא קרית הרצוג';$('school').textContent='בני ברק';
-      $('login').reset();$('digits').oninput();$('loginError').textContent=managerPortal && msg==='יש להיכנס שוב דרך קישור הצוות.'?'תוקף הכניסה לניהול פג. יש להזין את קוד המנהל מחדש.':msg;
+      $('topbar').classList.remove('management','signedIn');$('main').classList.toggle('withApprove',false);
+      $('login').reset();$('digits').oninput();
+      lastLoginIssue=issue;lastReportIssue=null;
+      $('error').textContent='';$('loginError').textContent=issueText(issue);
+      renderLanguage();
       $('toast').hidden=true;window.scrollTo(0,0);
     }
     $('logout').onclick=async()=>{
       if(pending)return;
       const old=session;signedOut();busy(true);
       try {await server('signOut',old)}
-      catch(e){if(e.code!=='AUTH')$('loginError').textContent='המכשיר נותק מקומית. לא התקבל אישור לניתוק מהשרת.'}
+      catch(e){if(e.code!=='AUTH')retry({code:'LOGOUT'},$('loginError'))}
       finally{busy(false)}
     };
     window.addEventListener('pageshow',event=>{
@@ -641,15 +865,14 @@
       action(isTeam?'getTeam':'getMonth',[session,month],res=>{show(res,isTeam);window.scrollTo(0,0)});
     }
     $('toggle').onclick=()=>loadMonth(data.month,!team);
-    $('prev').innerHTML=icon('right');$('next').innerHTML=icon('left');
     $('prev').onclick=()=>loadMonth(offset(data.month,-1));
     $('next').onclick=()=>loadMonth(offset(data.month,1));
     $('choose').onclick=()=>pickYear(+data.month.slice(0,4));
     function pickYear(y){
-      openModal('בחירת חודש',`<div class="between"><button id="past" aria-label="שנה קודמת" ${y<=2000?'disabled':''}>${icon('right')}</button><h2>${y}</h2>
-        <button id="future" aria-label="שנה הבאה" ${y>=2099?'disabled':''}>${icon('left')}</button></div>
-        <div class="months">${months.map((m,i)=>`<button data-month="${ym(y,i+1)}" class="${ym(y,i+1)===data.month?'solid':''}">${m}</button>`).join('')}</div>
-        <button class="soft wide" data-month="${today}">החודש הנוכחי</button>`);
+      openModal(tr('בחירת חודש','Choose month'),`<div class="between"><button id="past" aria-label="${tr('שנה קודמת','Previous year')}" ${y<=2000?'disabled':''}>${icon(tr('right','left'))}</button><h2>${y}</h2>
+        <button id="future" aria-label="${tr('שנה הבאה','Next year')}" ${y>=2099?'disabled':''}>${icon(tr('left','right'))}</button></div>
+        <div class="months">${months.map((m,i)=>`<button data-month="${ym(y,i+1)}" class="${ym(y,i+1)===data.month?'solid':''}" aria-label="${m}">${isEN()?m.slice(0,3):m}</button>`).join('')}</div>
+        <button class="soft wide" data-month="${today}">${tr('החודש הנוכחי','Current month')}</button>`);
       $('past').onclick=()=>pickYear(y-1);$('future').onclick=()=>pickYear(y+1);
       $('body').querySelectorAll('[data-month]').forEach(b=>b.onclick=()=>{closeModal();loadMonth(b.dataset.month)});
     }
@@ -657,76 +880,83 @@
       data=result; team=isTeam;
       const u=data.user;
       if(!managerPortal && remember && !write(keyName,JSON.stringify({token:session,id:u.id,name:u.name,quota:u.quota,role:u.role}))){
-        toast('הדפדפן לא מאפשר לזכור את הכניסה במכשיר זה.');
+        toast(tr('הדפדפן לא מאפשר לזכור את הכניסה במכשיר זה.','Your browser cannot remember this sign-in.'));
       }
+      renderWorkspace();
+    }
+    function renderWorkspace(){
+      const u=data.user;
       $('loading').hidden=true;$('welcome').hidden=true;$('workspace').hidden=false;
-      $('brandTitle').textContent='שעות פרטניות';$('school').textContent='קרית הרצוג – בני ברק';
+      $('brandTitle').textContent=tr('שעות פרטניות','Individual tutoring');
+      $('school').textContent=tr('קרית הרצוג – בני ברק','Kiryat Herzog · Bnei Brak');
       $('logout').hidden=false;$('toggle').hidden=u.role!=='coordinator';
       $('changeCode').hidden=!(managerPortal && team && u.role==='coordinator');
-      $('toggle').innerHTML=team?icon('cal')+'הדיווח שלי':icon('group')+'תצוגת מנהל';
-      $('greeting').textContent=team?'מעקב צוות ההוראה':'שלום, '+u.name;
-      $('introText').textContent=team?'תצוגת מנהל · '+u.name:'הדיווח החודשי שלי';
+      $('toggle').innerHTML=team?icon('cal')+tr('הדיווח שלי','My report'):icon('group')+tr('תצוגת מנהל','Manager view');
+      $('greeting').textContent=team?tr('מעקב צוות ההוראה','Staff overview'):tr('שלום, ','Hello, ')+u.name;
+      $('introText').textContent=team?tr('תצוגת מנהל · ','Manager view · ')+u.name:tr('הדיווח החודשי שלי','My monthly report');
       $('prev').disabled=data.month==='2000-01';$('next').disabled=data.month==='2099-12';
       $('choose').innerHTML=icon('cal')+'<b>'+label(data.month)+'</b>';
-      $('choose').setAttribute('aria-label','בחירת חודש, '+data.month);
+      $('choose').setAttribute('aria-label',tr('בחירת חודש, ','Choose month, ')+label(data.month));
       $('choose').title=data.month;
       $('topbar').classList.toggle('management',u.role==='coordinator');
-      $('main').classList.toggle('withApprove',!team && !result.report.approved);
+      $('topbar').classList.add('signedIn');
+      $('main').classList.toggle('withApprove',!team && !data.report.approved);
       if(team) renderTeam();else renderPersonal();
     }
     const tag = (cls,text) => `<span class="badge ${cls}">${text}</span>`;
-    const hours = n => n===1?'שעה אחת':n===2?'שעתיים':n+' שעות';
-    const gapText = n => n===1?'חסרה שעה':n===2?'חסרות שעתיים':'חסרות '+n+' שעות';
+    const hours = n => isEN()?n+(n===1?' hour':' hours'):n===1?'שעה אחת':n===2?'שעתיים':n+' שעות';
+    const gapText = n => isEN()?hours(n)+' short':n===1?'חסרה שעה':n===2?'חסרות שעתיים':'חסרות '+n+' שעות';
+    const when=(d,p)=>tr('יום '+days[d]+' · שעה '+p,days[d]+' · Period '+p);
     function entry(s,i,editable){
       return `<article class="entry">
-        <div class="when"><b>יום ${days[s.day]} · שעה ${s.period}</b><small><bdi dir="ltr">${time(s.day,s.period)}</bdi></small></div>
-        <div class="who"><b>${esc(s.student)}</b>${s.note?'<small>'+esc(s.note)+'</small>':''}</div>
-        ${editable?`<div class="actions"><button class="soft" data-swap="${i}">${icon('person')}החלף תלמיד</button>
-        <button class="ghost" data-edit="${i}" aria-label="עריכת שיבוץ ליום ${days[s.day]} שעה ${s.period}" title="עריכה או מחיקה">${icon('edit')}</button></div>`:''}
+        <div class="when"><b>${when(s.day,s.period)}</b><small><bdi dir="ltr">${time(s.day,s.period)}</bdi></small></div>
+        <div class="who"><b dir="auto">${esc(s.student)}</b>${s.note?'<small dir="auto">'+esc(s.note)+'</small>':''}</div>
+        ${editable?`<div class="actions"><button class="soft" data-swap="${i}">${icon('person')}${tr('החלף תלמיד','Change student')}</button>
+        <button class="ghost" data-edit="${i}" aria-label="${tr('עריכת שיבוץ ליום '+days[s.day]+' שעה '+s.period,'Edit slot for '+when(s.day,s.period))}" title="${tr('עריכה או מחיקה','Edit or delete')}">${icon('edit')}</button></div>`:''}
       </article>`;
     }
     function renderPersonal(){
       const r=data.report,q=data.user.quota,n=r.slots.length, defined=q!==null && q>0;
       const pct=defined?Math.min(100,Math.round(n/q*100)):0;
-      const count=defined?`${n} מתוך ${q} שעות`:hours(n);
-      const sub=q===null?'טרם הוגדרה מכסה':q===0?'ללא מכסת חובה':n===q?'הגעת למכסה החודשית':n>q?hours(n-q)+' מעבר למכסה':gapText(q-n);
-      const status=r.approved?tag('ok','אושר'):r.source?tag('neutral','טרם נשמר'):r.revision?tag('warn','טיוטה'):tag('neutral','טרם דווח');
+      const count=defined?tr(`${n} מתוך ${q} שעות`,`${n} of ${q} ${q===1?'hour':'hours'}`):hours(n);
+      const sub=q===null?tr('טרם הוגדרה מכסה','Quota not set'):q===0?tr('ללא מכסת חובה','No hours required'):n===q?tr('הגעת למכסה החודשית','Monthly quota met'):n>q?hours(n-q)+tr(' מעבר למכסה',' over quota'):gapText(q-n);
+      const status=r.approved?tag('ok',tr('אושר','Approved')):r.source?tag('neutral',tr('טרם נשמר','Not saved')):r.revision?tag('warn',tr('טיוטה','Draft')):tag('neutral',tr('טרם דווח','Not reported'));
       const prev=data.previous, ready=prev && r.source===prev.month;
       const note=prev?`<div class="info copyBar">
-        <div><b>${prev.approved?'שיבוצים מ':'טיוטה מ'}${label(prev.month)} · ${hours(prev.slots.length)}</b>
-          <p>${ready?'אפשר לערוך או לאשר מיד. ההערות לא הועתקו.':'אפשר לבדוק את הרשימה לפני ההעתקה.'}</p></div>
-        <button id="copyPrevious">${icon('copy')}העתקת החודש הקודם</button></div>`:
-        r.source?`<div class="info">${icon('info')}<div><b>השיבוצים נטענו מ${label(r.source)}</b>
-          <p>בחודש הקודם אין שיבוצים. מוצגת המערכת האחרונה שדווחה. בדקו אותה לפני האישור.</p></div></div>`:
-        `<p class="small" style="margin-bottom:12px">${esc(data.copyError || 'אין שיבוצים להעתקה מהחודש הקודם.')}</p>`;
+        <div><b>${prev.approved?tr('שיבוצים מ','Schedule from '):tr('טיוטה מ','Draft from ')}${label(prev.month)} · ${hours(prev.slots.length)}</b>
+          <p>${ready?tr('אפשר לערוך או לאשר מיד. ההערות לא הועתקו.','Edit the slots or approve now. Notes are excluded.'):tr('אפשר לבדוק את הרשימה לפני ההעתקה.','Review the slots before copying.')}</p></div>
+        <button id="copyPrevious">${icon('copy')}${tr('העתקת החודש הקודם','Copy previous month')}</button></div>`:
+        r.source?`<div class="info">${icon('info')}<div><b>${tr('השיבוצים נטענו מ','Schedule loaded from ')}${label(r.source)}</b>
+          <p>${tr('בחודש הקודם אין שיבוצים. מוצגת המערכת האחרונה שדווחה. בדקו אותה לפני האישור.','No slots were saved last month. Review your latest saved schedule before approving.')}</p></div></div>`:
+        `<p class="small" style="margin-bottom:12px">${data.copyError?copyIssue():tr('אין שיבוצים להעתקה מהחודש הקודם.','There are no slots to copy from the previous month.')}</p>`;
       $('content').innerHTML=`<div class="personal">
         <aside>
           <div class="meter card">
-            <div class="between"><h2>התקדמות חודשית</h2>${status}</div>
+            <div class="between"><h2>${tr('התקדמות חודשית','Monthly progress')}</h2>${status}</div>
             <div class="progressbody">
               <div class="radial" aria-hidden="true">
                 <svg viewBox="0 0 110 110"><circle cx="55" cy="55" r="49"/><circle class="fill" cx="55" cy="55" r="49" pathLength="100" stroke-dasharray="${pct} 100" style="opacity:${pct?1:0}"/></svg>
-                <div><b>${defined?pct+'%':n}</b><small>${defined?'מהמכסה':'שיבוצים'}</small></div>
+                <div><b>${defined?pct+'%':n}</b><small>${defined?tr('מהמכסה','of quota'):tr('שיבוצים','slots')}</small></div>
               </div>
               <div class="metricText"><strong>${count}</strong>
-                ${defined?`<div role="progressbar" aria-label="מכסה חודשית" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100" class="meterline"><i style="width:${pct}%"></i></div>`:''}
+                ${defined?`<div role="progressbar" aria-label="${tr('מכסה חודשית','Monthly quota')}" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100" class="meterline"><i style="width:${pct}%"></i></div>`:''}
                 <p class="small">${sub}</p></div>
             </div>
             <div class="approve ${r.approved?'':'fixed'}">
-              ${r.approved?`<div class="approved">${icon('check')} הדיווח ל${label(data.month)} אושר</div>`:
-                `<button class="solid wide" id="approve" ${n?'':'disabled'}>${icon('check')}${ready?'העתקה ואישור ל'+label(data.month):'אשר מערכת לחודש זה'}</button>`}
-              ${r.updatedAt?`<div class="saved">${icon('clock')}נשמר ב־<bdi dir="ltr">${esc(r.updatedAt)}</bdi></div>`:''}
+              ${r.approved?`<div class="approved">${icon('check')} ${tr('הדיווח ל'+label(data.month)+' אושר',label(data.month)+' report approved')}</div>`:
+                `<button class="solid wide" id="approve" ${n?'':'disabled'}>${icon('check')}${ready?tr('העתקה ואישור ל','Copy and approve for ')+label(data.month):tr('אשר מערכת לחודש זה','Approve this month')}</button>`}
+              ${r.updatedAt?`<div class="saved">${icon('clock')}${tr('נשמר ב־','Saved ')}<bdi dir="ltr">${esc(r.updatedAt)}</bdi></div>`:''}
             </div>
           </div>
-          ${guide('personal','איך מדווחים ומאשרים?')}
+          ${guide('personal',tr('איך מדווחים ומאשרים?','How do I submit my report?'))}
         </aside>
         <div>${note}
           <section class="card">
-            <div class="between panelhead"><h2>השיבוצים שלי</h2>
-              <button class="solid" id="add" ${n>=48?'disabled':''}>${icon('plus')} הוספת שעה</button></div>
+            <div class="between panelhead"><h2>${tr('השיבוצים שלי','My schedule')}</h2>
+              <button class="solid" id="add" ${n>=48?'disabled':''}>${icon('plus')} ${tr('הוספת שעה','Add slot')}</button></div>
             ${n?r.slots.map((s,i)=>entry(s,i,true)).join(''):`<div class="empty">${icon('cal')}
-              <h3>אין עדיין שיבוצים לחודש זה</h3><p>לחצו על ״הוספת שעה״, בחרו יום ושעה והזינו שם מקוצר וכיתה. בסיום אשרו את המערכת.</p></div>`}
-            <div class="privacyNote small">${icon('shield')}שם פרטי, אות ראשונה של שם המשפחה וכיתה בלבד. לדוגמה, נועם כ. – ט׳2.</div>
+              <h3>${tr('אין עדיין שיבוצים לחודש זה','No slots for this month yet')}</h3><p>${tr('לחצו על ״הוספת שעה״, בחרו יום ושעה והזינו שם מקוצר וכיתה. בסיום אשרו את המערכת.','Select Add slot, choose a day and period, then enter a shortened student name and class. Approve your report when you finish.')}</p></div>`}
+            <div class="privacyNote small">${icon('shield')}${tr('שם פרטי, אות ראשונה של שם המשפחה וכיתה בלבד. לדוגמה, נועם כ. – ט׳2.','Use only the first name, surname initial and class. For example, Noam K. – 9B.')}</div>
           </section>
         </div>
       </div>`;
@@ -740,16 +970,16 @@
       const {previous:prev,report:r,month}=data;
       if(!prev)return;
       const replacing=!!r.revision && r.slots.length>0;
-      openModal('העתקת החודש הקודם',`
-        <p><strong>מ${label(prev.month)} ל${label(month)}</strong><br>
-          ${hours(prev.slots.length)} · ${prev.approved?'דיווח מאושר':'טיוטה'} · ללא ההערות מהחודש הקודם</p>
-        ${replacing?`<p class="replaceNotice"><strong>כבר יש ${r.approved?'דיווח מאושר':'טיוטה'} ל${label(month)}.</strong>
-          ההעתקה תחליף את כל השיבוצים וההערות בחודש זה. אם תבחרו בטיוטה, יהיה עליכם לאשר אותה בהמשך.</p>`:''}
-        <div class="copyList" tabindex="0" aria-label="השיבוצים להעתקה">${prev.slots.map((s,i)=>entry(s,i,false)).join('')}</div>
+      openModal(tr('העתקת החודש הקודם','Copy previous month'),`
+        <p><strong>${tr('מ','From ')}${label(prev.month)}${tr(' ל',' to ')}${label(month)}</strong><br>
+          ${hours(prev.slots.length)} · ${prev.approved?tr('דיווח מאושר','Approved report'):tr('טיוטה','Draft')} · ${tr('ללא ההערות מהחודש הקודם','Previous notes excluded')}</p>
+        ${replacing?`<p class="replaceNotice"><strong>${tr('כבר יש '+(r.approved?tr('דיווח מאושר','Approved report'):tr('טיוטה','Draft'))+' ל'+label(month)+'.','You already have '+(r.approved?'an approved report':'a draft')+' for '+label(month)+'.')}</strong>
+          ${tr('ההעתקה תחליף את כל השיבוצים וההערות בחודש זה. אם תבחרו בטיוטה, יהיה עליכם לאשר אותה בהמשך.','This will replace all slots and notes for this month. If you save a draft, you’ll need to approve it later.')}</p>`:''}
+        <div class="copyList" tabindex="0" aria-label="${tr('השיבוצים להעתקה','Slots to copy')}">${prev.slots.map((s,i)=>entry(s,i,false)).join('')}</div>
         <div class="modalfoot copyActions">
-          <button id="copyApprove" class="solid">${icon('check')}${replacing?'החלפה ואישור':'העתקה ואישור'}</button>
-          <button id="copyDraft">${replacing?'החלפה ושמירה כטיוטה':'העתקה לטיוטה'}</button>
-          <button id="cancelCopy" class="ghost">ביטול</button>
+          <button id="copyApprove" class="solid">${icon('check')}${replacing?tr('החלפה ואישור','Replace and approve'):tr('העתקה ואישור','Copy and approve')}</button>
+          <button id="copyDraft">${replacing?tr('החלפה ושמירה כטיוטה','Replace as draft'):tr('העתקה לטיוטה','Copy as draft')}</button>
+          <button id="cancelCopy" class="ghost">${tr('ביטול','Cancel')}</button>
         </div>`);
       $('copyApprove').onclick=()=>copyPrevious(true);
       $('copyDraft').onclick=()=>copyPrevious(false);
@@ -764,7 +994,7 @@
     }
     function afterSave(res){
       closeModal();show(res,false);
-      toast(res.report.approved?'הדיווח אושר ונשמר אצל המנהל':'הטיוטה נשמרה. בסיום יש לאשר את החודש.');
+      toast(res.report.approved?tr('הדיווח אושר ונשמר אצל המנהל','Report approved and shared with your manager.'):tr('הטיוטה נשמרה. בסיום יש לאשר את החודש.','Draft saved. Approve your report when you’re done.'));
       if(res.report.approved)window.scrollTo(0,0);
     }
     function editSlot(index,swap){
@@ -772,18 +1002,18 @@
       const used=(d,p)=>r.slots.some((s,i)=>i!==index&&s.day===d&&s.period===p);
       const free=days.findIndex((d,i)=>i>0&&data.bells.regular.some((_,j)=>!used(i,j+1)));
       const item=old||{day:free,period:0,student:'',note:''};
-      openModal(swap?'החלפת תלמיד':old?'עריכת שיבוץ':'הוספת שעה',`<form id="editor">
-        ${swap?`<p class="inline">${icon('clock')}יום ${days[item.day]} · שעה ${item.period} <bdi dir="ltr">${time(item.day,item.period)}</bdi></p>`:
-        `<div class="fields"><label class="field">יום בשבוע<select id="day">
-          ${days.slice(1).map((d,i)=>`<option value="${i+1}" ${i+1===item.day?'selected':''}>יום ${d}</option>`).join('')}</select></label>
-          <label class="field">שעה במערכת<select id="period" required></select></label></div>`}
-        <label class="field">שם התלמיד/ה וכיתה<input id="student" required autocomplete="off" maxlength="100" value="${esc(item.student)}" placeholder="נועם כ. – ט׳2">
-          <small>יש להזין שם פרטי ואות ראשונה של שם המשפחה בלבד, בצירוף הכיתה.</small></label>
-        ${swap?'':`<label class="field">נושא או הערה <small style="display:inline">(לא חובה)</small>
-          <input id="note" maxlength="180" autocomplete="off" value="${esc(item.note)}" placeholder="למשל, הכנה לבגרות"></label>`}
-        <p class="small">${r.approved?'שמירת השינוי תחזיר את החודש לטיוטה. לאחר מכן יש לאשר שוב.':'השינוי יישמר כטיוטה אצל המנהל עד לאישור החודש.'}</p>
-        <div class="modalfoot"><button type="submit" class="solid" id="saveEdit">${icon('check')}שמירת שיבוץ</button>
-          ${old&&!swap?`<button type="button" class="danger" id="delete">${icon('trash')}מחיקה</button>`:''}
+      openModal(swap?tr('החלפת תלמיד','Change student'):old?tr('עריכת שיבוץ','Edit slot'):tr('הוספת שעה','Add slot'),`<form id="editor" novalidate>
+        ${swap?`<p class="inline">${icon('clock')}${when(item.day,item.period)} <bdi dir="ltr">${time(item.day,item.period)}</bdi></p>`:
+        `<div class="fields"><label class="field">${tr('יום בשבוע','Day')}<select id="day">
+          ${days.slice(1).map((d,i)=>`<option value="${i+1}" ${i+1===item.day?'selected':''}>${tr('יום ','')}${d}</option>`).join('')}</select></label>
+          <label class="field">${tr('שעה במערכת','Period')}<select id="period" required></select></label></div>`}
+        <label class="field">${tr('שם התלמיד/ה וכיתה','Student and class')}<input id="student" dir="auto" required autocomplete="off" maxlength="100" value="${esc(item.student)}" placeholder="${tr('נועם כ. – ט׳2','Noam K. – 9B')}">
+          <small>${tr('יש להזין שם פרטי ואות ראשונה של שם המשפחה בלבד, בצירוף הכיתה.','Use only the first name, surname initial and class.')}</small></label>
+        ${swap?'':`<label class="field">${tr('נושא או הערה','Topic or note')} <small style="display:inline">${tr('(לא חובה)','(optional)')}</small>
+          <input id="note" dir="auto" maxlength="180" autocomplete="off" value="${esc(item.note)}" placeholder="${tr('למשל, הכנה לבגרות','For example, exam preparation')}"></label>`}
+        <p class="small">${r.approved?tr('שמירת השינוי תחזיר את החודש לטיוטה. לאחר מכן יש לאשר שוב.','Saving changes will return this report to draft. Approve it again when you finish.'):tr('השינוי יישמר כטיוטה אצל המנהל עד לאישור החודש.','Your manager will see the changes as a draft until you approve this month.')}</p>
+        <div class="modalfoot"><button type="submit" class="solid" id="saveEdit">${icon('check')}${tr('שמירת שיבוץ','Save slot')}</button>
+          ${old&&!swap?`<button type="button" class="danger" id="delete">${icon('trash')}${tr('מחיקה','Delete')}</button>`:''}
         </div>
       </form>`);
       if(!swap){
@@ -791,25 +1021,25 @@
           const d=+$('day').value;
           $('period').innerHTML=data.bells.regular.map((_,j)=>{
             const p=j+1, taken=used(d,p);
-            return `<option value="${p}" ${taken?'disabled':selected===p?'selected':''}>שעה ${p} (‎${time(d,p)}‎)${taken?' · תפוסה':''}</option>`;
+            return `<option value="${p}" ${taken?'disabled':selected===p?'selected':''}>${tr('שעה ','Period ')}${p} (‎${time(d,p)}‎)${taken?tr(' · תפוסה',' · Taken'):''}</option>`;
           }).join('');
           const all=Array.from($('period').options).every(o=>o.disabled);
           $('saveEdit').disabled=all;
-          $('modalError').textContent=all?'כל השעות ביום זה תפוסות. בחרו יום אחר.':'';
+          $('modalError').textContent=all?tr('כל השעות ביום זה תפוסות. בחרו יום אחר.','All periods are taken on this day. Choose another day.'):'';
         }
         periods(item.period);
         $('day').onchange=()=>periods(+$('period').value);
       } else {$('student').focus();$('student').select()}
       if($('delete'))$('delete').onclick=()=>{
-        openModal('מחיקת שיבוץ',`<p>למחוק את השיבוץ של ${esc(item.student)} ביום ${days[item.day]} בשעה ${item.period}?</p>
-          <p class="small">החודש יישמר כטיוטה.</p><div class="modalfoot"><button id="really" class="danger">מחיקת השיבוץ</button><button id="cancel">ביטול</button></div>`);
+        openModal(tr('מחיקת שיבוץ','Delete slot'),`<p>${tr('למחוק את השיבוץ של ','Delete the slot for ')}<bdi>${esc(item.student)}</bdi>${tr(' ביום '+days[item.day]+' בשעה '+item.period,' on '+when(item.day,item.period))}?</p>
+          <p class="small">${tr('החודש יישמר כטיוטה.','This month will be saved as a draft.')}</p><div class="modalfoot"><button id="really" class="danger">${tr('מחיקת השיבוץ','Delete slot')}</button><button id="cancel">${tr('ביטול','Cancel')}</button></div>`);
         $('really').onclick=()=>save(r.slots.filter((_,i)=>i!==index),false);
         $('cancel').onclick=()=>editSlot(index,false);
       };
       $('editor').onsubmit=e=>{
         e.preventDefault();
         const student=$('student').value.trim();
-        if(!student){$('modalError').textContent='יש להזין שם מקוצר וכיתה.';return}
+        if(!student){$('modalError').textContent=tr('יש להזין שם מקוצר וכיתה.','Enter a shortened student name and class.');$('student').focus();return}
         const revised=swap?{...item,student}:{day:+$('day').value,period:+$('period').value,student,note:$('note').value.trim()};
         const all=r.slots.slice();
         all[index<0?all.length:index]=revised;save(all,false);
@@ -817,80 +1047,80 @@
     }
     const gap = r => r.quota===null?null:Math.max(0,r.quota-r.slots.length);
     function status(r){
-      if(!r.slots.length)return ['bad','טרם דווח'];
-      if(r.quota===null)return ['neutral','טרם הוגדרה מכסה'];
-      return gap(r)?['warn',gapText(gap(r))]:['ok','הושלם'];
+      if(!r.slots.length)return ['bad',tr('טרם דווח','Not reported')];
+      if(r.quota===null)return ['neutral',tr('טרם הוגדרה מכסה','Quota not set')];
+      return gap(r)?['warn',gapText(gap(r))]:['ok',tr('הושלם','Complete')];
     }
-    const confirmation = r => r.approved?'אושר':r.saved?'טיוטה':'טרם נשמר';
+    const confirmation = r => r.approved?tr('אושר','Approved'):r.saved?tr('טיוטה','Draft'):tr('טרם נשמר','Not saved');
     function stat(symbol,cls,title,value,sub){
       return `<div class="card stat"><div class="between"><span>${title}</span>${icon(symbol,cls)}</div><strong>${value}</strong><small>${sub}</small></div>`;
     }
     function renderTeam(){
+      $('changeCode').innerHTML=icon('key')+tr('שינוי קוד מנהל','Change manager code');
       const rows=data.rows;
       const known=rows.filter(r=>r.quota!==null);
       const count=rows.filter(r=>r.slots.length).length, approved=rows.filter(r=>r.approved).length;
       const total=rows.reduce((n,r)=>n+r.slots.length,0),quota=known.reduce((n,r)=>n+r.quota,0);
       const missing=known.reduce((n,r)=>n+gap(r),0);
-      const unset=rows.length-known.length;
+      const unset=rows.length-known.length, drafts=rows.filter(r=>r.saved&&!r.approved).length;
       $('content').innerHTML=`<section class="stats">
-        ${stat('clock','neutral','שעות מדווחות',total,known.length?'סך המכסות שהוגדרו · '+quota:'טרם הוגדרו מכסות')}
-        ${stat('group','neutral','מורים שדיווחו',count+' מתוך '+rows.length,rows.length-count+' טרם דיווחו')}
-        ${stat('info','warn','שעות חסרות',known.length?missing:'—',unset?'ל־'+unset+' טרם הוגדרה מכסה':'לפי מכסה אישית')}
-        ${stat('check','ok','אישורים סופיים',approved+' מתוך '+rows.length,rows.filter(r=>r.saved&&!r.approved).length+' טיוטות שמורות')}
+        ${stat('clock','neutral',tr('שעות מדווחות','Hours reported'),total,known.length?tr('סך המכסות שהוגדרו · ','Total assigned · ')+quota:tr('טרם הוגדרו מכסות','No quotas set yet'))}
+        ${stat('group','neutral',tr('מורים שדיווחו','Teachers reporting'),count+tr(' מתוך ',' of ')+rows.length,(rows.length-count)+tr(' טרם דיווחו',' yet to report'))}
+        ${stat('info','warn',tr('שעות חסרות','Hours short'),known.length?missing:'—',unset?tr('ל־'+unset+' טרם הוגדרה מכסה','No quota set for '+unset):tr('לפי מכסה אישית','Based on individual quotas'))}
+        ${stat('check','ok',tr('אישורים סופיים','Final approvals'),approved+tr(' מתוך ',' of ')+rows.length,drafts+tr(' טיוטות שמורות',drafts===1?' saved draft':' saved drafts'))}
         </section>
         <section class="card">
-          <div class="teamTools panelhead"><h2>דיווחי הצוות</h2>
-            <button class="ghost" id="refresh" aria-label="רענון הנתונים">${icon('refresh')}</button>
-            <button class="solid" id="addTeacher">${icon('person')}הוספת מורה</button>
-            <button class="soft" id="export">${icon('download')}ייצוא לאקסל (CSV)</button>
+          <div class="teamTools panelhead"><h2>${tr('דיווחי הצוות','Staff reports')}</h2>
+            <button class="ghost" id="refresh" aria-label="${tr('רענון הנתונים','Refresh')}">${icon('refresh')}</button>
+            <button class="solid" id="addTeacher">${icon('person')}${tr('הוספת מורה','Add teacher')}</button>
+            <button class="soft" id="export">${icon('download')}${tr('ייצוא לאקסל (CSV)','Export to Excel (CSV)')}</button>
           </div>
-          <div class="filters"><input type="search" id="search" placeholder="חיפוש מורה" aria-label="חיפוש לפי שם">
-            <select id="filter" aria-label="סינון דיווחים"><option value="">כל הצוות</option><option value="bad">טרם דווח</option>
-              <option value="warn">חסרות שעות</option><option value="ok">הושלם</option><option value="draft">טיוטות</option>
-              <option value="approved">אושרו</option><option value="unset">ללא מכסה מוגדרת</option></select></div>
-          <div class="rosterInfo between wrap small"><span>המדווחים בחודש זה מופיעים ראשונים, לפי העדכון האחרון</span>
-            ${data.archived?.length?`<button class="soft" id="archivedList">${icon('group')}מורים שהוסרו (${data.archived.length})</button>`:''}</div>
-          <table class="roster"><thead><tr><th>שם המורה</th><th>מכסה</th><th>דווחו</th><th>מצב המכסה</th><th>אישור</th><th aria-label="פירוט"></th></tr></thead><tbody id="rows"></tbody></table>
+          <div class="filters"><input type="search" id="search" dir="auto" placeholder="${tr('חיפוש מורה','Find a teacher')}" aria-label="${tr('חיפוש לפי שם','Search by name')}">
+            <select id="filter" aria-label="${tr('סינון דיווחים','Filter reports')}"><option value="">${tr('כל הצוות','All staff')}</option><option value="bad">${tr('טרם דווח','Not reported')}</option>
+              <option value="warn">${tr('חסרות שעות','Below quota')}</option><option value="ok">${tr('הושלם','Complete')}</option><option value="draft">${tr('טיוטות','Drafts')}</option>
+              <option value="approved">${tr('אושרו','Approved')}</option><option value="unset">${tr('ללא מכסה מוגדרת','Quota not set')}</option></select></div>
+          <div class="rosterInfo between wrap small"><span>${tr('המדווחים בחודש זה מופיעים ראשונים, לפי העדכון האחרון','Reports are sorted by the latest update. Teachers with no report appear last.')}</span>
+            ${data.archived?.length?`<button class="soft" id="archivedList">${icon('group')}${tr('מורים שהוסרו','Removed teachers')} (${data.archived.length})</button>`:''}</div>
+          <table class="roster"><thead><tr><th>${tr('שם המורה','Teacher')}</th><th>${tr('מכסה','Quota')}</th><th>${tr('דווחו','Reported')}</th><th>${tr('מצב המכסה','Quota status')}</th><th>${tr('אישור','Approval')}</th><th aria-label="${tr('פירוט','Details')}"></th></tr></thead><tbody id="rows"></tbody></table>
           <div id="foot" class="foot small"></div>
-        </section>${guide('team','איך מנהלים את רשימת המורים ומייצאים דוח?')}`;
+        </section>${guide('team',tr('איך מנהלים את רשימת המורים ומייצאים דוח?','How do I manage teachers and export a report?'))}`;
       $('search').oninput=filterRows; $('filter').onchange=filterRows;
       $('refresh').onclick=()=>action('getTeam',[session,data.month],refreshTeam);
       if($('archivedList')) $('archivedList').onclick=showArchived;
       $('export').onclick=download;
       $('addTeacher').onclick=()=>teacherForm();
       $('rows').onclick=e=>{
-        const tr=e.target.closest('[data-person]');if(!tr)return;
-        const r=rows[+tr.dataset.person];
+        const row=e.target.closest('[data-person]');if(!row)return;
+        const r=rows[+row.dataset.person];
         const shortcut=e.target.closest('[data-quota]');
         if(shortcut && shortcut.dataset.quota!==undefined){teacherForm(r);return}
         openModal(r.name,`<p class="between wrap"><b>${label(data.month)} · ${hours(r.slots.length)}</b>${tag(...status(r))}</p>
-          <p class="small">${confirmation(r)} ${r.updatedAt?'· עדכון אחרון <bdi dir="ltr">'+esc(r.updatedAt)+'</bdi>':''}</p>
+          <p class="small">${confirmation(r)} ${r.updatedAt?tr('· עדכון אחרון ','· Last updated ')+'<bdi dir="ltr">'+esc(r.updatedAt)+'</bdi>':''}</p>
           <div class="between wrap quotaBox">
-            <div><small>מכסה חודשית</small><strong>${r.quota===null?'טרם הוגדרה':hours(r.quota)}</strong></div>
-            <button id="editQuota">${icon('edit')}עדכון מכסה</button>
+            <div><small>${tr('מכסה חודשית','Monthly quota')}</small><strong>${r.quota===null?tr('טרם הוגדרה','Not set'):hours(r.quota)}</strong></div>
+            <button id="editQuota">${icon('edit')}${tr('עדכון מכסה','Update quota')}</button>
           </div>
-          ${r.slots.length?r.slots.map((s,i)=>entry(s,i,false)).join(''):'<p>אין שיבוצים לחודש זה.</p>'}
-          ${r.removable?`<div class="teacherAction"><button id="removeTeacher" class="danger wide">${icon('trash')}הסרת מורה מהרשימה</button></div>`:''}`);
+          ${r.slots.length?r.slots.map((s,i)=>entry(s,i,false)).join(''):'<p>'+tr('אין שיבוצים לחודש זה.','No sessions for this month.')+'</p>'}
+          ${r.removable?`<div class="teacherAction"><button id="removeTeacher" class="danger wide">${icon('trash')}${tr('הסרת מורה מהרשימה','Remove teacher')}</button></div>`:''}`);
         $('editQuota').onclick=()=>teacherForm(r);
         if(r.removable) $('removeTeacher').onclick=()=>askArchive(r,true);
       };
       filterRows();
     }
-    $('changeCode').innerHTML=icon('key')+'שינוי קוד מנהל';
     $('changeCode').onclick=()=>{
       if(!team || !managerPortal || data?.user.role!=='coordinator')return;
       const field=(id,title)=>`<label class="field">${title}
         <input id="${id}" type="password" inputmode="numeric" dir="ltr" required pattern="[0-9]{6,8}"
           autocomplete="${id==='currentCode'?'current-password':'new-password'}"></label>`;
-      openModal('שינוי קוד מנהל',`<form id="codeForm" novalidate>
-        <p>בחרו קוד אישי בן 6 עד 8 ספרות. מומלץ להימנע מרצפים ומספרות חוזרות.</p>
-        ${field('currentCode','הקוד הנוכחי')}
-        ${field('newCode','הקוד החדש')}
-        ${field('repeatCode','הקלידו שוב את הקוד החדש')}
-        <label class="remember"><input id="showCodes" type="checkbox"> הצגת הקודים</label>
-        <p class="small">הקישור האישי יישאר בתוקף. לאחר השמירה תצאו מהניהול בכל המכשירים ותוכלו להיכנס שוב עם הקוד החדש.</p>
-        <div class="modalfoot"><button id="saveCode" class="solid" type="submit">${icon('check')}שמירת הקוד החדש</button>
-          <button id="cancelCode" type="button">ביטול</button></div>
+      openModal(tr('שינוי קוד מנהל','Change manager code'),`<form id="codeForm" novalidate>
+        <p>${tr('בחרו קוד אישי בן 6 עד 8 ספרות. מומלץ להימנע מרצפים ומספרות חוזרות.','Choose a personal code with 6 to 8 digits. Avoid sequences and repeated digits.')}</p>
+        ${field('currentCode',tr('הקוד הנוכחי','Current code'))}
+        ${field('newCode',tr('הקוד החדש','New code'))}
+        ${field('repeatCode',tr('הקלידו שוב את הקוד החדש','Confirm new code'))}
+        <label class="remember"><input id="showCodes" type="checkbox"> ${tr('הצגת הקודים','Show codes')}</label>
+        <p class="small">${tr('הקישור האישי יישאר בתוקף. לאחר השמירה תצאו מהניהול בכל המכשירים ותוכלו להיכנס שוב עם הקוד החדש.','Your personal link will still work. Saving signs you out of the manager view on all devices. Sign in again with your new code.')}</p>
+        <div class="modalfoot"><button id="saveCode" class="solid" type="submit">${icon('check')}${tr('שמירת הקוד החדש','Save new code')}</button>
+          <button id="cancelCode" type="button">${tr('ביטול','Cancel')}</button></div>
       </form>`);
       $('currentCode').focus();
       $('cancelCode').onclick=closeModal;
@@ -901,13 +1131,12 @@
         e.preventDefault();
         const old=$('currentCode').value, next=$('newCode').value;
         const error=(id,msg)=>{$('modalError').textContent=msg;$(id).focus();$(id).select();$('modalError').scrollIntoView({block:'nearest'})};
-        if(!/^\d{6,8}$/.test(old))return error('currentCode','הזינו את הקוד הנוכחי בן 6 עד 8 ספרות.');
-        if(!/^\d{6,8}$/.test(next))return error('newCode','הקוד החדש צריך להכיל 6 עד 8 ספרות בלבד.');
-        if(old===next)return error('newCode','בחרו קוד שונה מהקוד הנוכחי.');
-        if(next!==$('repeatCode').value)return error('repeatCode','הקודים אינם תואמים. הקלידו שוב את הקוד החדש.');
+        if(!/^\d{6,8}$/.test(old))return error('currentCode',tr('הזינו את הקוד הנוכחי בן 6 עד 8 ספרות.','Enter your current code (6 to 8 digits).'));
+        if(!/^\d{6,8}$/.test(next))return error('newCode',tr('הקוד החדש צריך להכיל 6 עד 8 ספרות בלבד.','Your new code must contain 6 to 8 digits.'));
+        if(old===next)return error('newCode',tr('בחרו קוד שונה מהקוד הנוכחי.','Choose a code different from your current one.'));
+        if(next!==$('repeatCode').value)return error('repeatCode',tr('הקודים אינם תואמים. הקלידו שוב את הקוד החדש.','The codes do not match. Confirm your new code again.'));
         action('changeManagerCode',[session,old,next],()=>{
           signedOut();
-          $('loginSuccess').textContent='קוד המנהל שונה בהצלחה. היכנסו עם הקוד החדש.';
           $('loginSuccess').hidden=false;
           $('digits').focus();
         });
@@ -915,25 +1144,25 @@
     };
     function teacherForm(person){
       const adding=!person;
-      openModal(adding?'הוספת מורה':'עדכון מכסה חודשית',`
+      openModal(adding?tr('הוספת מורה','Add teacher'):tr('עדכון מכסה חודשית','Update monthly quota'),`
         <form id="teacherForm" autocomplete="off" novalidate>
           ${adding?`
-            <label class="field">שם מלא
-              <input id="teacherName" type="text" required maxlength="160" autocomplete="off" placeholder="שם פרטי ושם משפחה">
+            <label class="field">${tr('שם מלא','Full name')}
+              <input id="teacherName" dir="auto" type="text" required maxlength="160" autocomplete="off" placeholder="${tr('שם פרטי ושם משפחה','First and last name')}">
             </label>
-            <label class="field">4 ספרות אחרונות של תעודת הזהות
+            <label class="field">${tr('4 ספרות אחרונות של תעודת הזהות','Last 4 digits of the ID number')}
               <input id="teacherPin" type="text" dir="ltr" inputmode="numeric" pattern="[0-9]{4}" required autocomplete="off" spellcheck="false">
-              <small>יש לכלול אפסים בתחילת המספר. אין להזין מספר זהות מלא.</small>
+              <small>${tr('יש לכלול אפסים בתחילת המספר. אין להזין מספר זהות מלא.','Include leading zeros. Enter only the last four digits.')}</small>
             </label>`:`
-            <p class="personName"><strong>${esc(person.name)}</strong> <small><bdi>${esc(person.id)}</bdi></small></p>
-            <p class="small">${person.quota===null?'טרם הוגדרה מכסה':'המכסה הנוכחית היא '+hours(person.quota)} · ${label(data.month)} · ${hours(person.slots.length)} בדיווח</p>`}
-          <label class="field">מכסה חודשית בשעות
-            <input id="teacherQuota" dir="ltr" inputmode="numeric" type="text" autocomplete="off" value="${person?.quota??''}" placeholder="טרם הוגדרה">
-            <small>מספר שלם בין 0 ל־48. אם אין חובת שעות, הזינו 0. אם טרם נקבעה מכסה, השאירו ריק.</small>
+            <p class="personName"><strong><bdi>${esc(person.name)}</bdi></strong> <small><bdi>${esc(person.id)}</bdi></small></p>
+            <p class="small">${person.quota===null?tr('טרם הוגדרה מכסה','Quota not set'):tr('המכסה הנוכחית היא ','Current quota is ')+hours(person.quota)} · ${label(data.month)} · ${hours(person.slots.length)} ${tr('בדיווח','reported')}</p>`}
+          <label class="field">${tr('מכסה חודשית בשעות','Monthly quota in hours')}
+            <input id="teacherQuota" dir="ltr" inputmode="numeric" type="text" autocomplete="off" value="${person?.quota??''}" placeholder="${tr('טרם הוגדרה','Not set')}">
+            <small>${tr('מספר שלם בין 0 ל־48. אם אין חובת שעות, הזינו 0. אם טרם נקבעה מכסה, השאירו ריק.','Use a whole number from 0 to 48. Enter 0 if no hours are required. Leave blank if the quota has not been set.')}</small>
           </label>
-          <p class="quotaHint small">${adding?'המורה יקבל גישה לדיווח אישי דרך קישור המורים. המכסה תחול על כל החודשים.':'המכסה חלה על כל החודשים. שינוי המכסה שומר על הדיווחים והאישורים הקיימים.'}</p>
-          <div class="modalfoot"><button class="solid" type="submit" id="saveTeacher">${icon('check')}${adding?'הוספת מורה':'שמירת מכסה'}</button>
-            <button type="button" id="cancelTeacher">ביטול</button></div>
+          <p class="quotaHint small">${adding?tr('המורה יקבל גישה לדיווח אישי דרך קישור המורים. המכסה תחול על כל החודשים.','The teacher can use the staff link to report their hours. This quota applies to all months.'):tr('המכסה חלה על כל החודשים. שינוי המכסה שומר על הדיווחים והאישורים הקיימים.','This quota applies to all months. Existing reports and approvals will stay in place.')}</p>
+          <div class="modalfoot"><button class="solid" type="submit" id="saveTeacher">${icon('check')}${adding?tr('הוספת מורה','Add teacher'):tr('שמירת מכסה','Save quota')}</button>
+            <button type="button" id="cancelTeacher">${tr('ביטול','Cancel')}</button></div>
         </form>`);
       $(adding?'teacherName':'teacherQuota').focus();
       if(!adding) $('teacherQuota').select();
@@ -948,11 +1177,11 @@
         };
         const name=adding?$('teacherName').value.trim():person.name;
         const pin=adding?$('teacherPin').value.trim():'';
-        if(!name)return invalid('teacherName','יש להזין שם מלא.');
-        if(adding && !/^[0-9]{4}$/.test(pin))return invalid('teacherPin','יש להזין בדיוק ארבע ספרות.');
+        if(!name)return invalid('teacherName',tr('יש להזין שם מלא.','Enter the full name.'));
+        if(adding && !/^[0-9]{4}$/.test(pin))return invalid('teacherPin',tr('יש להזין בדיוק ארבע ספרות.','Enter exactly four digits.'));
         const value=$('teacherQuota').value.trim();
         if(value!=='' && (!/^[0-9]{1,2}$/.test(value) || Number(value)>48)){
-          return invalid('teacherQuota','יש להזין מספר שלם בין 0 ל־48 או להשאיר ריק.');
+          return invalid('teacherQuota',tr('יש להזין מספר שלם בין 0 ל־48 או להשאיר ריק.','Enter a whole number from 0 to 48 or leave the field blank.'));
         }
         const quota=value===''?'':Number(value);
         const payload=adding?{name,pin,quota}:{id:person.id,name,previous:person.quota??'',quota};
@@ -963,28 +1192,30 @@
             show(res,true);
             $('search').value=name.replace(/ +/g,' ');filterRows();
           }else refreshTeam(res);
-          toast(adding?name+' נוסף לרשימת המורים':quota===''?'המכסה של '+name+' נוקתה':'המכסה של '+name+' עודכנה ל־'+hours(quota));
+          toast(adding?tr(name+' נוסף לרשימת המורים',name+' added to the staff list'):
+            quota===''?tr('המכסה של '+name+' נוקתה','Quota cleared for '+name):
+            tr('המכסה של '+name+' עודכנה ל־'+hours(quota),'Quota for '+name+' updated to '+hours(quota)));
         });
       };
     }
     function showArchived(){
-      openModal('מורים שהוסרו',`<p class="small">החזרה לרשימה תחדש את הגישה למערכת ותציג שוב את הדיווחים שנשמרו.</p>
-        ${data.archived.map((r,i)=>`<div class="archivedRow between wrap"><div><b>${esc(r.name)}</b> <small><bdi>${esc(r.id)}</bdi></small></div>
-        <button class="soft" data-restore="${i}" aria-label="החזרת ${esc(r.name)} לרשימה">החזרה לרשימה</button></div>`).join('')}`);
+      openModal(tr('מורים שהוסרו','Removed teachers'),`<p class="small">${tr('החזרה לרשימה תחדש את הגישה למערכת ותציג שוב את הדיווחים שנשמרו.','Restoring a teacher gives them access again and brings back their saved reports.')}</p>
+        ${data.archived.map((r,i)=>`<div class="archivedRow between wrap"><div><b><bdi>${esc(r.name)}</bdi></b> <small><bdi>${esc(r.id)}</bdi></small></div>
+        <button class="soft" data-restore="${i}" aria-label="${tr('החזרת '+esc(r.name)+' לרשימה','Restore '+esc(r.name))}">${tr('החזרה לרשימה','Restore')}</button></div>`).join('')}`);
       $('body').querySelectorAll('[data-restore]').forEach(b=>b.onclick=()=>askArchive(data.archived[+b.dataset.restore],false));
     }
     function askArchive(person,remove){
-      openModal(remove?'הסרת מורה מהרשימה':'החזרת מורה לרשימה',`
-        <p class="personName"><strong>${esc(person.name)}</strong> <small><bdi>${esc(person.id)}</bdi></small></p>
-        <p>${remove?'להסיר את המורה מרשימת הצוות בכל החודשים? הגישה למערכת תיחסם והדיווחים יוסרו מהסיכומים ומהייצוא.':'להחזיר את המורה לרשימת הצוות? הגישה למערכת תחודש והדיווחים ייכללו שוב בסיכומים ובייצוא.'}</p>
-        ${remove?'<p class="small">הדיווחים יישמרו. אפשר להחזיר את המורה דרך ״מורים שהוסרו״.</p>':''}
-        <div class="modalfoot wrap"><button id="cancelArchive">ביטול</button>
-        <button id="confirmArchive" class="${remove?'danger':'solid'}">${remove?'אישור הסרה':'אישור החזרה'}</button></div>`);
+      openModal(remove?tr('הסרת מורה מהרשימה','Remove teacher'):tr('החזרת מורה לרשימה','Restore teacher'),`
+        <p class="personName"><strong><bdi>${esc(person.name)}</bdi></strong> <small><bdi>${esc(person.id)}</bdi></small></p>
+        <p>${remove?tr('להסיר את המורה מרשימת הצוות בכל החודשים? הגישה למערכת תיחסם והדיווחים יוסרו מהסיכומים ומהייצוא.','Remove this teacher from the staff list for all months? They will lose access and their reports will be excluded from totals and exports.'):tr('להחזיר את המורה לרשימת הצוות? הגישה למערכת תחודש והדיווחים ייכללו שוב בסיכומים ובייצוא.','Restore this teacher to the staff list? They will regain access and their reports will count toward totals and appear in exports again.')}</p>
+        ${remove?'<p class="small">'+tr('הדיווחים יישמרו. אפשר להחזיר את המורה דרך ״מורים שהוסרו״.','Reports will be kept. To restore this teacher, open “Removed teachers”.')+'</p>':''}
+        <div class="modalfoot wrap"><button id="cancelArchive">${tr('ביטול','Cancel')}</button>
+        <button id="confirmArchive" class="${remove?'danger':'solid'}">${remove?tr('אישור הסרה','Confirm removal'):tr('אישור החזרה','Confirm restore')}</button></div>`);
       $('cancelArchive').onclick=closeModal;
       $('cancelArchive').focus();
       $('confirmArchive').onclick=()=>action('setTeacherArchived',[session,data.month,person.id,person.name,remove],res=>{
         closeModal();refreshTeam(res);
-        toast(person.name+(remove?' הוסר מהרשימה. הדיווחים נשמרו.':' הוחזר לרשימת הצוות.'));
+        toast(person.name+(remove?tr(' הוסר מהרשימה. הדיווחים נשמרו.',' removed. Reports have been kept.'):tr(' הוחזר לרשימת הצוות.',' restored to the staff list.')));
       });
     }
     function refreshTeam(next){
@@ -1003,8 +1234,8 @@
           if(ready() && JSON.stringify(next)!==JSON.stringify(current)) refreshTeam(next);
         }
       } catch(e){
-        if(ready() && (e.code==='AUTH'||e.code==='FORBIDDEN')) signedOut(e.message);
-        else if(ready()) toast('הרענון האוטומטי נכשל. לחצו על רענון לעדכון הרשימה.');
+        if(ready() && (e.code==='AUTH'||e.code==='FORBIDDEN')) signedOut(e);
+        else if(ready()) toast(tr('הרענון האוטומטי נכשל. לחצו על רענון לעדכון הרשימה.','Automatic refresh failed. Select Refresh to update the list.'));
       } finally { setTimeout(pollTeam,60000); }
     }
     setTimeout(pollTeam,60000);
@@ -1017,13 +1248,13 @@
         if(filter && !(filter===st[0] || filter==='draft'&&r.saved&&!r.approved ||
            filter==='approved'&&r.approved || filter==='unset'&&r.quota===null))return '';
         n++;
-        return `<tr data-person="${i}"><td><button aria-label="פירוט עבור ${esc(r.name)}">${esc(r.name)}</button></td>
-          <td><small>מכסה </small><button class="quickQuota" data-quota="${i}" title="עדכון מכסה" aria-label="עדכון מכסה עבור ${esc(r.name)}, ${r.quota===null?'טרם הוגדרה':hours(r.quota)}">${r.quota??'—'}${icon('edit')}</button></td>
-          <td><small>דווחו </small>${r.slots.length}</td>
+        return `<tr data-person="${i}"><td><button aria-label="${tr('פירוט עבור','Details for')} ${esc(r.name)}"><bdi>${esc(r.name)}</bdi></button></td>
+          <td><small>${tr('מכסה','Quota')} </small><button class="quickQuota" data-quota="${i}" title="${tr('עדכון מכסה','Update quota')}" aria-label="${tr('עדכון מכסה עבור','Update quota for')} ${esc(r.name)}, ${r.quota===null?tr('טרם הוגדרה','Not set'):hours(r.quota)}">${r.quota??'—'}${icon('edit')}</button></td>
+          <td><small>${tr('דווחו','Reported')} </small>${r.slots.length}</td>
           <td class="status">${tag(...st)}</td><td class="approval">${confirmation(r)}</td>
-          <td class="arrow">${icon('left')}</td></tr>`;
+          <td class="arrow">${icon(isEN()?'right':'left')}</td></tr>`;
       }).join('');
-      $('foot').textContent=n?`מוצגים ${n} מתוך ${data.rows.length} · לחצו על שם מורה לפירוט`:'לא נמצאו מורים מתאימים לסינון.';
+      $('foot').textContent=n?tr(`מוצגים ${n} מתוך ${data.rows.length} · לחצו על שם מורה לפירוט`,`Showing ${n} of ${data.rows.length} · Select a teacher for details`):tr('לא נמצאו מורים מתאימים לסינון.','No teachers match your filters.');
     }
     function csvCell(value){
       let s=String(value??'');
@@ -1031,15 +1262,16 @@
       return '"'+s.replace(/"/g,'""')+'"';
     }
     function download(){
-      const rows=[['חודש','מזהה מורה','שם המורה','מכסה חודשית','שעות שדווחו','שעות חסרות','מצב המכסה','אישור','עודכן בתאריך','יום','שעה','צלצולים','תלמיד/ה וכיתה','נושא או הערה']];
+      const rows=[isEN()?['Month','Teacher ID','Teacher name','Monthly quota','Hours reported','Hours short','Quota status','Approval','Last updated','Day','Period','Time','Student and class','Topic or note']:
+        ['חודש','מזהה מורה','שם המורה','מכסה חודשית','שעות שדווחו','שעות חסרות','מצב המכסה','אישור','עודכן בתאריך','יום','שעה','צלצולים','תלמיד/ה וכיתה','נושא או הערה']];
       data.rows.forEach(r=>{
         const head=[data.month,r.id,r.name,r.quota,r.slots.length,gap(r),status(r)[1],confirmation(r),r.updatedAt];
         if(!r.slots.length)rows.push(head.concat(['','','','','']));
-        r.slots.forEach(s=>rows.push(head.concat(['יום '+days[s.day],s.period,time(s.day,s.period),s.student,s.note])));
+        r.slots.forEach(s=>rows.push(head.concat([(isEN()?'':'יום ')+days[s.day],s.period,time(s.day,s.period),s.student,s.note])));
       });
       const csv='\uFEFF'+rows.map(row=>row.map(csvCell).join(',')).join('\r\n')+'\r\n';
       const url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8;'}));
-      const a=document.createElement('a');a.href=url;a.download='שעות-פרטניות-'+data.month+'.csv';a.target='_self';
+      const a=document.createElement('a');a.href=url;a.download=tr('שעות-פרטניות-','individual-hours-')+data.month+'.csv';a.target='_self';
       document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);
     }
     function start(location){
@@ -1048,18 +1280,12 @@
       if(managerPortal){
         // Never load, clear or replace the remembered teacher session from the manager link.
         pinLength=8;
-        $('loginTitle').textContent='כניסת מנהל';
-        $('loginHint').textContent='שעות פרטניות · מעקב אחר דיווחי הצוות';
-        $('pinLabel').textContent='קוד ניהול אישי (6 עד 8 ספרות)';
         $('pin').classList.toggle('managerPin',true);
         $('digits').maxLength=pinLength;
         $('digits').pattern='[0-9]{6,8}';
         $('digits').autocomplete='current-password';
         $('rememberBox').hidden=true;
-        $('enter').innerHTML='כניסה לניהול '+icon('arrow');
-        $('logout').innerHTML=icon('back')+'יציאה מניהול';
-        $('privacy').innerHTML=icon('shield')+'הקוד נדרש בכל כניסה לניהול';
-        signedOut(teamKey?'':'נדרש הקישור האישי המלא למנהל, כולל החלק שאחרי הסולמית.');
+        signedOut(teamKey?null:{code:'NO_LINK'});
         $('enter').disabled=!teamKey;
         return;
       }
@@ -1068,13 +1294,14 @@
       if(local && typeof local.token==='string' && local.token){
         remember=true;session=local.token;loadMonth('',false);
       }else{
-        signedOut(teamKey?'':'יש לפתוח את הקישור המלא שקיבלתם מהמנהל, כולל החלק שאחרי הסולמית.');
+        signedOut(teamKey?null:{code:'NO_LINK'});
         if(!teamKey)$('enter').disabled=true;
       }
     }
+    renderLanguage();
     if(window.google?.script?.run && google.script.url) google.script.url.getLocation(start);
     else {
-      signedOut('כדי לדווח יש לפתוח בדפדפן את קישור הצוות שקיבלתם מהמנהל.');
+      signedOut({code:'OFFLINE'});
       $('digits').disabled=$('enter').disabled=$('remember').disabled=true;
     }
   </script>
