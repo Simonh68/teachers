@@ -55,6 +55,16 @@ footer{background:linear-gradient(0deg,#07111ff0 28%,transparent);height:calc(va
 }
 @media(max-height:520px) and (orientation:landscape){:root{--top:45px;--btn:32px;--foot:54px;--ed:4vw}#level,#score{font-size:17px}.hero h1{font-size:min(6.7vw,11.6vh);margin:.17em 0}.actions{margin-top:9px}.actions button{padding:.28em .8em;font-size:14px}.hook{font-size:5.7vh}.tag,#brand{font-size:16px}.story .photo img{max-height:57vh}.story .en{font-size:6.7vh}.story .translated{font-size:4.9vh}.story .tag{font-size:4.5vh}.story .goal{font-size:11vh}.task{margin-bottom:7px;font-size:4.1vh}.stack,.lesson.M .stack{font-size:min(4.25vw,7.2vh)}.trans{font-size:5.7vh}.after{font-size:4.3vh}#nav{max-height:96dvh}#list{max-height:39vh}#demo{bottom:calc(var(--foot) + 4px)}#demo svg{width:45px;height:54px}#demo span{font-size:12px}#counter{font-size:17px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* Keep the worksheet number in the same position on every slide, including commentary. */
+#tools .exercise-badge,#opening .exercise-badge{box-sizing:border-box;display:inline-flex;flex:none;align-items:center;justify-content:center;gap:.32em;direction:ltr;margin:0;white-space:nowrap;border-radius:6px;color:#07111f;background:#55e5f5;width:4.8em;height:1.45em;font:700 clamp(23px,min(2.4vw,3.95vh),42px)/1 Score,Arial,sans-serif;font-variant-numeric:tabular-nums}
+.exercise-badge bdi{display:flex;align-items:baseline;gap:.13em;direction:ltr}.exercise-badge b{font:inherit}.exercise-badge span{font:800 .58em/1 Heebo,Arial,sans-serif}#tools .exercise-badge small,#opening .exercise-badge small{font-size:.62em;color:#17405b}
+#opening .exercise-badge{position:absolute;left:max(12px,env(safe-area-inset-left));top:max(12px,env(safe-area-inset-top));pointer-events:none}
+@media(min-width:651px) and (max-width:780px){footer{--btn:39px}#tools #counter{font-size:21px}}#tools #counter{margin-right:auto}#tools #slidePosition{width:auto;height:auto;background:none;display:flex;align-items:baseline;gap:.25em;color:#b1c4d9;white-space:nowrap;font:700 clamp(15px,1.42vw,22px)/1 Score,Arial,sans-serif}#slidePosition span{font:700 .78em Heebo,Arial,sans-serif}
+@media(max-height:540px){#tools .exercise-badge,#opening .exercise-badge{font-size:20px}}
+@media(max-width:650px){
+ footer{--btn:min(10.8vw,44px);--foot:calc(var(--btn) + 46px);--ed:3vw}#tools{justify-content:space-between;gap:0}#tools #counter,#tools #slidePosition{position:absolute;top:4px;height:30px;margin:0}#tools #counter{left:var(--ed)}#tools #slidePosition{right:var(--ed);font-size:15px}#seek{margin:0 95px 0 110px;width:calc(100% - 205px);height:38px}
+ #tools .exercise-badge,#opening .exercise-badge{font-size:20px}
+}
 </style></head>
 <body>
 <div id="app" dir="ltr">
@@ -67,6 +77,7 @@ footer{background:linear-gradient(0deg,#07111ff0 28%,transparent);height:calc(va
 <footer>
 <div id="seek" tabindex="0" dir="ltr" role="slider" aria-label="מעבר לשקף"><div class="rail"><div class="progress-fill"></div></div><span class="slide-seek-tip"></span></div>
 <div id="tools">
+<span class="exercise-badge" dir="ltr" id="counter" ><bdi dir="ltr"><b id="unitNum">01</b> <small>/ 54</small></bdi><span lang="he" dir="rtl">תרגיל</span></span>
 <button id="menu" title="פרקים ותרגילים" aria-label="פרקים ותרגילים"></button>
 <a id="home" data-grade href="https://simonh68.github.io/teachers/grade8/" title="חומרי כיתה ח׳" aria-label="חומרי כיתה ח׳"></a>
 <button id="copy" title="העתקת קישור לשקף" aria-label="העתקת קישור לשקף"></button>
@@ -74,7 +85,7 @@ footer{background:linear-gradient(0deg,#07111ff0 28%,transparent);height:calc(va
 <button id="play" title="השמעה חוזרת או עצירה" aria-label="השמעה חוזרת או עצירה"></button>
 <button id="he" title="מצב תרגום" aria-label="מצב תרגום">עב</button>
 <button id="full" title="מסך מלא" aria-label="מסך מלא"></button>
-<div id="counter"></div>
+<span id="slidePosition" dir="ltr"><bdi id="slideValue"></bdi><span dir="rtl" lang="he">שקף</span></span>
 <button id="up" title="הקודם" aria-label="הקודם"></button>
 <button id="down" title="הבא" aria-label="הבא"></button>
 </div></footer>
@@ -85,7 +96,7 @@ footer{background:linear-gradient(0deg,#07111ff0 28%,transparent);height:calc(va
 <div class="tabs"><button id="exList">תרגילים</button><button id="scenes">מהלכי משחק</button><button id="guide">למורה</button><button id="sources">מקורות</button></div>
 <div class="scroll" id="list"></div></dialog>
 <div id="note" hidden role="status"></div>
-<div id="opening" hidden><video id="introFilm" src="intro.mp4" preload="none" playsinline muted controls></video><button id="skip">למשחק</button></div>
+<div id="opening" hidden><span class="exercise-badge" dir="ltr" ><bdi dir="ltr"><b >01</b> <small>/ 54</small></bdi><span lang="he" dir="rtl">תרגיל</span></span><video id="introFilm" src="intro.mp4" preload="none" playsinline muted controls></video><button id="skip">למשחק</button></div>
 <div id="demo" hidden aria-hidden="true" dir="rtl"><svg width="74" height="94" viewBox="0 0 78 100" fill="#fff" stroke="#083150" stroke-width="2.5" stroke-linejoin="round"><path d="M28 57V14a6 6 0 0112 0v25q5-11 11 0v4q6-9 11 1v4q10-6 10 6v12c0 9-5 15-9 22H33l-7-10-15-17c-5-7 2-13 8-8l9 7Z"/><path d="M40 34v17m11-8v11m11-6v9M32 89h31" stroke-linecap="round"/></svg><span>החליקו למעלה לשקף הבא</span></div>
 <audio id="voice" playsinline></audio><audio id="crowd" playsinline></audio>
 <script src="photos0.js"></script><script src="photos1.js"></script><script src="photos2.js"></script><script src="photos3.js"></script><script src="voices0.js"></script><script src="voices1.js"></script><script src="voices2.js"></script><script src="voices3.js"></script><script src="voices4.js"></script><script src="voices5.js"></script><script src="voices6.js"></script><script src="voices7.js"></script>
@@ -241,6 +252,13 @@ function fit(){
  if(box.offsetHeight>h)box.style.zoom=Math.max(.54,Math.min(1,h/box.offsetHeight)*.986)
 }
 function hashNo(){let m=location.hash.match(/^#(?:s=|slide-)(\d+)$/);return m&&+m[1]<=slides.length&&+m[1]>0?Number(m[1])-1:null}
+// Index in slide order so a jump, reload or live restore has no dependency on previous visits.
+let worksheetNumber=1;
+for(const slide of slides){
+ if(slide.lv) worksheetNumber=slide.no;
+ else if(slide.t==="review") worksheetNumber=37;
+ slide.worksheetNumber=worksheetNumber;
+}
 function deckShow(n){
  if(idx>=0)dismiss();
  n=Math.min(slides.length-1,Math.max(0,n));if(!Number.isInteger(n))return;
@@ -253,7 +271,8 @@ function deckShow(n){
  $('result').textContent=s.h+' – '+s.a;
  $('clock').textContent=/^[0-9]/.test(s.m)?s.m+'′':s.m;
  let dl=document.querySelector('.difficulty-signal');dl.dataset.level=s.lv||0;$('levelName').textContent=levels[s.lv||0];dl.setAttribute('aria-label',levels[s.lv||0]);
- $('counter').innerHTML=s.lv?'<span>'+s.no+'</span><small>/ 54</small>':s.t==='event'?'<span>'+s.m+(/^[0-9]/.test(s.m)?'′':'')+'</span>':s.t==='finish'?'54 / 54':s.t==='review'?'37 / 54':'8TH';
+ $('unitNum').textContent=String(s.worksheetNumber).padStart(2,'0');
+ $('slideValue').textContent=(idx+1)+' / '+slides.length;
  if(s.t==='start')title();
  else if(s.t==='event')eventScene(s,forward);
  else if(['review','finish'].includes(s.t)){
