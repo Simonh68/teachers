@@ -76,9 +76,9 @@ dialog{max-height:90dvh;max-width:min(94vw,700px);width:93vw;background:#0c2033;
 @media(max-width:390px){.brand{padding-right:2px;font-size:14px}.exercise{font-size:11px;letter-spacing:0}.index{font-size:10px;min-width:0}.gr{font-size:10px}.gr .difficulty-signal{transform:scale(.64);margin:0 -5px}.cue{font-size:10px}}
 @media(max-width:355px){.orbit{display:none}.brand{font-size:13px}header{gap:3px}}
 @media(max-width:355px){.cue{font-size:9.2px;min-height:23px;gap:.42em}.cue:before{display:none}.cue span{font-size:1.09em}}
-#word{position:absolute;right:var(--side);bottom:8%;width:38%;display:flex;align-items:baseline;justify-content:space-evenly;gap:.28em;padding:.55em .4em .46em;border:1px solid #668eaa85;background:#051424f2;border-radius:12px;font:850 1.94vw/1.2 Nunito,Arial,sans-serif;letter-spacing:-.03em;box-shadow:0 .3em 1.4em #0005}
-#word div{display:flex;flex-direction:column;text-align:center;white-space:nowrap}#word small{font:600 .83em/1.25 Heebo,Arial,sans-serif;letter-spacing:0;margin-top:.18em;color:#e9f5ff}
-#word i{font:600 .78em/1 var(--mono);color:#94b9cf}#word .partA{color:#ffe000;animation:gold 2.9s ease-in-out 4}#word .partB{color:white;animation:white 2.9s ease-in-out 4}
+#word{position:absolute;right:var(--side);bottom:8%;width:max-content;max-width:39%;display:flex;flex-direction:column;align-items:center;white-space:nowrap;padding:.35em .77em .34em;border-radius:10px;background:#051424ed;font:850 clamp(17px,2.35vw,58px)/1.12 Nunito,Arial,sans-serif;letter-spacing:-.025em}
+#word b{font-weight:inherit}#word small{font:600 .74em/1.23 Heebo,Arial,sans-serif;letter-spacing:0;margin-top:.09em;color:#eff8ff}
+#word .partA{color:#ffe000;animation:gold 2.9s ease-in-out infinite}#word .partB{color:white;animation:white 2.9s ease-in-out infinite}
 @keyframes gold{0%,42%,100%{color:#ffe000}50%,92%{color:#fff}}
 @keyframes white{0%,42%,100%{color:#fff}50%,92%{color:#ffe000}}
 #stage.terms .work,#stage.film .work{width:55%}
@@ -103,14 +103,14 @@ dialog{max-height:90dvh;max-width:min(94vw,700px);width:93vw;background:#0c2033;
 @media(max-width:735px){#autoRead{font-size:11px;padding:3px;min-width:42px;gap:3px}#play{padding:3px}#autoRead:before{width:6px;height:6px}}
 @media(max-width:400px){footer{gap:2px;padding-left:8px;padding-right:8px}footer button,footer a{min-width:33px;padding:2px 4px}#next,#prev{min-width:36px}#where{font-size:11px}}
 @media(max-width:345px){#chap{display:none}#films{grid-template-columns:1fr}}
-@media(max-height:520px){.film .credit{font-size:8px;bottom:1%}#filmControl{min-width:29px;min-height:29px;font-size:17px}#word{font-size:2.08vw;right:2.2vw;width:40.5%}}
+@media(max-height:520px){.film .credit{font-size:8px;bottom:1%}#filmControl{min-width:29px;min-height:29px;font-size:17px}#word{font-size:clamp(15px,2.65vw,24px);right:var(--side)}}
 @media(max-aspect-ratio:9/10){
  #stage.terms .work,#stage.film .work{width:100%}#stage.terms .work{bottom:clamp(66px,21vw,130px)}
- #word{right:var(--side);width:calc(100% - 2 * var(--side));bottom:1%;font-size:clamp(16px,4.84vw,34px);padding:.43em .28em}
+ #word{right:50%;transform:translateX(50%);max-width:96%;bottom:1%;font-size:clamp(19px,5.9vw,39px);padding:.24em .7em;background:none}
  #filmBox{top:0;bottom:69.5%;right:0;width:100%}#screen{max-width:100%;width:auto;height:100%}.film .credit{top:31.5%;right:0;bottom:auto;width:100%;font-size:clamp(9px,2.5vw,14px)}#stage.film .work{top:36%}
  #stage.film #indicator{top:4px;font-size:9px}
 }
-@media(prefers-reduced-motion:reduce){#word *{animation:none!important}}
+@media(prefers-reduced-motion:reduce){#word .partA{animation:gold 6s ease-in-out infinite!important}#word .partB{animation:white 6s ease-in-out infinite!important}}
 #soundText{display:none;white-space:nowrap;font:800 clamp(14px,1.2vw,22px)/1.1 Heebo,Arial,sans-serif}
 #play.connect{background:#ffdf50;color:#07111f;border-radius:22px;padding:5px 15px;box-shadow:0 0 0 1px #ffe58835}
 #play.connect #soundText{display:block}
@@ -351,23 +351,21 @@ function fit(){
 }
 let at=-1;
 const compounds={
- '1r':['team','צוות','mate','חבר','חבר צוות'],
- '6r':['space','חלל','ship','ספינה','חללית'],
- '12r':['finger','אצבע','tips','קצוות','קצות האצבעות'],
- '13r':['bed','מיטה','room','חדר','חדר שינה'],
- '40s':['tooth','שן','brush','מברשת','מברשת שיניים'],
- '46s':['goal','שער','keeper','שומר','שוער']
+ '1r':['team','mate','חבר צוות'],
+ '6r':['space','ship','חללית'],
+ '12r':['finger','tips','קצות האצבעות'],
+ '13r':['bed','room','חדר שינה'],
+ '40s':['tooth','brush','מברשת שיניים'],
+ '46s':['goal','keeper','שוער']
 };
-function showParts(id,tr){
+function showParts(id){
  const box=$('word'),parts=compounds[id];
  box.hidden=!parts;$('stage').classList.toggle('terms',!!parts);
- if(!parts){box.dataset.cue='';return}
- if(box.dataset.cue!==id){
-  const [a,ah,b,bh,h]=parts;
-  box.innerHTML='<div><span class="partA">'+a+'</span><small dir="rtl" lang="he">'+ah+'</small></div><i>+</i><div><span class="partB">'+b+'</span><small dir="rtl" lang="he">'+bh+'</small></div><i>=</i><div><b><span class="partA">'+a+'</span><span class="partB">'+b+'</span></b><small dir="rtl" lang="he">'+h+'</small></div>';
-  box.dataset.cue=id;
- }
- box.querySelectorAll('small').forEach((x,i)=>x.classList.toggle('conceal',!tr&&i<2));
+ if(!parts){box.dataset.cue='';box.replaceChildren();return}
+ if(box.dataset.cue===id)return;
+ const [a,b,h]=parts;
+ box.innerHTML='<b lang="en"><span class="partA">'+a+'</span><span class="partB">'+b+'</span></b><small dir="rtl" lang="he">'+h+'</small>';
+ box.dataset.cue=id;
 }
 const footage=[
  ['earth-night','EARTH AT NIGHT  ·  ISS  /  NASA 2011','כדור הארץ בלילה','2s'],
@@ -496,7 +494,7 @@ function syncMedia(s){
   stopAudio();held=false;active=id;spoken=false;atNote=false;finished=false;
   $('play').classList.remove('blocked');$('toast').hidden=true;
  }
- showParts(s.u.n===46?'46s':id,s.u.n===46?s.step>0:s.step%2===1);showFilm(movies[id]);hasNote=note;
+ showParts(s.u.n===46?'46s':id);showFilm(movies[id]);hasNote=note;
  if(!changed){
   if(auto&&needSound&&!held&&!pending&&!spoken&&player().paused&&!document.hidden&&(retry||navigator.userActivation?.isActive)){read();return}
   if(note&&finished&&spoken&&!atNote)read(true);
