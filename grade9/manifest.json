@@ -3,6 +3,15 @@
   "grade": 9,
   "materials": [
     {
+      "id": "grade9-mir",
+      "title": "Eight Minutes on Mir",
+      "unit": "כיתה ט׳ · דרמת חלל בעקבות אירוע אמיתי",
+      "url": "grade9/eight-minutes-on-mir/",
+      "live": true,
+      "description": "להישאר או לעזוב את התחנה? · First Conditional, זמני עבר ופועלי עזר · 60 תרגילים ומשימת כתיבה · מצגת שקטה עם תרגום ושידור לכיתה",
+      "created": "2026-12-30"
+    },
+    {
       "id": "grade9-france-england-2026",
       "title": "France v England · World Cup 2026",
       "unit": "כיתה ט׳ · מונדיאל 2026 · המשחק על המקום השלישי",
