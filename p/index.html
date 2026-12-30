@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="theme-color" content="#07111f">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob: data:; media-src 'self' blob:; connect-src https://teachers-class-live.simonhalevi.chatgpt.site; base-uri 'none'; form-action 'none'">
+<title>הדפסה בחדר המורים · חומרי הוראה</title>
+<link rel="stylesheet" href="print.css">
+<script defer src="qr.js"></script><script defer src="print.js"></script>
+</head>
+<body>
+<div id="screen">
+<header><a href="../" class="brand" aria-label="חזרה לחומרי ההוראה"><b dir="ltr">EN</b><span>חומרי הוראה<small dir="ltr">ENGLISH FOR NOAR</small></span></a>
+<div class="identifier"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8V3h12v5M6 17H3V8h18v9h-3M6 13h12v8H6zM16 10.5h2"/></svg>חדר המורים</div></header>
+<main>
+<section id="station" hidden>
+ <div class="instructions">
+ <div class="eyebrow">עמדת הדפסה</div>
+ <h1>מדפיסים <br>מהטלפון</h1>
+ <p>פתחו בטלפון את <strong>קישור ההדפסה של המסמך</strong> וסרקו מתוכו את הקוד שעל המסך.</p>
+ <p>בחרו במחשב את מספר העותקים ואשרו הדפסה.</p>
+ <details id="alternative"><summary>המצלמה לא נפתחת?</summary>
+ <div>בחרו בטלפון ״הזנת קוד״ והקלידו את הקוד הבא</div><bdi id="letters" dir="ltr"></bdi></details>
+ </div>
+ <div class="scan">
+ <div id="qrholder"><canvas width="328" height="328" id="qr" aria-label="קוד לסריקה מקישור ההדפסה בטלפון"></canvas></div>
+ <div class="clock"><span id="wait">ממתין לסריקה</span><span id="timer" dir="ltr"></span></div>
+ <button class="plain" id="renew">יצירת קוד חדש</button>
+ </div>
+</section>
+<section id="mobile" hidden>
+ <div class="eyebrow">הדפסה בחדר המורים</div>
+ <h1 dir="auto" id="docname"></h1>
+ <div id="docdetails"></div>
+ <div id="cameraArea" hidden>
+ <video id="camera" autoplay muted playsinline></video>
+ <div id="target" aria-hidden="true"></div>
+ </div>
+ <p id="hint" role="status">אפשרו גישה למצלמה וסרקו את הקוד במחשב.</p>
+ <button id="retryCam" hidden>פתיחת המצלמה</button>
+ <details id="manual"><summary>הזנת קוד ללא מצלמה</summary>
+ <form id="codeForm" autocomplete="off"><label for="code">במחשב לחצו על ״המצלמה לא נפתחת?״ והעתיקו את הקוד לכאן.</label><input id="code" dir="ltr" maxlength="28" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="XXXXX XXXXX XXXXX XXXXX"><button>שליחה להדפסה</button></form></details>
+ <div class="location">כתובת העמדה במחשב <bdi dir="ltr" id="address">simonh68.github.io/teachers/p</bdi></div>
+</section>
+<section id="notice" role="status">
+ <div id="sign" class="busy" aria-hidden="true"></div>
+ <h2 id="heading">מכין את עמדת ההדפסה</h2>
+ <p id="message"></p>
+ <div id="controls"></div>
+</section>
+<noscript>להפעלת עמדת ההדפסה יש לאפשר JavaScript בדפדפן.</noscript>
+</main>
+<footer><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10V7a5 5 0 0 1 10 0v3M5 10h14v11H5zM12 14v3"/></svg><span id="privacy">הקוד חד־פעמי. המסמך יוסר מהעמדה בסגירת חלון ההדפסה.</span></footer>
+</div>
+<div id="paper" aria-hidden="true"></div>
+</body></html>
