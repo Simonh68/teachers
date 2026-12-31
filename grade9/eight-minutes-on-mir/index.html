@@ -127,12 +127,20 @@ dialog{max-height:90dvh;max-width:min(94vw,700px);width:93vw;background:#0c2033;
 }
 @media(max-width:356px){footer:has(#play.connect) #autoRead{font-size:10px;min-width:32px}#play.connect #soundText{font-size:12px}#play.connect svg{display:none}footer:has(#play.connect){gap:0;padding:0 3px var(--safe)}footer:has(#play.connect) #where{font-size:10px;padding:2px 0}}
 
+/* Keep the worksheet number legible independently of the slide count and level. */
+header .exercise{display:inline-flex;align-items:center;justify-content:center;flex:none;gap:.32em;padding:0;border:0;border-radius:6px;background:var(--cyan);color:var(--bg);font:800 clamp(22px,min(2.4vw,3.95dvh),42px)/1 Nunito,Arial,sans-serif;letter-spacing:0;font-variant-numeric:tabular-nums;width:5.18em;height:1.45em;white-space:nowrap}
+.exercise bdi{display:flex;gap:.14em;align-items:baseline}.exercise b{font:inherit}.exercise small{font-size:.6em;color:#17405b}.exercise [lang="he"]{font:800 .59em/1 Heebo,Arial,sans-serif}
+header #level{min-width:4.2ch}
+@media(max-width:735px),(max-height:520px){header .exercise{font-size:19px;height:30px}}
+@media(max-width:435px){header .orbit{display:none}header{gap:5px}header .brand{padding-right:0}}
+@media(max-width:355px){header .exercise{font-size:17px}header{gap:3px;padding-inline:8px}}
+@media(max-width:330px){header .brand{white-space:normal;line-height:1.05;text-align:left}}
 </style>
 </head>
 <body>
 <header>
 <button class="brand" id="menu" aria-label="פרקים ומעבר לתרגיל"><svg class="orbit" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="14.1"/><ellipse cx="22" cy="22" rx="22" ry="6.8" transform="rotate(-36 22 22)"/><circle cx="35.7" cy="11.3" r="2.9" fill="currentColor" stroke="none"/></svg>Eight Minutes on Mir<svg class="chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button>
-<span class="space"></span><span class="exercise"><span class="full">EX </span><span id="ex"></span> / 60</span>
+<span class="space"></span><span class="exercise" dir="ltr"><bdi dir="ltr"><b id="ex"></b> <small>/ 60</small></bdi><span lang="he" dir="rtl">תרגיל</span></span>
 <div class="gr"><span>9TH</span><span class="difficulty-signal" id="signal" role="img"><i></i><i></i><i></i></span><span class="index" id="level"></span></div>
 </header>
 <main id="stage">
